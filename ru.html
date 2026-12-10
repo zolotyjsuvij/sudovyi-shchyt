@@ -618,13 +618,17 @@
   }
 
   @media print {
-    @page { size: A4; margin: 20mm 10mm 20mm 30mm; }
-    .sticky-bar, .modal-backdrop, header, .top-strip, .triage-grid, .sub-nav, footer { display: none !important; }
-    body * { visibility: hidden; }
-    #printArea, #printArea * { visibility: visible; }
+    @page { size: A4; margin: 18mm 12mm 18mm 22mm; }
+    html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; margin: 0 !important; padding: 0 !important; }
+    .container { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+    .sticky-bar, .modal-backdrop, header, .top-strip, .sos-strip, .smart-router, .triage-grid, .sub-nav, footer,
+    #br-defense, #br-offense, #br-exec, #tab-analyzer, #tab-sectors, #tab-traps, #tab-calc, #tab-rules,
+    #tab-builder > .card > *:not(#printArea) { display: none !important; }
+    #br-tools, #tab-builder, #tab-builder > .card { display: block !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
     #printArea {
-      position: absolute; left: 0; top: 0; width: 100%;
-      border: none; box-shadow: none; padding: 0; margin: 0;
+      display: block !important; position: static !important; width: 100% !important;
+      border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important;
+      page-break-after: avoid !important;
     }
     .doc-header-table { display: table !important; }
     .doc-header-table tr { display: table-row !important; }
@@ -1224,7 +1228,7 @@
             <select id="f_role" onchange="generateDoc()">
               <option value="Ответчик (Потребитель)">Ответчик (Потребитель)</option>
               <option value="Апеллянт (Ответчик, Потребитель)">Апеллянт (Ответчик, Потребитель)</option>
-              <option value="Должник (Потребитель)">Должник (Потребитель)</option>
+              <option value="Заявитель (Потребитель)">Заявитель (Потребитель)</option>
               <option value="Истец (Потребитель)">Истец (Потребитель)</option>
               <option value="Административный истец / Заявитель">Административный истец / Заявитель</option>
               <option value="Третье лицо на стороне ответчика (Совладелец)">Третье лицо на стороне ответчика (Совладелец)</option>
@@ -1826,7 +1830,7 @@ function onDocTypeChange() {
   const feeCb = document.getElementById('f_free_fee');
   if (t === 'apeliatsiia') r.value = 'Апеллянт (Ответчик, Потребитель)';
   else if (['kasatsiia','skarga_vykonavets','skarga_zap','pozov_kas'].includes(t)) r.value = 'Административный истец / Заявитель';
-  else if (['cancel_order','rahunok_2mzp','ne_pidlyagaie','vidstrochka','povorot'].includes(t)) r.value = 'Должник (Потребитель)';
+  else if (['cancel_order','rahunok_2mzp','ne_pidlyagaie','vidstrochka','povorot'].includes(t)) r.value = 'Заявитель (Потребитель)';
   else if (t === 'pozov_tsvk') r.value = 'Истец (Потребитель)';
   else if (t === 'tretia_osoba_spivvlasnyk') r.value = 'Третье лицо на стороне ответчика (Совладелец)';
   else if (t === 'zakryttia_smert') r.value = 'Заинтересованное лицо (наследник / совладелец)';
@@ -1862,6 +1866,13 @@ function applyObjToForm(obj) {
   });
   document.getElementById('f_free_fee').checked = (obj && typeof obj.f_free_fee === 'boolean') ? obj.f_free_fee : true;
   document.getElementById('f_written_proc').checked = (obj && typeof obj.f_written_proc === 'boolean') ? obj.f_written_proc : true;
+  const roleEl = document.getElementById('f_role');
+  if (roleEl && (!roleEl.value || roleEl.value.includes('Должник'))) roleEl.value = 'Заявитель (Потребитель)';
+  const factsEl = document.getElementById('f_facts');
+  if (factsEl && factsEl.value) {
+    const parts = factsEl.value.split(/(?=1\.\s+(?:Хронология|Долевая|Событие))/g);
+    if (parts.length > 2) factsEl.value = (parts[0] + parts[1]).trim();
+  }
 }
 function renderProfileSelect() {
   const sel = document.getElementById('profileSelect'); if (!sel) return; sel.innerHTML = '';
@@ -2361,7 +2372,12 @@ function buildDocModel() {
     .replace(/\bпрошу\b/g, 'требует')
     .replace(/\bЗАПРЕЩАЮ\b/g, 'ЗАПРЕЩАЕТ')
     .replace(/\bне признаю\b/g, 'не признает')
-    .replace(/\bмое отсутствие\b/g, 'отсутствие заявителя');
+    .replace(/\bмое отсутствие\b/g, 'отсутствие заявителя')
+    .replace(/Должник\s*\(Потребитель\)/gi, 'Заявитель (Потребитель)')
+    .replace(/Должника/g, 'Заявителя (Потребителя)')
+    .replace(/Должнику/g, 'Заявителю (Потребителю)')
+    .replace(/Должником/g, 'Заявителем (Потребителем)')
+    .replace(/\bДолжник\b/g, 'Заявитель (Потребитель)');
 
   intro = toThird(intro);
   sections = sections.map(sec => ({ h: sec.h, p: sec.p.map(toThird) }));
