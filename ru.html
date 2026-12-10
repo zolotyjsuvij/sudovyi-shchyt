@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Судебный Щит v5.0 — Ежедневная и экстренная дистанционная самозащита</title>
+<title>Судебный Щит — Ежедневная и экстренная дистанционная самозащита</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
@@ -569,10 +569,10 @@
 <body>
 
 <header>
-  <h1>⚖️ СУДЕБНЫЙ ЩИТ v5.0 — Ежедневная и экстренная самозащита</h1>
+  <h1>⚖️ СУДЕБНЫЙ ЩИТ — Ежедневная и экстренная самозащита</h1>
   <p>Профили дел + Резервная копия (.json) · Анализатор PDF / DOCX / Фото OCR · 34 формы (ДСТУ 4163:2020) · 12 скрытых рычагов (ГПК / КАС / ЗАП / ИП Украины)</p>
   <div class="lang-switch">
-    <a class="lang-pill" href="./index.html">🇺🇦 Українська</a>
+    <a class="lang-pill" href="./index.html" onclick="return switchLang('./index.html')">🇺🇦 Українська</a>
     <span class="lang-pill current">🇷🇺 Русский</span>
   </div>
 </header>
@@ -1364,7 +1364,7 @@
 </div>
 
 <footer>
-  <div><strong>Судебный Щит v5.0</strong> — 100% дистанционный навигатор по законодательству Украины (ГПК, КАС, ЗАП, ЗУ «Об ИП», ЗУ № 2939-VI, ДСТУ 4163:2020).</div>
+  <div><strong>Судебный Щит</strong> — 100% дистанционный навигатор по законодательству Украины (ГПК, КАС, ЗАП, ЗУ «Об ИП», ЗУ № 2939-VI, ДСТУ 4163:2020).</div>
   <div style="margin-top:6px;">
     <button type="button" onclick="clearAllData()" style="background:none; border:none; color:var(--danger); text-decoration:underline; cursor:pointer; font-weight:600;">🗑️ Очистить все введенные данные из браузера</button>
   </div>
@@ -1429,6 +1429,16 @@ const DEADLINE_RULES = {
   novovyyav: { label: 'Вновь открывшиеся / исключительные обстоятельства (ст. 424 ГПК)', val: 30, unit: 'cal_days', tpl: 'ponovlennia_stroku' },
   pozov_davnist: { label: 'Общая исковая давность (ст. 257 ГК Украины)', val: 3, unit: 'years', tpl: 'vidzyv' }
 };
+
+
+function switchLang(targetUrl) {
+  if (window.location.protocol === 'content:') {
+    showToast('В Telegram файлы открываются изолированно. Переключатель UA/RU заработает автоматически после загрузки index.html и ru.html на GitHub Pages!');
+    return false;
+  }
+  window.location.href = targetUrl;
+  return false;
+}
 
 function esc(s) { return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function showToast(msg) {
@@ -2351,13 +2361,13 @@ div.Section1 { page: Section1; font-family: "Times New Roman", serif; font-size:
 .doc-sign-table td:last-child { text-align: right; }
 </style></head><body><div class="Section1">${inner}</div></body></html>`;
   const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudebnyi_Shchit_RU_v5_${document.getElementById('docType').value}.doc`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudebnyi_Shchit_RU_${document.getElementById('docType').value}.doc`;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   showToast('Файл .DOC (ДСТУ 4163:2020) скачан!');
 }
 function downloadTxt() {
   const blob = new Blob([getPlainDocText()], { type: 'text/plain;charset=utf-8' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudebnyi_Shchit_RU_v5_${document.getElementById('docType').value}.txt`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudebnyi_Shchit_RU_${document.getElementById('docType').value}.txt`;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   showToast('Файл .TXT скачан!');
 }
