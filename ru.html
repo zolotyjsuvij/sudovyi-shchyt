@@ -181,6 +181,17 @@
   .step-badge.green { background: var(--accent); }
   .step-badge.purple { background: var(--purple); }
 
+    .sig-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+    background: #fff1f2; color: #9f1239; border: 1px solid #fda4af;
+    cursor: pointer; font-family: inherit; transition: 0.15s;
+  }
+  .sig-btn:hover { background: #ffe4e6; border-color: #e11d48; }
+  .sig-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #e11d48;
+    display: inline-block; flex-shrink: 0;
+  }
   .deadline-tag {
     display: inline-flex; align-items: center; gap: 4px;
     padding: 3px 9px; border-radius: 999px; font-size: 0.77rem; font-weight: 800;
@@ -750,7 +761,7 @@
     <div class="flow-step red">
       <div class="flow-head">
         <div class="flow-title-wrap"><span class="step-badge red">0</span><strong>Судебный приказ или Заочное решение → мгновенная отмена</strong></div>
-        <span class="deadline-tag" onclick="jumpToCalc('cancel_order')">⏱️ Приказ: 10 дн. / Заочное: 7 дн.</span>
+        <span class="deadline-tag" onclick="jumpToCalc('cancel_order')">⏱️ Приказ: 10 дн. / Заочное: 7 дн.</span> <button type="button" class="sig-btn" onclick="openPrompter('sig_order_early')" title="Что делать, если уже списывают"><span class="sig-dot"></span>Уже арест до 10/7 дн.?</button>
       </div>
       <div style="font-size:0.9rem;">
         • <strong>Судебный приказ</strong> (мировой судья, без заседания — ст. 121–130 ГПК РФ): доказывать отсутствие долга НЕ нужно! Достаточно написать «не согласен с судебным приказом» и подать <em>Возражения</em> за <strong>10 дней</strong> со дня получения (ст. 128–129 ГПК РФ) + требование о <strong>повороте исполнения</strong> (ст. 443–445 ГПК РФ), если деньги уже списали.<br>
@@ -784,7 +795,7 @@
     <div class="flow-step">
       <div class="flow-head">
         <div class="flow-title-wrap"><span class="step-badge">2</span><strong>Главный удар: Возражения на иск + 6 процессуальных контр-рычагов</strong></div>
-        <span class="deadline-tag" onclick="jumpToCalc('vidzyv')">⏱️ До решения 1-й инстанции</span>
+        <span class="deadline-tag" onclick="jumpToCalc('vidzyv')">⏱️ До решения 1-й инстанции</span> <button type="button" class="sig-btn" onclick="openPrompter('sig_court_proc')" title="Суд нарушил процедуру"><span class="sig-dot"></span>Суд нарушил сроки?</button>
       </div>
       <div style="font-size:0.9rem;">
         Подайте письменные <strong>Возражения на исковое заявление</strong> (ст. 149 ГПК РФ; копию отправьте истцу заказным письмом с описью или через ГАС «Правосудие»).<br>
@@ -822,7 +833,7 @@
     <div class="flow-step red">
       <div class="flow-head">
         <div class="flow-title-wrap"><span class="step-badge red">4</span><strong>Апелляционная жалоба (+ восстановление срока и льгота потребителя)</strong></div>
-        <span class="deadline-tag" onclick="jumpToCalc('apeliatsiia')">⏱️ Решение: 1 мес. / Определение: 15 дн.</span>
+        <span class="deadline-tag" onclick="jumpToCalc('apeliatsiia')">⏱️ Решение: 1 мес. / Определение: 15 дн.</span> <button type="button" class="sig-btn" onclick="openPrompter('sig_appeal_early')" title="Пристав уже арестовал счета до истечения 1 мес."><span class="sig-dot"></span>ИП до истечения 1 мес.?</button>
       </div>
       <div style="font-size:0.9rem;">
         • Подается <strong>через суд первой инстанции</strong>, принявший решение (ст. 321 ГПК РФ / ст. 297 КАС РФ) — через ГАС «Правосудие» или заказным письмом с описью.<br>
@@ -955,7 +966,7 @@
     <div class="flow-step red">
       <div class="flow-head">
         <div class="flow-title-wrap"><span class="step-badge red">2</span><strong>Прекратить / приостановить ИП + дубль в главный офис банка</strong></div>
-        <span class="deadline-tag">⚡ ст. 39, 40, 43 ФЗ-229 · ст. 439 ГПК</span>
+        <span class="deadline-tag">⚡ ст. 39, 40, 43 ФЗ-229 · ст. 439 ГПК</span> <button type="button" class="sig-btn" onclick="openPrompter('sig_appeal_early')" title="Лист выдан преждевременно"><span class="sig-dot"></span>Лист выдан раньше срока?</button>
       </div>
       <div style="font-size:0.9rem;">
         • Отмена судебного приказа / решения, смерть должника (без правопреемства) или пропуск 3-летнего срока предъявления листа (ст. 21 ФЗ-229) → обязательное <strong>прекращение ИП</strong> (ст. 43 ФЗ-229, ст. 439 ГПК РФ).<br>
@@ -1034,12 +1045,50 @@
         </div>
 
         <div class="az-grid-dates">
-          <div style="grid-column:1/-1; font-weight:800; font-size:0.84rem; color:var(--purple);">⏳ «Машина времени» (по желанию — для точной проверки дедлайна и нестыковок дат):</div>
-          <div class="form-group"><label for="azDateRecv">Дата получения вами:</label><input type="date" id="azDateRecv" onchange="onAzDateChange()"></div>
-          <div class="form-group"><label for="azDateClaim">Дата иска / решения:</label><input type="date" id="azDateClaim" onchange="onAzDateChange()"></div>
+          <div style="grid-column:1/-1; font-weight:800; font-size:0.84rem; color:var(--purple);">⏳ «Машина времени» и способ вручения (укажите, какой именно документ и как вы получили):</div>
+          <div class="form-group">
+            <label for="azRecvDocType">Какой документ получен последним (на что реагируем):</label>
+            <select id="azRecvDocType" onchange="onAzDateChange()">
+              <option value="auto">Автоопределение из текста</option>
+              <option value="vidzyv">Исковое заявление / Определение о принятии</option>
+              <option value="cancel_order">Судебный приказ (10 дн.)</option>
+              <option value="zaochne_hand">Заочное решение (7 дн. с вручения)</option>
+              <option value="apeliatsiia">Решение суда — мотивированное (Апелляция 1 мес.)</option>
+              <option value="sproshen">Определение об оставлении без движения / упрощенное</option>
+              <option value="apel_uhvala">Иное определение суда (Частная жалоба 15 дн.)</option>
+              <option value="skarga_vyk">Постановление пристава ФССП / Арест (10 дн.)</option>
+              <option value="kas_10d">Постановление ГИБДД / КоАП РФ (10 дн.)</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="azDateRecv">Дата получения этого документа:</label><input type="date" id="azDateRecv" onchange="onAzDateChange()"></div>
+          <div class="form-group">
+            <label for="azRecvMethod">Как именно получили этот документ:</label>
+            <select id="azRecvMethod" onchange="onAzDateChange()">
+              <option value="post">Почтой России (конверт / ШПИ)</option>
+              <option value="hand">Нарочно в суде (под расписку)</option>
+              <option value="esits_before17">Через Госуслуги / ГАС «Правосудие»</option>
+              <option value="not_received">Не получал(а) официально (узнал из ФССП / банка)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="azPrevDelivery">Получали ли иск и повестки в начале дела:</label>
+            <select id="azPrevDelivery" onchange="onAzDateChange()">
+              <option value="none">Не указано / обычный ход</option>
+              <option value="improper">❌ НЕ получал(а) иск/повестки (ненадлежащее извещение!)</option>
+              <option value="post_hand">Да, получал(а) почтой или нарочно</option>
+              <option value="esits">Да, уже подключена Госпочта (Госуслуги)</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="azDateClaim">Дата иска / решения (на документе):</label><input type="date" id="azDateClaim" onchange="onAzDateChange()"></div>
+          <div class="form-group"><label for="azDateForce">Дата вступления в силу (на сайте суда):</label><input type="date" id="azDateForce" onchange="onAzDateChange()"></div>
+          <div class="form-group"><label for="azDateCourtSent">Дата отправки копии судом (сопроводительное):</label><input type="date" id="azDateCourtSent" onchange="onAzDateChange()"></div>
           <div class="form-group"><label for="azDateAct">Дата акта представителя:</label><input type="date" id="azDateAct" onchange="onAzDateChange()"></div>
           <div class="form-group"><label for="azDateOrder">Дата доверенности / ордера:</label><input type="date" id="azDateOrder" onchange="onAzDateChange()"></div>
           <div class="form-group"><label for="azDateOld">Последний платеж / смерть / конец договора:</label><input type="date" id="azDateOld" onchange="onAzDateChange()"></div>
+          <label class="check-row" style="grid-column:1/-1; margin-top:2px;">
+            <input type="checkbox" id="azNowEcab" onchange="onAzDateChange()">
+            <span>Сейчас уже подключены Госуслуги / ГАС «Правосудие» — дальнейшие документы получаю и подаю онлайн</span>
+          </label>
         </div>
 
         <div class="btn-row">
@@ -2387,6 +2436,53 @@ function openPrompter(mode) {
       <li><strong>Инструменты для профессиональной деятельности</strong> стоимостью до 10 000 руб., призы, госнаграды, транспорт инвалидов.</li>
       <li><strong>Неприкосновенные доходы (ст. 101 ФЗ-229):</strong> алименты, детские пособия, материнский капитал, пенсии по потере кормильца, компенсации вреда здоровью, единовременная матпомощь, командировочные.</li>
     </ul>`;
+  } else if (mode === 'sig_appeal_early') {
+    title.textContent = '🔴 Нарушена процедура: ИП открыто ДО истечения 1 месяца на апелляцию';
+    body.innerHTML = `<div style="font-size:0.88rem; line-height:1.52;">
+      <p style="margin-top:0;"><strong>Суть нарушения:</strong> суд 1-й инстанции преждевременно выдал исполнительный лист, хотя вы получили мотивированное решение позже и месячный срок (ст. 321 ГПК РФ) не истек.</p>
+      <ol style="margin:6px 0 10px 18px; padding:0;">
+        <li><strong>Зафиксируйте доказательства:</strong> сохраните конверт/ШПИ Почты России или скриншот Госуслуг с датой получения решения.</li>
+        <li><strong>Подайте Апелляционную жалобу (Форма №10)</strong> с ходатайством о восстановлении срока (ст. 112 ГПК РФ) — при восстановлении срока суд обязан отозвать преждевременно выданный лист!</li>
+        <li><strong>Подайте заявление о приостановлении / прекращении ИП (Форма №17)</strong> в суд (ст. 39 ФЗ-229, ст. 439 ГПК РФ) и приставу через Госуслуги.</li>
+        <li><strong>Сохраните прожиточный минимум (Форма №16)</strong> через Госуслуги, а после отмены решения подайте <strong>Форму №20</strong> (поворот исполнения) и верните сбор 12% (ч. 10 ст. 112 ФЗ-229).</li>
+      </ol>
+      <p style="margin:6px 0 8px; padding:7px 10px; background:#eff6ff; border-left:3px solid #1e3a8a; border-radius:6px; font-size:0.82rem;"><strong>✍️ Подача:</strong> подпишите документы ЭП (Госключ) для <strong>ГАС «Правосудие» / Госуслуг</strong> (приложите квитанцию об отправке копии оппоненту!) либо отправьте Почтой России заказным письмом с <strong>описью вложения</strong>.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm btn-danger" onclick="closePrompter(); openTemplate('apeliatsiia')">📄 №10 Апелляция + ст. 112</button>
+        <button type="button" class="btn btn-sm btn-purple" onclick="closePrompter(); openTemplate('ne_pidlyagaie')">🛑 №17 Приостановить ИП</button>
+        <button type="button" class="btn btn-sm btn-accent" onclick="closePrompter(); openTemplate('rahunok_2mzp')">💳 №16 Сохранить ПМ</button>
+      </div>
+    </div>`;
+  } else if (mode === 'sig_order_early') {
+    title.textContent = '🔴 Нарушена процедура: арест по приказу / заочному ДО истечения 10/7 дней';
+    body.innerHTML = `<div style="font-size:0.88rem; line-height:1.52;">
+      <ol style="margin:4px 0 10px 18px; padding:0;">
+        <li><strong>Мгновенно отменяйте акт:</strong> подайте <strong>Форму №1</strong> (приказ — 10 дн. с получения) или <strong>Форму №6</strong> (заочное — 7 дн. с вручения) с ходатайством по ст. 112 ГПК РФ.</li>
+        <li><strong>Ознакомьтесь с делом (Форма №32)</strong> для проверки адресов на конвертах суда.</li>
+        <li><strong>Сохраните ПМ (Форма №16)</strong> через Госуслуги, а после отмены подайте <strong>Форму №20</strong> (поворот исполнения) и отправьте определение приставу И в банк.</li>
+      </ol>
+      <p style="margin:6px 0 8px; padding:7px 10px; background:#eff6ff; border-left:3px solid #1e3a8a; border-radius:6px; font-size:0.82rem;"><strong>✍️ Подача:</strong> подпишите документы ЭП (Госключ) для <strong>ГАС «Правосудие» / Госуслуг</strong> (приложите квитанцию об отправке копии оппоненту!) либо отправьте Почтой России заказным письмом с <strong>описью вложения</strong>.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm btn-danger" onclick="closePrompter(); openTemplate('cancel_order')">📄 №1 Отменить приказ</button>
+        <button type="button" class="btn btn-sm btn-warn" onclick="closePrompter(); openTemplate('zaochne')">📄 №6 Отменить заочное</button>
+        <button type="button" class="btn btn-sm btn-accent" onclick="closePrompter(); openTemplate('rahunok_2mzp')">💳 №16 Сохранить ПМ</button>
+      </div>
+    </div>`;
+  } else if (mode === 'sig_court_proc') {
+    title.textContent = '🔴 Суд нарушил процедуру (не известил / не дал время на возражения)';
+    body.innerHTML = `<div style="font-size:0.88rem; line-height:1.52;">
+      <ol style="margin:4px 0 10px 18px; padding:0;">
+        <li><strong>Зафиксируйте дату фактического получения</strong> документов и запросите ознакомление с делом (<strong>Форма №32</strong>).</li>
+        <li><strong>Подайте Возражения (Форма №2)</strong> с ходатайством о восстановлении/продлении срока (<strong>Форма №9</strong>, ст. 112 ГПК РФ).</li>
+        <li><strong>Если решение уже вынесено без вас:</strong> подавайте <strong>Апелляцию (Форма №10)</strong> — рассмотрение дела в отсутствие не извещенной стороны является безусловным основанием отмены решения (п. 2 ч. 4 ст. 330 ГПК РФ)!</li>
+      </ol>
+      <p style="margin:6px 0 8px; padding:7px 10px; background:#eff6ff; border-left:3px solid #1e3a8a; border-radius:6px; font-size:0.82rem;"><strong>✍️ Подача:</strong> подпишите документы ЭП (Госключ) для <strong>ГАС «Правосудие» / Госуслуг</strong> (приложите квитанцию об отправке копии оппоненту!) либо отправьте Почтой России заказным письмом с <strong>описью вложения</strong>.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm btn-primary" onclick="closePrompter(); openTemplate('ponovlennia_stroku')">⏱️ №9 Восстановить срок</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="closePrompter(); openTemplate('apeliatsiia')">📄 №10 Апелляция</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closePrompter(); openTemplate('skanuvannia_spravy')">📂 №32 Ознакомление</button>
+      </div>
+    </div>`;
   }
   modal.classList.add('open');
 }
@@ -2692,7 +2788,7 @@ async function handleAzFiles(fileList, inputEl) {
 function clearAnalyzer() {
   AZ_FILES = []; LAST_AZ = null; renderFileChips();
   document.getElementById('azText').value = '';
-  ['azDateRecv','azDateClaim','azDateAct','azDateOrder','azDateOld'].forEach(id => document.getElementById(id).value = '');
+  ['azDateRecv','azDateClaim','azDateForce','azDateCourtSent','azDateAct','azDateOrder','azDateOld'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('azOutput').classList.remove('show');
   setAzProgress(''); showToast('Анализатор очищен.');
 }
@@ -2819,16 +2915,87 @@ function runAnalyzer() {
     <button type="button" class="az-pill warn" style="cursor:pointer; font-family:inherit;" onclick="focusAzDateRecv()">⏱️ Укажите «Дату получения вами» (нажмите сюда):</button>
     <input type="date" aria-label="Дата получения документа" value="${esc(dRecv)}" style="width:auto; min-width:155px; min-height:34px; padding:4px 8px; font-size:0.84rem;" onchange="setAzRecvDateQuick(this.value)">
   </div>`;
+  const recvDocSel = document.getElementById('azRecvDocType');
+  const recvDocVal = recvDocSel ? recvDocSel.value : 'auto';
+  const recvDocLabel = (recvDocSel && recvDocVal !== 'auto') ? recvDocSel.options[recvDocSel.selectedIndex].text : docKind;
+  if (recvDocVal !== 'auto' && DEADLINE_RULES[recvDocVal]) {
+    deadlineKey = recvDocVal;
+    primaryTpl = DEADLINE_RULES[recvDocVal].tpl;
+  }
+
+  const recvMethodSel = document.getElementById('azRecvMethod');
+  const recvMethod = recvMethodSel ? recvMethodSel.value : 'post';
+  const recvMethodLabel = recvMethodSel ? recvMethodSel.options[recvMethodSel.selectedIndex].text : '';
+  const prevDeliv = document.getElementById('azPrevDelivery') ? document.getElementById('azPrevDelivery').value : 'none';
+  const nowEcab = document.getElementById('azNowEcab') ? document.getElementById('azNowEcab').checked : false;
+
+  if (prevDeliv === 'improper') {
+    findings.unshift({
+      sev: 'red',
+      title: '🚨 Ненадлежащее извещение в начале дела (ст. 112, 113, 237 ГПК РФ)!',
+      desc: 'Вы не получали иск и повестки на старте дела — это сильное основание для восстановления срока на апелляцию / отмены заочного решения. Ознакомьтесь с делом (№32) и проверьте адреса на конвертах!'
+    });
+  }
+  if (recvMethod === 'not_received') {
+    findings.unshift({
+      sev: 'red',
+      title: '🚨 Документ официально не вручен (узнали из ФССП / банка)!',
+      desc: 'Подавайте ходатайство об ознакомлении (№32) и заявление/жалобу с ходатайством о восстановлении срока по ст. 112 ГПК РФ.'
+    });
+  }
+
   let dlRes = null;
   if (dRecv) {
     dlRes = computeDeadline(deadlineKey, dRecv);
     const endFmt = dlRes.end.toLocaleDateString('ru-RU');
     const cls = dlRes.diffDays < 0 ? 'red' : (dlRes.diffDays <= 5 ? 'warn' : 'green');
-    const txt = dlRes.diffDays < 0 ? `🔴 СРОК ИСТЕК ${Math.abs(dlRes.diffDays)} дн. назад (${endFmt}) — нужно восстановление!` : `⏱️ Предельный день: ${endFmt} (осталось ${dlRes.diffDays} дн.)`;
+    const txt = dlRes.diffDays < 0
+      ? `🔴 СРОК ИСТЕК ${Math.abs(dlRes.diffDays)} дн. назад (${endFmt}) — нужно восстановление!`
+      : `⏱️ Предельный день (${recvDocLabel.split('(')[0].trim()}): ${endFmt} (осталось ${dlRes.diffDays} дн.)`;
     deadlineHtml = `<span class="az-pill ${cls}">${txt}</span> <button type="button" class="btn btn-sm btn-outline" onclick="addAnalyzedDeadline()">➕ Добавить в Трекер</button>`;
   }
 
-  LAST_AZ = { docKind, sector, deadlineKey, primaryTpl, caseNo: caseMatches[0] || '', amount: moneyMatches[0] || '', vpNo: vpMatches[0] || '', dRecv, findings, dlRes };
+  // 5.5 Аудит нарушений суда по датам + распознавание уже поданной апелляции и ИП
+  const hasAppealDoc = /апелляционн\w*\s+жалоб/i.test(raw) && (AZ_FILES.some(f => /apell|апелл/i.test(f.name)) || /апелляционн\w*\s+суд/i.test(raw));
+  const hasOpenVP = vpMatches.length > 0 || /исполнительн\w*\s+производств\w*\s*№/i.test(raw);
+
+  let dForce = document.getElementById('azDateForce') ? document.getElementById('azDateForce').value : '';
+  let dCourtSent = document.getElementById('azDateCourtSent') ? document.getElementById('azDateCourtSent').value : '';
+  const mForce = raw.match(/вступило\s+в\s+законную\s+силу[:\s]+(\d{2})\.(\d{2})\.(\d{4})/i);
+  if (!dForce && mForce) {
+    dForce = `${mForce[3]}-${mForce[2]}-${mForce[1]}`;
+    if (document.getElementById('azDateForce')) document.getElementById('azDateForce').value = dForce;
+  }
+
+  if (dForce && ((dCourtSent && dForce < dCourtSent) || (dRecv && dForce < dRecv))) {
+    findings.unshift({
+      sev: 'red',
+      title: '🚨 ГРУБОЕ НАРУШЕНИЕ СУДА: решение объявлено вступившим в силу ДО вручения вам!',
+      desc: `Указана дата вступления в силу ${dForce.split('-').reverse().join('.')}, хотя суд направил/вручил копию позже (${(dCourtSent || dRecv).split('-').reverse().join('.')}). Исполнительный лист выдан преждевременно! Основание для восстановления срока (ст. 112 ГПК РФ) и приостановления/прекращения ИП (Форма №17).`
+    });
+  }
+  if (hasOpenVP && dlRes && dlRes.diffDays >= 0) {
+    findings.unshift({
+      sev: 'red',
+      title: '🚨 ВЗЫСКАНИЕ (ФССП) ПРИ ДЕЙСТВУЮЩЕМ СРОКЕ ОБЖАЛОВАНИЯ!',
+      desc: `Возбуждено ИП (${vpMatches[0] || 'обнаружено в документах'}), хотя срок обжалования с даты получения еще не истек (до ${dlRes.end.toLocaleDateString('ru-RU')})! Подайте Форму №17 (приостановить/прекратить ИП) и Форму №16 (сохранить ПМ).`
+    });
+  }
+  if (hasAppealDoc) {
+    docKind = hasOpenVP
+      ? 'Пакет дела: Апелляционная жалоба УЖЕ подана/подготовлена + открыто ИП'
+      : 'Пакет дела: Апелляционная жалоба УЖЕ подана/подготовлена';
+    primaryTpl = hasOpenVP ? 'ne_pidlyagaie' : 'usunennia_nedolikiv';
+    steps = [
+      'Проверьте, приложена ли почтовая квитанция об отправке копии жалобы другой стороне (ч. 4 ст. 322 ГПК РФ) — если забыли, сразу подайте Форму №22.',
+      'Отслеживайте на сайте суда / Госуслугах определение о принятии апелляции и назначении заседания.',
+      hasOpenVP
+        ? 'Подайте приставу ФССП заявление о сохранении ПМ (Форма №16) и ходатайство о приостановлении/прекращении ИП (Форма №17), приложив копию апелляции.'
+        : 'Готовьте письменные пояснения к апелляционному заседанию и контролируйте, чтобы оппонент не получил лист до апелляции.'
+    ];
+  }
+
+  LAST_AZ = { docKind, sector, deadlineKey, primaryTpl, caseNo: caseMatches[0] || '', amount: moneyMatches[0] || '', vpNo: vpMatches[0] || '', dRecv, recvDocLabel, recvMethod, recvMethodLabel, prevDeliv, nowEcab, findings, dlRes };
 
   document.getElementById('azSummaryCard').innerHTML = `
     <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge">1</span><strong>Вывод: ${esc(docKind)}</strong></div><span class="deadline-tag blue">${esc(sector)}</span></div>
@@ -2899,7 +3066,15 @@ function autofillFromAnalyzer() {
   if (LAST_AZ.caseNo) document.getElementById('f_case_no').value = 'Дело № ' + LAST_AZ.caseNo;
   if (LAST_AZ.amount) document.getElementById('f_amount').value = LAST_AZ.amount;
   if (LAST_AZ.vpNo) document.getElementById('f_vp_info').value = 'ИП № ' + LAST_AZ.vpNo;
-  if (LAST_AZ.dRecv) { const dt = new Date(LAST_AZ.dRecv + 'T00:00:00'); document.getElementById('f_recv_date').value = dt.toLocaleDateString('ru-RU'); }
+  if (LAST_AZ.dRecv) {
+    const dt = new Date(LAST_AZ.dRecv + 'T00:00:00');
+    const docTag = LAST_AZ.recvDocLabel ? LAST_AZ.recvDocLabel.split('(')[0].trim() : '';
+    const methTag = LAST_AZ.recvMethodLabel ? LAST_AZ.recvMethodLabel.split('(')[0].trim() : '';
+    document.getElementById('f_recv_date').value = `${dt.toLocaleDateString('ru-RU')} (${docTag} — ${methTag})`;
+  }
+  if (LAST_AZ.nowEcab) {
+    document.getElementById('f_ecab').value = 'подтвержденная учетная запись ЕСИА (Госуслуги)';
+  }
   if (LAST_AZ.findings.length) document.getElementById('f_facts').value = LAST_AZ.findings.map((f, i) => `${i+1}) ${f.title} — ${f.desc}`).join(' ');
   openTemplate(LAST_AZ.primaryTpl); showToast('Конструктор автозаполнен данными из Анализатора!');
 }
