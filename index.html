@@ -355,10 +355,10 @@
     text-align: center; font-weight: bold; font-size: 11.5pt; margin: 0 0 12pt;
   }
   .doc-sec {
-    font-weight: bold; font-size: 12pt; margin: 11pt 0 5pt; text-indent: 10mm;
+    font-weight: bold; font-size: 12pt; margin: 11pt 0 5pt; text-indent: 12.5mm;
   }
   .doc-p {
-    text-align: justify; margin: 0 0 6pt; text-indent: 10mm;
+    text-align: justify; margin: 0 0 6pt; text-indent: 12.5mm;
   }
   .doc-p.no-indent { text-indent: 0; }
   .doc-ask-title {
@@ -2649,12 +2649,26 @@ function buildDocModel() {
     legalBase = 'ст. 148, 453¹–453⁴ ЦПК України (ст. 382–382³ КАС України)';
     asks = [`Зобов’язати керівника ${otherName} подати звіт про виконання рішення; при невиконанні — накласти штраф 20–40 ПМ.`];
   } else if (type === 'rahunok_2mzp') {
-    otherLabel = 'Стягувач у ВП:'; feeLine = `Виконавче провадження: ${vpInfo}`; title = 'ЗАЯВА';
-    subtitle = `про визначення поточного рахунку на 2 МЗП (воєнний стан) та/або зняття арешту зі спецрахунку`;
-    intro = `У ВП (${vpInfo}) накладено арешт на кошти ${pibUp}.`;
-    sections = [{ h: 'І. Визначення рахунку за 2 роб. дні / зняття арешту (п. 10² розд. XIII, ст. 59, 73 ЗУ «Про ВП»)', p: [`1. Прошу визначити поточний рахунок ${vpInfo} для видаткових операцій до 2 МЗП/міс. Додатково (соцвиплати / ВПО / пенсія): ${facts}.`] }];
-    legalBase = 'ст. 48, 52, 59, 73, пп. 1, 3 п. 10² розд. XIII ЗУ «Про виконавче провадження»';
-    asks = [`За 2 робочі дні винести постанову про визначення рахунку ${vpInfo} на 2 МЗП та направити банку.`, `Для спецрахунків (соцвиплати/ВПО/пенсія) — зняти арешт за 1 робочий день.`];
+    otherLabel = 'Стягувач у ВП:'; feeLine = `Виконавче(і) провадження / IBAN: ${vpInfo}`; title = 'ЗАЯВА';
+    subtitle = `про визначення поточного рахунку у банку для здійснення видаткових операцій (у межах 2 МЗП) та надання копій документів у ВП (${vpInfo})`;
+    intro = `${role}, ${pibUp} (дата народження: ${dob}; паспорт: ${pass}; РНОКПП: ${rnokpp}; далі — Заявник), звертається із цією заявою у зв’язку з тим, що на виконанні перебувають виконавчі провадження (${vpInfo}) у ${caseNo}, у межах яких накладено арешт на банківські рахунки Заявника.`;
+    sections = [
+      { h: 'І. Право на видаткові операції у межах 2 МЗП (абз. 10 п. 10² розд. XIII ЗУ «Про ВП»)', p: [
+        `Відповідно до абзацу десятого пункту 10² розділу XIII «Прикінцеві та перехідні положення» Закону України «Про виконавче провадження» тимчасово, на період до припинення або скасування воєнного стану в Україні, фізичні особи, на кошти яких накладено арешт органами ДВС або приватними виконавцями, мають право здійснювати видаткові операції з поточного рахунку на суму в розмірі, що протягом одного календарного місяця не перевищує двох розмірів мінімальної заробітної плати (2 МЗП), а також сплачувати податки і збори без урахування такого арешту.`,
+        `Згідно з цією імперативною нормою виконавець протягом двох робочих днів з дня отримання заяви зобов’язаний винести постанову про визначення поточного рахунку фізичної особи у банку для здійснення видаткових операцій та невідкладно, не пізніше наступного робочого дня після винесення постанови, надати/надіслати її відповідному банку.`
+      ]},
+      { h: 'ІІ. Обов’язок винести постанову за КОЖНИМ ВП окремо та надати документи АСВП', p: [
+        `Оскільки арешт може бути накладено у межах кількох окремих виконавчих проваджень (${vpInfo}), для фактичного розблокування банком видаткових операцій необхідно винести постанову про визначення поточного рахунку за КОЖНИМ із зазначених виконавчих проваджень (та/або в межах зведеного виконавчого провадження).`,
+        `Додаткові обставини (реквізити банку, IBAN, спецрахунок соцвиплат/ВПО/пенсії, неотримання постанов про відкриття ВП та ідентифікаторів доступу до АСВП): ${facts}.`
+      ]}
+    ];
+    legalBase = 'ст. 19, 28, 48, 52, 59, 73, абз. 10 п. 10² розд. XIII Закону України «Про виконавче провадження»';
+    asks = [
+      `Визначити поточний рахунок Заявника ${pibUp} (РНОКПП ${rnokpp}), зазначений у реквізитах (${vpInfo}), для здійснення видаткових операцій у межах 2 МЗП на місяць одночасно за ВСІМА відкритими виконавчими провадженнями (та/або в межах зведеного ВП), а для спецрахунків (соцвиплати/ВПО/пенсія) — зняти арешт за 1 робочий день.`,
+      `У встановлений законом дводенний строк винести відповідні постанови та невідкладно надіслати їх до відповідного банку, а копії — на електронну пошту Заявника (${contacts}).`,
+      `Надіслати на електронну пошту Заявника (${contacts}) копії постанов про відкриття ВП, копії постанов про арешт коштів та ідентифікатори доступу до матеріалів виконавчих проваджень в АСВП.`,
+      `Усю подальшу кореспонденцію направляти на адресу для листування: ${addrCorr} та на електронну пошту (${contacts}).`
+    ];
   } else if (type === 'ne_pidlyagaie') {
     otherLabel = 'Стягувач:'; title = 'ЗАЯВА';
     subtitle = `про визнання виконавчого документа таким, що не підлягає виконанню (${caseNo})`;
@@ -2736,10 +2750,33 @@ function buildDocModel() {
     ];
   }
 
+  const isExecOrOrg = ['rahunok_2mzp','pererahunok_zkp','vymoga_spivvlasnykiv_zkp','skarga_zap','zapyt_pub_info'].includes(type);
+  const askHeading = isExecOrOrg
+    ? `${role.split(' ')[0].toUpperCase()} (СПОЖИВАЧ) ВИМАГАЄ:`
+    : `${role.split(' ')[0].toUpperCase()} ЗАЯВЛЯЄ ВИМОГУ:`;
+
+  // Усунення першої особи у текстах усіх 35 форм
+  const toThird = str => (str || '')
+    .replace(/\bЯ,\s+/g, `${role}, `)
+    .replace(/\bЗаявляю\b/g, `${role} заявляє`)
+    .replace(/\bЗаперечую\b/g, `${role} заперечує`)
+    .replace(/\bПрошу\b/g, `${role} вимагає`)
+    .replace(/\bпрошу\b/g, 'вимагає')
+    .replace(/\bСтавлю\b/g, `${role} ставить`)
+    .replace(/\bКАТЕГОРИЧНО ЗАБОРОНЯЮ\b/g, 'КАТЕГОРИЧНО ЗАБОРОНЯЄ')
+    .replace(/\bвимагаю\b/g, 'вимагає')
+    .replace(/\bне визнаю\b/g, 'не визнає')
+    .replace(/\bзаперечую\b/g, 'заперечує')
+    .replace(/\bмоєї участі\b/g, 'особистої участі');
+
+  intro = toThird(intro);
+  sections = sections.map(sec => ({ h: sec.h, p: sec.p.map(toThird) }));
+  asks = asks.map(toThird);
+
   return {
     role, pibUp, signName, dob, rnokpp, pass, addrCorr, addrReg, contacts, ecab,
     court, courtAddr, otherLabel, otherName, otherMeta, caseNo, firstCourt, feeLine,
-    title, subtitle, intro, sections, costCalc, legalBase, asks, attLines, dateFormal
+    title, subtitle, intro, sections, costCalc, legalBase, asks, attLines, dateFormal, askHeading
   };
 }
 
@@ -2784,7 +2821,7 @@ function generateDoc() {
     ${secHtml}
     ${costHtml}
     <p class="doc-p">На підставі викладеного, керуючись ${esc(m.legalBase)},</p>
-    <div class="doc-ask-title">${esc(m.role.split(' ')[0].toUpperCase())} ПРОСИТЬ:</div>
+    <div class="doc-ask-title">${esc(m.askHeading)}</div>
     ${asksHtml}
     ${attHtml}
     <table class="doc-sign-table">
@@ -2801,7 +2838,7 @@ function getBodyOnlyText() {
   let txt = `${m.title}\n${m.subtitle}\n\n${m.intro}\n\n`;
   m.sections.forEach(s => { txt += `${s.h}\n` + s.p.join('\n') + '\n\n'; });
   if (m.costCalc) txt += `${m.costCalc}\n\n`;
-  txt += `На підставі викладеного, керуючись ${m.legalBase}, ПРОШУ:\n`;
+  txt += `На підставі викладеного, керуючись ${m.legalBase},\n${m.askHeading}\n`;
   m.asks.forEach((a, i) => { txt += `${i+1}. ${a}\n`; });
   if (m.attLines.length) { txt += `\nДодатки:\n`; m.attLines.forEach((a, i) => { txt += `${i+1}. ${a}\n`; }); }
   return txt;
@@ -2840,8 +2877,8 @@ div.Section1 { page: Section1; font-family: "Times New Roman", serif; font-size:
 .doc-header-table td:last-child { padding: 0 0 0 10pt; border-left: 1pt solid #999; }
 .doc-title { text-align: center; font-weight: bold; font-size: 13.5pt; text-transform: uppercase; margin: 12pt 0 4pt; }
 .doc-subtitle { text-align: center; font-weight: bold; font-size: 11.5pt; margin: 0 0 12pt; }
-.doc-sec { font-weight: bold; font-size: 12pt; margin: 10pt 0 5pt; text-indent: 10mm; }
-.doc-p { text-align: justify; margin: 0 0 6pt; text-indent: 10mm; }
+.doc-sec { font-weight: bold; font-size: 12pt; margin: 10pt 0 5pt; text-indent: 12.5mm; }
+.doc-p { text-align: justify; margin: 0 0 6pt; text-indent: 12.5mm; }
 .doc-p.no-indent { text-indent: 0; }
 .doc-ask-title { font-weight: bold; text-align: center; margin: 12pt 0 6pt; text-transform: uppercase; }
 .doc-list { margin: 4pt 0 8pt; padding-left: 18pt; }
@@ -3925,6 +3962,11 @@ function insertSmartFactsSkeleton() {
   const el = document.getElementById('f_facts');
   const t = document.getElementById('docType') ? document.getElementById('docType').value : '';
   if (!el) return;
+  if (el.value.includes('1. ') && el.value.includes('2. ') && el.value.includes('3. ')) {
+    showToast('Каркас обставин уже додано у поле!');
+    el.focus();
+    return;
+  }
   let skeleton = '';
   if (['rahunok_2mzp','ne_pidlyagaie','vidstrochka','skarga_vykonavets','povorot'].includes(t)) {
     skeleton = `1. Хронологія та підстава ВП: [Дата] відкрито ВП № [___] на суму [___] грн. Виконавчий документ видано передчасно / скасовано ухвалою від [Дата] (або напис нотаріуса заборонено у воєнний стан — п. 10² розд. XIII ЗУ «Про ВП»).
