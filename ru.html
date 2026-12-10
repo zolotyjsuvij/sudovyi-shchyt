@@ -499,6 +499,43 @@
     background: #f5f3ff; border: 1px dashed #a78bfa; color: #4c1d95; font-size: 0.81rem;
   }
 
+  /* РОЗУМНИЙ МАРШРУТИЗАТОР (4 СТАДІЇ + 3 РІВНІ + ДЕТЕКТОР) */
+  .smart-router {
+    background: #fff; border: 1.5px solid #93c5fd; border-radius: var(--radius);
+    padding: 12px 14px; margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(30,58,138,0.06);
+  }
+  .sr-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
+  }
+  .sr-title { font-weight: 800; font-size: 0.9rem; color: var(--primary); }
+  .sr-level-wrap { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+  .sr-level-wrap select { width: auto; min-height: 34px; padding: 4px 8px; font-size: 0.8rem; font-weight: 700; }
+  .sr-stages {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 7px;
+  }
+  .stage-btn {
+    padding: 9px 10px; border-radius: 9px; border: 1.5px solid #cbd5e1;
+    background: #f8fafc; color: var(--text); font-family: inherit;
+    font-size: 0.8rem; font-weight: 700; cursor: pointer; text-align: left; transition: 0.15s;
+  }
+  .stage-btn:hover { border-color: var(--primary); background: #eff6ff; }
+  .stage-btn.active { border: 2px solid var(--primary); background: #eff6ff; color: var(--primary); }
+  .stage-btn.revive-btn { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .stage-btn.revive-btn.active { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .revive-box {
+    display: none; margin-top: 12px; padding: 12px 14px; background: #fef2f2;
+    border: 1.5px solid #fca5a5; border-left: 5px solid #dc2626; border-radius: 10px;
+    font-size: 0.86rem; line-height: 1.48;
+  }
+  .revive-box.show { display: block; }
+  .detector-box {
+    display: none; margin-top: 12px; padding: 12px 14px; background: #ecfdf5;
+    border: 1.5px solid #10b981; border-left: 5px solid #059669; border-radius: 10px;
+  }
+  .detector-box.show { display: block; }
+
   /* МОДАЛЬНЕ ВІКНО */
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 2000;
@@ -626,6 +663,52 @@
     </div>
   </div>
 
+  <!-- УМНЫЙ МАРШРУТИЗАТОР (4 СТАДИИ + 3 УРОВНЯ СЛОЖНОСТИ + ПРОТОКОЛ РЕАНИМАЦИИ) -->
+  <div id="smart-router" class="smart-router">
+    <div class="sr-head">
+      <div class="sr-title">🧭 Маршрутизатор по стадии (скрывает лишние формы):</div>
+      <div class="sr-level-wrap">
+        <span>Уровень:</span>
+        <select id="complexity-level" onchange="applyStageAndLevel()" aria-label="Уровень сложности">
+          <option value="basic">1. Экспресс (базовый)</option>
+          <option value="pro" selected>2. Усиленный (контр-удар)</option>
+          <option value="expert">3. Эксперт / Реанимация (все 34)</option>
+        </select>
+      </div>
+    </div>
+    <div class="sr-stages">
+      <button type="button" class="stage-btn active" data-stage="all" onclick="setStage('all')">📋 Все разделы</button>
+      <button type="button" class="stage-btn" data-stage="pretrial" onclick="setStage('pretrial')">🟢 1. Досудебная (давление, ЖКХ, БКИ)</button>
+      <button type="button" class="stage-btn" data-stage="court" onclick="setStage('court')">🟡 2. Идет суд (приказ, иск, возражения)</button>
+      <button type="button" class="stage-btn" data-stage="enforcement" onclick="setStage('enforcement')">🟠 3. Арест / Пристав ФССП</button>
+      <button type="button" class="stage-btn revive-btn" data-stage="revive" onclick="setStage('revive')">🔴 4. «Уже поздно» (Реанимация)</button>
+    </div>
+
+    <div id="revive-banner" class="revive-box">
+      <strong style="color:#991b1b; font-size:0.93rem;">🆘 Протокол «Реанимация дела» — 5 точек слома (даже спустя 1–5 лет после суда):</strong>
+      <ul style="margin:6px 0 8px 18px; padding:0;">
+        <li><strong>1. Ненадлежащее извещение (Апелляция спустя годы):</strong> ознакомьтесь с делом (<strong>№32</strong>) и сверьте адрес на конвертах суда с регистрацией в паспорте. При ошибке суда восстанавливайте срок (ст. 112 ГПК РФ) и подавайте <strong>№10</strong>!</li>
+        <li><strong>2. Судебный приказ или заочное решение без вас:</strong> срок (10 дн. приказ / 7 дн. заочное) идет со дня <em>фактического получения</em>. Подавайте <strong>№1</strong> или <strong>№6</strong> + <strong>№20</strong> (поворот исполнения).</li>
+        <li><strong>3. Исполнительная надпись нотариуса (не суд!):</strong> проверьте ФССП — при споре о сумме/давности подавайте иск о признании надписи не подлежащей исполнению (<strong>№17</strong> + <strong>№12</strong>).</li>
+        <li><strong>4. Долг погашен / прошло 3 года (ст. 21 ФЗ-229) / умерший ответчик:</strong> подавайте <strong>№17</strong> (прекращение ИП) или <strong>№29</strong> (прекращение дела).</li>
+        <li><strong>5. Вновь открывшиеся / новые обстоятельства (ст. 392 ГПК РФ):</strong> пересмотр даже после кассации в течение 3 месяцев со дня выявления.</li>
+      </ul>
+      <div class="btn-row" style="margin-top:6px;">
+        <button type="button" class="btn btn-sm btn-primary" onclick="jumpToForm('32')">📂 №32 Ознакомление с делом</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="jumpToForm('10')">📄 №10 Апелляция + ст. 112</button>
+        <button type="button" class="btn btn-sm btn-warn" onclick="jumpToForm('6')">📄 №6 Отмена заочного</button>
+        <button type="button" class="btn btn-sm btn-purple" onclick="jumpToForm('17')">🛑 №17 Прекратить ИП</button>
+        <button type="button" class="btn btn-sm btn-accent" onclick="jumpToForm('20')">💸 №20 Поворот исполнения</button>
+      </div>
+    </div>
+
+    <div id="auto-detector-box" class="detector-box">
+      <div style="font-weight:800; color:#065f46; margin-bottom:4px; font-size:0.93rem;" id="detector-title"></div>
+      <div style="font-size:0.86rem; color:#064e3b; margin-bottom:8px;" id="detector-desc"></div>
+      <div id="detector-actions" class="btn-row" style="margin-top:4px;"></div>
+    </div>
+  </div>
+
   <!-- ГЛАВНЫЙ ТРИАЖ (4 ВЕТКИ) -->
   <div class="triage-grid">
     <button type="button" id="btn-br-defense" class="triage-btn defense active" onclick="openBranch('br-defense', this)">
@@ -656,7 +739,7 @@
         <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>1. Сохраните конверт и ШПИ-трекинг Почты России</strong> (или скриншот времени доставки в Госуслугах: судебные письма хранятся на почте всего <strong>7 дней</strong> — ст. 165.1 ГК РФ, пропуск забора считается вручением!).</span></label>
         <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>2. Проверьте себя в 3 базах:</strong> сайт суда / ГАС «Правосудие» (ej.sudrf.ru), Банк данных ФССП (fssp.gov.ru/iss/ip) и раздел «Уведомления» на Госуслугах.</span></label>
         <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>3. НЕ платите «символические 100–500 руб.»</strong> и не подписывайте акты сверки / реструктуризацию — признание долга прерывает 3-летнюю исковую давность (ст. 203 ГК РФ)!</span></label>
-        <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>4. Подайте через ГАС «Правосудие» (Госуслуги)</strong> <em>Ходатайство об электронном ознакомлении с материалами дела</em> (ст. 35 ГПК РФ — форма №32) или запросите копии по почте, чтобы проверить конверты, расчеты и полномочия истца.</span></label>
+        <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>4. Подайте через ГАС «Правосудие» (Госуслуги)</strong> <em>Ходатайство об электронном ознакомлении с материалами дела</em> (ст. 35 ГПК РФ — форма №32). <strong style="color:var(--danger);">⚠️ Важно:</strong> подключив электронные уведомления (Госпочту), проверяйте их каждые 3 дня — определения об оставлении без движения считаются доставленными сразу!</span></label>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-sm btn-purple" onclick="openBranch('br-tools', document.getElementById('btn-br-tools')); openToolTab('tab-sectors', document.getElementById('btn-tab-sectors'))">🎯 Выбрать отрасль (Банк / ЖКХ / Штраф) + Рентген</button>
@@ -784,7 +867,7 @@
           <span class="deadline-tag green">⚡ Рассмотрение: в день поступления (ст. 141 ГПК)</span>
         </div>
         <div style="font-size:0.9rem;">
-          Одновременно с иском потребителя (0 руб. госпошлины до 1 млн руб., подсудность по вашему месту жительства — ст. 17 ЗоЗПП, штраф <strong>50% в вашу пользу</strong> по п. 6 ст. 13 ЗоЗПП!) подайте <strong>Заявление о принятии обеспечительных мер</strong> (ст. 139–141 ГПК РФ): запретить УК/РСО отключать ресурс или начислять пени до решения суда. Суд рассматривает его <strong>в день поступления</strong> без вызова сторон!
+          Одновременно с иском потребителя (0 руб. госпошлины до 1 млн руб., подсудность по вашему месту жительства — ст. 17 ЗоЗПП, штраф <strong>50% в вашу пользу</strong> по п. 6 ст. 13 ЗоЗПП — взыскивается от присужденной денежной суммы при возврате переплаты; при чисто неимущественном иске о перерасчете штраф не начисляется!) подайте <strong>Заявление о принятии обеспечительных мер</strong> (ст. 139–141 ГПК РФ): запретить УК/РСО отключать ресурс или начислять пени до решения суда. Суд рассматривает его <strong>в день поступления</strong> без вызова сторон!
         </div>
         <div class="btn-row">
           <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('pozov_tsvk')">📄 №12 Иск потребителя + Обеспечение иска</button>
@@ -876,7 +959,7 @@
       </div>
       <div style="font-size:0.9rem;">
         • Отмена судебного приказа / решения, смерть должника (без правопреемства) или пропуск 3-летнего срока предъявления листа (ст. 21 ФЗ-229) → обязательное <strong>прекращение ИП</strong> (ст. 43 ФЗ-229, ст. 439 ГПК РФ).<br>
-        • <strong>Исполнительная надпись нотариуса:</strong> оспаривается в суде в порядке особого производства за <strong>10 дней</strong> со дня, когда стало известно о ее совершении (ст. 310 ГПК РФ), или исковым порядком (при споре о праве).<br>
+        • <strong>Исполнительная надпись нотариуса:</strong> <strong>важно</strong> — если оспаривается сумма долга, проценты или срок давности (есть спор о праве), подавайте <strong>исковое заявление</strong> о признании надписи не подлежащей исполнению (иначе заявление по ст. 310 ГПК РФ оставят без рассмотрения по ч. 3 ст. 263 ГПК РФ!).<br>
         • <strong>🔥 Лайфхак:</strong> определение об отмене приказа/решения отправляйте не только приставу через Госуслуги, но и <strong>напрямую в банк</strong> (если взыскатель подал документ минуя ФССП).
       </div>
       <div class="btn-row">
@@ -1113,8 +1196,8 @@
 Почтовая квитанция и опись вложения о направлении копии другим лицам, участвующим в деле (ч. 6 ст. 132 ГПК РФ).</textarea>
             </div>
           </div>
-          <label class="check-row"><input type="checkbox" id="f_free_fee" checked onchange="generateDoc()"><span>Потребитель (цена иска до 1 млн руб.) — 0 руб. госпошлины во всех инстанциях (пп. 4 п. 2, п. 3 ст. 333.36 НК РФ, п. 3 ст. 17 Закона РФ № 2300-1)</span></label>
-          <label class="check-row"><input type="checkbox" id="f_written_proc" checked onchange="generateDoc()"><span>Дистанционное рассмотрение: прошу рассмотреть в отсутствие заявителя, против вынесения заочного решения возражаю (ч. 5 ст. 167, ч. 1 ст. 233 ГПК РФ)</span></label>
+          <label class="check-row"><input type="checkbox" id="f_free_fee" checked onchange="generateDoc()"><span>Потребитель (цена иска до 1 млн руб.) — 0 руб. госпошлины по искам о защите прав потребителей (пп. 4 п. 2, п. 3 ст. 333.36 НК РФ). <strong>Примечание:</strong> за отдельные заявления (поворот исполнения, дубликаты, восстановление срока) взимается пошлина по ст. 333.19 НК РФ, если заявитель не освобожден по ЗоЗПП.</span></label>
+          <label class="check-row"><input type="checkbox" id="f_written_proc" checked onchange="generateDoc()"><span id="lbl_written_proc">Дистанционное рассмотрение: прошу рассмотреть в отсутствие ответчика, против заочного решения возражаю (ч. 5 ст. 167, ст. 233 ГПК РФ)</span></label>
         </div>
 
         <div class="tg-box">
@@ -1255,11 +1338,22 @@
         <div class="trap-card"><h4>Ловушка 3. Завышенные расходы на представителя (30 000 – 100 000 руб.)</h4><div style="font-size:0.87rem;">По ст. 100 ГПК РФ и ПП ВС РФ № 1 суд взыскивает расходы только в «разумных пределах», но снижает их активнее по вашему мотивированному возражению!</div><div class="trap-fix"><strong>Как сломать:</strong> Требуйте договор, акт и реальный платежный документ об оплате; ссылайтесь на шаблонность иска и штатных юристов (формы №2 и №31).</div></div>
         <div class="trap-card"><h4>Ловушка 4. Провокация на «100 рублей» и акт сверки (ст. 203 ГК РФ)</h4><div style="font-size:0.87rem;">Частичная оплата или подписание акта сверки по старому долгу может быть расценено как признание долга и прервать 3-летнюю давность!</div><div class="trap-fix"><strong>Как сломать:</strong> Не платите ни рубля по спорному старому долгу и обязательно подайте письменное заявление о пропуске исковой давности <strong>до вынесения решения судом 1-й инстанции</strong> (п. 2 ст. 199 ГК РФ).</div></div>
         <div class="trap-card"><h4>Ловушка 5. Исполнительский сбор 12% (с 09.01.2026) и «тихий» арест в банке</h4><div class="trap-fix"><strong>Как сломать:</strong> При отмене приказа/решения отправляйте определение с синей печатью/УКЭП приставу И <strong>в банк</strong>. Требуйте возврата сбора 12% по <strong>ч. 10 ст. 112 ФЗ-229</strong> и поворота исполнения по <strong>ст. 443–445 ГПК РФ</strong>.</div></div>
+        <div class="trap-card" style="border-color:#dc2626; background:#fffafa;">
+          <h4>Ловушка 6. «Анти-Контрудар»: как юристы банков и УК бьют в ответ по вашим аргументам (5 приемов)</h4>
+          <div style="font-size:0.86rem; line-height:1.5;">
+            <strong>1. «Бумеранг» давности (FIFO / ст. 319 ГК РФ) и проценты (ст. 395 ГК РФ):</strong> если платить без указания расчетного месяца, УК/банк засчитывает текущие оплаты в счет старого долга 2018–2020 гг. и заявляет, что нынешний долг «свежий». Всегда указывайте месяц оплаты и оспаривайте списание на просроченный долг свыше 3 лет!<br>
+            <strong>2. «Конклюдентный договор» в ЖКХ (ст. 153 ЖК РФ, ПП РФ № 354):</strong> отсутствие бумажного договора не освобождает от оплаты фактически потребленного. Делайте акцент на <em>отсутствии первичных доказательств объема потребления, актов сверки и поверки счетчика</em>.<br>
+            <strong>3. Статус «Счет закрыт / 0 руб.» в БКИ при цессии:</strong> коллектор (ПКО) объяснит, что счет закрыт лишь на балансе старого банка. Используйте отчет БКИ <em>только в связке</em> с требованием первичной выписки по ссудному счету и платежки о выдаче денег.<br>
+            <strong>4. Оставление без движения из-за неотправки копии (п. 6 ст. 132, ч. 4 ст. 322 ГПК РФ):</strong> при подаче иска/апелляции онлайн обязательно прикладывайте почтовую квитанцию об отправке копии другой стороне и третьим лицам — если забыли, сразу подайте <strong>Форму №22</strong> до вынесения определения «без движения».<br>
+            <strong>5. Зеркальный удар по расходам на представителя (ст. 100 ГПК РФ):</strong> не подавайте лишние ходатайства (отвод судьи №27, приостановление №25) «на всякий случай» — на каждое лишнее ходатайство юрист оппонента выставит дополнительный счет за услуги представителя!
+          </div>
+          <div class="trap-fix"><strong>Как закрыто в конструкторе:</strong> в формах №2 и №34 вшит запрет зачета текущих оплат на старые долги свыше 3 лет (против FIFO) и акцент на объеме потребления, а в форме №30 — связка «отчет БКИ + выписка по ссудному счету».</div>
+        </div>
       </div>
 
       <div class="card">
         <h2>💎 12 скрытых процессуальных и правовых рычагов (законодательство РФ)</h2>
-        <div class="secret-card"><h4>1. Штраф 50% в пользу потребителя + 0 руб. госпошлины (ст. 13, 17 Закона РФ № 2300-1, ст. 333.36 НК РФ)</h4><div style="font-size:0.87rem;">При удовлетворении иска потребителя суд взыскивает с ответчика штраф <strong>50% от присужденной суммы в вашу пользу</strong> (п. 6 ст. 13 ЗоЗПП), а при цене иска до 1 млн руб. вы освобождены от госпошлины во всех инстанциях.</div></div>
+        <div class="secret-card"><h4>1. Штраф 50% в пользу потребителя + 0 руб. госпошлины (ст. 13, 17 Закона РФ № 2300-1, ст. 333.36 НК РФ)</h4><div style="font-size:0.87rem;">При удовлетворении иска потребителя суд взыскивает с ответчика штраф <strong>50% от присужденной денежной суммы в вашу пользу</strong> (п. 6 ст. 13 ЗоЗПП; при чисто неимущественном иске о перерасчете штраф не начисляется), а при цене иска до 1 млн руб. вы освобождены от госпошлины во всех инстанциях.</div></div>
         <div class="secret-card"><h4>2. Ничтожность недопустимых условий договора (ст. 16 Закона РФ № 2300-1)</h4><div style="font-size:0.87rem;">Условия, ущемляющие права потребителя (навязанные страховки, комиссии, договорная подсудность, одностороннее изменение условий), ничтожны в силу закона — оспаривать их отдельным иском не требуется.</div></div>
         <div class="secret-card"><h4>3. Лимит переплаты по микрозаймам и потребкредитам — 130% (ч. 24 ст. 5 ФЗ-353)</h4><div style="font-size:0.87rem;">По займам сроком до 1 года начисление процентов, неустоек, штрафов и иных платежей прекращается, как только их сумма достигает <strong>1,3-кратного размера (130%)</strong> тела займа.</div></div>
         <div class="secret-card"><h4>4. Снижение неустойки в разы (ст. 333 ГК РФ)</h4><div style="font-size:0.87rem;">Если неустойка явно несоразмерна последствиям нарушения, суд обязан снизить ее по вашему письменному заявлению в суде 1-й инстанции (до 1–2-кратной ключевой ставки ЦБ РФ).</div></div>
@@ -1359,12 +1453,27 @@
               <tr><th>Этап / Вопрос</th><th>Как делать правильно (дистанционно)</th><th>Точная норма закона РФ</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Подача в суд онлайн (№1)</strong></td><td>Через <strong>ej.sudrf.ru</strong> (ГАС «Правосудие») или <strong>Госуслуги</strong>. Заявление о принятии обеспечительных мер и иски по КАС требуют усиленной КЭП (можно бесплатно оформить в приложении <strong>Госключ</strong>), а обычные иски/возражения по ГПК принимаются с простой ЭП (вход через Госуслуги).</td><td>ст. 3, 131 ГПК РФ, Приказ Судебного департамента при ВС РФ № 251.</td></tr>
+              <tr><td><strong>Подача в суд онлайн (№1)</strong></td><td>При подаче через <strong>ГАС «Правосудие» (ej.sudrf.ru) / Госуслуги</strong>: обычные иски и возражения по ГПК подаются с простой ЭП (ЕСИА), а заявление об обеспечительных мерах, иски по КАС РФ и кассация — исключительно с усиленной КЭП (бесплатно выпускается в приложении <strong>Госключ</strong>).</td><td>ст. 3, 131 ГПК РФ, Приказ Судебного департамента при ВС РФ № 251.</td></tr>
               <tr><td><strong>Отправка копии оппоненту (ОБЯЗАТЕЛЬНО!)</strong></td><td>Перед подачей иска, возражений или апелляции направьте копию с приложениями другой стороне заказным письмом с описью вложения и приложите квитанцию к подаче в суд.</td><td>п. 6 ст. 132, ч. 4 ст. 322 ГПК РФ (иначе суд оставит без движения!).</td></tr>
               <tr><td><strong>Обращение в ФССП онлайн</strong></td><td>Через <strong>Госуслуги → Подача заявлений и ходатайств в ФССП</strong> (сохранение ПМ, снятие ареста, прекращение ИП, жалоба старшему приставу).</td><td>ст. 50, 64.1, 122 ФЗ-229.</td></tr>
               <tr><td><strong>Заверение копий (ГОСТ Р 7.0.97-2025)</strong></td><td>На бумажной копии: <em>«Верно. [Подпись] И.И. Иванов [Дата]»</em>. Для ГАС «Правосудие» сканируйте в PDF с разрешением 200–300 dpi (каждый документ отдельным файлом с понятным названием).</td><td>ГОСТ Р 7.0.97-2025 (действует с 18.08.2025); ч. 2 ст. 71 ГПК РФ.</td></tr>
             </tbody>
           </table>
+        </div>
+        <div class="alert warn" style="margin-top:12px;">
+          <strong>👥 Важно при подаче апелляции / иска онлайн (если забыли указать сторону или приложить квитанцию):</strong>
+          <div style="margin-top:5px; font-size:0.86rem; line-height:1.48;">
+            При подаче через <strong>ГАС «Правосудие» / Госуслуги</strong> обязательно добавьте всех участников дела и приложите квитанцию об отправке копии другой стороне (п. 6 ст. 132, ч. 4 ст. 322 ГПК РФ). Если вы <strong>уже отправили</strong> жалобу и забыли указать участника или приложить квитанцию — не ждите оставления без движения: сразу направьте <strong>Форму №22</strong> (Заявление об устранении недостатков / приобщении доказательств отправки) с добавлением участника и просьбой приобщить к жалобе!
+          </div>
+        </div>
+        <div class="alert success" style="margin-top:12px;">
+          <strong>📱 Как подписать документы УКЭП со смартфона для ГАС «Правосудие»:</strong>
+          <ol style="margin:6px 0 0 18px; padding:0; line-height:1.5;">
+            <li>Установите бесплатное официальное приложение Минцифры <strong>«Госключ»</strong> и выпустите в нем усиленную квалифицированную электронную подпись (УКЭП) по загранпаспорту нового образца (с NFC) или после подтверждения личности в МФЦ/банке.</li>
+            <li>Сохраните заявление и приложения в формате <strong>PDF</strong> (разрешение 200–300 dpi, каждый документ отдельным файлом).</li>
+            <li>Отправьте PDF-файлы в приложение «Госключ» на подпись — на выходе вы получите файл документа и отсоединенную подпись формата <code>.sig</code>.</li>
+            <li>При загрузке на <strong>ej.sudrf.ru</strong> прикрепите сам PDF-файл и соответствующий ему файл <code>.sig</code> (обязательно для обеспечения иска по ст. 139 ГПК РФ, исков по КАС РФ и кассационных жалоб).</li>
+          </ol>
         </div>
       </div>
     </div>
@@ -1377,8 +1486,8 @@
   <div style="margin-top:6px;">
     <button type="button" onclick="clearAllData()" style="background:none; border:none; color:var(--danger); text-decoration:underline; cursor:pointer; font-weight:600;">🗑️ Очистить все введенные данные из браузера</button>
   </div>
-  <div style="margin-top:8px; font-size:0.75rem; color:#64748b; max-width:780px; margin-left:auto; margin-right:auto;">
-    Правовое предостережение: информационно-справочный инструмент дистанционной самозащиты на основе действующего законодательства РФ и разъяснений Пленума Верховного Суда РФ (актуально на 2026 год).
+  <div style="margin-top:10px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; font-size:0.77rem; color:#475569; max-width:820px; margin-left:auto; margin-right:auto; text-align:left; line-height:1.45;">
+    <strong>⚠️ Правовое предостережение:</strong> Данный сервис является исключительно информационно-справочным инструментом и <strong>не является юридической консультацией, правовым советом или заменой профессионального адвоката</strong>. Все шаблоны, расчеты сроков и алгоритмы носят ознакомительный характер и требуют проверки с учетом конкретных обстоятельств вашего дела. Все решения о подаче документов и процессуальных действиях пользователь принимает самостоятельно, взвешенно и на свой риск.
   </div>
 </footer>
 
@@ -1604,9 +1713,23 @@ function updateDocHint(t) {
   }
 }
 
+const DEFENDANT_1ST_FORMS = ['vidzyv','zaperechennia_sproshen','zaperechennia_vidpovid','vytrebuvannia','rozglyad_bez_uchasti','perevirka_povnovazhen','zupynennia_provadzhennia','adresa_lystuvannia','zaperechennia_tsesiia','vykliuchennia_dokaziv','tretia_osoba_spivvlasnyk'];
+const NON_CONSUMER_FORMS = ['pozov_kas','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi'];
+
+function syncWrittenProcLabel(t) {
+  const lbl = document.getElementById('lbl_written_proc');
+  if (!lbl) return;
+  if (DEFENDANT_1ST_FORMS.includes(t)) {
+    lbl.textContent = 'Дистанционное рассмотрение: прошу рассмотреть в отсутствие ответчика, против заочного решения возражаю (ч. 5 ст. 167, ст. 233 ГПК РФ)';
+  } else {
+    lbl.textContent = 'Дистанционное рассмотрение: прошу рассмотреть дело в отсутствие заявителя / в письменном порядке (ч. 5 ст. 167 ГПК / ч. 5 ст. 150 КАС РФ)';
+  }
+}
+
 function onDocTypeChange() {
   const t = document.getElementById('docType').value;
   const r = document.getElementById('f_role');
+  const feeCb = document.getElementById('f_free_fee');
   if (t === 'apeliatsiia') r.value = 'Апеллянт (Ответчик, Потребитель)';
   else if (['kasatsiia','skarga_vykonavets','skarga_zap','pozov_kas'].includes(t)) r.value = 'Административный истец / Заявитель';
   else if (['cancel_order','rahunok_2mzp','ne_pidlyagaie','vidstrochka','povorot'].includes(t)) r.value = 'Должник (Потребитель)';
@@ -1615,6 +1738,12 @@ function onDocTypeChange() {
   else if (t === 'zakryttia_smert') r.value = 'Заинтересованное лицо (наследник / совладелец)';
   else if (['zapyt_pub_info','zvit_kontrol','pererahunok_zkp','skanuvannia_spravy','vymoga_spivvlasnykiv_zkp'].includes(t)) r.value = 'Заявитель';
   else r.value = 'Ответчик (Потребитель)';
+
+  if (feeCb) {
+    if (NON_CONSUMER_FORMS.includes(t)) feeCb.checked = false;
+    else if (['cancel_order','vidzyv','zaochne','apeliatsiia','pozov_tsvk','povorot','pererahunok_zkp','zaperechennia_tsesiia'].includes(t)) feeCb.checked = true;
+  }
+  syncWrittenProcLabel(t);
   updateDocHint(t);
   generateDoc();
 }
@@ -1666,7 +1795,8 @@ function loadAll() {
 function switchProfile(id) {
   saveAll(); PROFILES_STATE.activeId = id; persistProfiles();
   const cur = PROFILES_STATE.profiles.find(p => p.id === id);
-  if (cur) { applyObjToForm(cur.data); updateDocHint(document.getElementById('docType').value); generateDoc(); showToast(`Переключено на: ${cur.name}`); }
+  if (cur) { applyObjToForm(cur.data); syncWrittenProcLabel(document.getElementById('docType').value);
+updateDocHint(document.getElementById('docType').value); generateDoc(); showToast(`Переключено на: ${cur.name}`); }
 }
 function createNewProfile() {
   saveAll(); const num = PROFILES_STATE.profiles.length + 1;
@@ -1808,7 +1938,12 @@ function buildDocModel() {
     : 'Госпошлина: уплачена / заявлено ходатайство об отсрочке (ст. 90 ГПК РФ, ст. 333.41 НК РФ)';
 
   let title = '', subtitle = '', intro = '', sections = [], legalBase = '', asks = [], costCalc = '';
-  const writtenAsk = writtenProc ? 'Рассмотреть дело/заявление в отсутствие заявителя (ч. 5 ст. 167 ГПК РФ); против вынесения заочного решения возражаю (ч. 1 ст. 233 ГПК РФ).' : '';
+  const isDef1st = DEFENDANT_1ST_FORMS.includes(type);
+  const writtenAsk = writtenProc
+    ? (isDef1st
+        ? 'Рассмотреть дело в отсутствие ответчика (ч. 5 ст. 167 ГПК РФ); против вынесения заочного решения возражаю (ч. 1 ст. 233 ГПК РФ).'
+        : 'Рассмотреть дело/заявление в отсутствие заявителя / в письменном порядке (ч. 5 ст. 167 ГПК РФ / ч. 5 ст. 150 КАС РФ).')
+    : '';
 
   if (type === 'cancel_order') {
     otherLabel = 'Взыскатель:'; feeLine = 'Госпошлина: не уплачивается'; title = 'ВОЗРАЖЕНИЯ';
@@ -1830,7 +1965,7 @@ function buildDocModel() {
         `Недопустимые условия договора, ущемляющие права потребителя, ничтожны в силу ст. 16 Закона РФ № 2300-1. По потребительским займам до 1 года действуют ограничения переплаты 130% (ч. 24 ст. 5 ФЗ-353).`
       ]},
       { h: '2. Требование оригиналов (ч. 2, 7 ст. 71 ГПК РФ) и проверка полномочий (ст. 49, 53 ГПК РФ)', p: [`Ответчик оспаривает незаверенные копии (ГОСТ Р 7.0.97-2025) и требует представить подлинники документов (ч. 2, 7 ст. 71 ГПК РФ).`] },
-      { h: '3. Заявление о применении исковой давности (ст. 196, п. 2 ст. 199 ГК РФ)', p: [`Заявляю о пропуске истцом 3-летнего срока исковой давности по всем требованиям, возникшим ранее 3 лет до даты подачи иска.`] },
+      { h: '3. Заявление о применении исковой давности (ст. 196, п. 2 ст. 199 ГК РФ)', p: [`Заявляю о пропуске истцом 3-летнего срока исковой давности по всем требованиям (включая проценты по ст. 395 ГК РФ), возникшим ранее 3 лет до даты подачи иска. Возражаю против произвольного зачета текущих платежей в счет погашения долга с истекшей давностью (FIFO): текущие оплаты подлежат зачету строго за тот расчетный месяц, за который они внесены.`] },
       { h: '4. Снижение неустойки (ст. 333 ГК РФ) и расходов на представителя (ст. 100 ГПК РФ)', p: [`В случае удовлетворения части иска прошу снизить неустойку по ст. 333 ГК РФ как явно несоразмерную и отказать (снизить до разумных пределов) во взыскании расходов на представителя по ст. 100 ГПК РФ (шаблонный иск, отсутствие акта/оплаты).`] }
     ];
     legalBase = 'ст. 16 Закона РФ № 2300-1, ст. 196, 199, 333 ГК РФ, ч. 24 ст. 5 ФЗ-353, ст. 35, 56, 71, 100, 149, 167, 233 ГПК РФ';
@@ -2066,7 +2201,7 @@ function buildDocModel() {
     asks = [`Признать незаконным и отменить постановление ${otherName} от ${actDate} по ИП ${vpInfo}, снять аресты и отменить/вернуть исполнительский сбор 12%.`];
     if (writtenAsk) asks.push(writtenAsk);
   } else if (type === 'povorot') {
-    otherLabel = 'Взыскатель (Истец):'; feeLine = 'Госпошлина: 0 РУБ. (ст. 443–445 ГПК РФ)'; title = 'ЗАЯВЛЕНИЕ';
+    otherLabel = 'Взыскатель (Истец):'; feeLine = freeFee ? 'Госпошлина: освобожден по ЗоЗПП (ст. 333.36 НК РФ)' : 'Госпошлина: по ст. 333.19 НК РФ (если нет льготы по ЗоЗПП)'; title = 'ЗАЯВЛЕНИЕ';
     subtitle = `о повороте исполнения отмененного судебного решения / приказа по ${caseNo} (ст. 443–445 ГПК РФ)`;
     intro = `Определением/постановлением от ${actDate} по ${caseNo} отменен судебный акт, по которому ранее было произведено взыскание.`;
     sections = [{ h: '1. Доказательства фактического списания средств', p: [`В рамках ИП (${vpInfo}) списана сумма ${amount} в пользу ${otherName} (подтверждается выпиской банка / справкой ФССП). Обстоятельства: ${facts}.`] }];
@@ -2089,7 +2224,7 @@ function buildDocModel() {
     subtitle = `о проведении сверки, применении ст. 249, 406 ГК РФ, запрете отключения (ПП РФ № 354) и отказе от телефонного давления (ст. 8 ФЗ-230)`;
     intro = `${pibUp} (адрес: ${addrCorr}, счет ${vpInfo}) требует от ${otherName} прекратить необоснованные начисления, угрозы отключения и телефонное давление.`;
     sections = [
-      { h: '1. Сверка, долевая ответственность (ст. 249 ГК) и просрочка кредитора (ст. 406 ГК РФ)', p: [`Спорная сумма ${amount} не подтверждена первичными расчетами. Уклонение от сверки и актуализации данных является просрочкой кредитора (ст. 406 ГК РФ), освобождающей от пеней. Обстоятельства: ${facts}.`] },
+      { h: '1. Сверка, долевая ответственность (ст. 249 ГК) и просрочка кредитора (ст. 406 ГК РФ)', p: [`Спорная сумма ${amount} не подтверждена первичными расчетами, актами контрольного снятия показаний и поверки счетчиков. Текущие оплаты подлежат зачету строго за соответствующие расчетные месяцы — их зачет в счет старого долга свыше 3 лет (FIFO) незаконен. Уклонение от сверки является просрочкой кредитора (ст. 406 ГК РФ), освобождающей от пеней. Обстоятельства: ${facts}.`] },
       { h: '2. Запрет отключения (п. 119 ПП № 354) и отказ от взаимодействия (ст. 8 ФЗ-230)', p: [`При наличии спора и без письменного предупреждения за 20 дней отключение незаконно (п. 119 ПП РФ № 354). На основании ст. 8 ФЗ-230 и ФЗ-152 «О персональных данных» ЗАПРЕЩАЮ телефонные звонки и СМС; всю переписку вести исключительно письменно на ${addrCorr} / ${contacts}.`] }
     ];
     legalBase = 'ст. 17, 196, 249, 406 ГК РФ, ПП РФ № 354, ст. 8 ФЗ-230, ФЗ-152, Закон РФ № 2300-1';
@@ -2728,6 +2863,7 @@ function runAnalyzer() {
   bluePatterns.forEach(rx => { hl = hl.replace(rx, '<mark class="hl-blue" title="Реквизит / сумма / дата">$1</mark>'); });
 
   document.getElementById('azHighlighted').innerHTML = hl;
+  detectDocumentScenario(raw);
   document.getElementById('azOutput').classList.add('show');
   document.getElementById('azOutput').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -2795,7 +2931,153 @@ ${txt.slice(0, 18000)}`;
   dz.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files) handleAzFiles(e.dataTransfer.files); });
 })();
 
+/* === УМНЫЙ МАРШРУТИЗАТОР (4 СТАДИИ + 3 УРОВНЯ + АВТО-ДЕТЕКТОР) === */
+let currentStage = 'all';
+
+function setStage(stage) {
+  currentStage = stage;
+  document.querySelectorAll('.stage-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.stage === stage);
+  });
+  const reviveBanner = document.getElementById('revive-banner');
+  if (reviveBanner) reviveBanner.classList.toggle('show', stage === 'revive');
+  applyStageAndLevel();
+  if (stage === 'pretrial') showToast('Стадия 1 (Досудебная): в Конструкторе оставлены досудебные формы.');
+  else if (stage === 'court') showToast('Стадия 2 (Суд): в Конструкторе оставлены формы судебной защиты.');
+  else if (stage === 'enforcement') showToast('Стадия 3 (ФССП/Арест): в Конструкторе оставлены формы для приставов.');
+  else if (stage === 'revive') showToast('Стадия 4 (Реанимация): открыт протокол 5 точек слома!');
+}
+
+function applyStageAndLevel() {
+  const levelEl = document.getElementById('complexity-level');
+  const level = levelEl ? levelEl.value : 'pro';
+  const docSelect = document.getElementById('docType');
+  if (!docSelect) return;
+
+  const stageForms = {
+    all: null,
+    pretrial: ['12', '14', '23', '28', '30', '34'],
+    court: ['1', '2', '3', '4', '5', '6', '7', '8', '21', '22', '24', '25', '26', '27', '29', '30', '31', '32', '33'],
+    enforcement: ['15', '16', '17', '18', '19', '20', '32'],
+    revive: ['1', '6', '9', '10', '11', '17', '19', '20', '22', '29', '32']
+  };
+  const basicForms = ['1', '2', '6', '10', '12', '13', '16', '17', '20', '21', '32', '34'];
+  const allowedByStage = stageForms[currentStage];
+
+  Array.from(docSelect.options).forEach(opt => {
+    const m = opt.text.match(/^(\d+)\./);
+    const formNum = m ? m[1] : opt.value;
+    const passStage = !allowedByStage || allowedByStage.includes(formNum);
+    const passLevel = (level !== 'basic') || basicForms.includes(formNum);
+    opt.hidden = !(passStage && passLevel);
+    opt.disabled = !(passStage && passLevel);
+  });
+
+  const selOpt = docSelect.selectedOptions && docSelect.selectedOptions[0];
+  if (selOpt && selOpt.hidden) {
+    const firstVisible = Array.from(docSelect.options).find(o => !o.hidden);
+    if (firstVisible) {
+      docSelect.value = firstVisible.value;
+      onDocTypeChange();
+    }
+  }
+}
+
+function jumpToForm(formNum) {
+  const docSelect = document.getElementById('docType');
+  if (!docSelect) return;
+  currentStage = 'all';
+  document.querySelectorAll('.stage-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.stage === 'all'));
+  const lvl = document.getElementById('complexity-level');
+  if (lvl) lvl.value = 'expert';
+  applyStageAndLevel();
+
+  const targetOpt = Array.from(docSelect.options).find(o => o.text.startsWith(formNum + '.'));
+  if (targetOpt) {
+    if (LAST_AZ) {
+      if (LAST_AZ.caseNo && !document.getElementById('f_case_no').value) document.getElementById('f_case_no').value = 'Дело № ' + LAST_AZ.caseNo;
+      if (LAST_AZ.amount && !document.getElementById('f_amount').value) document.getElementById('f_amount').value = LAST_AZ.amount;
+      if (LAST_AZ.vpNo && !document.getElementById('f_vp_info').value) document.getElementById('f_vp_info').value = 'ИП № ' + LAST_AZ.vpNo;
+    }
+    openTemplate(targetOpt.value);
+  }
+}
+
+function detectDocumentScenario(rawText) {
+  const box = document.getElementById('auto-detector-box');
+  if (!box) return;
+  if (!rawText || rawText.trim().length < 20) { box.classList.remove('show'); return; }
+  const text = rawText.toLowerCase();
+  const rules = [
+    {
+      keys: ['судебный приказ', 'судебного приказа'],
+      title: '🎯 Детектор: обнаружен СУДЕБНЫЙ ПРИКАЗ',
+      desc: 'Доказывать отсутствие долга не нужно! Подайте Возражения мировому судье за 10 дней с получения (ст. 128–129 ГПК РФ). Если деньги списали — поворот исполнения.',
+      buttons: [{ label: '📄 №1 Отменить приказ', form: '1' }, { label: '💸 №20 Поворот исполнения', form: '20' }]
+    },
+    {
+      keys: ['заочное решение', 'заочного решения'],
+      title: '🎯 Детектор: обнаружено ЗАОЧНОЕ РЕШЕНИЕ',
+      desc: 'Решение вынесено без вас. Подайте заявление об отмене за 7 дней со дня вручения копии (ч. 1 ст. 237 ГПК РФ) и ознакомьтесь с делом.',
+      buttons: [{ label: '📄 №6 Отменить заочное', form: '6' }, { label: '📂 №32 Ознакомление', form: '32' }]
+    },
+    {
+      keys: ['без движения'],
+      title: '🎯 Детектор: ОСТАВЛЕНИЕ БЕЗ ДВИЖЕНИЯ',
+      desc: 'Не спорьте с судом — устраните замечания в установленный срок (ст. 136, 323 ГПК РФ), чтобы сохранить первоначальную дату подачи.',
+      buttons: [{ label: '📄 №22 Устранение недостатков', form: '22' }]
+    },
+    {
+      keys: ['исполнительная надпись', 'исполнительной надписи'],
+      title: '🎯 Детектор: ИСПОЛНИТЕЛЬНАЯ НАДПИСЬ НОТАРИУСА',
+      desc: 'При споре о сумме долга, процентах или давности подавайте исковое заявление (иначе по ст. 310 ГПК РФ оставят без рассмотрения по ч. 3 ст. 263 ГПК РФ!).',
+      buttons: [{ label: '🛑 №17 Прекратить ИП', form: '17' }, { label: '⚖️ №12 Иск потребителя', form: '12' }]
+    },
+    {
+      keys: ['возбуждении исполнительного производства', 'обращении взыскания', 'арест счета', 'исполнительского сбора'],
+      title: '🎯 Детектор: ИСПОЛНИТЕЛЬНОЕ ПРОИЗВОДСТВО / АРЕСТ',
+      desc: 'Срочно подайте заявление о сохранении прожиточного минимума (ст. 69 ФЗ-229) и проверьте законность сбора 12%.',
+      buttons: [{ label: '💳 №16 Сохранить ПМ', form: '16' }, { label: '🛑 №17 Прекратить ИП', form: '17' }, { label: '⚖️ №19 Жалоба на пристава', form: '19' }]
+    },
+    {
+      keys: ['договор цессии', 'уступки прав', 'цесси', 'коллектор'],
+      title: '🎯 Детектор: КОЛЛЕКТОРЫ / ЦЕССИЯ',
+      desc: 'Требуйте полный договор цессии, оплату цессии, выписку банка по ссудному счету и проверьте лимит 130% (ФЗ-353) и давность 3 года.',
+      buttons: [{ label: '🔍 №30 Возражения на цессию', form: '30' }, { label: '🗑️ №31 Исключить доказательства', form: '31' }]
+    },
+    {
+      keys: ['исковое заявление', 'искового заявления', 'принятии искового заявления'],
+      title: '🎯 Детектор: НА ВАС ПОДАЛИ ИСК',
+      desc: 'Подайте полные Возражения (давность 3 года, оригиналы, ст. 333 ГК, ст. 100 ГПК) и заблокируйте заочное решение без явки.',
+      buttons: [{ label: '🛡️ №2 Полные Возражения', form: '2' }, { label: '🔒 №21 Блок заочного', form: '21' }, { label: '📂 №32 Ознакомление', form: '32' }]
+    }
+  ];
+  const matched = rules.find(r => r.keys.some(k => text.includes(k)));
+  if (!matched) { box.classList.remove('show'); return; }
+  document.getElementById('detector-title').textContent = matched.title;
+  document.getElementById('detector-desc').textContent = matched.desc;
+  const actionsDiv = document.getElementById('detector-actions');
+  actionsDiv.innerHTML = '';
+  matched.buttons.forEach(b => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-sm btn-accent';
+    btn.textContent = b.label;
+    btn.onclick = () => jumpToForm(b.form);
+    actionsDiv.appendChild(btn);
+  });
+  box.classList.add('show');
+}
+
+(function bindAutoDetector() {
+  const ta = document.getElementById('azText');
+  if (!ta) return;
+  ta.addEventListener('input', e => detectDocumentScenario(e.target.value));
+  ta.addEventListener('paste', () => setTimeout(() => detectDocumentScenario(ta.value), 120));
+})();
+
 loadAll();
+syncWrittenProcLabel(document.getElementById('docType').value);
 updateDocHint(document.getElementById('docType').value);
 generateDoc();
 renderTracker();
