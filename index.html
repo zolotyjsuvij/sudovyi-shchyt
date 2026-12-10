@@ -499,6 +499,43 @@
     background: #f5f3ff; border: 1px dashed #a78bfa; color: #4c1d95; font-size: 0.81rem;
   }
 
+  /* РОЗУМНИЙ МАРШРУТИЗАТОР (4 СТАДІЇ + 3 РІВНІ + ДЕТЕКТОР) */
+  .smart-router {
+    background: #fff; border: 1.5px solid #93c5fd; border-radius: var(--radius);
+    padding: 12px 14px; margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(30,58,138,0.06);
+  }
+  .sr-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
+  }
+  .sr-title { font-weight: 800; font-size: 0.9rem; color: var(--primary); }
+  .sr-level-wrap { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+  .sr-level-wrap select { width: auto; min-height: 34px; padding: 4px 8px; font-size: 0.8rem; font-weight: 700; }
+  .sr-stages {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 7px;
+  }
+  .stage-btn {
+    padding: 9px 10px; border-radius: 9px; border: 1.5px solid #cbd5e1;
+    background: #f8fafc; color: var(--text); font-family: inherit;
+    font-size: 0.8rem; font-weight: 700; cursor: pointer; text-align: left; transition: 0.15s;
+  }
+  .stage-btn:hover { border-color: var(--primary); background: #eff6ff; }
+  .stage-btn.active { border: 2px solid var(--primary); background: #eff6ff; color: var(--primary); }
+  .stage-btn.revive-btn { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .stage-btn.revive-btn.active { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .revive-box {
+    display: none; margin-top: 12px; padding: 12px 14px; background: #fef2f2;
+    border: 1.5px solid #fca5a5; border-left: 5px solid #dc2626; border-radius: 10px;
+    font-size: 0.86rem; line-height: 1.48;
+  }
+  .revive-box.show { display: block; }
+  .detector-box {
+    display: none; margin-top: 12px; padding: 12px 14px; background: #ecfdf5;
+    border: 1.5px solid #10b981; border-left: 5px solid #059669; border-radius: 10px;
+  }
+  .detector-box.show { display: block; }
+
   /* МОДАЛЬНЕ ВІКНО */
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 2000;
@@ -626,6 +663,52 @@
     </div>
   </div>
 
+  <!-- РОЗУМНИЙ МАРШРУТИЗАТОР (4 СТАДІЇ + 3 РІВНІ СКЛАДНОСТІ + ПРОТОКОЛ РЕАНІМАЦІЇ) -->
+  <div id="smart-router" class="smart-router">
+    <div class="sr-head">
+      <div class="sr-title">🧭 Маршрутизатор за стадією (приховує зайві форми):</div>
+      <div class="sr-level-wrap">
+        <span>Рівень:</span>
+        <select id="complexity-level" onchange="applyStageAndLevel()" aria-label="Рівень складності">
+          <option value="basic">1. Експрес (базовий)</option>
+          <option value="pro" selected>2. Посилений (контр-удар)</option>
+          <option value="expert">3. Експерт / Реанімація (усі 34)</option>
+        </select>
+      </div>
+    </div>
+    <div class="sr-stages">
+      <button type="button" class="stage-btn active" data-stage="all" onclick="setStage('all')">📋 Усі розділи</button>
+      <button type="button" class="stage-btn" data-stage="pretrial" onclick="setStage('pretrial')">🟢 1. Досудова (тиск, ЖКГ, БКІ)</button>
+      <button type="button" class="stage-btn" data-stage="court" onclick="setStage('court')">🟡 2. Йде суд (наказ, позов, відзив)</button>
+      <button type="button" class="stage-btn" data-stage="enforcement" onclick="setStage('enforcement')">🟠 3. Арешт / Виконавець</button>
+      <button type="button" class="stage-btn revive-btn" data-stage="revive" onclick="setStage('revive')">🔴 4. «Вже пізно» (Реанімація)</button>
+    </div>
+
+    <div id="revive-banner" class="revive-box">
+      <strong style="color:#991b1b; font-size:0.93rem;">🆘 Протокол «Реанімація справи» — 5 точок зламу (навіть через 1–5 років після суду):</strong>
+      <ul style="margin:6px 0 8px 18px; padding:0;">
+        <li><strong>1. Неналежне повідомлення (Апеляція через роки):</strong> замовте скан справи (<strong>№32</strong>) і звірте адресу на конверті суду з ЄДДР (витяг з Дії). Якщо не збігається або не слали повне рішення — строк не сплив! Подавайте <strong>№10</strong> (+ автоматичне зупинення стягнення за ч. 4 ст. 359 ЦПК).</li>
+        <li><strong>2. Наказ або заочне рішення без вас:</strong> строк (15 дн. наказ / 20 дн. заочне) іде з дня <em>фактичного отримання</em>. Подавайте <strong>№1</strong> або <strong>№6</strong> + <strong>№20</strong> (поворот списаних грошей, 0 грн).</li>
+        <li><strong>3. Виконавчий напис нотаріуса (не суд!):</strong> перевірте АСВП — на ненотаріальних кредитах заборонено у воєнний стан (<strong>№17</strong> + скарга за ст. 287 КАС <strong>№19</strong>).</li>
+        <li><strong>4. Борг погашено / минуло 3 роки / померлий відповідач:</strong> подавайте <strong>№17</strong> (не підлягає виконанню) або <strong>№29</strong> (закриття провадження).</li>
+        <li><strong>5. Нововиявлені / виключні обставини (ст. 423 ЦПК):</strong> перегляд навіть після Верховного Суду за 30 днів з виявлення нових фактів.</li>
+      </ul>
+      <div class="btn-row" style="margin-top:6px;">
+        <button type="button" class="btn btn-sm btn-primary" onclick="jumpToForm('32')">📂 №32 Скан справи (5 дн.)</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="jumpToForm('10')">📄 №10 Апеляція + зупинення</button>
+        <button type="button" class="btn btn-sm btn-warn" onclick="jumpToForm('6')">📄 №6 Перегляд заочного</button>
+        <button type="button" class="btn btn-sm btn-purple" onclick="jumpToForm('17')">🛑 №17 Зупинити ВП</button>
+        <button type="button" class="btn btn-sm btn-accent" onclick="jumpToForm('20')">💸 №20 Поворот коштів</button>
+      </div>
+    </div>
+
+    <div id="auto-detector-box" class="detector-box">
+      <div style="font-weight:800; color:#065f46; margin-bottom:4px; font-size:0.93rem;" id="detector-title"></div>
+      <div style="font-size:0.86rem; color:#064e3b; margin-bottom:8px;" id="detector-desc"></div>
+      <div id="detector-actions" class="btn-row" style="margin-top:4px;"></div>
+    </div>
+  </div>
+
   <!-- ГОЛОВНИЙ ТРІАЖ (4 ГІЛКИ) -->
   <div class="triage-grid">
     <button type="button" id="btn-br-defense" class="triage-btn defense active" onclick="openBranch('br-defense', this)">
@@ -658,7 +741,7 @@
         <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>1. Збережіть конверт і трекінг Укрпошти</strong> (або скріншот часу доставки в ЄСІТС: документ після <strong>17:00</strong> вважається врученим наступного робочого дня — ч. 8 ст. 128, ч. 6 ст. 272 ЦПК).</span></label>
         <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>2. Перевірте себе у 3 реєстрах:</strong> Стан справ (court.gov.ua/fair), АСВП (asvpweb.minjust.gov.ua) та ЄРБ (erb.minjust.gov.ua).</span></label>
         <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>3. НЕ платіть «символічні 50–100 грн»</strong> і не підписуйте акти звірки / реструктуризацію — це миттєво обнулить 3-річну позовну давність (ст. 264 ЦК)!</span></label>
-        <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>4. Зареєструйте Е-кабінет ЄСІТС</strong> (id.court.gov.ua через Дія.Підпис) і, якщо справа паперова, подайте <em>Заяву про сканування справи за 5 днів безоплатно</em> (ч. 8 ст. 14 ЦПК, п. 119 Положення про ЄСІТС — форма №32).</span></label>
+        <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>4. Зареєструйте Е-кабінет ЄСІТС</strong> (id.court.gov.ua через Дія.Підпис) і, якщо справа паперова, подайте <em>Заяву про сканування справи за 5 днів безоплатно</em> (ч. 8 ст. 14 ЦПК, п. 119 ЄСІТС — форма №32). <strong style="color:var(--danger);">⚠️ Важливо:</strong> після реєстрації Е-кабінету перевіряйте його кожні 3 дні — паперові листи суд більше не надсилатиме, а строк на усунення недоліків («без руху») спливає миттєво з моменту появи ухвали в кабінеті (ч. 7 ст. 43 ЦПК)!</span></label>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-sm btn-purple" onclick="openBranch('br-tools', document.getElementById('btn-br-tools')); openToolTab('tab-sectors', document.getElementById('btn-tab-sectors'))">🎯 Обрати свою галузь (Банк / ЖКГ / Штраф) + Рентген</button>
@@ -804,7 +887,7 @@
       <div class="flow-step green">
         <div class="flow-head">
           <div class="flow-title-wrap"><span class="step-badge green">2</span><strong>Після перемоги: Судовий контроль (штраф 20–40 ПМ)</strong></div>
-          <span class="deadline-tag blue">🔥 ст. 453¹–453⁴ ЦПК</span>
+          <span class="deadline-tag blue">🔥 ст. 453 ЦПК / ст. 382 КАС</span>
         </div>
         <div style="font-size:0.9rem;">
           Подайте <em>Заяву про зобов'язання боржника подати звіт про виконання рішення</em> — за невиконання суд штрафує керівника на <strong>20–40 ПМ</strong> (ч. 1 ст. 148 ЦПК).
@@ -1070,7 +1153,7 @@
                 <option value="pozov_tsvk">12. Позовна заява споживача (0 грн) + Забезпечення позову за 2 дні (ст. 149, 175 ЦПК)</option>
                 <option value="pozov_kas">13. Адміністративний позов проти органу влади / штрафу ПДР (ч. 2 ст. 77, ст. 160, 286 КАС)</option>
                 <option value="skarga_zap">14. Адміністративна скарга за ЗАП + зупинення дії акта (ст. 78–83 ЗУ № 2073-IX)</option>
-                <option value="zvit_kontrol">15. Заява про судовий контроль — звіт про виконання (ст. 453¹ ЦПК / ст. 382 КАС)</option>
+                <option value="zvit_kontrol">15. Заява про судовий контроль — звіт про виконання (ст. 453 ЦПК / ст. 382 КАС)</option>
                 <option value="zapyt_pub_info">23. Запит на отримання публічної інформації — відповідь за 5 роб. дн. (ЗУ № 2939-VI)</option>
               </optgroup>
               <optgroup label="⚖️ Гілка 3: Виконавче провадження та Поворот виконання">
@@ -1192,11 +1275,11 @@
           </div>
           <label class="check-row">
             <input type="checkbox" id="f_free_fee" checked onchange="generateDoc()">
-            <span>Споживач фінансових / ЖКП послуг — 0 грн судового збору в усіх інстанціях (ч. 3 ст. 22 ЗУ № 1023-XII + ВП ВС від 21.03.2018 № 761/24881/16-ц)</span>
+            <span>Споживач фінансових / ЖКП послуг — 0 грн судового збору у спорах про захист прав споживачів у всіх інстанціях (ч. 3 ст. 22 ЗУ № 1023-XII + ВП ВС № 761/24881/16-ц). <strong>Увага:</strong> не застосовується до адмінпозовів за КАС (форми №13, №19)!</span>
           </label>
           <label class="check-row">
             <input type="checkbox" id="f_written_proc" checked onchange="generateDoc()">
-            <span>Дистанційний розгляд: просити розгляд у письмовому провадженні / без особистої участі, проти заочного рішення заперечую (ч. 3 ст. 211, ч. 1 ст. 369 ЦПК / ч. 3 ст. 194 КАС)</span>
+            <span id="lbl_written_proc">Дистанційний розгляд: просити розгляд у письмовому провадженні / без особистої участі (для відповідача в 1-й інстанції ЦПК — із запереченням проти заочного рішення, ч. 3 ст. 211, ст. 280 ЦПК)</span>
           </label>
         </div>
 
@@ -1375,6 +1458,18 @@
           <h4>Пастка 5. «Тихий» арешт по скасованому наказу / стягнення 10% виконавчого збору</h4>
           <div class="trap-fix"><strong>Як зламати:</strong> Надішліть ухвалу про скасування одночасно виконавцю І в <strong>головний офіс банку</strong> (з КЕП). Незаконну постанову про 10% виконавчого збору оскаржуйте за 10 днів — <strong>ч. 7 ст. 27 ЗУ «Про ВП»</strong> прямо забороняє його стягнення при скасуванні рішення.</div>
         </div>
+
+        <div class="trap-card" style="border-color:#dc2626; background:#fffafa;">
+          <h4>Пастка 6. «Анти-Контрудар»: як юристи банків і ЖКГ б’ють у відповідь по ваших аргументах (5 прийомів)</h4>
+          <div style="font-size:0.86rem; line-height:1.5;">
+            <strong>1. «Бумеранг» давності (FIFO / ст. 534 ЦК) та індексація (ч. 2 ст. 625 ЦК):</strong> якщо ви платили без призначення платежу, монополіст зараховує поточні оплати на старий борг 2018–2020 рр. і заявляє, що нинішній борг «свіжий».<br>
+            <strong>2. «Конклюдентний договір» у ЖКГ (ст. 633, 642 ЦК, ст. 13–14 ЗУ «Про ЖКП»):</strong> відсутність підписаного паперового договору не звільняє від оплати фактично спожитого. Не будуйте захист лише на тезі «немає договору» — вимагайте <em>первинні докази обсягу споживання, акти контрольного зняття та повірку лічильника</em>.<br>
+            <strong>3. Статус «Закритий / 0 грн» в УБКІ при ліквідації банку:</strong> колектор покаже протокол Prozorro.Продажі і пояснить, що УБКІ відображає лише списання з балансу банку, а не припинення боргу (ст. 599 ЦК). Використовуйте звіт УБКІ <em>лише в парі</em> з вимогою первинної виписки (рахунки 2620/2203) і доказів фактичної видачі коштів.<br>
+            <strong>4. Зустрічний удар по ЄСІТС (ч. 7 ст. 43 ЦПК):</strong> після реєстрації Е-кабінету перевіряйте його кожні <strong>3 дні</strong>! Ухвали «без руху» вважаються врученими миттєво. Якщо у справі є третя особа без Е-кабінету — надішліть їй копію з Ф.107.<br>
+            <strong>5. Дзеркальний удар по витратах на адвоката (ч. 9 ст. 141 ЦПК):</strong> не подавайте спам-клопотання (відвід судді №27, зупинення №25) «про всяк випадок» — на кожне зайве клопотання юрист опонента напише заперечення і виставить новий акт адвоката на +3 000–5 000 грн!
+          </div>
+          <div class="trap-fix"><strong>Як закрито в конструкторі:</strong> у формах №2 та №34 вже вшито заборону зарахування поточних оплат на старі борги (проти FIFO) та акцент на обсязі споживання, а у формі №30 — зв’язку «УБКІ + первинна виписка 2620/2203».</div>
+        </div>
       </div>
 
       <div class="card">
@@ -1401,8 +1496,8 @@
         </div>
 
         <div class="secret-card">
-          <h4>5. Залишення позову юрособи без розгляду через відсутність Е-кабінету ЄСІТС (ч. 6 ст. 14, ст. 185 ЦПК)</h4>
-          <div style="font-size:0.87rem;">Юрособи, адвокати, органи влади зобов'язані мати Е-кабінет ЄСІТС (навіть при подачі через адвоката). Немає кабінету → вимагайте залишення позову без руху / розгляду (форма №24).</div>
+          <h4>5. Залишення позову юрособи без руху та повернення через відсутність Е-кабінету ЄСІТС (ч. 6 ст. 14, ч. 11 ст. 185 ЦПК)</h4>
+          <div style="font-size:0.87rem;">Юрособи, адвокати, органи влади зобов'язані мати Е-кабінет ЄСІТС (навіть при подачі через адвоката). Немає кабінету → вимагайте залишення позову без руху, а при неусуненні — повернення заяви (ч. 6 ст. 14, ч. 11 ст. 185 ЦПК — форма №24).</div>
         </div>
 
         <div class="secret-card">
@@ -1509,7 +1604,7 @@
             </thead>
             <tbody>
               <tr><td><strong>Суд:</strong> Забезпечення позову («Стоп-кран» від відключення / стягнення)</td><td><strong>2 дні</strong> з дня надходження (без виклику)</td><td>2 дні + пошта (3–7 дн.)</td><td>ч. 1 ст. 153 ЦПК / ч. 1 ст. 154 КАС</td></tr>
-              <tr><td><strong>Суд:</strong> Скасування судового наказу</td><td><strong>Не пізніше 2 днів</strong> з надходження заяви</td><td>2 дні + пошта</td><td>ч. 3 ст. 171 ЦПК</td></tr>
+              <tr><td><strong>Суд:</strong> Розгляд заяви про скасування судового наказу</td><td><strong>Не пізніше 2 днів</strong> з надходження (строк подання боржником — 15 днів)</td><td>2 дні + пошта</td><td>ст. 170, ч. 3 ст. 171 ЦПК</td></tr>
               <tr><td><strong>Суд:</strong> Відкриття провадження / Забезпечення доказів</td><td><strong>5 днів</strong> з дня надходження</td><td>5 днів + пошта</td><td>ч. 1 ст. 187, ст. 118 ЦПК</td></tr>
               <tr><td><strong>Суд:</strong> Сканування паперової справи в «Електронний суд»</td><td><strong>5 днів</strong> (безоплатно)</td><td>5 днів + пошта</td><td>ч. 8 ст. 14 ЦПК, п. 119 ЄСІТС</td></tr>
               <tr><td><strong>Суд:</strong> Скарга на виконавця / Визнання виконавчого листа недійсним / Відстрочка</td><td><strong>10 днів</strong> з дня надходження</td><td>10 днів + пошта</td><td>ст. 432, 435, 450 ЦПК / ст. 287 КАС</td></tr>
@@ -1546,6 +1641,23 @@
             </tbody>
           </table>
         </div>
+        <div class="alert warn" style="margin-top:12px;">
+          <strong>👥 Увага в ЄСІТС: додавання іншого учасника при подачі апеляції / заяви (і що робити, якщо забули!)</strong>
+          <ol style="margin:6px 0 0 18px; padding:0; line-height:1.5;">
+            <li><strong>Перед створенням скарги/заяви:</strong> перевірте в ЄСІТС за ЄДРПОУ (або РНОКПП), чи має інша сторона (позивач / відповідач / третя особа) зареєстрований Е-кабінет, і збережіть її реквізити.</li>
+            <li><strong>Під час заповнення форми в ЄСІТС:</strong> на етапі <em>«Учасники справи»</em> обов’язково додайте позивача (та інших учасників), інакше система <strong>не надішле</strong> їм документ, і суддя залишить апеляцію <strong>без руху</strong> (ст. 357 ЦПК). Якщо в учасника <strong>немає</strong> Е-кабінету — надішліть копію поштою з описом Ф.107 і прикріпіть скан чека та опису з КЕП.</li>
+            <li><strong>🔥 Якщо ви ВЖЕ подали апеляцію в ЄСІТС і забули додати іншого учасника:</strong> не чекайте ухвали «без руху»! Одразу подайте <strong>другу заяву</strong> до того ж апеляційного суду по цій справі (оберіть <strong>Форму №22</strong> — <em>Заява про усунення недоліків / долучення доказів направлення</em>), у якій: (а) <strong>обов’язково додайте іншого учасника в ЄСІТС</strong>; (б) прикріпіть копію поданої апеляційної скарги (або скан опису Ф.107, якщо в нього немає Е-кабінету); (в) попросіть суд долучити заяву до апеляційної скарги та забезпечити її направлення іншій стороні (ч. 7 ст. 43, ст. 359 ЦПК).</li>
+          </ol>
+        </div>
+        <div class="alert success" style="margin-top:12px;">
+          <strong>📱 Як підписати додатки КЕП зі смартфона перед завантаженням в ЄСІТС:</strong>
+          <ol style="margin:6px 0 0 18px; padding:0; line-height:1.5;">
+            <li>Збережіть кожен додаток (квитанцію, конверт, договір, паспорт) окремим <strong>PDF-файлом</strong> у пам'ять телефону.</li>
+            <li>Відкрийте у мобільному браузері державний сервіс <strong>czo.gov.ua/sign</strong> (ЦЗО Мінцифри) або <strong>id.gov.ua</strong>.</li>
+            <li>Оберіть тип підпису <strong>«Дія.Підпис»</strong>, завантажте PDF-файл, підтвердьте підпис обличчям у застосунку Дія та скачайте підписаний файл (з розширенням <code>.p7s</code> або PDF із міткою підпису).</li>
+            <li>У кабінеті <strong>id.court.gov.ua</strong> прикріплюйте саме підписані файли — без КЕП на додатках опонент зможе виключити їх як недопустимі докази за ч. 3, 6 ст. 95 ЦПК України.</li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
@@ -1557,8 +1669,8 @@
   <div style="margin-top:6px;">
     <button type="button" onclick="clearAllData()" style="background:none; border:none; color:var(--danger); text-decoration:underline; cursor:pointer; font-weight:600;">🗑️ Очистити всі введені дані з браузера</button>
   </div>
-  <div style="margin-top:8px; font-size:0.75rem; color:#64748b; max-width:780px; margin-left:auto; margin-right:auto;">
-    Правове застереження: інформаційно-довідковий інструмент дистанційного самозахисту на основі чинного законодавства України та практики Верховного Суду.
+  <div style="margin-top:10px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; font-size:0.77rem; color:#475569; max-width:820px; margin-left:auto; margin-right:auto; text-align:left; line-height:1.45;">
+    <strong>⚠️ Правове застереження:</strong> Цей сервіс є виключно інформаційно-довідковим інструментом і <strong>не є юридичною консультацією, правовою порадою чи заміною професійного адвоката</strong>. Усі шаблони, розрахунки строків та алгоритми мають ознайомчий характер і потребують перевірки під конкретні обставини вашої справи. Усі рішення щодо подання документів і процесуальних дій користувач приймає самостійно, зважено та на власний розсуд.
   </div>
 </footer>
 
@@ -1801,14 +1913,34 @@ function updateDocHint(t) {
   } else if (t === 'vymoga_spivvlasnykiv_zkp') {
     hb.innerHTML = '🛡️ <strong>Антитиск + ст. 613 ЦК:</strong> Надсилайте з КЕП на офіційний email підприємства або цінним листом з описом Ф.107. Фіксує прострочення кредитора (звільнення від відсотків/санкцій), блокує відключення та забороняє телефонні дзвінки.';
     hb.classList.add('show');
+  } else if (t === 'apeliatsiia') {
+    hb.innerHTML = '👥 <strong>Подача в ЄСІТС:</strong> не забудьте на етапі «Учасники» додати іншу сторону (позивача), інакше суд залишить скаргу без руху! Якщо вже подали і забули додати учасника — одразу подайте <strong>Форму №22</strong> із доданим учасником та проханням надіслати апеляцію другій стороні.';
+    hb.classList.add('show');
+  } else if (t === 'usunennia_nedolikiv') {
+    hb.innerHTML = '⚡ <strong>Лайфхак для ЄСІТС:</strong> цю форму можна подати <em>на випередження</em> (ще до ухвали «без руху»), якщо ви щойно подали апеляцію/заяву і забули додати іншого учасника в Е-суді — додайте учасника в цій другій заяві й попросіть суд направити йому копію.';
+    hb.classList.add('show');
   } else {
     hb.classList.remove('show');
+  }
+}
+
+const DEFENDANT_1ST_FORMS = ['vidzyv','zaperechennia_sproshen','zaperechennia_vidpovid','vytrebuvannia','rozglyad_bez_uchasti','perevirka_povnovazhen','zupynennia_provadzhennia','adresa_lystuvannia','zaperechennia_tsesiia','vykliuchennia_dokaziv','tretia_osoba_spivvlasnyk'];
+const NON_CONSUMER_FORMS = ['pozov_kas','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi'];
+
+function syncWrittenProcLabel(t) {
+  const lbl = document.getElementById('lbl_written_proc');
+  if (!lbl) return;
+  if (DEFENDANT_1ST_FORMS.includes(t)) {
+    lbl.textContent = 'Дистанційний розгляд: просити розгляд за відсутності сторони та ЗАПЕРЕЧУВАТИ проти заочного рішення (ч. 3 ст. 211, ст. 280 ЦПК)';
+  } else {
+    lbl.textContent = 'Дистанційний розгляд: просити розгляд у письмовому провадженні / без особистої участі (ч. 3 ст. 211, ч. 1 ст. 369 ЦПК / ч. 3 ст. 194 КАС)';
   }
 }
 
 function onDocTypeChange() {
   const t = document.getElementById('docType').value;
   const r = document.getElementById('f_role');
+  const feeCb = document.getElementById('f_free_fee');
   if (t === 'apeliatsiia') r.value = 'Апелянт (Відповідач, Споживач)';
   else if (['kasatsiia','skarga_vykonavets','skarga_zap'].includes(t)) r.value = 'Скаржник (Споживач)';
   else if (['cancel_order','rahunok_2mzp','ne_pidlyagaie','vidstrochka','povorot'].includes(t)) r.value = 'Боржник (Споживач)';
@@ -1818,6 +1950,12 @@ function onDocTypeChange() {
   else if (t === 'zakryttia_smert') r.value = 'Заінтересована особа (спадкоємець / співвласник)';
   else if (['zapyt_pub_info','zvit_kontrol','pererahunok_zkp','skanuvannia_spravy'].includes(t)) r.value = 'Заявник';
   else r.value = 'Відповідач (Споживач)';
+
+  if (feeCb) {
+    if (NON_CONSUMER_FORMS.includes(t)) feeCb.checked = false;
+    else if (['cancel_order','vidzyv','zaochne','apeliatsiia','pozov_tsvk','povorot','pererahunok_zkp','zaperechennia_tsesiia'].includes(t)) feeCb.checked = true;
+  }
+  syncWrittenProcLabel(t);
   updateDocHint(t);
   generateDoc();
 }
@@ -1900,7 +2038,8 @@ function switchProfile(id) {
   const cur = PROFILES_STATE.profiles.find(p => p.id === id);
   if (cur) {
     applyObjToForm(cur.data);
-    updateDocHint(document.getElementById('docType').value);
+    syncWrittenProcLabel(document.getElementById('docType').value);
+updateDocHint(document.getElementById('docType').value);
     generateDoc();
     showToast(`Перемкнуто на: ${cur.name}`);
   }
@@ -2111,7 +2250,12 @@ function buildDocModel() {
     : 'Судовий збір: сплачено / заявлено клопотання за ст. 136 ЦПК (ст. 133 КАС)';
 
   let title = '', subtitle = '', intro = '', sections = [], legalBase = '', asks = [], costCalc = '';
-  const writtenAsk = writtenProc ? 'Здійснити розгляд у порядку письмового провадження / без особистої участі заявника (ч. 3 ст. 211, ч. 1 ст. 369 ЦПК / ч. 3 ст. 194 КАС); проти ухвалення заочного рішення заявник категорично заперечує.' : '';
+  const isDef1st = DEFENDANT_1ST_FORMS.includes(type);
+  const writtenAsk = writtenProc
+    ? (isDef1st
+        ? 'Здійснити розгляд справи за відсутності відповідача (ч. 3 ст. 211 ЦПК); проти ухвалення заочного рішення відповідач категорично заперечує (ч. 1 ст. 280 ЦПК).'
+        : 'Здійснити розгляд у порядку письмового провадження / без особистої участі заявника (ч. 3 ст. 211, ч. 1 ст. 369 ЦПК / ч. 3 ст. 194 КАС).')
+    : '';
 
   if (type === 'cancel_order') {
     otherLabel = 'Стягувач:'; title = 'ЗАЯВА';
@@ -2137,7 +2281,7 @@ function buildDocModel() {
         `3. Відповідач ставить під сумнів відповідність усіх копій оригіналам і вимагає витребувати оригінали (ч. 6 ст. 95 ЦПК), а електронні додатки без КЕП (ч. 3 ст. 95 ЦПК) — визнати недопустимими. У разі неподання витребуваних доказів — залишити позов без розгляду (п. 9 ч. 1 ст. 257 ЦПК).`
       ]},
       { h: 'ІІІ. Заява про застосування позовної давності (ст. 257, ч. 3 ст. 267 ЦК)', p: [
-        `4. Заявляю про застосування трирічної позовної давності до всіх вимог поза межами 3 років до дати подання позову.`
+        `4. Заявляю про застосування трирічної позовної давності до всіх вимог поза межами 3 років до дати подання позову (включно з інфляційними втратами та 3% річних за ч. 2 ст. 625 ЦК). Заперечую проти довільного зарахування поточних платежів на погашення задавненої заборгованості поза межами 3 років (FIFO / ст. 534 ЦК): згідно з позицією ВП ВС поточні платежі підлягають зарахуванню виключно за той розрахунковий місяць, за який вони внесені.`
       ]},
       { h: 'ІV. Клопотання про зменшення витрат на правничу допомогу (ч. 4–6 ст. 137 ЦПК)', p: [
         `5. Заявляю клопотання про повну відмову або зменшення витрат Позивача на адвоката як неспівмірних, недоведених (шаблонний позов, відсутність реального акта/оплати, наявність штатного юрвідділу).`
@@ -2258,7 +2402,7 @@ function buildDocModel() {
     otherLabel = 'Позивач:'; feeLine = 'Судовий збір: не сплачується'; title = 'КЛОПОТАННЯ';
     subtitle = `про перевірку повноважень представника, ордера, Е-кабінету ЄСІТС та залишення позову без розгляду (${caseNo})`;
     intro = `У ${caseNo} позов від ${otherName} підписано з порушенням ст. 131² Конституції, ст. 14, 60, 62 ЦПК.`;
-    sections = [{ h: 'І. Дефекти повноважень / ордера / Е-кабінету', p: [`1. Обставини: ${facts}. Звичайний юрист юрособи без статусу адвоката чи запису підписанта в ЄДР не має права представництва; дефектний ордер або відсутність Е-кабінету юрособи (ч. 6 ст. 14) тягнуть залишення позову без руху/розгляду (п. 2 ч. 1 ст. 257 ЦПК).`] }];
+    sections = [{ h: 'І. Дефекти повноважень / ордера / Е-кабінету', p: [`1. Обставини: ${facts}. Звичайний юрист юрособи без статусу адвоката чи запису підписанта в ЄДР не має права представництва; дефектний ордер або відсутність Е-кабінету юрособи (ч. 6 ст. 14) тягне залишення позову без руху та повернення (ч. 11 ст. 185 ЦПК), а дефект повноважень — залишення без розгляду (п. 2 ч. 1 ст. 257 ЦПК).`] }];
     legalBase = 'ст. 131² Конституції України, ч. 6 ст. 14, ст. 60, 62, 185, п. 2, 9 ч. 1 ст. 257 ЦПК України';
     asks = [`Перевірити Е-кабінет ЄСІТС ${otherName} та повноваження підписанта позову; за їх відсутності — залишити позов без розгляду.`];
   } else if (type === 'zupynennia_provadzhennia') {
@@ -2328,7 +2472,7 @@ function buildDocModel() {
     intro = `${role}, ${pibUp} (споживач фінансових послуг), заперечує проти набуття ${otherName} права вимоги на суму ${amount}.`;
     sections = [{ h: 'І. Недоведеність переходу права вимоги та порушення ст. 514, 516–517 ЦК України', p: [
       `1. Позивач надав лише витяг із реєстру боржників, але не надав: (а) повного тексту договору факторингу/цесії та протоколу торгів ФГВФО; (б) платіжного доручення про повну оплату ціни договору цесії (без оплати права вимоги не переходять); (в) доказів повідомлення боржника (ст. 516–517 ЦК); (г) первинних банківських виписок по рахунках 2620/2203/2208.`,
-      `2. Згідно з безкоштовним звітом БКІ (ст. 13 ЗУ «Про КІ») та обставинами справи: ${facts}. За ст. 514 ЦК, ВП ВС № 444/9519/12 та п. 18 Прикінцевих положень ЦК новий кредитор не може нараховувати відсотки після спливу строку договору чи ліквідації банку, а воєнні штрафи/пеня незаконні.`
+      `2. Звіт УБКІ (ст. 13 ЗУ «Про КІ») подається у сукупності з вимогою первинних банківських виписок по рахунках 2620/2203 та платіжних документів про фактичне перерахування коштів позичальнику (без яких сам договір факторингу чи протокол ФГВФО не доводять видачу кредиту і розмір боргу). Обставини справи: ${facts}. За ст. 514 ЦК, ВП ВС № 444/9519/12 та п. 18 Прикінцевих положень ЦК новий кредитор не може нараховувати відсотки після спливу строку договору чи ліквідації банку, а воєнні штрафи/пеня незаконні.`
     ]}];
     legalBase = 'ст. 512–518, 1077–1086, п. 18 Прикінцевих положень ЦК України, ВП ВС № 444/9519/12, ст. 13 ЗУ «Про КІ», ст. 84, 95 ЦПК України';
     asks = [
@@ -2389,7 +2533,7 @@ function buildDocModel() {
     otherLabel = 'Боржник:'; feeLine = 'Судовий збір: не сплачується'; title = 'ЗАЯВА';
     subtitle = `про судовий контроль — звіт про виконання рішення (${caseNo})`;
     intro = `Рішення від ${actDate} у ${caseNo} не виконується ${otherName} (${vpInfo}).`;
-    sections = [{ h: 'І. Підстави судового контролю (ст. 453¹–453⁴ ЦПК / ст. 382–382³ КАС)', p: [`1. Факти невиконання: ${facts}. За ст. 382³ КАС половина штрафу 20–40 ПМ стягується на користь заявника.`] }];
+    sections = [{ h: 'І. Підстави судового контролю (ст. 453 ЦПК / ст. 382–382³ КАС)', p: [`1. Факти невиконання: ${facts}. За ст. 382³ КАС половина штрафу 20–40 ПМ стягується на користь заявника.`] }];
     legalBase = 'ст. 148, 453¹–453⁴ ЦПК України (ст. 382–382³ КАС України)';
     asks = [`Зобов’язати керівника ${otherName} подати звіт про виконання рішення; при невиконанні — накласти штраф 20–40 ПМ.`];
   } else if (type === 'rahunok_2mzp') {
@@ -2463,7 +2607,7 @@ function buildDocModel() {
     intro = `${pibUp}, діючи в інтересах спільного майна та всіх співвласників житла за адресою: ${addrCorr} (особовий рахунок ${vpInfo}), вимагає від ${otherName} припинити протиправні нарахування, відписки й тиск.`;
     sections = [
       { h: 'І. Неправомірність обліку на померлу особу та статус попередніх оплат (ч. 4 ст. 25, ст. 360, 541 ЦК)', p: [
-        `1. Цивільна правоздатність попереднього власника припинилася у момент його смерті (ч. 4 ст. 25 ЦК України) — померла особа не може бути стороною договору. Сумлінні поточні оплати, здійснені співвласником за останні роки, не легалізують нарахування без первинних документів і належної повірки лічильників та підлягають зарахуванню за фактичним споживанням у межах 3-річної позовної давності (ст. 257 ЦК).`,
+        `1. Цивільна правоздатність попереднього власника припинилася у момент його смерті (ч. 4 ст. 25 ЦК України). Не оспорюючи сам факт користування житлом, співвласники вимагають документального підтвердження реального обсягу споживання (акти контрольного зняття показників, повірка лічильника за рахунок виконавця, первинна оборотно-сальдова відомість). Поточні платежі підлягають зарахуванню виключно за той розрахунковий місяць, за який вони внесені — автоматичне списання поточних оплат на погашення задавненого боргу поза межами 3 років (правило FIFO / ст. 534 ЦК) є незаконним.`,
         `2. Співвласники не вимагають розділення особового рахунку, однак наголошують на частковому характері відповідальності (ст. 360, ч. 1 ст. 541 ЦК) та вимагають надати повну завірену оборотно-сальдову відомість (п. 5.26 ДСТУ 4163:2020) і первинні розрахунки за спірною сумою ${amount}.`
       ]},
       { h: 'ІІ. Прострочення кредитора (ст. 613 ЦК), заборона відключення (п. 7.5 ПРРЕЕ) та припинення тиску', p: [
@@ -3247,6 +3391,7 @@ function runAnalyzer() {
   bluePatterns.forEach(rx => { hl = hl.replace(rx, '<mark class="hl-blue" title="Реквізит / сума / дата">$1</mark>'); });
 
   document.getElementById('azHighlighted').innerHTML = hl;
+  detectDocumentScenario(raw);
   document.getElementById('azOutput').classList.add('show');
   document.getElementById('azOutput').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -3331,7 +3476,153 @@ ${txt.slice(0, 18000)}`;
   dz.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files) handleAzFiles(e.dataTransfer.files); });
 })();
 
+/* === РОЗУМНИЙ МАРШРУТИЗАТОР (4 СТАДІЇ + 3 РІВНІ + АВТО-ДЕТЕКТОР) === */
+let currentStage = 'all';
+
+function setStage(stage) {
+  currentStage = stage;
+  document.querySelectorAll('.stage-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.stage === stage);
+  });
+  const reviveBanner = document.getElementById('revive-banner');
+  if (reviveBanner) reviveBanner.classList.toggle('show', stage === 'revive');
+  applyStageAndLevel();
+  if (stage === 'pretrial') showToast('Стадія 1 (Досудова): у Конструкторі залишено лише досудові форми.');
+  else if (stage === 'court') showToast('Стадія 2 (Суд): у Конструкторі залишено форми судового захисту.');
+  else if (stage === 'enforcement') showToast('Стадія 3 (Арешт/ВП): у Конструкторі залишено форми для виконавця.');
+  else if (stage === 'revive') showToast('Стадія 4 (Реанімація): відкрито протокол 5 точок зламу!');
+}
+
+function applyStageAndLevel() {
+  const levelEl = document.getElementById('complexity-level');
+  const level = levelEl ? levelEl.value : 'pro';
+  const docSelect = document.getElementById('docType');
+  if (!docSelect) return;
+
+  const stageForms = {
+    all: null,
+    pretrial: ['12', '14', '23', '28', '30', '34'],
+    court: ['1', '2', '3', '4', '5', '6', '7', '8', '21', '22', '24', '25', '26', '27', '29', '30', '31', '32', '33'],
+    enforcement: ['15', '16', '17', '18', '19', '20', '32'],
+    revive: ['1', '6', '9', '10', '11', '17', '19', '20', '22', '29', '32']
+  };
+  const basicForms = ['1', '2', '6', '10', '12', '13', '16', '17', '20', '21', '32', '34'];
+  const allowedByStage = stageForms[currentStage];
+
+  Array.from(docSelect.options).forEach(opt => {
+    const m = opt.text.match(/^(\d+)\./);
+    const formNum = m ? m[1] : opt.value;
+    const passStage = !allowedByStage || allowedByStage.includes(formNum);
+    const passLevel = (level !== 'basic') || basicForms.includes(formNum);
+    opt.hidden = !(passStage && passLevel);
+    opt.disabled = !(passStage && passLevel);
+  });
+
+  const selOpt = docSelect.selectedOptions && docSelect.selectedOptions[0];
+  if (selOpt && selOpt.hidden) {
+    const firstVisible = Array.from(docSelect.options).find(o => !o.hidden);
+    if (firstVisible) {
+      docSelect.value = firstVisible.value;
+      onDocTypeChange();
+    }
+  }
+}
+
+function jumpToForm(formNum) {
+  const docSelect = document.getElementById('docType');
+  if (!docSelect) return;
+  currentStage = 'all';
+  document.querySelectorAll('.stage-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.stage === 'all'));
+  const lvl = document.getElementById('complexity-level');
+  if (lvl) lvl.value = 'expert';
+  applyStageAndLevel();
+
+  const targetOpt = Array.from(docSelect.options).find(o => o.text.startsWith(formNum + '.'));
+  if (targetOpt) {
+    if (LAST_AZ) {
+      if (LAST_AZ.caseNo && !document.getElementById('f_case_no').value) document.getElementById('f_case_no').value = 'Справа № ' + LAST_AZ.caseNo;
+      if (LAST_AZ.amount && !document.getElementById('f_amount').value) document.getElementById('f_amount').value = LAST_AZ.amount;
+      if (LAST_AZ.vpNo && !document.getElementById('f_vp_info').value) document.getElementById('f_vp_info').value = LAST_AZ.vpNo;
+    }
+    openTemplate(targetOpt.value);
+  }
+}
+
+function detectDocumentScenario(rawText) {
+  const box = document.getElementById('auto-detector-box');
+  if (!box) return;
+  if (!rawText || rawText.trim().length < 20) { box.classList.remove('show'); return; }
+  const text = rawText.toLowerCase();
+  const rules = [
+    {
+      keys: ['судовий наказ', 'судового наказу'],
+      title: '🎯 Детектор: виявлено СУДОВИЙ НАКАЗ',
+      desc: 'Доводити відсутність боргу не потрібно! Подайте заяву про скасування за 15 днів з отримання (ст. 170 ЦПК). Якщо гроші вже списали — додайте поворот виконання.',
+      buttons: [{ label: '📄 №1 Скасувати наказ', form: '1' }, { label: '💸 №20 Поворот коштів', form: '20' }]
+    },
+    {
+      keys: ['заочне рішення', 'заочного рішення'],
+      title: '🎯 Детектор: виявлено ЗАОЧНЕ РІШЕННЯ',
+      desc: 'Рішення ухвалено без вас. Подайте заяву про перегляд за 20 днів з дня вручення копії (ч. 3 ст. 284 ЦПК), а також замовте скан справи.',
+      buttons: [{ label: '📄 №6 Перегляд заочного', form: '6' }, { label: '📂 №32 Скан справи', form: '32' }]
+    },
+    {
+      keys: ['без руху'],
+      title: '🎯 Детектор: ухвала про ЗАЛИШЕННЯ БЕЗ РУХУ',
+      desc: 'Не сперечайтесь із судом — усуньте формальні зауваження за 10 днів (ст. 185 ЦПК), щоб зберегти первісну дату подачі.',
+      buttons: [{ label: '📄 №22 Усунення недоліків', form: '22' }]
+    },
+    {
+      keys: ['виконавчий напис', 'виконавчого напису'],
+      title: '🎯 Детектор: ВИКОНАВЧИЙ НАПИС НОТАРІУСА',
+      desc: 'На ненотаріальних кредитах заборонено у воєнний стан (п. 10² розд. XIII ЗУ «Про ВП»). Дії виконавця оскаржуються в адмінсуді (ст. 287 КАС).',
+      buttons: [{ label: '🛑 №17 Не підлягає виконанню', form: '17' }, { label: '⚖️ №19 Скарга (КАС)', form: '19' }]
+    },
+    {
+      keys: ['відкриття виконавчого провадження', 'постанова про арешт', 'арешт коштів'],
+      title: '🎯 Детектор: ВИКОНАВЧЕ ПРОВАДЖЕННЯ / АРЕШТ',
+      desc: 'Терміново розблокуйте 2 МЗП (постанова за 2 роб. дні) і перевірте, чи не було рішення ухвалено без вашого відома.',
+      buttons: [{ label: '💳 №16 Рахунок 2 МЗП', form: '16' }, { label: '🛑 №17 Зупинити ВП', form: '17' }, { label: '⚖️ №19 Скарга на виконавця', form: '19' }]
+    },
+    {
+      keys: ['факторинг', 'відступлення права вимоги', 'відступлення прав вимоги', 'цесі'],
+      title: '🎯 Детектор: КОЛЕКТОРИ / ЦЕСІЯ (ФАКТОРИНГ)',
+      desc: 'Вимагайте повний договір цесії, платіжне доручення про його оплату, первинні виписки банку та перевірте 3-річну давність.',
+      buttons: [{ label: '🔍 №30 Заперечення на цесію', form: '30' }, { label: '🗑️ №31 Виключити копії без КЕП', form: '31' }]
+    },
+    {
+      keys: ['позовна заява', 'позовної заяви', 'відкриття провадження у справі'],
+      title: '🎯 Детектор: НА ВАС ПОДАЛИ ПОЗОВ',
+      desc: 'Подайте повний Відзив (давність 3 роки, оригінали, зменшення витрат адвоката) і заблокуйте заочне рішення без явки.',
+      buttons: [{ label: '🛡️ №2 Повний Відзив', form: '2' }, { label: '🔒 №21 Блок заочного', form: '21' }, { label: '📂 №32 Скан справи', form: '32' }]
+    }
+  ];
+  const matched = rules.find(r => r.keys.some(k => text.includes(k)));
+  if (!matched) { box.classList.remove('show'); return; }
+  document.getElementById('detector-title').textContent = matched.title;
+  document.getElementById('detector-desc').textContent = matched.desc;
+  const actionsDiv = document.getElementById('detector-actions');
+  actionsDiv.innerHTML = '';
+  matched.buttons.forEach(b => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-sm btn-accent';
+    btn.textContent = b.label;
+    btn.onclick = () => jumpToForm(b.form);
+    actionsDiv.appendChild(btn);
+  });
+  box.classList.add('show');
+}
+
+(function bindAutoDetector() {
+  const ta = document.getElementById('azText');
+  if (!ta) return;
+  ta.addEventListener('input', e => detectDocumentScenario(e.target.value));
+  ta.addEventListener('paste', () => setTimeout(() => detectDocumentScenario(ta.value), 120));
+})();
+
 loadAll();
+syncWrittenProcLabel(document.getElementById('docType').value);
 updateDocHint(document.getElementById('docType').value);
 generateDoc();
 renderTracker();
