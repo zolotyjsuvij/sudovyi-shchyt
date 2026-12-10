@@ -381,7 +381,12 @@
     margin-bottom: 10px;
   }
   .drop-zone:hover, .drop-zone.dragover { background: #dbeafe; border-color: #1e3a8a; }
-  .drop-zone input[type="file"] { display: none; }
+  .sr-file-input {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; opacity: 0;
+  }
+  .az-quick-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .az-quick-pick label { flex: 1; min-width: 170px; margin: 0; cursor: pointer; }
   .drop-zone .dz-title { font-weight: 800; color: var(--primary); font-size: 0.95rem; }
   .drop-zone .dz-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
   .file-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -914,13 +919,22 @@
         <h2>🔎 Експрес-Аналізатор документів (PDF / Word .DOCX / Фото OCR / Текст)</h2>
         <div class="az-privacy">🔒 <strong>100% локально у вашому браузері:</strong> файли та тексти НЕ передаються на жоден сервер. Підтримується пакетне завантаження кількох документів по справі одразу.</div>
 
+        <input type="file" id="azFiles" class="sr-file-input" multiple accept="application/pdf,image/*,.pdf,.docx,.txt,.jpg,.jpeg,.png,.webp">
+        <input type="file" id="azFilesPdf" class="sr-file-input" multiple accept="application/pdf,.pdf,.docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+        <input type="file" id="azFilesImg" class="sr-file-input" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.bmp">
+
         <label class="drop-zone" id="dropZone" for="azFiles">
-          <input type="file" id="azFiles" multiple accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp" onchange="handleAzFiles(this.files)">
           <div class="dz-title">📂 Натисніть або перетягніть сюди файли по справі (1 або одразу 5–10 файлів)</div>
-          <div class="dz-sub">Підтримка: <strong>PDF</strong> (ЄСІТС, ЄДРСР, УБКІ, банки), <strong>Word (.docx)</strong>, <strong>.txt</strong> та <strong>Фото (.jpg/.png)</strong> через локальний OCR</div>
+          <div class="dz-sub">Підтримка: <strong>PDF</strong> (текст + скани OCR), <strong>Word (.docx)</strong>, <strong>.txt</strong> та <strong>Фото (.jpg/.png)</strong></div>
         </label>
 
+        <div class="az-quick-pick">
+          <label for="azFilesPdf" class="btn btn-sm btn-primary">📄 Обрати PDF / Word / TXT</label>
+          <label for="azFilesImg" class="btn btn-sm btn-accent">📷 Обрати Фото / Галерея</label>
+        </div>
+
         <div id="azProgress" class="az-progress"></div>
+        <div id="azErrorBox" class="alert danger" style="display:none; margin-bottom:10px;"></div>
         <div id="azFileChips" class="file-chips"></div>
 
         <div class="form-group full">
@@ -2669,73 +2683,254 @@ function syncAzTextarea() {
   document.getElementById('azText').value = combined;
 }
 
-async function handleAzFiles(fileList) {
-  if (!fileList || !fileList.length) return;
-  for (const file of Array.from(fileList)) {
-    const ext = (file.name.split('.').pop() || '').toLowerCase();
-    try {
-      let text = '';
-      if (ext === 'txt') {
-        setAzProgress(`Читаю текстовий файл: ${file.name}...`);
-        text = await file.text();
-      } else if (ext === 'pdf') {
-        if (!window.pdfjsLib) {
-          showToast('Для PDF потрібен інтернет (GitHub Pages) або скопіюйте текст у поле нижче.');
-          continue;
-        }
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        setAzProgress(`Читаю PDF: ${file.name}...`);
-        const buf = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-        const pages = [];
-        for (let p = 1; p <= pdf.numPages; p++) {
-          setAzProgress(`PDF ${file.name}: сторінка ${p} з ${pdf.numPages}...`);
-          const page = await pdf.getPage(p);
-          const content = await page.getTextContent();
-          pages.push(content.items.map(it => it.str).join(' '));
-        }
-        text = pages.join('\n');
-        if (text.trim().length < 25) {
-          text = '[УВАГА: PDF є сканом без текстового шару. Зробіть скріншот/фото сторінки або розпізнайте через Live Text / Google Об’єктив]';
-        }
-      } else if (ext === 'docx') {
-        if (!window.mammoth) {
-          showToast('Для .DOCX потрібен інтернет (GitHub Pages) або скопіюйте текст у поле нижче.');
-          continue;
-        }
-        setAzProgress(`Читаю Word (.docx): ${file.name}...`);
-        const buf = await file.arrayBuffer();
-        const res = await mammoth.extractRawText({ arrayBuffer: buf });
-        text = res.value || '';
-      } else if (['jpg','jpeg','png','webp'].includes(ext)) {
-        if (!window.Tesseract) {
-          showToast('Для OCR фото потрібен інтернет (GitHub Pages) або використайте Live Text / Google Об’єктив.');
-          continue;
-        }
-        setAzProgress(`Локальний OCR фото ${file.name} (завантаження української моделі при 1-му запуску)...`);
-        const res = await Tesseract.recognize(file, 'ukr+eng', {
-          logger: m => {
-            if (m.status === 'recognizing text' && typeof m.progress === 'number') {
-              setAzProgress(`OCR ${file.name}: ${Math.round(m.progress * 100)}%...`);
-            }
-          }
-        });
-        text = (res && res.data && res.data.text) ? res.data.text : '';
-      } else {
-        showToast(`Формат .${ext} не підтримується. Використовуйте PDF, DOCX, TXT або фото.`);
-        continue;
-      }
-      AZ_FILES.push({ name: file.name, text: text.trim() });
-      renderFileChips();
-      syncAzTextarea();
-    } catch (err) {
-      showToast(`Помилка читання ${file.name}: ${err.message || err}`);
+function setAzError(msg) {
+  const el = document.getElementById('azErrorBox');
+  if (!el) return;
+  if (!msg) { el.style.display = 'none'; el.textContent = ''; }
+  else { el.style.display = 'block'; el.textContent = '⚠️ ' + msg; }
+}
+
+function readFileAsArrayBuffer(file) {
+  if (file.arrayBuffer) return file.arrayBuffer();
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(fr.result);
+    fr.onerror = () => reject(fr.error || new Error('FileReader error'));
+    fr.readAsArrayBuffer(file);
+  });
+}
+
+function readFileAsText(file) {
+  if (file.text) return file.text();
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(fr.result);
+    fr.onerror = () => reject(fr.error || new Error('FileReader error'));
+    fr.readAsText(file, 'utf-8');
+  });
+}
+
+function readFileAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(fr.result);
+    fr.onerror = () => reject(fr.error || new Error('FileReader error'));
+    fr.readAsDataURL(file);
+  });
+}
+
+function loadScriptUrls(urls, checkFn) {
+  return new Promise((resolve, reject) => {
+    if (checkFn()) return resolve();
+    let idx = 0;
+    function tryNext() {
+      if (checkFn()) return resolve();
+      if (idx >= urls.length) return reject(new Error('CDN unavailable'));
+      const s = document.createElement('script');
+      s.src = urls[idx++];
+      s.async = true;
+      s.onload = () => {
+        if (checkFn()) resolve();
+        else tryNext();
+      };
+      s.onerror = () => tryNext();
+      document.head.appendChild(s);
     }
+    tryNext();
+  });
+}
+
+async function ensurePdfJs() {
+  if (window.pdfjsLib) return window.pdfjsLib;
+  setAzProgress('⏳ Завантажую бібліотеку {name}...'.replace('{name}', 'PDF.js'));
+  await loadScriptUrls([
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+    'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+    'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js'
+  ], () => !!window.pdfjsLib);
+  return window.pdfjsLib;
+}
+
+async function ensureMammoth() {
+  if (window.mammoth) return window.mammoth;
+  setAzProgress('⏳ Завантажую бібліотеку {name}...'.replace('{name}', 'Mammoth (.docx)'));
+  await loadScriptUrls([
+    'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',
+    'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js'
+  ], () => !!window.mammoth);
+  return window.mammoth;
+}
+
+async function ensureTesseract() {
+  if (window.Tesseract) return window.Tesseract;
+  setAzProgress('⏳ Завантажую бібліотеку {name}...'.replace('{name}', 'Tesseract OCR'));
+  await loadScriptUrls([
+    'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js',
+    'https://unpkg.com/tesseract.js@5/dist/tesseract.min.js'
+  ], () => !!window.Tesseract);
+  return window.Tesseract;
+}
+
+async function downscaleImageToCanvas(file, maxSide) {
+  const dataUrl = await readFileAsDataURL(file);
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      if (w > maxSide || h > maxSide) {
+        const ratio = Math.min(maxSide / w, maxSide / h);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      resolve(canvas);
+    };
+    img.onerror = () => reject(new Error('Image decode failed'));
+    img.src = dataUrl;
+  });
+}
+
+async function runOcrOnSource(source, fileName) {
+  const T = await ensureTesseract();
+  setAzProgress('OCR {f}: завантаження мовної моделі (при 1-му запуску ~15–20 сек)...'.replace('{f}', fileName));
+  const res = await T.recognize(source, 'ukr+rus+eng', {
+    logger: m => {
+      if (!m) return;
+      if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+        setAzProgress('OCR {f}: розпізнавання тексту {pct}%...'.replace('{f}', fileName).replace('{pct}', Math.round(m.progress * 100)));
+      } else if (m.status) {
+        const pct = (typeof m.progress === 'number') ? (' ' + Math.round(m.progress * 100) + '%') : '';
+        setAzProgress('OCR {f}: завантаження мовної моделі (при 1-му запуску ~15–20 сек)...'.replace('{f}', fileName) + ' [' + m.status + pct + ']');
+      }
+    }
+  });
+  return (res && res.data && res.data.text) ? res.data.text.trim() : '';
+}
+
+async function handleAzFiles(fileList, inputEl) {
+  if (!fileList || !fileList.length) return;
+  const files = Array.from(fileList);
+  setAzError('');
+  let addedCount = 0;
+
+  try {
+    for (const file of files) {
+      const name = file.name || ('file_' + Date.now());
+      const ext = name.includes('.') ? (name.split('.').pop() || '').toLowerCase() : '';
+      const mime = (file.type || '').toLowerCase();
+
+      const isTxt = (ext === 'txt' || mime === 'text/plain');
+      const isPdf = (ext === 'pdf' || mime === 'application/pdf');
+      const isDocx = (ext === 'docx' || mime.includes('wordprocessingml'));
+      const isImg = (['jpg','jpeg','png','webp','bmp','gif','jfif','avif'].includes(ext) || mime.startsWith('image/'));
+
+      try {
+        let text = '';
+        if (isTxt) {
+          setAzProgress('Читаю текстовий файл: {f}...'.replace('{f}', name));
+          text = await readFileAsText(file);
+        } else if (isPdf) {
+          let pdfLib;
+          try { pdfLib = await ensurePdfJs(); }
+          catch (e) {
+            setAzError('Не вдалося завантажити бібліотеку {name}. Перевірте підключення до інтернету (або відкрийте сайт через GitHub Pages, а не з Telegram/файлового менеджера).'.replace('{name}', 'PDF.js'));
+            continue;
+          }
+          setAzProgress('Читаю PDF: {f}...'.replace('{f}', name));
+          const buf = await readFileAsArrayBuffer(file);
+          let pdf;
+          try {
+            pdfLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            pdf = await pdfLib.getDocument({ data: new Uint8Array(buf.slice(0)), isEvalSupported: false }).promise;
+          } catch (workerErr) {
+            pdf = await pdfLib.getDocument({ data: new Uint8Array(buf.slice(0)), disableWorker: true, isEvalSupported: false }).promise;
+          }
+          const pages = [];
+          for (let p = 1; p <= pdf.numPages; p++) {
+            setAzProgress('PDF {f}: сторінка {p} з {n}...'.replace('{f}', name).replace('{p}', p).replace('{n}', pdf.numPages));
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            pages.push(content.items.map(it => it.str).join(' '));
+          }
+          text = pages.join('\n').trim();
+          // Якщо PDF є сканом без текстового шару — автоматично розпізнаємо перші 3 сторінки через OCR
+          if (text.length < 25) {
+            const ocrPages = Math.min(pdf.numPages, 3);
+            const ocrTexts = [];
+            try {
+              for (let p = 1; p <= ocrPages; p++) {
+                setAzProgress('PDF {f} є сканом — запускаю локальний OCR (сторінка {p} з {n})...'.replace('{f}', name).replace('{p}', p).replace('{n}', ocrPages));
+                const page = await pdf.getPage(p);
+                const viewport = page.getViewport({ scale: 1.8 });
+                const canvas = document.createElement('canvas');
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+                const pageTxt = await runOcrOnSource(canvas, name + ' (с.' + p + ')');
+                if (pageTxt) ocrTexts.push(pageTxt);
+              }
+              text = ocrTexts.join('\n\n').trim();
+              if (pdf.numPages > ocrPages && text) {
+                text = '[PDF є сканом; розпізнано перші {n} стор. через локальний OCR]'.replace('{n}', ocrPages) + '\n' + text;
+              }
+            } catch (ocrErr) {
+              setAzError('Помилка обробки файлу «{f}»: {e}'.replace('{f}', name).replace('{e}', ocrErr.message || ocrErr));
+            }
+            if (!text) text = '[На фото {f} не вдалося розпізнати текст — спробуйте чіткіше фото або вставте текст через Google Об’єктив]'.replace('{f}', name);
+          }
+        } else if (isDocx) {
+          let mam;
+          try { mam = await ensureMammoth(); }
+          catch (e) {
+            setAzError('Не вдалося завантажити бібліотеку {name}. Перевірте підключення до інтернету (або відкрийте сайт через GitHub Pages, а не з Telegram/файлового менеджера).'.replace('{name}', 'Mammoth (.docx)'));
+            continue;
+          }
+          setAzProgress('Читаю Word (.docx): {f}...'.replace('{f}', name));
+          const buf = await readFileAsArrayBuffer(file);
+          const res = await mam.extractRawText({ arrayBuffer: buf });
+          text = (res && res.value) ? res.value : '';
+        } else if (isImg) {
+          setAzProgress('Підготовка фото {f} (оптимізація розміру для швидкого OCR)...'.replace('{f}', name));
+          let source;
+          try { source = await downscaleImageToCanvas(file, 1800); }
+          catch (e) { source = file; }
+          try {
+            text = await runOcrOnSource(source, name);
+          } catch (e) {
+            setAzError('Не вдалося завантажити бібліотеку {name}. Перевірте підключення до інтернету (або відкрийте сайт через GitHub Pages, а не з Telegram/файлового менеджера).'.replace('{name}', 'Tesseract OCR') + ' (' + (e.message || e) + ')');
+            continue;
+          }
+          if (!text) text = '[На фото {f} не вдалося розпізнати текст — спробуйте чіткіше фото або вставте текст через Google Об’єктив]'.replace('{f}', name);
+        } else {
+          setAzError('Формат файлу «{f}» не підтримується. Оберіть PDF, DOCX, TXT або фото (JPG/PNG).'.replace('{f}', name));
+          continue;
+        }
+        AZ_FILES.push({ name, text: text.trim() });
+        addedCount++;
+        renderFileChips();
+        syncAzTextarea();
+      } catch (err) {
+        setAzError('Помилка обробки файлу «{f}»: {e}'.replace('{f}', name).replace('{e}', err.message || err));
+      }
+    }
+  } finally {
+    setAzProgress(''); setAzError('');
+    if (inputEl) { try { inputEl.value = ''; } catch(e) {} }
+    ['azFiles','azFilesPdf','azFilesImg'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { try { el.value = ''; } catch(e) {} }
+    });
   }
-  setAzProgress('');
-  document.getElementById('azFiles').value = '';
-  if (AZ_FILES.length) {
-    showToast(`Завантажено файлів: ${AZ_FILES.length}. Натисніть «Проаналізувати»!`);
+
+  if (addedCount > 0) {
+    showToast('Завантажено файлів: {n}. Аналіз виконано!'.replace('{n}', AZ_FILES.length));
     runAnalyzer();
   }
 }
@@ -3062,6 +3257,12 @@ ${txt.slice(0, 18000)}`;
 
 // Drag & Drop support
 (function initDropZone() {
+  ['azFiles','azFilesPdf','azFilesImg'].forEach(id => {
+    const inp = document.getElementById(id);
+    if (inp) inp.addEventListener('change', e => {
+      if (e.target.files && e.target.files.length) handleAzFiles(e.target.files, e.target);
+    });
+  });
   const dz = document.getElementById('dropZone');
   if (!dz) return;
   ['dragenter','dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dragover'); }));
