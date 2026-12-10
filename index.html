@@ -946,23 +946,23 @@
           <div style="grid-column:1/-1; font-weight:800; font-size:0.84rem; color:var(--purple);">⏳ «Машина часу» (за бажанням — для точної перевірки дедлайну і фальсифікації дат):</div>
           <div class="form-group">
             <label for="azDateRecv">Дата отримання вами:</label>
-            <input type="date" id="azDateRecv">
+            <input type="date" id="azDateRecv" onchange="onAzDateChange()">
           </div>
           <div class="form-group">
             <label for="azDateClaim">Дата позову / рішення:</label>
-            <input type="date" id="azDateClaim">
+            <input type="date" id="azDateClaim" onchange="onAzDateChange()">
           </div>
           <div class="form-group">
             <label for="azDateAct">Дата акта адвоката:</label>
-            <input type="date" id="azDateAct">
+            <input type="date" id="azDateAct" onchange="onAzDateChange()">
           </div>
           <div class="form-group">
             <label for="azDateOrder">Дата ордера / довіреності:</label>
-            <input type="date" id="azDateOrder">
+            <input type="date" id="azDateOrder" onchange="onAzDateChange()">
           </div>
           <div class="form-group">
             <label for="azDateOld">Останній платіж / смерть / кінець договору:</label>
-            <input type="date" id="azDateOld">
+            <input type="date" id="azDateOld" onchange="onAzDateChange()">
           </div>
         </div>
 
@@ -3061,13 +3061,20 @@ function runAnalyzer() {
     ];
   }
 
-  // 3. Пошук галузі та критичних прапорців у тексті
-  if (/факторинг|відступленн\w*\s+прав\w*\s+вимог|цесі|реєстр\w*\s+боржник|фгвфо|колектор/i.test(raw)) {
+  // 3. Пошук галузі та критичних прапорців у тексті (з пріоритетом для банків/кредитів vs ЖКГ)
+  const hasCession = /факторинг|відступленн\w*\s+прав\w*\s+вимог|цесі|реєстр\w*\s+боржник|фгвфо|колектор/i.test(raw);
+  const hasCredit = /кредитн\w*|позичальник|кредитор|тіло\s+кредит|ліміт\w*\s+овердрафт|приватбанк|монобанк|універсал\s*банк|ощадбанк|пумб|а-банк|сенс\s*банк|альфа-банк|фінансов\w*\s+компан|мікрокредит|мікрозайм|мфо/i.test(raw);
+  const hasZkp = /житлово-комунальн|комунальн\w*\s+послуг|водоканал|теплоенерго|обленерго|енергозбут|газзбут|газорозподіл|нафтогаз|утримання\s+будинк|прибудинков\w*\s+територ|централізован\w*\s+(?:водопостач|водовідвед|опален|теплопостач)|вивезенн\w*\s+побутов|осбб|жео|жек/i.test(raw);
+
+  if (hasCession) {
     sector = 'Банки, МФО та Колектори (Цесія / Факторинг)';
     findings.push({ sev: 'warn', title: 'Цесія / Факторинг: вимагайте 4 обов’язкові докази (ст. 514, 517 ЦК)', desc: 'Отримайте безкоштовний звіт УБКІ (ст. 13 ЗУ «Про КІ») та вимагайте: повний договір цесії, платіжне доручення про його оплату, первинні банківські виписки та докази повідомлення (форма №30).' });
     if (primaryTpl === 'vidzyv') primaryTpl = 'zaperechennia_tsesiia';
+  } else if (hasCredit) {
+    sector = 'Банки, МФО та Кредити (Споживач — 0 грн збору)';
+    findings.push({ sev: 'warn', title: 'Кредитний спір: перевірте оригінали, первинну виписку та позовну давність', desc: 'Споживач фінансових послуг звільнений від судового збору в усіх інстанціях (ч. 3 ст. 22 ЗУ № 1023-XII, ВП ВС № 761/24881/16-ц). Вимагайте підписаний договір/анкету з тарифами та повну транзакційну виписку банку (форма №2).' });
   }
-  if (/житлово-комунальн|водоканал|теплоенерго|обленерго|газзбут|газорозподіл|утримання\s+будинк|приєднанн/i.test(raw)) {
+  if (hasZkp && !hasCession && !hasCredit) {
     sector = 'ЖКГ, Світло, Газ, Вода (Споживач — 0 грн збору)';
     findings.push({ sev: 'warn', title: 'Спір ЖКГ: статус споживача (0 грн збору) + перевірка лічильника / 30+ днів', desc: 'Споживач звільнений від збору в усіх інстанціях (ч. 3 ст. 22 ЗУ № 1023-XII). Вимагайте повірку лічильника, первинну оборотку та перерахунок за непроживання понад 30 днів / ВПО (форма №28).' });
   }
@@ -3116,7 +3123,10 @@ function runAnalyzer() {
   }
 
   // 5. Розрахунок дедлайну (якщо вказано дату отримання)
-  let deadlineHtml = '<span class="az-pill warn">⏱️ Вкажіть «Дату отримання вами» вище для точного розрахунку дедлайну</span>';
+  let deadlineHtml = `<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+    <button type="button" class="az-pill warn" style="cursor:pointer; font-family:inherit;" onclick="focusAzDateRecv()">⏱️ Вкажіть «Дату отримання вами» (натисніть сюди):</button>
+    <input type="date" aria-label="Дата отримання документа" value="${esc(dRecv)}" style="width:auto; min-width:155px; min-height:34px; padding:4px 8px; font-size:0.84rem;" onchange="setAzRecvDateQuick(this.value)">
+  </div>`;
   let dlRes = null;
   if (dRecv) {
     dlRes = computeDeadline(deadlineKey, dRecv);
@@ -3208,6 +3218,26 @@ function runAnalyzer() {
   document.getElementById('azHighlighted').innerHTML = hl;
   document.getElementById('azOutput').classList.add('show');
   document.getElementById('azOutput').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function onAzDateChange() {
+  if (document.getElementById('azOutput').classList.contains('show')) {
+    runAnalyzer();
+  }
+}
+function setAzRecvDateQuick(val) {
+  const mainInp = document.getElementById('azDateRecv');
+  if (mainInp) mainInp.value = val;
+  if (val) runAnalyzer();
+}
+function focusAzDateRecv() {
+  const mainInp = document.getElementById('azDateRecv');
+  if (!mainInp) return;
+  mainInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => {
+    mainInp.focus();
+    try { if (mainInp.showPicker) mainInp.showPicker(); } catch(e) {}
+  }, 250);
 }
 
 function addAnalyzedDeadline() {
