@@ -3769,6 +3769,10 @@ renderTracker();
 initResponsiveTables();
 document.getElementById('calcDate').value = new Date().toISOString().slice(0, 10);
 runDeadlineCalc();
+  const sb = document.querySelector('.sticky-bar');
+  if (sb && sb.parentElement !== document.body) document.body.appendChild(sb);
+  document.documentElement.style.overflowX = 'hidden';
+  document.body.style.overflowX = 'hidden';
 </script>
 </body>
 </html>
