@@ -2591,8 +2591,7 @@ div.Section1 { page: Section1; font-family: "Times New Roman", serif; font-size:
 .doc-list li { text-align: justify; margin-bottom: 4pt; }
 .doc-sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; font-size: 12pt; }
 .doc-sign-table td:last-child { text-align: right; }
-</style></head><body><div class="Section1">${inner}</div>
-<script>
+</style></head><body><div class="Section1">${inner}</div></body></html>`; const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudebnyi_Shchit_RF_${document.getElementById('docType').value}.doc`; document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast('Файл .DOC скачан!'); }
 // === МОДУЛЬ 1: ПРОВЕРКА ЛИЦЕНЗИЙ ОППОНЕНТА И «КОНВЕЙЕРНОГО» ПРЕДСТАВИТЕЛЯ (РФ) ===
 document.addEventListener('DOMContentLoaded', function() {
   const azBtnRow = document.querySelector('#tab-analyzer .btn-row');
