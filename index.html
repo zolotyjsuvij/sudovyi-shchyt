@@ -4099,5 +4099,139 @@ document.addEventListener('DOMContentLoaded', function() {
   setTimeout(sanitizeLegalOutput, 300);
 });
 </script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  function clarifyDatePrompt() {
+    const outBox = document.querySelector('#azResult, .az-result, #analysisResult');
+    if (!outBox) return;
+
+    const text = outBox.innerText || '';
+    const dateBtn = Array.from(outBox.querySelectorAll('button, div, span')).find(el =>
+      el.textContent.includes('Вкажіть «Дату отримання вами»')
+    );
+
+    if (dateBtn) {
+      let specificLabel = '⏱ Вкажіть дату отримання ОСТАННЬОГО документа (рішення, ухвали або постанови ВП):';
+      if (text.includes('Апеляційна скарга') && text.includes('відкрито ВП')) {
+        specificLabel = '⏱ Вкажіть дату ПОДАЧІ АПЕЛЯЦІЇ (або дату виявлення ВП):';
+      } else if (text.includes('Апеляційна скарга')) {
+        specificLabel = '⏱ Вкажіть дату ОТРИМАННЯ ПОВНОГО РІШЕННЯ 1-ї інстанції (для звірки 30 днів апеляції):';
+      } else if (text.includes('відкрито ВП') || text.includes('провадження №')) {
+        specificLabel = '⏱ Вкажіть дату, коли ви ДІЗНАЛИСЯ про відкриття ВП / арешт картки:';
+      }
+      dateBtn.innerHTML = specificLabel;
+    }
+
+    if (!document.getElementById('chronologyChainBox') && outBox.innerHTML.trim().length > 50) {
+      const chainDiv = document.createElement('div');
+      chainDiv.id = 'chronologyChainBox';
+      chainDiv.style.cssText = 'margin-top:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; font-size:0.86rem; color:#1e293b;';
+      chainDiv.innerHTML = `
+        <div style="font-weight:700; color:#1e3a8a; margin-bottom:8px; font-size:0.92rem;">
+          🧭 Покроковий аудит ланцюжка справи (від початку до сьогодні)
+        </div>
+
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <button type="button" id="btnModeDef" onclick="switchChainMode('def')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #1e3a8a; background:#1e3a8a; color:#fff; font-weight:600; font-size:0.8rem; cursor:pointer;">
+            🛡️ На мене подали / Арешт
+          </button>
+          <button type="button" id="btnModePlf" onclick="switchChainMode('plf')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:600; font-size:0.8rem; cursor:pointer;">
+            ⚔️ Я подаю позов / запит
+          </button>
+        </div>
+
+        <!-- РЕЖИМ 1: ЗАХИСТ (НА МЕНЕ ПОДАЛИ) -->
+        <div id="chainDefFields" style="display:grid; gap:8px;">
+          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+            <label style="font-weight:600; display:block; margin-bottom:3px;">1️⃣ Початок справи (ухвала про відкриття / повістка):</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input type="date" id="ch_start_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+              <select id="ch_start_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
+                <option value="none">❌ Не отримував(ла) — дізнався пізніше</option>
+                <option value="post">✉ Отримав(ла) поштою / в суді</option>
+                <option value="esits">💻 Отримав(ла) в Е-кабінеті ЄСІТС</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+            <label style="font-weight:600; display:block; margin-bottom:3px;">2️⃣ Рішення / Наказ / Заочне (дата отримання повного тексту):</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input type="date" id="ch_dec_recv" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+              <select id="ch_dec_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
+                <option value="none">❌ Повний текст рішення судом НЕ надсилався</option>
+                <option value="recv">✅ Отримано офіційно (дата зліва)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+            <label style="font-weight:600; display:block; margin-bottom:3px;">3️⃣ Апеляційна скарга / Скасування наказу:</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input type="date" id="ch_app_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+              <select id="ch_app_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
+                <option value="no">⏳ Ще НЕ подавалась</option>
+                <option value="sent">📨 Вже подана в апеляцію (дата зліва)</option>
+                <option value="opened">⚖ Відкрито апеляційне провадження</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+            <label style="font-weight:600; display:block; margin-bottom:3px;">4️⃣ Виконавче провадження / Арешт (дата виявлення):</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input type="date" id="ch_vp_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+              <select id="ch_vp_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
+                <option value="no">Немає ВП / арешту</option>
+                <option value="arrest_unnotified">💳 Є арешт (постанову ВП поштою не отримував)</option>
+                <option value="arrest_recv">📩 Отримав постанову ВП офіційно</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- РЕЖИМ 2: НАСТУП (Я ПОДАЮ ПОЗОВ / ЗАПИТ / ЗАБЕЗПЕЧЕННЯ) -->
+        <div id="chainPlfFields" style="display:none; gap:8px;">
+          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+            <label style="font-weight:600; display:block; margin-bottom:3px;">1️⃣ Досудовий запит / Вимога (Форма №23 / №34):</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input type="date" id="plf_req_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+              <select id="plf_req_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
+                <option value="no">Не подавав(ла) — одразу в суд</option>
+                <option value="pub_info">⚡ Запит публічної інформації (5 роб. дн.)</option>
+                <option value="claim">📄 Досудова вимога / скарга ЗАП (30 дн.)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+            <label style="font-weight:600; display:block; margin-bottom:3px;">2️⃣ Подання позову + «Стоп-кран» (забезпечення позову):</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input type="date" id="plf_suit_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+              <select id="plf_suit_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
+                <option value="prep">📝 Готую до подання</option>
+                <option value="sent_stop">🔥 Подано позов + Забезпечення позову (2 дні)</option>
+                <option value="sent_suit">📨 Подано позов / адмінпозов (5 днів)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+            <label style="font-weight:600; display:block; margin-bottom:3px;">3️⃣ Реакція суду (ухвала «без руху» або відкриття):</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input type="date" id="plf_court_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+              <select id="plf_court_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
+                <option value="wait">⏳ Чекаю ухвалу в ЄСІТС</option>
+                <option value="no_move">⚠️ Залишили «без руху» (строк до 10 дн.)</option>
+                <option value="opened">✅ Відкрито провадження / Забезпечено позов</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+            <label style="font-weight:600; display:block; margin-bottom:3px;">4️⃣ Рішення на вашу користь → Судовий контроль:</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input type="date" id="plf_win_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+              <select id="plf_win_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
 </body>
 </html>
