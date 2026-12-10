@@ -4233,5 +4233,151 @@ document.addEventListener('DOMContentLoaded', function() {
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <input type="date" id="plf_win_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
               <select id="plf_win_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // 1. Пояснюємо біля поля дати в «Машині часу», дату ЯКОГО САМЕ документа вводити
+  const lastDocSelect = Array.from(document.querySelectorAll('select')).find(s =>
+    s.innerText.includes('Автовизначення з тексту')
+  );
+
+  if (lastDocSelect) {
+    const updateDateLabels = () => {
+      const valText = lastDocSelect.options[lastDocSelect.selectedIndex]?.text || '';
+      const parentBox = lastDocSelect.closest('div');
+      if (!parentBox) return;
+
+      const labels = Array.from(parentBox.querySelectorAll('label, div, span'));
+      const dateLbl = labels.find(el => el.textContent.trim().startsWith('Дата отримання цього документа'));
+      if (dateLbl) {
+        if (valText.includes('Автовизначення')) {
+          dateLbl.innerHTML = '<b>Дата отримання ОСТАННЬОГО документа</b> (наприклад, ухвали або постанови ВП — або оберіть конкретний документ вище):';
+        } else {
+          dateLbl.innerHTML = `<b>Дата отримання документа «${valText}»:</b>`;
+        }
+      }
+    };
+    lastDocSelect.addEventListener('change', updateDateLabels);
+    setTimeout(updateDateLabels, 300);
+  }
+
+  // 2. Вбудовуємо покроковий аудит ланцюжка справи прямо під кнопкою «Проаналізувати документи» / у висновок
+  function injectChronologyAudit() {
+    const outBox = document.querySelector('#azResult, .az-result, #analysisResult');
+    if (!outBox || document.getElementById('chronologyChainBox')) return;
+    if (outBox.innerText.trim().length < 40) return;
+
+    // Уточнюємо жовту кнопку дати у висновку
+    const yellowDate = Array.from(outBox.querySelectorAll('button, div, span')).find(el =>
+      el.textContent.includes('Вкажіть «Дату отримання вами»')
+    );
+    if (yellowDate) {
+      yellowDate.innerHTML = '⏱ <b>Не знаєте, яку дату ввести?</b> Заповніть покроковий ланцюжок нижче — система розбере кожен документ окремо:';
+    }
+
+    const chainDiv = document.createElement('div');
+    chainDiv.id = 'chronologyChainBox';
+    chainDiv.style.cssText = 'margin-top:12px; background:#f8fafc; border:2px solid #93c5fd; border-radius:10px; padding:12px; font-size:0.86rem; color:#1e293b;';
+    chainDiv.innerHTML = `
+      <div style="font-weight:700; color:#1e3a8a; margin-bottom:8px; font-size:0.94rem;">
+        🧭 Покроковий розбір ланцюжка справи (для пакету з кількох документів)
+      </div>
+
+      <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <button type="button" id="btnModeDef" onclick="switchChainMode('def')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #1e3a8a; background:#1e3a8a; color:#fff; font-weight:600; font-size:0.8rem; cursor:pointer;">
+          🛡️ На мене подали / Апеляція / ВП
+        </button>
+        <button type="button" id="btnModePlf" onclick="switchChainMode('plf')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:600; font-size:0.8rem; cursor:pointer;">
+          ⚔️ Я подаю позов / запит
+        </button>
+      </div>
+
+      <!-- РЕЖИМ 1: ЗАХИСТ / АПЕЛЯЦІЯ / ВП -->
+      <div id="chainDefFields" style="display:grid; gap:8px;">
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:600; display:block; margin-bottom:3px;">1️⃣ Початок справи (позов / ухвала про відкриття / повістка):</label>
+          <select id="ch_start_status" onchange="evaluateChronologyChain()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <option value="none">❌ Позов і повістки на початку НЕ отримував(ла)</option>
+            <option value="post">✉ Отримував(ла) поштою / в суді</option>
+            <option value="esits">💻 Отримував(ла) в Е-кабінеті ЄСІТС</option>
+          </select>
+        </div>
+
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:600; display:block; margin-bottom:3px;">2️⃣ Рішення суду 1-ї інстанції (дата ОТРИМАННЯ повного тексту):</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input type="date" id="ch_dec_recv" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <select id="ch_dec_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
+              <option value="none">❌ Суд НЕ надсилав повний текст</option>
+              <option value="recv">✅ Отримано (дата зліва)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:600; display:block; margin-bottom:3px;">3️⃣ Апеляційна скарга (дата ПОДАЧІ скарги):</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input type="date" id="ch_app_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <select id="ch_app_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
+              <option value="sent">📨 Вже подана (дата зліва)</option>
+              <option value="opened">⚖ Є ухвала про відкриття апеляції</option>
+              <option value="no_move">⚠️ Є ухвала апеляції «без руху»</option>
+              <option value="no">⏳ Ще НЕ подавалась</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:600; display:block; margin-bottom:3px;">4️⃣ Виконавче провадження / Арешт (дата, коли ДІЗНАЛИСЯ):</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input type="date" id="ch_vp_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <select id="ch_vp_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
+              <option value="arrest_unnotified">💳 Відкрито ВП / арешт (поштою не отримував)</option>
+              <option value="arrest_recv">📩 Отримав постанову ВП офіційно</option>
+              <option value="no">Немає ВП / арешту</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- РЕЖИМ 2: Я ПОДАЮ ПОЗОВ / ЗАПИТ -->
+      <div id="chainPlfFields" style="display:none; gap:8px;">
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:600; display:block; margin-bottom:3px;">1️⃣ Досудовий запит / Вимога (дата відправки):</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input type="date" id="plf_req_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <select id="plf_req_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
+              <option value="no">Одразу подаю в суд</option>
+              <option value="pub_info">⚡ Запит публічної інформації (5 роб. дн.)</option>
+              <option value="claim">📄 Досудова вимога / скарга ЗАП (30 дн.)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:600; display:block; margin-bottom:3px;">2️⃣ Подання позову + «Стоп-кран» (забезпечення):</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input type="date" id="plf_suit_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <select id="plf_suit_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
+              <option value="sent_stop">🔥 Подано позов + Забезпечення позову (2 дні)</option>
+              <option value="sent_suit">📨 Подано позов / адмінпозов (5 днів)</option>
+              <option value="prep">📝 Готую до подання</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:600; display:block; margin-bottom:3px;">3️⃣ Реакція суду (дата ухвали в ЄСІТС):</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input type="date" id="plf_court_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <select id="plf_court_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
+              <option value="wait">⏳ Чекаю ухвалу суду</option>
+              <option value="no_move">⚠️ Залишили «без руху» (до 10 дн. на Форму №22)</option>
+              <option value="opened">✅ Відкрито провадження / Забезпечено позов</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:600; display:block; margin-bottom:3px;">4️⃣ Виконання рішення після перемоги:</label>
 </body>
 </html>
