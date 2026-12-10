@@ -651,6 +651,7 @@
       <div class="top-strip-title">💻 Дистанційна перевірка справи, реєстрів, БКІ та КЕП</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-sm btn-outline" onclick="openPrompter('antipattern')">🚫 Чого НЕ робити</button>
+        <a class="btn btn-sm btn-warn" href="door-ua.html">🚪 Біля дверей / Відключили</a>
         <button type="button" class="btn btn-sm btn-danger" onclick="openAnalyzerTab()">🔎 Аналізатор PDF / Фото</button>
         <button type="button" class="btn btn-sm btn-purple" onclick="openBranch('br-tools', document.getElementById('btn-br-tools')); openToolTab('tab-sectors', document.getElementById('btn-tab-sectors'))">🎯 Галузі + Рентген</button>
         <button type="button" class="btn btn-sm btn-outline" id="regToggleBtn" onclick="toggleRegStrip()">🌐 Реєстри</button>
@@ -769,7 +770,7 @@
       <h2 style="color:var(--danger); margin-bottom:6px;">⚡ Чек-лист: перші 15 хвилин після отримання документа / СМС / арешту</h2>
       <div class="checklist-box">
         <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>1. Збережіть конверт і трекінг Укрпошти</strong> (або скріншот часу доставки в ЄСІТС: документ після <strong>17:00</strong> вважається врученим наступного робочого дня — ч. 8 ст. 128, ч. 6 ст. 272 ЦПК).</span></label>
-        <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>2. Перевірте себе у 3 реєстрах:</strong> Стан справ (court.gov.ua/fair), АСВП (asvpweb.minjust.gov.ua) та ЄРБ (erb.minjust.gov.ua).</span></label>
+        <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>2. Перевірте у 3 реєстрах за ПІБ та/або РНОКПП:</strong> Стан справ (court.gov.ua/fair), АСВП (asvpweb.minjust.gov.ua) та ЄРБ (erb.minjust.gov.ua).</span></label>
         <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>3. НЕ платіть «символічні 50–100 грн»</strong> і не підписуйте акти звірки / реструктуризацію — це миттєво обнулить 3-річну позовну давність (ст. 264 ЦК)!</span></label>
         <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>4. Зареєструйте Е-кабінет ЄСІТС</strong> (id.court.gov.ua через Дія.Підпис) і, якщо справа паперова, подайте <em>Заяву про сканування справи за 5 днів безоплатно</em> (ч. 8 ст. 14 ЦПК, п. 119 ЄСІТС — форма №32). <strong style="color:var(--danger);">⚠️ Важливо:</strong> після реєстрації Е-кабінету перевіряйте його кожні 3 дні — паперові листи суд більше не надсилатиме, а строк на усунення недоліків («без руху») спливає миттєво з моменту появи ухвали в кабінеті (ч. 7 ст. 43 ЦПК)!</span></label>
       </div>
@@ -1100,7 +1101,7 @@
               <option value="hand">Нарочно в суді (під розписку)</option>
               <option value="esits_before17">В Е-кабінеті ЄСІТС (до 17:00)</option>
               <option value="esits_after17">В Е-кабінеті ЄСІТС (після 17:00 → +1 роб. день)</option>
-              <option value="not_received">Не отримував(ла) офіційно (дізнався з реєстру / банку)</option>
+              <option value="not_received">Не отримував(ла) офіційно (виявлено за даними реєстру / банку)</option>
             </select>
           </div>
           <div class="form-group">
@@ -1138,7 +1139,7 @@
           </div>
           <label class="check-row" style="grid-column:1/-1; margin-top:2px;">
             <input type="checkbox" id="azNowEcab" onchange="onAzDateChange()">
-            <span>Зараз я вже зареєстрував(ла) Е-кабінет ЄСІТС — усі подальші документи отримую та подаю електронно</span>
+            <span>Наразі зареєстровано Е-кабінет ЄСІТС — усі подальші документи отримуються та подаються в електронній формі</span>
           </label>
         </div>
 
@@ -1381,7 +1382,7 @@
         </div>
 
         <div class="tg-box">
-          <strong>✈️ Надіслати документ у Telegram (собі в «Збережене» / на друк):</strong>
+          <strong>✈️ Надіслати документ у Telegram (у «Збережене» / на друк):</strong>
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
             <input type="text" id="tgTarget" placeholder="@username отримувача..." style="flex:1; min-width:180px;" oninput="saveAll()">
             <button type="button" class="btn btn-tg btn-sm" onclick="sendToTgAccount()">📩 У чат</button>
@@ -1423,7 +1424,7 @@
           <div id="sec-bank" class="sub-pane active">
             <div class="flow-step red">
               <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge red">1</span><strong>Безкоштовний звіт з БКІ (УБКІ / ПВБКІ / МБКІ)</strong></div><span class="deadline-tag green">💰 0 грн раз на рік</span></div>
-              <div style="font-size:0.89rem;">За <strong>ст. 13 ЗУ «Про організацію формування та обігу кредитних історій»</strong> отримайте свій звіт безоплатно 1 раз на рік на ubki.ua. <strong>Лайфхак:</strong> якщо у поточному році вам відмовили у видачі кредиту (навіть формально в додатку банку), закон дає право отримати звіт безоплатно ще раз протягом <strong>30 днів</strong> з дня відмови. Якщо ліквідований банк (ФГВФО) поставив статус <strong>«Закритий» / 0,00 грн</strong> або зафіксував кінцеву дату договору — це залізний доказ проти колекторів!</div>
+              <div style="font-size:0.89rem;">За <strong>ст. 13 ЗУ «Про організацію формування та обігу кредитних історій»</strong> отримайте звіт безоплатно 1 раз на рік на ubki.ua або замовте довідку/виписку про рух коштів у будь-якому банку чи у застосунку Дія (якщо звіт БКІ не оновився). <strong>Лайфхак:</strong> якщо у поточному році вам відмовили у видачі кредиту (навіть формально в додатку банку), закон дає право отримати звіт безоплатно ще раз протягом <strong>30 днів</strong> з дня відмови. Якщо ліквідований банк (ФГВФО) поставив статус <strong>«Закритий» / 0,00 грн</strong> або зафіксував кінцеву дату договору — це залізний доказ проти колекторів!</div>
             </div>
             <div class="flow-step">
               <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge">2</span><strong>«Рентген» договору цесії / факторингу (ст. 514, 516–517 ЦК)</strong></div><span class="deadline-tag blue">⚖️ ВП ВС № 444/9519/12</span></div>
@@ -1611,13 +1612,18 @@
           <div class="trap-fix"><strong>Як закрито в конструкторі:</strong> у формах №2 та №34 вже вшито заборону зарахування поточних оплат на старі борги (проти FIFO) та акцент на обсязі споживання, а у формі №30 — зв’язку «УБКІ + первинна виписка 2620/2203».</div>
         </div>
         <div class="trap-card" style="border-color:#6d28d9; background:#faf5ff;">
-          <h4>Пастка 7. Ігнорування запитів, «безпідставне збагачення» (ст. 1212 ЦК) та міф про «фінмоніторинг» (ЗУ № 361-IX)</h4>
+          <h4>Пастка 7. Попередні запити, «безпідставне збагачення» (ст. 1212 ЦК) та міф про «фінмоніторинг» (ЗУ № 361-IX)</h4>
           <div style="font-size:0.86rem; line-height:1.5;">
-            <strong>💡 Головне правило доказової подушки:</strong> найкращий захист — мати належні документи та письмові запити (з чеками/описами Ф.107 або КЕП), які доводять, що людина <strong>вирішила бути відповідальною й вимагала звірку та первинку, а не мовчала і просто не платила</strong>. Спочатку зберіть письмову базу, щоб мати подушку безпеки і доказів.<br>
-            <strong>1. Коли працює ст. 1212 ЦК (безпідставне збагачення):</strong> лише коли гроші <em>фактично списані або сплачені</em> (наприклад, за виконавчим написом нотаріуса, переплата по ЖКГ чи споживчому кредиту). Якщо кошти ще не списували — позов за ст. 1212 ЦК передчасний; при списанні за судовим актом швидше подати <strong>поворот виконання (форма №20, 0 грн, ст. 444 ЦПК)</strong>.<br>
-            <strong>2. Чому «фінмоніторинг» (ЗУ № 361-IX) не скасовує борг:</strong> закон про ПВК/ФТ регулює фінансові операції суб’єктів первинного фінмоніторингу, а не «скасовує» борги за ЖКГ чи кредити. У суді набагато сильніше б’ють: <strong>ст. 9 ЗУ «Про бухоблік»</strong> (обов’язковість первинних документів замість довідки-розрахунку), <strong>ч. 4 ст. 613 ЦК</strong> (прострочення кредитора через відписки — звільнення від відсотків/санкцій) та <strong>ч. 9 ст. 141 ЦПК</strong> (відмова позивачу у витратах на адвоката при ігноруванні мирної звірки).
+            <strong>🧭 Комплексний інструмент для життєвих ситуацій:</strong> цей навігатор поєднує екстрені дії біля дверей/при відключенні, досудові вимоги, судовий захист і роботу з виконавчим провадженням — щоб людина мала єдиний маршрут від першого сигналу до захисту майна й коштів.<br>
+            <strong>💡 Головне правило доказової подушки:</strong> найкращий захист — мати належні документи та письмові запити, які доводять, що особа <strong>вирішила бути відповідальною й вимагала звірку та первинку, а не мовчала і просто не платила</strong>. Спочатку зберіть письмову базу, щоб мати подушку безпеки і доказів.<br>
+            <strong>Що саме варто зафіксувати у попередніх запитах (окрім самої вимоги звірки та первинних документів):</strong><br>
+            • <strong>Точні реквізити та факти:</strong> дату події чи нарахування, суми, номер особового рахунку / договору / справи, короткий виклад суті спору без емоцій та чіткий перелік запитуваних копій/розрахунків із зазначенням строків відповіді.<br>
+            • <strong>Доказ відправки та реакцію отримувача:</strong> фіскальний чек і опис вкладення Ф.107 (або електронну квитанцію/підтвердження доставки з КЕП), а також збережені відповіді, формальні відписки чи зафіксований факт відсутності відповіді.<br>
+            • <strong>Безпека формулювань і архів:</strong> не визнавати спірний борг, не підписувати акти звірки/реструктуризації без перевірки строків (ст. 264 ЦК) та зберігати копії запитів, додатків і резервну копію (.json) в одному архіві.<br>
+            <strong>1. Коли працює ст. 1212 ЦК (безпідставне збагачення):</strong> лише коли гроші <em>фактично списані або сплачені</em> (наприклад, за виконавчим написом нотаріуса, переплата по ЖКГ чи кредиту). Якщо кошти ще не списували — позов за ст. 1212 ЦК передчасний; при списанні за судовим актом швидше подати <strong>поворот виконання (форма №20, 0 грн, ст. 444 ЦПК)</strong>.<br>
+            <strong>2. Чому «фінмоніторинг» (ЗУ № 361-IX) не скасовує борг:</strong> закон про ПВК/ФТ регулює фінансові операції суб’єктів первинного фінмоніторингу, а не «скасовує» борги за ЖКГ чи кредити. У суді набагато сильніше б’ють: <strong>ст. 9 ЗУ «Про бухоблік»</strong> (первинні документи замість довідки-розрахунку), <strong>ч. 4 ст. 613 ЦК</strong> (прострочення кредитора через відписки — звільнення від відсотків/санкцій) та <strong>ч. 9 ст. 141 ЦПК</strong> (відмова позивачу у витратах на адвоката при ігноруванні мирної звірки).
           </div>
-          <div class="trap-fix"><strong>Як діяти:</strong> надсилайте запити на звірку/первинку з доказом відправки (опис Ф.107 / КЕП), фіксуйте відписки чи мовчання, а при списанні коштів використовуйте форму №20 або позов за ст. 1212 ЦК.</div>
+          <div class="trap-fix"><strong>Як діяти:</strong> сформуйте письмовий запит із реквізитами, надішліть із доказом відправки (опис Ф.107 / КЕП), збережіть відповідь або факт мовчання та додайте до матеріалів захисту.</div>
         </div>
         </div>
       </details>
@@ -1733,7 +1739,7 @@
           </div>
           <div id="calcResult" class="calc-result"></div>
           <div class="btn-row">
-            <button type="button" class="btn btn-sm btn-primary" onclick="addCalcToTracker()">➕ Додати в мій Трекер строків</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="addCalcToTracker()">➕ Додати в Трекер строків</button>
           </div>
         </div>
 
@@ -2022,7 +2028,7 @@ function removeTrackerItem(id) { saveTrackerList(getTracker().filter(x => x.id !
 function clearTracker() { saveTrackerList([]); renderTracker(); showToast('Трекер очищено.'); }
 function renderTracker() {
   const box = document.getElementById('trackerList'), arr = getTracker();
-  if (!arr.length) { box.innerHTML = '<div style="font-size:0.86rem; color:var(--muted); padding:8px 0;">Поки порожньо. Розрахуйте строк вище й натисніть «➕ Додати в мій Трекер строків».</div>'; updateHotDeadlineBadge(); return; }
+  if (!arr.length) { box.innerHTML = '<div style="font-size:0.86rem; color:var(--muted); padding:8px 0;">Поки порожньо. Розрахуйте строк вище й натисніть «➕ Додати в Трекер строків».</div>'; updateHotDeadlineBadge(); return; }
   const today = new Date(); today.setHours(0,0,0,0); box.innerHTML = '';
   arr.sort((a,b) => a.endIso.localeCompare(b.endIso)).forEach(item => {
     const end = new Date(item.endIso + 'T00:00:00');
@@ -2442,10 +2448,10 @@ function buildDocModel() {
         `3. Відповідач ставить під сумнів відповідність усіх копій оригіналам і вимагає витребувати оригінали (ч. 6 ст. 95 ЦПК), а електронні додатки без КЕП (ч. 3 ст. 95 ЦПК) — визнати недопустимими. У разі неподання витребуваних доказів — залишити позов без розгляду (п. 9 ч. 1 ст. 257 ЦПК).`
       ]},
       { h: 'ІІІ. Заява про застосування позовної давності (ст. 257, ч. 3 ст. 267 ЦК)', p: [
-        `4. Заявляю про застосування трирічної позовної давності до всіх вимог поза межами 3 років до дати подання позову (включно з інфляційними втратами та 3% річних за ч. 2 ст. 625 ЦК). Заперечую проти довільного зарахування поточних платежів на погашення задавненої заборгованості поза межами 3 років (FIFO / ст. 534 ЦК): згідно з позицією ВП ВС поточні платежі підлягають зарахуванню виключно за той розрахунковий місяць, за який вони внесені.`
+        `4. Заявник заявляє про застосування трирічної позовної давності до всіх вимог поза межами 3 років до дати подання позову (включно з інфляційними втратами та 3% річних за ч. 2 ст. 625 ЦК). Заявник заперечує проти довільного зарахування поточних платежів на погашення задавненої заборгованості поза межами 3 років (FIFO / ст. 534 ЦК): згідно з позицією ВП ВС поточні платежі підлягають зарахуванню виключно за той розрахунковий місяць, за який вони внесені.`
       ]},
       { h: 'ІV. Клопотання про зменшення витрат на правничу допомогу (ч. 4–6 ст. 137 ЦПК)', p: [
-        `5. Заявляю клопотання про повну відмову або зменшення витрат Позивача на адвоката як неспівмірних, недоведених (шаблонний позов, відсутність реального акта/оплати, наявність штатного юрвідділу).`
+        `5. Заявник заявляє клопотання про повну відмову або зменшення витрат Позивача на адвоката як неспівмірних, недоведених (шаблонний позов, відсутність реального акта/оплати, наявність штатного юрвідділу).`
       ]},
       { h: 'V. Письмове опитування Позивача як свідка (ст. 93 ЦПК)', p: [
         `6. Ставлю керівнику ${otherName} запитання під кримінальну відповідальність: 1) Чи наявний оригінал договору з підписом Відповідача? 2) Яким первинним документом підтверджено передачу ${amount}? 3) Якою платіжною інструкцією підтверджено оплату цесії (за наявності)?`
@@ -2478,7 +2484,7 @@ function buildDocModel() {
   } else if (type === 'vytrebuvannia') {
     otherLabel = 'Володілець доказів:'; feeLine = 'Судовий збір: не сплачується'; title = 'КЛОПОТАННЯ';
     subtitle = `про витребування оригіналів письмових доказів (${caseNo}, ст. 84, ч. 6 ст. 95 ЦПК)`;
-    intro = `Прошу витребувати у ${otherName} оригінали документів, необхідних для вирішення ${caseNo}.`;
+    intro = `Заявник вимагає витребувати у ${otherName} оригінали документів, необхідних для вирішення ${caseNo}.`;
     sections = [{ h: 'І. Перелік доказів та вжиті заходи (ч. 2 ст. 84 ЦПК)', p: [`1. Докази та обставини: ${facts}. Самостійно отримати неможливо; у разі неподання — не брати копії до уваги (ч. 6 ст. 95) та залишити позов без розгляду (п. 9 ч. 1 ст. 257 ЦПК).`] }];
     legalBase = 'ст. 84, ч. 6 ст. 95, п. 9 ч. 1 ст. 257 ЦПК України (ст. 80, 94 КАС)';
     asks = [`Витребувати у ${otherName} оригінали документів, зазначених у клопотанні.`];
@@ -2493,7 +2499,7 @@ function buildDocModel() {
   } else if (type === 'videoconf') {
     otherLabel = 'Інша сторона:'; feeLine = 'Судовий збір: не сплачується'; title = 'ЗАЯВА';
     subtitle = `про участь у судовому засіданні в режимі відеоконференції поза межами суду (${caseNo})`;
-    intro = `У ${caseNo} призначено засідання на ${actDate}. Прошу забезпечити участь онлайн через ЄСІТС (vkz.court.gov.ua).`;
+    intro = `У ${caseNo} призначено засідання на ${actDate}. Заявник вимагає забезпечити участь в онлайн-режимі через ЄСІТС (vkz.court.gov.ua).`;
     sections = [{ h: 'І. Дотримання 5-денного строку (ст. 212 ЦПК / ст. 195 КАС)', p: [`1. Заява подана не пізніше ніж за 5 днів; копію надіслано іншій стороні. Обставини: ${facts}.`] }];
     legalBase = 'ст. 212 ЦПК України (ст. 195 КАС України)';
     asks = [`Провести засідання у ${caseNo} за участю ${pibUp} у режимі відеоконференції через ЄСІТС.`];
@@ -2507,7 +2513,7 @@ function buildDocModel() {
   } else if (type === 'ponovlennia_stroku') {
     otherLabel = 'Інша сторона:'; feeLine = 'Судовий збір: не сплачується'; title = 'КЛОПОТАННЯ';
     subtitle = `про поновлення пропущеного процесуального строку (${caseNo}, ст. 127 ЦПК / 121 КАС)`;
-    intro = `Одночасно з процесуальною дією прошу поновити пропущений строк.`;
+    intro = `Одночасно з процесуальною дією заявник вимагає поновити пропущений строк.`;
     sections = [{ h: 'І. Поважність причин', p: [`1. Акт від ${actDate} фактично отримано ${recvDate}. Обставини: ${facts}.`] }];
     legalBase = 'ст. 120–127 ЦПК України (ст. 120–121 КАС України)';
     asks = [`Поновити пропущений процесуальний строк у ${caseNo}.`];
@@ -2541,7 +2547,7 @@ function buildDocModel() {
     intro = `${role}, ${pibUp}, подає касаційну скаргу у ${caseNo} (постанова апеляції отримана ${recvDate}).`;
     sections = [
       { h: 'І. Підстави касації (ч. 2, п. 2 ч. 3 ст. 389 ЦПК)', p: [`1. Порушення висновків ВС та процесуальних норм (ст. 411 ЦПК): ${facts}.`] },
-      { h: 'ІІ. Зупинення виконання рішення (ст. 436 ЦПК / 375 КАС)', p: [`2. З огляду на ризик стягнення ${amount} (${vpInfo}) прошу зупинити виконання рішень до закінчення касації.`] }
+      { h: 'ІІ. Зупинення виконання рішення (ст. 436 ЦПК / 375 КАС)', p: [`2. З огляду на ризик стягнення ${amount} (${vpInfo}) заявник вимагає зупинити виконання рішень до закінчення касаційного провадження.`] }
     ];
     legalBase = 'ч. 3 ст. 22 ЗУ № 1023-XII, ВП ВС № 761/24881/16-ц, ст. 388–392, 394, 411, 412, 436 ЦПК України';
     asks = [`Відкрити касаційне провадження, зупинити виконання рішень (ст. 436 ЦПК) та скасувати оскаржувані судові рішення.`];
@@ -2549,7 +2555,7 @@ function buildDocModel() {
     otherLabel = 'Позивач:'; feeLine = 'Судовий збір: не сплачується'; title = 'ЗАЯВА';
     subtitle = `про розгляд справи за відсутності сторони та заперечення проти заочного розгляду (${caseNo})`;
     intro = `У провадженні суду перебуває ${caseNo} за позовом ${otherName} до ${pibUp}.`;
-    sections = [{ h: 'І. Дистанційна позиція (ч. 3 ст. 211, ч. 1 ст. 280 ЦПК)', p: [`1. Позов не визнаю повністю з підстав Відзиву: ${facts}. Прошу розглядати справу без моєї участі; проти ухвалення заочного рішення категорично заперечую.`] }];
+    sections = [{ h: 'І. Дистанційна позиція (ч. 3 ст. 211, ч. 1 ст. 280 ЦПК)', p: [`1. Позов не визнається повністю з підстав Відзиву: ${facts}. Заявник вимагає розглядати справу за відсутності сторони; проти ухвалення заочного рішення заявник категорично заперечує.`] }];
     legalBase = 'ч. 3 ст. 211, ч. 1 ст. 280 ЦПК України (ч. 3 ст. 194 КАС)';
     asks = [`Розглядати справу ${caseNo} за відсутності Відповідача; не допускати заочного розгляду.`];
   } else if (type === 'usunennia_nedolikiv') {
@@ -2610,7 +2616,7 @@ function buildDocModel() {
     intro = `${role}, ${pibUp}, має зареєстрований Електронний кабінет ЄСІТС та реалізує право на дистанційне ознайомлення з матеріалами справи ${caseNo}.`;
     sections = [{ h: 'І. Обов’язок суду оцифрувати справу за 5 днів безоплатно (ч. 8 ст. 14 ЦПК, п. 119 Положення про ЄСІТС)', p: [
       `1. Згідно з ч. 8 ст. 14 ЦПК України (ч. 8 ст. 18 КАС України) та п. 119 Положення про порядок функціонування окремих підсистем (модулів) ЄСІТС, за заявою учасника справи суд зобов’язаний перевести паперові матеріали справи в електронний вигляд (відсканувати) та долучити їх до електронної картки справи в підсистемі «Електронний суд» протягом 5 днів безоплатно.`,
-      `2. Додаткові уточнення (зокрема, прошу обов’язково відсканувати поштові конверти, супровідні листи, ордери/довіреності та докази вручення): ${facts}.`
+      `2. Додаткові уточнення (зокрема, заявник вимагає обов’язково відсканувати поштові конверти, супровідні листи, ордери/довіреності та докази вручення): ${facts}.`
     ]}];
     legalBase = 'ч. 8 ст. 14, ст. 43 ЦПК України (ч. 8 ст. 18, ст. 44 КАС України), п. 119 Положення про ЄСІТС';
     asks = [`У 5-денний строк безоплатно відсканувати всі матеріали справи ${caseNo} (включно з конвертами та протоколами) і долучити їх до Електронного кабінету ЄСІТС заявника.`];
@@ -2646,7 +2652,7 @@ function buildDocModel() {
     intro = `${role}, ${pibUp} (споживач фінансових послуг), заперечує проти набуття ${otherName} права вимоги на суму ${amount}.`;
     sections = [{ h: 'І. Недоведеність переходу права вимоги та порушення ст. 514, 516–517 ЦК України', p: [
       `1. Позивач надав лише витяг із реєстру боржників, але не надав: (а) повного тексту договору факторингу/цесії та протоколу торгів ФГВФО; (б) платіжного доручення про повну оплату ціни договору цесії (без оплати права вимоги не переходять); (в) доказів повідомлення боржника (ст. 516–517 ЦК); (г) первинних банківських виписок по рахунках 2620/2203/2208.`,
-      `2. Звіт УБКІ (ст. 13 ЗУ «Про КІ») подається у сукупності з вимогою первинних банківських виписок по рахунках 2620/2203 та платіжних документів про фактичне перерахування коштів позичальнику (без яких сам договір факторингу чи протокол ФГВФО не доводять видачу кредиту і розмір боргу). Обставини справи: ${facts}. За ст. 514 ЦК, ВП ВС № 444/9519/12 та п. 18 Прикінцевих положень ЦК новий кредитор не може нараховувати відсотки після спливу строку договору чи ліквідації банку, а воєнні штрафи/пеня незаконні.`
+      `2. Звіт УБКІ (ст. 13 ЗУ «Про КІ») або виписка/довідка з банку чи Дії подається у сукупності з вимогою первинних банківських виписок по рахунках 2620/2203 та платіжних документів про фактичне перерахування коштів позичальнику (без яких сам договір факторингу чи протокол ФГВФО не доводять видачу кредиту і розмір боргу). Обставини справи: ${facts}. За ст. 514 ЦК, ВП ВС № 444/9519/12 та п. 18 Прикінцевих положень ЦК новий кредитор не може нараховувати відсотки після спливу строку договору чи ліквідації банку, а воєнні штрафи/пеня незаконні.`
     ]}];
     legalBase = 'ст. 512–518, 1077–1086, п. 18 Прикінцевих положень ЦК України, ВП ВС № 444/9519/12, ст. 13 ЗУ «Про КІ», ст. 84, 95 ЦПК України';
     asks = [
@@ -2675,7 +2681,7 @@ function buildDocModel() {
     intro = `${role}, ${pibUp}, звертається за захистом прав споживача проти ${otherName} (ціна позову: ${amount}).`;
     sections = [
       { h: 'І. Порушення прав споживача (ст. 175 ЦПК)', p: [`1. Обставини: ${facts}. Іншого такого позову не подано (п. 10 ч. 3 ст. 175 ЦПК).`] },
-      { h: 'ІІ. Термінове забезпечення позову за 2 дні (ст. 149–153, 157 ЦПК)', p: [`2. Прошу заборонити ${otherName} відключати ресурс або стягувати спірну суму до набрання рішенням законної сили (ухвала діє негайно, ст. 157 ЦПК, невиконання — ст. 382 КК України).`] }
+      { h: 'ІІ. Термінове забезпечення позову за 2 дні (ст. 149–153, 157 ЦПК)', p: [`2. Заявник вимагає заборонити ${otherName} відключати ресурс або стягувати спірну суму до набрання рішенням законної сили (ухвала діє негайно, ст. 157 ЦПК, невиконання — ст. 382 КК України).`] }
     ];
     costCalc = `Попередній розрахунок витрат (ст. 134 ЦПК): 0,00 грн. Рахунок Позивача (ч. 7 ст. 175 ЦПК): ${vpInfo}.`;
     legalBase = 'ч. 3 ст. 22 ЗУ № 1023-XII, ст. 16 ЦК, ст. 149–153, 157, 175 ЦПК України';
@@ -2693,14 +2699,14 @@ function buildDocModel() {
     otherLabel = 'Адміністративний орган:'; feeLine = 'Безоплатно (ЗУ № 2073-IX)'; title = 'АДМІНІСТРАТИВНА СКАРГА';
     subtitle = `за ЗУ «Про адміністративну процедуру» (+ зупинення дії акта за ч. 4 ст. 83 Закону)`;
     intro = `Скаржник, ${pibUp}, оскаржує акт/дії ${otherName} від ${actDate} (доведено ${recvDate}) у 30-денний строк (ст. 80 ЗАП).`;
-    sections = [{ h: 'І. Порушення принципів ЗАП (ст. 15–17, 63, 72, 77–85)', p: [`1. Порушення: ${facts}. Прошу зупинити дію акта на час розгляду скарги (ч. 4 ст. 83 ЗАП).`] }];
+    sections = [{ h: 'І. Порушення принципів ЗАП (ст. 15–17, 63, 72, 77–85)', p: [`1. Порушення: ${facts}. Скаржник вимагає зупинити дію акта на час розгляду скарги (ч. 4 ст. 83 ЗАП).`] }];
     legalBase = 'ст. 15–18, 63, 72, 77–85 ЗУ «Про адміністративну процедуру» № 2073-IX';
     asks = [`Зупинити дію акта від ${actDate} (ч. 4 ст. 83 ЗАП) та скасувати його як протиправний.`];
   } else if (type === 'zapyt_pub_info') {
     otherLabel = 'Розпорядник публічної інформації:'; feeLine = 'Відповідь за 5 робочих днів (ст. 20 ЗУ № 2939-VI)';
     title = 'ЗАПИТ'; subtitle = `на отримання публічної інформації (ЗУ № 2939-VI)`;
-    intro = `На підставі ст. 34 Конституції України та ЗУ «Про доступ до публічної інформації» прошу надати публічну інформацію.`;
-    sections = [{ h: 'І. Перелік запитуваної інформації (відповідь за 5 роб. дн.)', p: [`1. Прошу надати завірені копії/відомості: ${facts}. Відповідь надіслати на ${contacts} та/або ${addrCorr} протягом 5 робочих днів (ст. 20 Закону; відповідальність за ст. 212³ КУпАП).`] }];
+    intro = `На підставі ст. 34 Конституції України та ЗУ «Про доступ до публічної інформації» заявник вимагає надати публічну інформацію.`;
+    sections = [{ h: 'І. Перелік запитуваної інформації (відповідь за 5 роб. дн.)', p: [`1. Заявник вимагає надати завірені копії/відомості: ${facts}. Відповідь надіслати на ${contacts} та/або ${addrCorr} протягом 5 робочих днів (ст. 20 Закону; відповідальність за ст. 212³ КУпАП).`] }];
     legalBase = 'ст. 34 Конституції, ст. 1, 5, 13, 19, 20 ЗУ № 2939-VI, ст. 212³ КУпАП';
     asks = [`Надати запитувану публічну інформацію у 5-денний строк.`];
   } else if (type === 'zvit_kontrol') {
@@ -2735,7 +2741,7 @@ function buildDocModel() {
     otherLabel = 'Стягувач:'; title = 'ЗАЯВА';
     subtitle = `про визнання виконавчого документа таким, що не підлягає виконанню (${caseNo})`;
     intro = `У ${caseNo} видано виконавчий документ, відкрито ВП (${vpInfo}) на ${amount}.`;
-    sections = [{ h: 'І. Підстави (ст. 432 ЦПК / ст. 374 КАС)', p: [`1. Обставини: ${facts}. Прошу негайно зупинити виконання (ч. 3 ст. 432 ЦПК).`] }];
+    sections = [{ h: 'І. Підстави (ст. 432 ЦПК / ст. 374 КАС)', p: [`1. Обставини: ${facts}. Заявник вимагає негайно зупинити виконання (ч. 3 ст. 432 ЦПК).`] }];
     legalBase = 'ст. 432 ЦПК (ст. 374 КАС), ч. 7 ст. 27, п. 5 ч. 1 ст. 39 ЗУ «Про ВП»';
     asks = [`Негайно зупинити виконання (${vpInfo}), визнати виконавчий документ таким, що не підлягає виконанню, та повернути безпідставно стягнуте.`];
     if (writtenAsk) asks.push(writtenAsk);
@@ -2752,7 +2758,7 @@ function buildDocModel() {
     feeLine = `ВП: ${vpInfo} | Судове рішення → ЦПК ст. 447 (0 грн); Напис нотаріуса / постанова → КАС ст. 287`;
     title = 'СКАРГА (АДМІНІСТРАТИВНИЙ ПОЗОВ)';
     subtitle = `на рішення, дії та бездіяльність виконавця у ВП (${vpInfo}, ${caseNo})`;
-    intro = `Скаржник, ${pibUp}, оскаржує дії/постанови ${otherName} у ВП ${vpInfo} (дізнався ${recvDate}).`;
+    intro = `Скаржник, ${pibUp}, оскаржує дії/постанови ${otherName} у ВП ${vpInfo} (виявлено ${recvDate}).`;
     sections = [{ h: 'І. Порушення ЗУ «Про ВП» (ст. 447–449 ЦПК / ст. 287 КАС, ч. 7 ст. 27 ЗУ «Про ВП»)', p: [`1. Порушення виконавця: ${facts}. Подається у 10-денний строк (3 дні — відкладення).`] }];
     legalBase = 'ст. 447–453 ЦПК України (або ст. 287 КАС України), ч. 7 ст. 27, ст. 48, 59, 73, 74, п. 10² розд. XIII ЗУ «Про ВП»';
     asks = [`Скасувати незаконну постанову ${otherName} від ${actDate} у ВП ${vpInfo}, зняти арешт, повернути виконавчий збір (ч. 7 ст. 27 ЗУ «Про ВП») та виключити з ЄРБ.`];
@@ -3541,7 +3547,7 @@ function runAnalyzer() {
 
   if (hasCession) {
     sector = 'Банки, МФО та Колектори (Цесія / Факторинг)';
-    findings.push({ sev: 'warn', title: 'Цесія / Факторинг: вимагайте 4 обов’язкові докази (ст. 514, 517 ЦК)', desc: 'Отримайте безкоштовний звіт УБКІ (ст. 13 ЗУ «Про КІ») та вимагайте: повний договір цесії, платіжне доручення про його оплату, первинні банківські виписки та докази повідомлення (форма №30).' });
+    findings.push({ sev: 'warn', title: 'Цесія / Факторинг: вимагайте 4 обов’язкові докази (ст. 514, 517 ЦК)', desc: 'Отримайте звіт УБКІ (ст. 13 ЗУ «Про КІ») або довідку/виписку у будь-якому банку / Дії та вимагайте: повний договір цесії, платіжне доручення про його оплату, первинні банківські виписки та докази повідомлення (форма №30).' });
     if (primaryTpl === 'vidzyv') primaryTpl = 'zaperechennia_tsesiia';
   } else if (hasCredit) {
     sector = 'Банки, МФО та Кредити (Споживач — 0 грн збору)';
@@ -4184,10 +4190,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
         <div style="display:flex; gap:6px; margin-bottom:10px;">
           <button type="button" id="btnModeDef" onclick="switchChainMode('def')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #1e3a8a; background:#1e3a8a; color:#fff; font-weight:600; font-size:0.8rem; cursor:pointer;">
-            🛡️ На мене подали / Арешт
+            🛡️ Захист відповідача / Арешт
           </button>
           <button type="button" id="btnModePlf" onclick="switchChainMode('plf')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:600; font-size:0.8rem; cursor:pointer;">
-            ⚔️ Я подаю позов / запит
+            ⚔️ Подання позову / запиту
           </button>
         </div>
 
@@ -4198,9 +4204,9 @@ document.addEventListener('DOMContentLoaded', function() {
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <input type="date" id="ch_start_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
               <select id="ch_start_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
-                <option value="none">❌ Не отримував(ла) — дізнався пізніше</option>
-                <option value="post">✉ Отримав(ла) поштою / в суді</option>
-                <option value="esits">💻 Отримав(ла) в Е-кабінеті ЄСІТС</option>
+                <option value="none">❌ Не отримував(ла) — виявлено пізніше</option>
+                <option value="post">✉ Отримано поштою / у суді</option>
+                <option value="esits">💻 Отримано в Е-кабінеті ЄСІТС</option>
               </select>
             </div>
           </div>
@@ -4210,8 +4216,8 @@ document.addEventListener('DOMContentLoaded', function() {
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <input type="date" id="ch_dec_recv" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
               <select id="ch_dec_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
-                <option value="none">❌ Повний текст рішення судом НЕ надсилався</option>
-                <option value="recv">✅ Отримано офіційно (дата зліва)</option>
+                <option value="none">❌ Повний текст рішення судом НЕ направлявся</option>
+                <option value="recv">✅ Отримано офіційно (дата ліворуч)</option>
               </select>
             </div>
           </div>
@@ -4222,7 +4228,7 @@ document.addEventListener('DOMContentLoaded', function() {
               <input type="date" id="ch_app_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
               <select id="ch_app_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
                 <option value="no">⏳ Ще НЕ подавалась</option>
-                <option value="sent">📨 Вже подана в апеляцію (дата зліва)</option>
+                <option value="sent">📨 Уже подано до апеляційного суду (дата ліворуч)</option>
                 <option value="opened">⚖ Відкрито апеляційне провадження</option>
               </select>
             </div>
@@ -4234,8 +4240,8 @@ document.addEventListener('DOMContentLoaded', function() {
               <input type="date" id="ch_vp_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
               <select id="ch_vp_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
                 <option value="no">Немає ВП / арешту</option>
-                <option value="arrest_unnotified">💳 Є арешт (постанову ВП поштою не отримував)</option>
-                <option value="arrest_recv">📩 Отримав постанову ВП офіційно</option>
+                <option value="arrest_unnotified">💳 Наявний арешт (постанову про відкриття ВП поштою не отримувано)</option>
+                <option value="arrest_recv">📩 Отримано постанову про відкриття ВП офіційно</option>
               </select>
             </div>
           </div>
@@ -4248,7 +4254,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <input type="date" id="plf_req_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
               <select id="plf_req_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
-                <option value="no">Не подавав(ла) — одразу в суд</option>
+                <option value="no">Не подавалось — звернення одразу до суду</option>
                 <option value="pub_info">⚡ Запит публічної інформації (5 роб. дн.)</option>
                 <option value="claim">📄 Досудова вимога / скарга ЗАП (30 дн.)</option>
               </select>
@@ -4260,8 +4266,8 @@ document.addEventListener('DOMContentLoaded', function() {
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <input type="date" id="plf_suit_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
               <select id="plf_suit_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
-                <option value="prep">📝 Готую до подання</option>
-                <option value="sent_stop">🔥 Подано позов + Забезпечення позову (2 дні)</option>
+                <option value="prep">📝 На етапі підготовки до подання</option>
+                <option value="sent_stop">🔥 Подано позов + заяву про забезпечення позову (2 дні)</option>
                 <option value="sent_suit">📨 Подано позов / адмінпозов (5 днів)</option>
               </select>
             </div>
@@ -4272,9 +4278,9 @@ document.addEventListener('DOMContentLoaded', function() {
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
               <input type="date" id="plf_court_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
               <select id="plf_court_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
-                <option value="wait">⏳ Чекаю ухвалу в ЄСІТС</option>
-                <option value="no_move">⚠️ Залишили «без руху» (строк до 10 дн.)</option>
-                <option value="opened">✅ Відкрито провадження / Забезпечено позов</option>
+                <option value="wait">⏳ Очікується ухвала в ЄСІТС</option>
+                <option value="no_move">⚠️ Залишено «без руху» (строк до 10 дн.)</option>
+                <option value="opened">✅ Відкрито провадження / застосовано забезпечення позову</option>
               </select>
             </div>
           </div>
@@ -4335,10 +4341,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
       <div style="display:flex; gap:6px; margin-bottom:10px;">
         <button type="button" id="btnModeDef" onclick="switchChainMode('def')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #1e3a8a; background:#1e3a8a; color:#fff; font-weight:600; font-size:0.8rem; cursor:pointer;">
-          🛡️ На мене подали / Апеляція / ВП
+          🛡️ Захист відповідача / Апеляція / ВП
         </button>
         <button type="button" id="btnModePlf" onclick="switchChainMode('plf')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:600; font-size:0.8rem; cursor:pointer;">
-          ⚔️ Я подаю позов / запит
+          ⚔️ Подання позову / запиту
         </button>
       </div>
 
@@ -4383,7 +4389,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <input type="date" id="ch_vp_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
             <select id="ch_vp_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
               <option value="arrest_unnotified">💳 Відкрито ВП / арешт (поштою не отримував)</option>
-              <option value="arrest_recv">📩 Отримав постанову ВП офіційно</option>
+              <option value="arrest_recv">📩 Отримано постанову про відкриття ВП офіційно</option>
               <option value="no">Немає ВП / арешту</option>
             </select>
           </div>
@@ -4409,9 +4415,9 @@ document.addEventListener('DOMContentLoaded', function() {
           <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
             <input type="date" id="plf_suit_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
             <select id="plf_suit_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
-              <option value="sent_stop">🔥 Подано позов + Забезпечення позову (2 дні)</option>
+              <option value="sent_stop">🔥 Подано позов + заяву про забезпечення позову (2 дні)</option>
               <option value="sent_suit">📨 Подано позов / адмінпозов (5 днів)</option>
-              <option value="prep">📝 Готую до подання</option>
+              <option value="prep">📝 На етапі підготовки до подання</option>
             </select>
           </div>
         </div>
@@ -4423,7 +4429,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <select id="plf_court_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
               <option value="wait">⏳ Чекаю ухвалу суду</option>
               <option value="no_move">⚠️ Залишили «без руху» (до 10 дн. на Форму №22)</option>
-              <option value="opened">✅ Відкрито провадження / Забезпечено позов</option>
+              <option value="opened">✅ Відкрито провадження / застосовано забезпечення позову</option>
             </select>
           </div>
         </div>
@@ -4724,15 +4730,6 @@ document.addEventListener('DOMContentLoaded', function() {
   });
   observer.observe(document.body, { childList: true, subtree: true });
   setTimeout(fixSmartDatePrompt, 400);
-});
-</script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('p, div, li').forEach(el => {
-    if (el.children.length === 0 && el.textContent.includes('За ст. 13 ЗУ «Про організацію формування та обігу кредитних історій» отримайте свій звіт')) {
-      el.innerHTML = 'За <b>ст. 13 ЗУ «Про організацію формування та обігу кредитних історій»</b> отримайте офіційний PDF-звіт безоплатно 1 раз на рік у 3 кліки: <b>1) у застосунку Дія</b> (відкрийте <b>Дія.AI</b> внизу екрана і напишіть <i>«Отримати кредитний звіт»</i> — готовий PDF з’явиться прямо в чаті); <b>2) у застосунку вашого банку</b> (Приват24, Monobank тощо — розділ <i>«Кредитна історія / Рейтинг»</i>); або <b>3) на ubki.ua</b> через BankID. <b>Лайфхак:</b> якщо у поточному році вам відмовили у кредиті (навіть у додатку банку), закон дає право отримати звіт безоплатно ще раз протягом <b>30 днів</b> з дня відмови. Якщо ліквідований банк (ФГВФО) поставив статус <b>«Закритий» / 0,00 грн</b> або зафіксував кінцеву дату договору — завантажуйте цей PDF одразу в Аналізатор!';
-    }
-  });
 });
 </script>
 
