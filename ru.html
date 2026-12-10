@@ -936,11 +936,11 @@
 
         <div class="az-grid-dates">
           <div style="grid-column:1/-1; font-weight:800; font-size:0.84rem; color:var(--purple);">⏳ «Машина времени» (по желанию — для точной проверки дедлайна и нестыковок дат):</div>
-          <div class="form-group"><label for="azDateRecv">Дата получения вами:</label><input type="date" id="azDateRecv"></div>
-          <div class="form-group"><label for="azDateClaim">Дата иска / решения:</label><input type="date" id="azDateClaim"></div>
-          <div class="form-group"><label for="azDateAct">Дата акта представителя:</label><input type="date" id="azDateAct"></div>
-          <div class="form-group"><label for="azDateOrder">Дата доверенности / ордера:</label><input type="date" id="azDateOrder"></div>
-          <div class="form-group"><label for="azDateOld">Последний платеж / смерть / конец договора:</label><input type="date" id="azDateOld"></div>
+          <div class="form-group"><label for="azDateRecv">Дата получения вами:</label><input type="date" id="azDateRecv" onchange="onAzDateChange()"></div>
+          <div class="form-group"><label for="azDateClaim">Дата иска / решения:</label><input type="date" id="azDateClaim" onchange="onAzDateChange()"></div>
+          <div class="form-group"><label for="azDateAct">Дата акта представителя:</label><input type="date" id="azDateAct" onchange="onAzDateChange()"></div>
+          <div class="form-group"><label for="azDateOrder">Дата доверенности / ордера:</label><input type="date" id="azDateOrder" onchange="onAzDateChange()"></div>
+          <div class="form-group"><label for="azDateOld">Последний платеж / смерть / конец договора:</label><input type="date" id="azDateOld" onchange="onAzDateChange()"></div>
         </div>
 
         <div class="btn-row">
@@ -2599,12 +2599,19 @@ function runAnalyzer() {
     steps = ['Подайте письменные Возражения на иск (форма №2) с требованием оригиналов, исковой давностью, ст. 333 ГК и ст. 100 ГПК.', 'Если не планируете явку — подайте Заявление о рассмотрении в отсутствие (форма №21).', 'Отправьте копию возражений истцу заказным письмом с описью.'];
   }
 
-  if (/цесси|уступк\w*\s+прав\w*\s+требован|пко|коллектор|мфо|микрофинанс/i.test(raw)) {
+  const hasCession = /цесси|уступк\w*\s+прав\w*\s+требован|пко|коллектор|мфо|микрофинанс/i.test(raw);
+  const hasCredit = /кредитн\w*|заемщик|кредитор|ссудн\w*\s+счет|сбербанк|втб|альфа-банк|тинькофф|т-банк|совкомбанк|газпромбанк|почта\s*банк|потребительск\w*\s+займ/i.test(raw);
+  const hasZkp = /коммунальн\w*\s+услуг|жкх|управляющ\w*\s+компан|фонд\s+капитальн|энергосбыт|водоканал|теплосет|вывоз\w*\s+тко|тсж|жэк/i.test(raw);
+
+  if (hasCession) {
     sector = 'Банки, МФО и Коллекторы (ФЗ-353 / ФЗ-230)';
     findings.push({ sev: 'warn', title: 'Цессия / МФО: проверьте лимит 130% (ФЗ-353) и доказательства цессии (ст. 385 ГК РФ)', desc: 'Получите бесплатный отчет БКИ (2 раза/год через Госуслуги) и требуйте полный договор цессии, оплату цессии и выписку банка (форма №30).' });
     if (primaryTpl === 'vidzyv') primaryTpl = 'zaperechennia_tsesiia';
+  } else if (hasCredit) {
+    sector = 'Банки, МФО и Кредиты (Потребитель — 0 руб. до 1 млн)';
+    findings.push({ sev: 'warn', title: 'Кредитный спор: проверьте оригиналы, выписку по ссудному счету и давность 3 года', desc: 'Потребители освобождены от госпошлины до 1 млн руб. (ст. 333.36 НК РФ). Требуйте индивидуальные условия, первичную выписку и заявляйте ст. 196, 333 ГК РФ (форма №2).' });
   }
-  if (/коммунальн|жкх|управляющ\w*\s+компан|фонд\s+капитальн|энергосбыт|водоканал|теплосет|тко/i.test(raw)) {
+  if (hasZkp && !hasCession && !hasCredit) {
     sector = 'ЖКХ и Коммунальные услуги (ПП РФ № 354)';
     findings.push({ sev: 'warn', title: 'Спор ЖКХ: долевая ответственность (ст. 249 ГК) + перерасчет за 5+ дней (ПП № 354)', desc: 'Собственники отвечают соразмерно долям (ПП ВС РФ № 22). Проверьте 3-летнюю давность, поверку счетчиков и перерасчет за отсутствие более 5 дней (форма №28).' });
   }
@@ -2641,7 +2648,10 @@ function runAnalyzer() {
     findings.push({ sev: 'warn', title: `В тексте есть даты старше 3 лет (${oldestTextDate.slice(0,3).map(x=>x.str).join(', ')})`, desc: 'Проверьте дату начала просрочки и обязательно заявите об исковой давности в 1-й инстанции (ст. 196, 199 ГК РФ).' });
   }
 
-  let deadlineHtml = '<span class="az-pill warn">⏱️ Укажите «Дату получения вами» выше для точного расчета дедлайна</span>';
+  let deadlineHtml = `<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+    <button type="button" class="az-pill warn" style="cursor:pointer; font-family:inherit;" onclick="focusAzDateRecv()">⏱️ Укажите «Дату получения вами» (нажмите сюда):</button>
+    <input type="date" aria-label="Дата получения документа" value="${esc(dRecv)}" style="width:auto; min-width:155px; min-height:34px; padding:4px 8px; font-size:0.84rem;" onchange="setAzRecvDateQuick(this.value)">
+  </div>`;
   let dlRes = null;
   if (dRecv) {
     dlRes = computeDeadline(deadlineKey, dRecv);
@@ -2688,6 +2698,26 @@ function runAnalyzer() {
   document.getElementById('azHighlighted').innerHTML = hl;
   document.getElementById('azOutput').classList.add('show');
   document.getElementById('azOutput').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function onAzDateChange() {
+  if (document.getElementById('azOutput').classList.contains('show')) {
+    runAnalyzer();
+  }
+}
+function setAzRecvDateQuick(val) {
+  const mainInp = document.getElementById('azDateRecv');
+  if (mainInp) mainInp.value = val;
+  if (val) runAnalyzer();
+}
+function focusAzDateRecv() {
+  const mainInp = document.getElementById('azDateRecv');
+  if (!mainInp) return;
+  mainInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => {
+    mainInp.focus();
+    try { if (mainInp.showPicker) mainInp.showPicker(); } catch(e) {}
+  }, 250);
 }
 
 function addAnalyzedDeadline() {
