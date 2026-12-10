@@ -181,6 +181,17 @@
   .step-badge.green { background: var(--accent); }
   .step-badge.purple { background: var(--purple); }
 
+    .sig-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+    background: #fff1f2; color: #9f1239; border: 1px solid #fda4af;
+    cursor: pointer; font-family: inherit; transition: 0.15s;
+  }
+  .sig-btn:hover { background: #ffe4e6; border-color: #e11d48; }
+  .sig-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #e11d48;
+    display: inline-block; flex-shrink: 0;
+  }
   .deadline-tag {
     display: inline-flex; align-items: center; gap: 4px;
     padding: 3px 9px; border-radius: 999px; font-size: 0.77rem; font-weight: 800;
@@ -753,7 +764,7 @@
     <div class="flow-step red">
       <div class="flow-head">
         <div class="flow-title-wrap"><span class="step-badge red">0</span><strong>Судовий наказ або Заочне рішення → миттєве скасування</strong></div>
-        <span class="deadline-tag" onclick="jumpToCalc('cancel_order')">⏱️ Наказ: 15 дн.</span>
+        <span class="deadline-tag" onclick="jumpToCalc('cancel_order')">⏱️ Наказ: 15 дн.</span> <button type="button" class="sig-btn" onclick="openPrompter('sig_order_early')" title="Що робити, якщо вже стягують"><span class="sig-dot"></span>Вже арешт до 15/20 дн.?</button>
       </div>
       <div style="font-size:0.9rem;">
         • <strong>Судовий наказ</strong> (ЖКП, без засідання — ст. 160–173 ЦПК): доводити відсутність боргу НЕ потрібно, подайте дистанційно <em>Заяву про скасування судового наказу</em> за <strong>15 днів</strong> з вручення (ст. 170 ЦПК) + вимогу про <strong>поворот виконання</strong>, якщо гроші вже списали (ч. 3 ст. 171 ЦПК).<br>
@@ -789,7 +800,7 @@
     <div class="flow-step">
       <div class="flow-head">
         <div class="flow-title-wrap"><span class="step-badge">2</span><strong>Головний удар: Відзив на позов + 6 процесуальних контр-важелів</strong></div>
-        <span class="deadline-tag" onclick="jumpToCalc('vidzyv')">⏱️ Відзив: 15 дн.</span>
+        <span class="deadline-tag" onclick="jumpToCalc('vidzyv')">⏱️ Відзив: 15 дн.</span> <button type="button" class="sig-btn" onclick="openPrompter('sig_court_proc')" title="Порушення процедури судом"><span class="sig-dot"></span>Суд порушив строки?</button>
       </div>
       <div style="font-size:0.9rem;">
         У строк з ухвали (не менше <strong>15 днів</strong> — ст. 178, 278 ЦПК) подайте <strong>Відзив на позов</strong> (копію надішліть опоненту через ЄСІТС або листом з описом Ф.107 на адресу з ЄДР).<br>
@@ -830,7 +841,7 @@
     <div class="flow-step red">
       <div class="flow-head">
         <div class="flow-title-wrap"><span class="step-badge red">4</span><strong>Апеляційна скарга (+ зупинення дії рішення та «спасіння» через 2–5 років)</strong></div>
-        <span class="deadline-tag" onclick="jumpToCalc('apeliatsiia')">⏱️ Рішення: 30 дн. / Ухвала: 15 дн.</span>
+        <span class="deadline-tag" onclick="jumpToCalc('apeliatsiia')">⏱️ Рішення: 30 дн. / Ухвала: 15 дн.</span> <button type="button" class="sig-btn" onclick="openPrompter('sig_appeal_early')" title="Виконавець вже блокує рахунки до спливу 30 дн."><span class="sig-dot"></span>ВП до спливу 30 дн.?</button>
       </div>
       <div style="font-size:0.9rem;">
         • Подається <strong>напряму до апеляційного суду</strong> через ЄСІТС або поштою (ст. 355 ЦПК / 297 КАС).<br>
@@ -963,7 +974,7 @@
     <div class="flow-step red">
       <div class="flow-head">
         <div class="flow-title-wrap"><span class="step-badge red">2</span><strong>Зупинити стягнення + дубль у головний офіс банку</strong></div>
-        <span class="deadline-tag">⚡ Розгляд судом: 10 дн.</span>
+        <span class="deadline-tag">⚡ Розгляд судом: 10 дн.</span> <button type="button" class="sig-btn" onclick="openPrompter('sig_appeal_early')" title="Лист видано передчасно"><span class="sig-dot"></span>Лист видано передчасно?</button>
       </div>
       <div style="font-size:0.9rem;">
         • Помилковий виконавчий лист / погашений борг → <strong>ст. 432 ЦПК / ст. 374 КАС</strong> (+ негайне зупинення виконання).<br>
@@ -1042,14 +1053,55 @@
         </div>
 
         <div class="az-grid-dates">
-          <div style="grid-column:1/-1; font-weight:800; font-size:0.84rem; color:var(--purple);">⏳ «Машина часу» (за бажанням — для точної перевірки дедлайну і фальсифікації дат):</div>
+          <div style="grid-column:1/-1; font-weight:800; font-size:0.84rem; color:var(--purple);">⏳ «Машина часу» та спосіб вручення (вкажіть, який саме документ і як ви отримали):</div>
           <div class="form-group">
-            <label for="azDateRecv">Дата отримання вами:</label>
+            <label for="azRecvDocType">Який документ ви отримали останнім (на що реагуємо):</label>
+            <select id="azRecvDocType" onchange="onAzDateChange()">
+              <option value="auto">Автовизначення з тексту</option>
+              <option value="vidzyv">Позовна заява / Ухвала про відкриття (15 дн.)</option>
+              <option value="cancel_order">Судовий наказ (15 дн.)</option>
+              <option value="zaochne_hand">Заочне рішення (20 дн. з вручення)</option>
+              <option value="apeliatsiia">Рішення суду — повний текст (Апеляція 30 дн.)</option>
+              <option value="bez_ruhu">Ухвала «без руху» (10 дн.)</option>
+              <option value="apel_uhvala">Інша ухвала суду (Апеляція 15 дн.)</option>
+              <option value="skarga_vyk">Постанова виконавця / Арешт (10 дн.)</option>
+              <option value="kas_10d">Постанова про штраф ПДР / КУпАП (10 дн.)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="azDateRecv">Дата отримання цього документа:</label>
             <input type="date" id="azDateRecv" onchange="onAzDateChange()">
           </div>
           <div class="form-group">
-            <label for="azDateClaim">Дата позову / рішення:</label>
+            <label for="azRecvMethod">Як саме отримали цей документ:</label>
+            <select id="azRecvMethod" onchange="onAzDateChange()">
+              <option value="post">Поштою (Укрпошта — конверт / трекінг)</option>
+              <option value="hand">Нарочно в суді (під розписку)</option>
+              <option value="esits_before17">В Е-кабінеті ЄСІТС (до 17:00)</option>
+              <option value="esits_after17">В Е-кабінеті ЄСІТС (після 17:00 → +1 роб. день)</option>
+              <option value="not_received">Не отримував(ла) офіційно (дізнався з реєстру / банку)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="azPrevDelivery">Чи отримували позов і повістки на початку справи:</label>
+            <select id="azPrevDelivery" onchange="onAzDateChange()">
+              <option value="none">Не вказано / звичайний хід</option>
+              <option value="improper">❌ НЕ отримував(ла) позов/повістки (неналежне вручення!)</option>
+              <option value="post_hand">Так, отримував(ла) поштою або нарочно</option>
+              <option value="esits">Так, уже мав(ла) Е-кабінет ЄСІТС</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="azDateClaim">Дата позову / рішення (на документі):</label>
             <input type="date" id="azDateClaim" onchange="onAzDateChange()">
+          </div>
+          <div class="form-group">
+            <label for="azDateForce">Дата набрання чинності (з ЄДРСР):</label>
+            <input type="date" id="azDateForce" onchange="onAzDateChange()">
+          </div>
+          <div class="form-group">
+            <label for="azDateCourtSent">Дата надсилання судом (супровідний лист):</label>
+            <input type="date" id="azDateCourtSent" onchange="onAzDateChange()">
           </div>
           <div class="form-group">
             <label for="azDateAct">Дата акта адвоката:</label>
@@ -1063,6 +1115,10 @@
             <label for="azDateOld">Останній платіж / смерть / кінець договору:</label>
             <input type="date" id="azDateOld" onchange="onAzDateChange()">
           </div>
+          <label class="check-row" style="grid-column:1/-1; margin-top:2px;">
+            <input type="checkbox" id="azNowEcab" onchange="onAzDateChange()">
+            <span>Зараз я вже зареєстрував(ла) Е-кабінет ЄСІТС — усі подальші документи отримую та подаю електронно</span>
+          </label>
         </div>
 
         <div class="btn-row">
@@ -2789,6 +2845,56 @@ function openPrompter(mode) {
       <li><strong>Техніка:</strong> 1 холодильник, 1 телевізор, 1 ПК на сім’ю, <strong>1 мобільний телефон на кожного</strong>.</li>
       <li><strong>Продукти/вода на 3 місяці</strong> або кошти (3 МЗП на особу), інструменти праці, книги, паливо.</li>
     </ul>`;
+  } else if (mode === 'sig_appeal_early') {
+    title.textContent = '🔴 Порушено процедуру: ВП відкрито ДО спливу 30 днів на апеляцію';
+    body.innerHTML = `<div style="font-size:0.88rem; line-height:1.52;">
+      <p style="margin-top:0;"><strong>Суть порушення:</strong> суд першої інстанції передчасно поставив відмітку про набрання чинності та видав виконавчий лист, хоча ви отримали повне рішення пізніше і 30-денний строк (ч. 2 ст. 354 ЦПК) ще не сплив.</p>
+      <ol style="margin:6px 0 10px 18px; padding:0;">
+        <li><strong>Зафіксуйте докази (сьогодні):</strong> збережіть супровідний лист суду, конверт/трекінг Укрпошти (або час доставки в ЄСІТС) і скріншот картки ЄДРСР із передчасною датою чинності.</li>
+        <li><strong>Подайте Апеляційну скаргу (Форма №10)</strong> із клопотанням про поновлення строку та <strong>обов’язкове зупинення дії рішення</strong> в ухвалі про відкриття (ч. 4 ст. 359 ЦПК).</li>
+        <li><strong>Паралельно в суд 1-ї інстанції — Форма №17 (ст. 432 ЦПК):</strong> визнати виконавчий лист таким, що не підлягає виконанню (виданий помилково/передчасно) + <strong>негайно зупинити виконання</strong> (ч. 3 ст. 432 ЦПК).</li>
+        <li><strong>Виконавцю — Форма №16 (2 МЗП за 2 роб. дні):</strong> щоб не сидіти без грошей, поки суд розглядає зупинення. Як тільки отримаєте ухвалу апеляції про зупинення дії рішення — надішліть її виконавцю (зупиняє ВП за 1 роб. день, ст. 38 ЗУ «Про ВП») І в головний офіс банку.</li>
+        <li><strong>Якщо гроші вже списали:</strong> після скасування рішення подайте <strong>Форму №20</strong> (поворот виконання, 0 грн) та вимагайте повернення 10% виконавчого збору (ч. 7 ст. 27 ЗУ «Про ВП»).</li>
+      </ol>
+      <p style="margin:6px 0 8px; padding:7px 10px; background:#eff6ff; border-left:3px solid #1e3a8a; border-radius:6px; font-size:0.82rem;"><strong>✍️ Подача:</strong> підпишіть кожен PDF-додаток КЕП (Дія.Підпис) для <strong>ЄСІТС</strong> (не забудьте додати іншу сторону в «Учасники»!) або надішліть папером цінним листом з описом <strong>Ф.107</strong>.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm btn-danger" onclick="closePrompter(); openTemplate('apeliatsiia')">📄 №10 Апеляція + зупинення</button>
+        <button type="button" class="btn btn-sm btn-purple" onclick="closePrompter(); openTemplate('ne_pidlyagaie')">🛑 №17 Зупинити ВП (ст. 432)</button>
+        <button type="button" class="btn btn-sm btn-accent" onclick="closePrompter(); openTemplate('rahunok_2mzp')">💳 №16 Рахунок 2 МЗП</button>
+      </div>
+    </div>`;
+  } else if (mode === 'sig_order_early') {
+    title.textContent = '🔴 Порушено процедуру: арешт за наказом / заочним ДО спливу 15–20 днів';
+    body.innerHTML = `<div style="font-size:0.88rem; line-height:1.52;">
+      <p style="margin-top:0;"><strong>Суть порушення:</strong> суд відправив наказ/заочне на стару адресу або видав виконавчий документ до фактичного вручення вам.</p>
+      <ol style="margin:6px 0 10px 18px; padding:0;">
+        <li><strong>Миттєво скасовуйте акт:</strong> подайте <strong>Форму №1</strong> (наказ, 15 дн. з вручення) або <strong>Форму №6</strong> (заочне, 20 дн. з вручення) із вимогою про поновлення строку.</li>
+        <li><strong>Замовте скан справи (Форма №32 — 5 дн.):</strong> щоб зафіксувати помилкову адресу на конвертах суду.</li>
+        <li><strong>Розблокуйте 2 МЗП (Форма №16):</strong> виконавець зобов’язаний винести постанову за 2 роб. дні.</li>
+        <li><strong>Поверніть списане (Форма №20):</strong> після скасування наказу/заочного подайте заяву про поворот виконання (0 грн) та надішліть ухвалу виконавцю І в головний офіс банку.</li>
+      </ol>
+      <p style="margin:6px 0 8px; padding:7px 10px; background:#eff6ff; border-left:3px solid #1e3a8a; border-radius:6px; font-size:0.82rem;"><strong>✍️ Подача:</strong> підпишіть кожен PDF-додаток КЕП (Дія.Підпис) для <strong>ЄСІТС</strong> (не забудьте додати іншу сторону в «Учасники»!) або надішліть папером цінним листом з описом <strong>Ф.107</strong>.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm btn-danger" onclick="closePrompter(); openTemplate('cancel_order')">📄 №1 Скасувати наказ</button>
+        <button type="button" class="btn btn-sm btn-warn" onclick="closePrompter(); openTemplate('zaochne')">📄 №6 Перегляд заочного</button>
+        <button type="button" class="btn btn-sm btn-accent" onclick="closePrompter(); openTemplate('rahunok_2mzp')">💳 №16 Рахунок 2 МЗП</button>
+      </div>
+    </div>`;
+  } else if (mode === 'sig_court_proc') {
+    title.textContent = '🔴 Суд порушив процедуру (не дав 15 дн. на відзив / не надіслав позов)';
+    body.innerHTML = `<div style="font-size:0.88rem; line-height:1.52;">
+      <ol style="margin:4px 0 10px 18px; padding:0;">
+        <li><strong>Зафіксуйте дату реального отримання</strong> ухвали/позову (конверт, трекінг або ЄСІТС) і замовте скан справи (<strong>Форма №32</strong>).</li>
+        <li><strong>Подайте Відзив (Форма №2)</strong> разом із клопотанням про поновлення/продовження строку (<strong>Форма №9</strong>, ст. 127 ЦПК), посилаючись на пізнє вручення.</li>
+        <li><strong>Заблокуйте заочне рішення (Форма №21)</strong>, а якщо суд уже встиг ухвалити рішення без вас — подавайте <strong>Апеляцію (Форма №10)</strong>: розгляд справи без належного повідомлення є безумовною підставою для скасування рішення (п. 3 ч. 3 ст. 376 ЦПК)!</li>
+      </ol>
+      <p style="margin:6px 0 8px; padding:7px 10px; background:#eff6ff; border-left:3px solid #1e3a8a; border-radius:6px; font-size:0.82rem;"><strong>✍️ Подача:</strong> підпишіть кожен PDF-додаток КЕП (Дія.Підпис) для <strong>ЄСІТС</strong> (не забудьте додати іншу сторону в «Учасники»!) або надішліть папером цінним листом з описом <strong>Ф.107</strong>.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm btn-primary" onclick="closePrompter(); openTemplate('ponovlennia_stroku')">⏱️ №9 Поновити строк</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="closePrompter(); openTemplate('apeliatsiia')">📄 №10 Апеляція</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closePrompter(); openTemplate('skanuvannia_spravy')">📂 №32 Скан справи</button>
+      </div>
+    </div>`;
   }
   modal.classList.add('open');
 }
@@ -3115,7 +3221,7 @@ function clearAnalyzer() {
   LAST_AZ = null;
   renderFileChips();
   document.getElementById('azText').value = '';
-  ['azDateRecv','azDateClaim','azDateAct','azDateOrder','azDateOld'].forEach(id => document.getElementById(id).value = '');
+  ['azDateRecv','azDateClaim','azDateForce','azDateCourtSent','azDateAct','azDateOrder','azDateOld'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('azOutput').classList.remove('show');
   setAzProgress('');
   showToast('Аналізатор очищено.');
@@ -3302,15 +3408,106 @@ function runAnalyzer() {
     <button type="button" class="az-pill warn" style="cursor:pointer; font-family:inherit;" onclick="focusAzDateRecv()">⏱️ Вкажіть «Дату отримання вами» (натисніть сюди):</button>
     <input type="date" aria-label="Дата отримання документа" value="${esc(dRecv)}" style="width:auto; min-width:155px; min-height:34px; padding:4px 8px; font-size:0.84rem;" onchange="setAzRecvDateQuick(this.value)">
   </div>`;
+  const recvDocSel = document.getElementById('azRecvDocType');
+  const recvDocVal = recvDocSel ? recvDocSel.value : 'auto';
+  const recvDocLabel = (recvDocSel && recvDocVal !== 'auto') ? recvDocSel.options[recvDocSel.selectedIndex].text : docKind;
+  if (recvDocVal !== 'auto' && DEADLINE_RULES[recvDocVal]) {
+    deadlineKey = recvDocVal;
+    primaryTpl = DEADLINE_RULES[recvDocVal].tpl;
+  }
+
+  const recvMethodSel = document.getElementById('azRecvMethod');
+  const recvMethod = recvMethodSel ? recvMethodSel.value : 'post';
+  const recvMethodLabel = recvMethodSel ? recvMethodSel.options[recvMethodSel.selectedIndex].text : '';
+  const prevDeliv = document.getElementById('azPrevDelivery') ? document.getElementById('azPrevDelivery').value : 'none';
+  const nowEcab = document.getElementById('azNowEcab') ? document.getElementById('azNowEcab').checked : false;
+
+  if (prevDeliv === 'improper') {
+    findings.unshift({
+      sev: 'red',
+      title: '🚨 Неналежне повідомлення на початку справи (ст. 128, ч. 2 ст. 354 ЦПК)!',
+      desc: 'Ви не отримували позов і повістки на старті справи — це сильна підстава для поновлення строку на апеляцію / перегляд заочного рішення та автоматичного зупинення стягнення (ч. 4 ст. 359 ЦПК). Замовте скан справи (№32) для перевірки конвертів!'
+    });
+  }
+  if (recvMethod === 'not_received') {
+    findings.unshift({
+      sev: 'red',
+      title: '🚨 Документ офіційно не вручено (дізналися з реєстру / банку)!',
+      desc: 'Процесуальний строк починає спливати лише з дня належного вручення повного тексту (ст. 272, 354 ЦПК). Отримайте копію в ЄСІТС (№32) і подавайте заяву з поновленням строку.'
+    });
+  }
+
+  let effectiveRecvIso = dRecv;
+  let after17Note = '';
+  if (dRecv && recvMethod === 'esits_after17') {
+    const shiftedDt = addWorkingDays(new Date(dRecv + 'T00:00:00'), 1);
+    effectiveRecvIso = shiftedDt.toISOString().slice(0, 10);
+    after17Note = ` (доставка в ЄСІТС після 17:00 → вручено ${shiftedDt.toLocaleDateString('uk-UA')} за ч. 6 ст. 272 ЦПК)`;
+  }
+
   let dlRes = null;
-  if (dRecv) {
-    dlRes = computeDeadline(deadlineKey, dRecv);
+  if (effectiveRecvIso) {
+    dlRes = computeDeadline(deadlineKey, effectiveRecvIso);
     const endFmt = dlRes.end.toLocaleDateString('uk-UA');
     const cls = dlRes.diffDays < 0 ? 'red' : (dlRes.diffDays <= 5 ? 'warn' : 'green');
     const txt = dlRes.diffDays < 0
-      ? `🔴 СТРОК СПЛИВ ${Math.abs(dlRes.diffDays)} дн. тому (${endFmt}) — потрібне поновлення строку!`
-      : `⏱️ Граничний день: ${endFmt} (залишилось ${dlRes.diffDays} дн.)`;
+      ? `🔴 СТРОК СПЛИВ ${Math.abs(dlRes.diffDays)} дн. тому (${endFmt})${after17Note} — потрібне поновлення строку!`
+      : `⏱️ Граничний день (${recvDocLabel.split('(')[0].trim()}): ${endFmt} (залишилось ${dlRes.diffDays} дн.)${after17Note}`;
     deadlineHtml = `<span class="az-pill ${cls}">${txt}</span> <button type="button" class="btn btn-sm btn-outline" onclick="addAnalyzedDeadline()">➕ Додати в Трекер</button>`;
+  }
+
+  // 5.5 Аудит порушень суду по датах + розпізнавання вже поданої апеляції та ВП
+  const hasAppealDoc = /апеляційн\w*\s+скарг/i.test(raw) && (AZ_FILES.some(f => /apelyat|апеляц/i.test(f.name)) || /апеляційний\s+суд/i.test(raw));
+  const hasOpenVP = vpMatches.length > 0 || /виконавч\w*\s+провадженн\w*\s*№/i.test(raw);
+
+  // Автовитяг дат із картки ЄДРСР, якщо користувач не ввів вручну
+  let dForce = document.getElementById('azDateForce') ? document.getElementById('azDateForce').value : '';
+  let dCourtSent = document.getElementById('azDateCourtSent') ? document.getElementById('azDateCourtSent').value : '';
+  const mForce = raw.match(/дата\s+набрання\s+законної\s+сили[:\s]+(\d{2})\.(\d{2})\.(\d{4})/i);
+  if (!dForce && mForce) {
+    dForce = `${mForce[3]}-${mForce[2]}-${mForce[1]}`;
+    if (document.getElementById('azDateForce')) document.getElementById('azDateForce').value = dForce;
+  }
+  const mSent = raw.match(/надіслано\s+судом[:\s]+(\d{2})\.(\d{2})\.(\d{4})/i);
+  const dEdrsrSent = mSent ? `${mSent[3]}-${mSent[2]}-${mSent[1]}` : '';
+
+  if (dForce && ((dCourtSent && dForce < dCourtSent) || (effectiveRecvIso && dForce < effectiveRecvIso))) {
+    findings.unshift({
+      sev: 'red',
+      title: '🚨 ГРУБЕ ПОРУШЕННЯ СУДУ: рішення оголошено таким, що набрало чинності ДО вручення вам!',
+      desc: `У ЄДРСР стоїть набрання чинності ${dForce.split('-').reverse().join('.')}, хоча суд надіслав/вручив копію пізніше (${(dCourtSent || effectiveRecvIso).split('-').reverse().join('.')}). Виконавчий лист видано передчасно! Це залізна підстава для: (1) поновлення строку на апеляцію (ч. 2 ст. 354 ЦПК), (2) обов’язкового зупинення дії рішення (ч. 4 ст. 359 ЦПК) та (3) визнання виконавчого листа таким, що не підлягає виконанню (ст. 432 ЦПК — Форма №17).`
+    });
+  }
+  if (dClaim && (dCourtSent || dEdrsrSent)) {
+    const refSent = dCourtSent || dEdrsrSent;
+    const delayDays = Math.round((new Date(refSent + 'T00:00:00') - new Date(dClaim + 'T00:00:00')) / 86400000);
+    if (delayDays > 10) {
+      findings.unshift({
+        sev: 'red',
+        title: `🚨 ПОРУШЕННЯ СТРОКУ НАДСИЛАННЯ РІШЕННЯ СУДОМ (затримка ${delayDays} дн.)!`,
+        desc: `Між датою рішення (${dClaim.split('-').reverse().join('.')}) і датою надсилання (${refSent.split('-').reverse().join('.')}) минуло ${delayDays} дн. замість 5 днів (ст. 259, 272 ЦПК). Строк на апеляцію обчислюється виключно від дати фактичного вручення (ч. 2 ст. 354 ЦПК).`
+      });
+    }
+  }
+  if (hasOpenVP && dlRes && dlRes.diffDays >= 0) {
+    findings.unshift({
+      sev: 'red',
+      title: '🚨 НЕЗАКОННЕ СТЯГНЕННЯ (ВП) ПІД ЧАС ЧИННОГО СТРОКУ НА АПЕЛЯЦІЮ!',
+      desc: `Відкрито ВП (${vpMatches[0] || 'виявлено в документах'}), хоча ваш 30-денний строк на апеляцію з дня вручення ще діє (до ${dlRes.end.toLocaleDateString('uk-UA')})! Негайно подайте Форму №17 (визнати виконавчий лист таким, що не підлягає виконанню, + зупинити ВП) та Форму №16 (2 МЗП).`
+    });
+  }
+  if (hasAppealDoc) {
+    docKind = hasOpenVP
+      ? 'Пакет справи: Апеляційна скарга ВЖЕ подана/підготовлена + відкрито ВП'
+      : 'Пакет справи: Апеляційна скарга ВЖЕ подана/підготовлена';
+    primaryTpl = hasOpenVP ? 'ne_pidlyagaie' : 'usunennia_nedolikiv';
+    steps = [
+      'Перевірте в Е-кабінеті ЄСІТС, чи додано іншу сторону (позивача) до апеляційної скарги — якщо забули, негайно подайте Форму №22 (заява про долучення/направлення копії).',
+      'Відстежуйте в ЄСІТС кожні 3 дні ухвалу апеляційного суду про відкриття провадження та ЗУПИНЕННЯ ДІЇ рішення (ч. 4 ст. 359 ЦПК).',
+      hasOpenVP
+        ? 'Одразу після ухвали про зупинення дії рішення надішліть її виконавцю (у ВП) та в головний офіс банку, а паралельно подайте Форму №16 (розблокувати 2 МЗП) або Форму №17 (визнати виконавчий лист виданим передчасно за ст. 432 ЦПК).'
+        : 'Після отримання ухвали про відкриття апеляції готуйте письмові пояснення та контролюйте, щоб опонент не відкрив ВП до рішення апеляції.'
+    ];
   }
 
   // 6. Рендер 3 блоків висновку
@@ -3319,7 +3516,8 @@ function runAnalyzer() {
     caseNo: caseMatches[0] || '',
     amount: moneyMatches[0] || '',
     vpNo: vpMatches[0] || '',
-    dRecv,
+    dRecv: effectiveRecvIso,
+    recvDocLabel, recvMethod, recvMethodLabel, prevDeliv, nowEcab,
     findings,
     dlRes
   };
@@ -3437,7 +3635,12 @@ function autofillFromAnalyzer() {
   if (LAST_AZ.vpNo) document.getElementById('f_vp_info').value = LAST_AZ.vpNo;
   if (LAST_AZ.dRecv) {
     const dt = new Date(LAST_AZ.dRecv + 'T00:00:00');
-    document.getElementById('f_recv_date').value = dt.toLocaleDateString('uk-UA');
+    const docTag = LAST_AZ.recvDocLabel ? LAST_AZ.recvDocLabel.split('(')[0].trim() : '';
+    const methTag = LAST_AZ.recvMethodLabel ? LAST_AZ.recvMethodLabel.split('(')[0].trim() : '';
+    document.getElementById('f_recv_date').value = `${dt.toLocaleDateString('uk-UA')} (${docTag} — ${methTag})`;
+  }
+  if (LAST_AZ.nowEcab) {
+    document.getElementById('f_ecab').value = 'наявний';
   }
   if (LAST_AZ.findings.length) {
     document.getElementById('f_facts').value = LAST_AZ.findings.map((f, i) => `${i+1}) ${f.title} — ${f.desc}`).join(' ');
