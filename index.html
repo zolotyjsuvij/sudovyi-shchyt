@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Судовий Щит v5.0 — Щоденний та екстрений дистанційний самозахист</title>
+<title>Судовий Щит — Щоденний та екстрений дистанційний самозахист</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
@@ -552,13 +552,29 @@
     .doc-header-table tr { display: table-row !important; }
     .doc-header-table td { display: table-cell !important; width: 50% !important; }
   }
+
+  .lang-switch {
+    display: inline-flex; gap: 6px; margin-top: 8px;
+  }
+  .lang-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    text-decoration: none; border: 1px solid rgba(255,255,255,0.35);
+    color: #fff; background: rgba(255,255,255,0.12);
+  }
+  .lang-pill.current { background: #fff; color: #1e3a8a; border-color: #fff; }
+
 </style>
 </head>
 <body>
 
 <header>
-  <h1>⚖️ СУДОВИЙ ЩИТ v5.0 — Щоденний та екстрений самозахист</h1>
+  <h1>⚖️ СУДОВИЙ ЩИТ — Щоденний та екстрений самозахист</h1>
   <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 34 форми (ДСТУ 4163:2020) · 12 прихованих важелів</p>
+  <div class="lang-switch">
+    <span class="lang-pill current">🇺🇦 Українська</span>
+    <a class="lang-pill" href="./ru.html" onclick="return switchLang('./ru.html')">🇷🇺 Русский</a>
+  </div>
 </header>
 
 <div class="container">
@@ -1523,7 +1539,7 @@
 </div>
 
 <footer>
-  <div><strong>Судовий Щит v5.0</strong> — 100% дистанційний навігатор (ЦПК, КАС, ЗАП, ЗУ «Про ВП», ЗУ № 2939-VI, ДСТУ 4163:2020).</div>
+  <div><strong>Судовий Щит</strong> — 100% дистанційний навігатор (ЦПК, КАС, ЗАП, ЗУ «Про ВП», ЗУ № 2939-VI, ДСТУ 4163:2020).</div>
   <div style="margin-top:6px;">
     <button type="button" onclick="clearAllData()" style="background:none; border:none; color:var(--danger); text-decoration:underline; cursor:pointer; font-weight:600;">🗑️ Очистити всі введені дані з браузера</button>
   </div>
@@ -1590,6 +1606,16 @@ const DEADLINE_RULES = {
   novovyyav: { label: 'Нововиявлені / виключні обставини (ст. 424 ЦПК)', val: 30, unit: 'cal_days', tpl: 'ponovlennia_stroku' },
   pozov_davnist: { label: 'Загальна позовна давність (ст. 257 ЦК України)', val: 3, unit: 'years', tpl: 'vidzyv' }
 };
+
+
+function switchLang(targetUrl) {
+  if (window.location.protocol === 'content:') {
+    showToast('У Telegram файли відкриваються ізольовано. Перемикач UA/RU запрацює автоматично після завантаження index.html та ru.html на GitHub Pages!');
+    return false;
+  }
+  window.location.href = targetUrl;
+  return false;
+}
 
 function esc(s) { return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function showToast(msg) {
@@ -2562,13 +2588,13 @@ div.Section1 { page: Section1; font-family: "Times New Roman", serif; font-size:
 .doc-sign-table td:last-child { text-align: right; }
 </style></head><body><div class="Section1">${inner}</div></body></html>`;
   const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudovyi_Shchyt_v5_${document.getElementById('docType').value}.doc`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudovyi_Shchyt_${document.getElementById('docType').value}.doc`;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   showToast('Файл .DOC (ДСТУ 4163:2020) завантажено!');
 }
 function downloadTxt() {
   const blob = new Blob([getPlainDocText()], { type: 'text/plain;charset=utf-8' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudovyi_Shchyt_v5_${document.getElementById('docType').value}.txt`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudovyi_Shchyt_${document.getElementById('docType').value}.txt`;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   showToast('Файл .TXT завантажено!');
 }
