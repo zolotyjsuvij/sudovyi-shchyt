@@ -552,18 +552,6 @@
     .doc-header-table tr { display: table-row !important; }
     .doc-header-table td { display: table-cell !important; width: 50% !important; }
   }
-
-  .lang-switch {
-    display: inline-flex; gap: 6px; margin-top: 8px;
-  }
-  .lang-pill {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-    text-decoration: none; border: 1px solid rgba(255,255,255,0.35);
-    color: #fff; background: rgba(255,255,255,0.12);
-  }
-  .lang-pill.current { background: #fff; color: #1e3a8a; border-color: #fff; }
-
 </style>
 </head>
 <body>
@@ -571,10 +559,6 @@
 <header>
   <h1>⚖️ СУДОВИЙ ЩИТ — Щоденний та екстрений самозахист</h1>
   <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 34 форми (ДСТУ 4163:2020) · 12 прихованих важелів</p>
-  <div class="lang-switch">
-    <span class="lang-pill current">🇺🇦 Українська</span>
-    <a class="lang-pill" href="./ru.html" onclick="return switchLang('./ru.html')">🇷🇺 Русский</a>
-  </div>
 </header>
 
 <div class="container">
@@ -1608,14 +1592,6 @@ const DEADLINE_RULES = {
 };
 
 
-function switchLang(targetUrl) {
-  if (window.location.protocol === 'content:') {
-    showToast('У Telegram файли відкриваються ізольовано. Перемикач UA/RU запрацює автоматично після завантаження index.html та ru.html на GitHub Pages!');
-    return false;
-  }
-  window.location.href = targetUrl;
-  return false;
-}
 
 function esc(s) { return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function showToast(msg) {
