@@ -1725,7 +1725,105 @@ function sendToTgSaved() {
 
 function downloadDocWord() {
   const escaped = document.getElementById('printArea').textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
-  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman',serif;font-size:14pt;line-height:1.45;">${escaped}</body></html>`;
+  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman',serif;font-size:14pt;line-height:1.45;">${escaped}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const isRU = (document.documentElement.lang === 'ru' || /Спокойная\s+Защита/i.test(document.title));
+
+  // 1. Виправляємо посилання переходу в головний навігатор (у межах своєї країни)
+  document.querySelectorAll('a, button').forEach(el => {
+    if (/Судовий\s+Щит|Судебный\s+Щит/i.test(el.textContent)) {
+      const targetHref = isRU ? 'ru.html' : 'index.html';
+      if (el.tagName === 'A') {
+        el.setAttribute('href', targetHref);
+      } else {
+        el.onclick = () => { window.location.href = targetHref; };
+      }
+    }
+  });
+
+  // 2. Заміна "співвласники" -> "правовласники" та "Боржник / Должник" в інтерфейсі
+  function cleanTerminology(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue) continue;
+      let val = node.nodeValue;
+      let changed = false;
+
+      if (/співвласник/i.test(val)) {
+        val = val
+          .replace(/Співвласників/g, 'Правовласників').replace(/співвласників/g, 'правовласників')
+          .replace(/Співвласникам/g, 'Правовласникам').replace(/співвласникам/g, 'правовласникам')
+          .replace(/Співвласниками/g, 'Правовласниками').replace(/співвласниками/g, 'правовласникам')
+          .replace(/Співвласники/g, 'Правовласники').replace(/співвласники/g, 'правовласники')
+          .replace(/Співвласника/g, 'Правовласника').replace(/співвласника/g, 'правовласника')
+          .replace(/Співвласнику/g, 'Правовласнику').replace(/співвласнику/g, 'правовласнику')
+          .replace(/Співвласником/g, 'Правовласником').replace(/співвласником/g, 'правовласником')
+          .replace(/Співвласник/g, 'Правовласник').replace(/співвласник/g, 'правовласник');
+        changed = true;
+      }
+
+      if (/\(Боржник\)/i.test(val)) {
+        val = val.replace(/\(Боржник\)/gi, '(Заявник / Споживач)');
+        changed = true;
+      }
+      if (/\(Должник\)/i.test(val)) {
+        val = val.replace(/\(Должник\)/gi, '(Заявитель / Потребитель)');
+        changed = true;
+      }
+
+      if (changed) node.nodeValue = val;
+    }
+  }
+  cleanTerminology(document.body);
+
+  // 3. Фільтрація згенерованих документів (3-тя особа + "ВИМАГАЄ:" / "ТРЕБУЕТ:")
+  function sanitizeGeneratedText() {
+    cleanTerminology(document.body);
+    const targets = document.querySelectorAll('#docPreview, #printArea, .doc-preview, #outputDoc, pre, textarea[readonly]');
+    targets.forEach(el => {
+      const isInput = (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT');
+      let content = isInput ? el.value : el.innerHTML;
+      if (!content) return;
+
+      if (!isRU) {
+        content = content
+          .replace(/Співвласників/g, 'Правовласників').replace(/співвласників/g, 'правовласників')
+          .replace(/Співвласники/g, 'Правовласники').replace(/співвласники/g, 'правовласники')
+          .replace(/Співвласника/g, 'Правовласника').replace(/співвласника/g, 'правовласника')
+          .replace(/БОРЖНИК/g, 'ЗАЯВНИК (СПОЖИВАЧ)')
+          .replace(/Боржника/g, 'Заявника (Споживача)')
+          .replace(/Боржнику/g, 'Заявнику (Споживачу)')
+          .replace(/Боржником/g, 'Заявником (Споживачем)')
+          .replace(/Боржник/g, 'Заявник (Споживач)')
+          .replace(/\bЯ,\s+/g, 'Заявник (Споживач), ')
+          .replace(/ПРОШУ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
+          .replace(/ПРОСИТЬ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:');
+      } else {
+        content = content
+          .replace(/ДОЛЖНИК/g, 'ЗАЯВИТЕЛЬ (ПОТРЕБИТЕЛЬ)')
+          .replace(/Должника/g, 'Заявителя (Потребителя)')
+          .replace(/Должнику/g, 'Заявителю (Потребителю)')
+          .replace(/Должником/g, 'Заявителем (Потребителем)')
+          .replace(/Должник/g, 'Заявитель (Потребитель)')
+          .replace(/\bЯ,\s+/g, 'Потребитель (Заявитель), ')
+          .replace(/ПРОШУ\s*:/gi, 'ПОТРЕБИТЕЛЬ (ЗАЯВИТЕЛЬ) ТРЕБУЕТ:')
+          .replace(/ПРОСИТ\s*:/gi, 'ПОТРЕБИТЕЛЬ (ЗАЯВИТЕЛЬ) ТРЕБУЕТ:');
+      }
+
+      if (isInput) el.value = content;
+      else el.innerHTML = content;
+    });
+  }
+
+  const observer = new MutationObserver(() => sanitizeGeneratedText());
+  observer.observe(document.body, { childList: true, subtree: true });
+  setTimeout(sanitizeGeneratedText, 300);
+});
+</script>
+
+</body></html>`;
   const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Spokoynaya_Zashita_Dokument.doc';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);

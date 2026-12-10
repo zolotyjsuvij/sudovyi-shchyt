@@ -1035,7 +1035,7 @@
     <div id="tab-analyzer" class="sub-pane">
       <div class="card">
         <h2>🔎 Экспресс-Анализатор документов РФ (PDF / Word .DOCX / Фото OCR / Текст)</h2>
-        <div class="az-privacy">🔒 <strong>100% локально в вашем браузере:</strong> файлы и тексты НЕ передаются ни на один сервер. Поддерживается пакетная загрузка нескольких документов по делу сразу.</div>
+        <div class="az-privacy">🔒 <strong>100% локально в вашем браузере:</strong> файлы и тексты НЕ передаются ни на один сервер. Поддерживается пакетная загрузка: распознанные тексты и даты автоматически сохраняются в профиле дела и в резервной копии (.json) — позже можно просто добавить новый документ.</div>
 
         <input type="file" id="azFiles" class="sr-file-input" multiple accept="application/pdf,image/*,.pdf,.docx,.txt,.jpg,.jpeg,.png,.webp">
         <input type="file" id="azFilesPdf" class="sr-file-input" multiple accept="application/pdf,.pdf,.docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
@@ -1673,6 +1673,7 @@ const FORM_FIELDS = [
   'f_contacts','f_ecab','f_court','f_court_addr','f_other_name','f_other_meta','f_case_no',
   'f_first_court','f_act_date','f_recv_date','f_amount','f_vp_info','f_facts','f_attachments','tgTarget'
 ];
+const AZ_FIELDS = ['azRecvDocType','azDateRecv','azRecvMethod','azPrevDelivery','azDateClaim','azDateForce','azDateCourtSent','azDateAct','azDateOrder','azDateOld'];
 
 const DEADLINE_RULES = {
   cancel_order: { label: 'Возражения на судебный приказ (ст. 128 ГПК РФ)', val: 10, unit: 'cal_days', tpl: 'cancel_order' },
@@ -1910,6 +1911,14 @@ function readFormToObj() {
   FORM_FIELDS.forEach(id => { const el = document.getElementById(id); if (el) obj[id] = el.value; });
   obj.f_free_fee = document.getElementById('f_free_fee').checked;
   obj.f_written_proc = document.getElementById('f_written_proc').checked;
+  AZ_FIELDS.forEach(id => { const el = document.getElementById(id); if (el) obj[id] = el.value; });
+  const nowEcabEl = document.getElementById('azNowEcab');
+  if (nowEcabEl) obj.azNowEcab = nowEcabEl.checked;
+  const azTxtEl = document.getElementById('azText');
+  if (azTxtEl) obj.azText = azTxtEl.value;
+  if (typeof AZ_FILES !== 'undefined' && Array.isArray(AZ_FILES)) {
+    obj.azFiles = AZ_FILES.map(f => ({ name: f.name, text: f.text, addedAt: f.addedAt || '' }));
+  }
   return obj;
 }
 function applyObjToForm(obj) {
@@ -1929,6 +1938,27 @@ function applyObjToForm(obj) {
     const parts = factsEl.value.split(/(?=1\.\s+(?:Хронология|Долевая|Событие))/g);
     if (parts.length > 2) factsEl.value = (parts[0] + parts[1]).trim();
   }
+  AZ_FIELDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (obj && obj[id] !== undefined) el.value = obj[id];
+    else if (el.tagName === 'SELECT') el.selectedIndex = 0;
+    else el.value = '';
+  });
+  const nowEcabEl = document.getElementById('azNowEcab');
+  if (nowEcabEl) nowEcabEl.checked = !!(obj && obj.azNowEcab);
+  if (typeof AZ_FILES !== 'undefined') {
+    AZ_FILES = (obj && Array.isArray(obj.azFiles)) ? obj.azFiles.map(f => ({ name: f.name, text: f.text, addedAt: f.addedAt || '' })) : [];
+    if (typeof renderFileChips === 'function') renderFileChips();
+  }
+  const azTxtEl = document.getElementById('azText');
+  if (azTxtEl) {
+    if (obj && typeof obj.azText === 'string') azTxtEl.value = obj.azText;
+    else if (typeof AZ_FILES !== 'undefined' && AZ_FILES.length && typeof syncAzTextarea === 'function') syncAzTextarea();
+    else azTxtEl.value = '';
+  }
+  const azOut = document.getElementById('azOutput');
+  if (azOut) azOut.classList.remove('show');
 }
 function renderProfileSelect() {
   const sel = document.getElementById('profileSelect'); if (!sel) return; sel.innerHTML = '';
@@ -1938,7 +1968,23 @@ function renderProfileSelect() {
     sel.appendChild(opt);
   });
 }
-function persistProfiles() { try { localStorage.setItem(PROFILES_KEY, JSON.stringify(PROFILES_STATE)); } catch(e) {} }
+function persistProfiles() {
+  try {
+    localStorage.setItem(PROFILES_KEY, JSON.stringify(PROFILES_STATE));
+  } catch(e) {
+    try {
+      const slim = JSON.parse(JSON.stringify(PROFILES_STATE));
+      slim.profiles.forEach(p => {
+        if (p.data) {
+          if (Array.isArray(p.data.azFiles)) p.data.azFiles = p.data.azFiles.map(f => ({ name: f.name, text: (f.text || '').slice(0, 15000), addedAt: f.addedAt || '' }));
+          if (typeof p.data.azText === 'string') p.data.azText = p.data.azText.slice(0, 30000);
+        }
+      });
+      localStorage.setItem(PROFILES_KEY, JSON.stringify(slim));
+      if (typeof showToast === 'function') showToast('Память браузера заполнена — сохраните резервную копию (.json) и удалите лишние файлы в Анализаторе.');
+    } catch(e2) {}
+  }
+}
 function saveAll() {
   const cur = PROFILES_STATE.profiles.find(p => p.id === PROFILES_STATE.activeId);
   if (cur) cur.data = readFormToObj();
@@ -2946,11 +2992,11 @@ function renderFileChips() {
   if (arrow) arrow.textContent = box.classList.contains('collapsed') ? '▾ Показать' : '▴ Скрыть';
   AZ_FILES.forEach((f, idx) => {
     const chip = document.createElement('div'); chip.className = 'file-chip';
-    chip.innerHTML = `<span>📄 ${esc(f.name)} (${f.text.length} симв.)</span><button type="button" onclick="removeAzFile(${idx})" title="Удалить">✕</button>`;
+    chip.innerHTML = `<span>📄 ${esc(f.name)}${f.addedAt ? ' · ' + esc(f.addedAt) : ''} (${f.text.length} симв.)</span><button type="button" onclick="removeAzFile(${idx})" title="Удалить">✕</button>`;
     box.appendChild(chip);
   });
 }
-function removeAzFile(idx) { AZ_FILES.splice(idx, 1); renderFileChips(); syncAzTextarea(); }
+function removeAzFile(idx) { AZ_FILES.splice(idx, 1); renderFileChips(); syncAzTextarea(); saveAll(); }
 function syncAzTextarea() { document.getElementById('azText').value = AZ_FILES.map(f => `===== ФАЙЛ: ${f.name} =====\n${f.text}`).join('\n\n'); }
 
 function setAzError(msg) {
@@ -3181,7 +3227,8 @@ async function handleAzFiles(fileList, inputEl) {
           setAzError('Формат файла «' + name + '» не поддерживается. Выберите PDF, DOCX, TXT или фото (JPG/PNG).');
           continue;
         }
-        AZ_FILES.push({ name, text: text.trim() });
+        AZ_FILES.push({ name, text: text.trim(), addedAt: new Date().toLocaleDateString('ru-RU') });
+        saveAll();
         addedCount++;
         renderFileChips();
         syncAzTextarea();
@@ -3209,7 +3256,8 @@ function clearAnalyzer() {
   document.getElementById('azText').value = '';
   ['azDateRecv','azDateClaim','azDateForce','azDateCourtSent','azDateAct','azDateOrder','azDateOld'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('azOutput').classList.remove('show');
-  setAzProgress(''); showToast('Анализатор очищен.');
+  setAzProgress(''); saveAll();
+  showToast('Анализатор очищен.');
 }
 
 function parseDatesFromText(txt) {
@@ -3463,6 +3511,7 @@ function runAnalyzer() {
 }
 
 function onAzDateChange() {
+  saveAll();
   if (document.getElementById('azOutput').classList.contains('show')) {
     runAnalyzer();
   }
@@ -3674,7 +3723,7 @@ function detectDocumentScenario(rawText) {
 (function bindAutoDetector() {
   const ta = document.getElementById('azText');
   if (!ta) return;
-  ta.addEventListener('input', e => detectDocumentScenario(e.target.value));
+  ta.addEventListener('input', e => { detectDocumentScenario(e.target.value); clearTimeout(window._azSaveT); window._azSaveT = setTimeout(saveAll, 450); });
   ta.addEventListener('paste', () => setTimeout(() => detectDocumentScenario(ta.value), 120));
 })();
 

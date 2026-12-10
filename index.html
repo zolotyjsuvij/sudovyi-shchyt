@@ -651,7 +651,7 @@
       <div class="top-strip-title">💻 Дистанційна перевірка справи, реєстрів, БКІ та КЕП</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-sm btn-outline" onclick="openPrompter('antipattern')">🚫 Чого НЕ робити</button>
-        <a class="btn btn-sm btn-warn" href="door-ua.html">🚪 Біля дверей / Відключили</a>
+        <a class="btn btn-sm btn-warn" href="door.html">🚪 Біля дверей / Відключили</a>
         <button type="button" class="btn btn-sm btn-danger" onclick="openAnalyzerTab()">🔎 Аналізатор PDF / Фото</button>
         <button type="button" class="btn btn-sm btn-purple" onclick="openBranch('br-tools', document.getElementById('btn-br-tools')); openToolTab('tab-sectors', document.getElementById('btn-tab-sectors'))">🎯 Галузі + Рентген</button>
         <button type="button" class="btn btn-sm btn-outline" id="regToggleBtn" onclick="toggleRegStrip()">🌐 Реєстри</button>
@@ -1043,7 +1043,7 @@
     <div id="tab-analyzer" class="sub-pane">
       <div class="card">
         <h2>🔎 Експрес-Аналізатор документів (PDF / Word .DOCX / Фото OCR / Текст)</h2>
-        <div class="az-privacy">🔒 <strong>100% локально у вашому браузері:</strong> файли та тексти НЕ передаються на жоден сервер. Підтримується пакетне завантаження кількох документів по справі одразу.</div>
+        <div class="az-privacy">🔒 <strong>100% локально у вашому браузері:</strong> файли та тексти НЕ передаються на жоден сервер. Підтримується пакетне завантаження: розпізнані тексти й дати автоматично зберігаються у профілі справи та в резервній копії (.json) — пізніше можна просто додати новий документ.</div>
 
         <input type="file" id="azFiles" class="sr-file-input" multiple accept="application/pdf,image/*,.pdf,.docx,.txt,.jpg,.jpeg,.png,.webp">
         <input type="file" id="azFilesPdf" class="sr-file-input" multiple accept="application/pdf,.pdf,.docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
@@ -1424,7 +1424,7 @@
           <div id="sec-bank" class="sub-pane active">
             <div class="flow-step red">
               <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge red">1</span><strong>Безкоштовний звіт з БКІ (УБКІ / ПВБКІ / МБКІ)</strong></div><span class="deadline-tag green">💰 0 грн раз на рік</span></div>
-              <div style="font-size:0.89rem;">За <strong>ст. 13 ЗУ «Про організацію формування та обігу кредитних історій»</strong> отримайте звіт безоплатно 1 раз на рік на ubki.ua або замовте довідку/виписку про рух коштів у будь-якому банку чи у застосунку Дія (якщо звіт БКІ не оновився). <strong>Лайфхак:</strong> якщо у поточному році вам відмовили у видачі кредиту (навіть формально в додатку банку), закон дає право отримати звіт безоплатно ще раз протягом <strong>30 днів</strong> з дня відмови. Якщо ліквідований банк (ФГВФО) поставив статус <strong>«Закритий» / 0,00 грн</strong> або зафіксував кінцеву дату договору — це залізний доказ проти колекторів!</div>
+              <div style="font-size:0.89rem;">Найшвидше за 1 хвилину отримайте кредитний звіт або виписку у застосунку <strong>Дія</strong> (через чат Дія.AI) або у <strong>Приват24 / Monobank</strong>, а як 3-й варіант — на сайті <strong>ubki.ua</strong> (безоплатно 1 раз на рік за <strong>ст. 13 ЗУ «Про організацію формування та обігу кредитних історій»</strong>). <strong>Лайфхак:</strong> якщо у поточному році вам відмовили у видачі кредиту (навіть формально в додатку банку), закон дає право отримати звіт безоплатно ще раз протягом <strong>30 днів</strong> з дня відмови. Якщо ліквідований банк (ФГВФО) поставив статус <strong>«Закритий» / 0,00 грн</strong> або зафіксував кінцеву дату договору — це залізний доказ проти колекторів!</div>
             </div>
             <div class="flow-step">
               <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge">2</span><strong>«Рентген» договору цесії / факторингу (ст. 514, 516–517 ЦК)</strong></div><span class="deadline-tag blue">⚖️ ВП ВС № 444/9519/12</span></div>
@@ -1864,6 +1864,7 @@ const FORM_FIELDS = [
   'f_contacts','f_ecab','f_court','f_court_addr','f_other_name','f_other_meta','f_case_no',
   'f_first_court','f_act_date','f_recv_date','f_amount','f_vp_info','f_facts','f_attachments','tgTarget'
 ];
+const AZ_FIELDS = ['azRecvDocType','azDateRecv','azRecvMethod','azPrevDelivery','azDateClaim','azDateForce','azDateCourtSent','azDateAct','azDateOrder','azDateOld'];
 
 const DEADLINE_RULES = {
   cancel_order: { label: 'Скасування судового наказу (ст. 170 ЦПК)', val: 15, unit: 'cal_days', tpl: 'cancel_order' },
@@ -2129,6 +2130,14 @@ function readFormToObj() {
   FORM_FIELDS.forEach(id => { const el = document.getElementById(id); if (el) obj[id] = el.value; });
   obj.f_free_fee = document.getElementById('f_free_fee').checked;
   obj.f_written_proc = document.getElementById('f_written_proc').checked;
+  AZ_FIELDS.forEach(id => { const el = document.getElementById(id); if (el) obj[id] = el.value; });
+  const nowEcabEl = document.getElementById('azNowEcab');
+  if (nowEcabEl) obj.azNowEcab = nowEcabEl.checked;
+  const azTxtEl = document.getElementById('azText');
+  if (azTxtEl) obj.azText = azTxtEl.value;
+  if (typeof AZ_FILES !== 'undefined' && Array.isArray(AZ_FILES)) {
+    obj.azFiles = AZ_FILES.map(f => ({ name: f.name, text: f.text, addedAt: f.addedAt || '' }));
+  }
   return obj;
 }
 
@@ -2150,6 +2159,27 @@ function applyObjToForm(obj) {
     const parts = factsEl.value.split(/(?=1\.\s+(?:Хронологія|Облікові|Подія))/g);
     if (parts.length > 2) factsEl.value = (parts[0] + parts[1]).trim();
   }
+  AZ_FIELDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (obj && obj[id] !== undefined) el.value = obj[id];
+    else if (el.tagName === 'SELECT') el.selectedIndex = 0;
+    else el.value = '';
+  });
+  const nowEcabEl = document.getElementById('azNowEcab');
+  if (nowEcabEl) nowEcabEl.checked = !!(obj && obj.azNowEcab);
+  if (typeof AZ_FILES !== 'undefined') {
+    AZ_FILES = (obj && Array.isArray(obj.azFiles)) ? obj.azFiles.map(f => ({ name: f.name, text: f.text, addedAt: f.addedAt || '' })) : [];
+    if (typeof renderFileChips === 'function') renderFileChips();
+  }
+  const azTxtEl = document.getElementById('azText');
+  if (azTxtEl) {
+    if (obj && typeof obj.azText === 'string') azTxtEl.value = obj.azText;
+    else if (typeof AZ_FILES !== 'undefined' && AZ_FILES.length && typeof syncAzTextarea === 'function') syncAzTextarea();
+    else azTxtEl.value = '';
+  }
+  const azOut = document.getElementById('azOutput');
+  if (azOut) azOut.classList.remove('show');
 }
 
 function renderProfileSelect() {
@@ -2166,7 +2196,21 @@ function renderProfileSelect() {
 }
 
 function persistProfiles() {
-  try { localStorage.setItem(PROFILES_KEY, JSON.stringify(PROFILES_STATE)); } catch(e) {}
+  try {
+    localStorage.setItem(PROFILES_KEY, JSON.stringify(PROFILES_STATE));
+  } catch(e) {
+    try {
+      const slim = JSON.parse(JSON.stringify(PROFILES_STATE));
+      slim.profiles.forEach(p => {
+        if (p.data) {
+          if (Array.isArray(p.data.azFiles)) p.data.azFiles = p.data.azFiles.map(f => ({ name: f.name, text: (f.text || '').slice(0, 15000), addedAt: f.addedAt || '' }));
+          if (typeof p.data.azText === 'string') p.data.azText = p.data.azText.slice(0, 30000);
+        }
+      });
+      localStorage.setItem(PROFILES_KEY, JSON.stringify(slim));
+      if (typeof showToast === 'function') showToast('Пам’ять браузера заповнена — збережіть резервну копію (.json) і видаліть зайві файли в Аналізаторі.');
+    } catch(e2) {}
+  }
 }
 
 function saveAll() {
@@ -3146,7 +3190,7 @@ function renderFileChips() {
   AZ_FILES.forEach((f, idx) => {
     const chip = document.createElement('div');
     chip.className = 'file-chip';
-    chip.innerHTML = `<span>📄 ${esc(f.name)} (${f.text.length} симв.)</span><button type="button" onclick="removeAzFile(${idx})" title="Видалити">✕</button>`;
+    chip.innerHTML = `<span>📄 ${esc(f.name)}${f.addedAt ? ' · ' + esc(f.addedAt) : ''} (${f.text.length} симв.)</span><button type="button" onclick="removeAzFile(${idx})" title="Видалити">✕</button>`;
     box.appendChild(chip);
   });
 }
@@ -3155,6 +3199,7 @@ function removeAzFile(idx) {
   AZ_FILES.splice(idx, 1);
   renderFileChips();
   syncAzTextarea();
+  saveAll();
 }
 
 function syncAzTextarea() {
@@ -3391,7 +3436,8 @@ async function handleAzFiles(fileList, inputEl) {
           setAzError('Формат файлу «{f}» не підтримується. Оберіть PDF, DOCX, TXT або фото (JPG/PNG).'.replace('{f}', name));
           continue;
         }
-        AZ_FILES.push({ name, text: text.trim() });
+        AZ_FILES.push({ name, text: text.trim(), addedAt: new Date().toLocaleDateString('uk-UA') });
+        saveAll();
         addedCount++;
         renderFileChips();
         syncAzTextarea();
@@ -3422,6 +3468,7 @@ function clearAnalyzer() {
   ['azDateRecv','azDateClaim','azDateForce','azDateCourtSent','azDateAct','azDateOrder','azDateOld'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('azOutput').classList.remove('show');
   setAzProgress('');
+  saveAll();
   showToast('Аналізатор очищено.');
 }
 
@@ -3801,6 +3848,7 @@ function runAnalyzer() {
 }
 
 function onAzDateChange() {
+  saveAll();
   if (document.getElementById('azOutput').classList.contains('show')) {
     runAnalyzer();
   }
@@ -4026,7 +4074,7 @@ function detectDocumentScenario(rawText) {
 (function bindAutoDetector() {
   const ta = document.getElementById('azText');
   if (!ta) return;
-  ta.addEventListener('input', e => detectDocumentScenario(e.target.value));
+  ta.addEventListener('input', e => { detectDocumentScenario(e.target.value); clearTimeout(window._azSaveT); window._azSaveT = setTimeout(saveAll, 450); });
   ta.addEventListener('paste', () => setTimeout(() => detectDocumentScenario(ta.value), 120));
 })();
 
