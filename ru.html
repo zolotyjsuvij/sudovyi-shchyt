@@ -1328,6 +1328,7 @@
           <button type="button" class="sub-btn active" onclick="openSub('sectorBox','sec-bank',this)">🏦 Банки, МФО, Коллекторы (ФЗ-230/353)</button>
           <button type="button" class="sub-btn" onclick="openSub('sectorBox','sec-zkp',this)">🏠 ЖКХ (ПП №354), Правообладатели, Умерший</button>
           <button type="button" class="sub-btn" onclick="openSub('sectorBox','sec-pdr',this)">🚗 Штрафы ГИБДД и КоАП РФ</button>
+          <button type="button" class="sub-btn" onclick="openSub('sectorBox','sec-mortgage',this)">🏠 Ипотека и Залог (жилье / авто)</button>
         </div>
 
         <div id="sectorBox">
@@ -1399,6 +1400,46 @@
               <div class="btn-row"><button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('pozov_kas')">📄 №13 Жалоба на постановление (КоАП РФ — 0 руб.)</button></div>
             </div>
           </div>
+
+          <!-- ИПОТЕКА И ЗАЛОГ (ЖИЛЬЕ / АВТО) РФ -->
+          <div id="sec-mortgage" class="sub-pane">
+            <div class="flow-step red">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge red">1</span><strong>Жесткие правила ипотеки в РФ (ФЗ № 102-ФЗ) + Как спасти единственное жилье</strong></div><span class="deadline-tag">⚠️ ст. 446 ГПК на ипотеку НЕ действует</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>В РФ нет военного моратория на ипотеку:</strong> иммунитет единственного жилья (ст. 446 ГПК РФ) на предмет ипотеки <strong>не распространяется</strong> (даже если вы жили в квартире 15–20 лет до кредита — ст. 78 ФЗ № 102-ФЗ).<br>
+                • <strong>2 законных щита до торгов:</strong> (1) <strong>ипотечные каникулы до 6 мес.</strong> (ст. 6.1-1 ФЗ-353); (2) <strong>мировое соглашение в банкротстве</strong> с сохранением единственного ипотечного жилья (ст. 213.10-1 ФЗ-127, действует с 2024 г.).<br>
+                • <strong>Выселение БЕЗ решения суда и приставов ЗАПРЕЩЕНО (ст. 25 Конституции РФ):</strong> выбивание дверей и выселение до решения суда — это <strong>ст. 330 УК РФ (самоуправство)</strong> и <strong>ст. 139 УК РФ (нарушение неприкосновенности жилища)</strong>.
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('pozov_tsvk')">📄 №12 Иск + Обеспечение (ст. 141 ГПК)</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('vidstrochka')">📄 №18 Отсрочка / Рассрочка (ст. 203 ГПК)</button>
+              </div>
+            </div>
+
+            <div class="flow-step purple">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge purple">2</span><strong>Защита от иска о «неосновательном обогащении» (ст. 1102 ГК РФ) и Анти-аукцион</strong></div><span class="deadline-tag blue">⏱️ Торги: 1 год (ст. 449 ГК)</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Отбой иска о «неосновательном обогащении» (ст. 1102, 1105 ГК РФ):</strong> (1) при незаконном выселении без суда фиксируйте ст. 330/139 УК РФ — это разрушает позицию «добросовестного покупателя»; (2) «виртуальную аренду» нельзя взыскать без доказательств умышленного препятствования доступу; (3) по ЖКУ требуйте оригиналы квитанций <em>фактической оплаты</em> за период после регистрации в ЕГРН; (4) заявляйте 3-летнюю исковую давность (ст. 196, 199 ГК РФ).<br>
+                • <strong>Оспаривание торгов и цессии ипотеки:</strong> переход ипотеки требует госрегистрации в ЕГРН (ст. 47 ФЗ-102). Доверенность на сделки с недвижимостью (напр. от жены мужу) <strong>обязательно нотариальная</strong> (п. 1 ст. 185.1 ГК РФ). Срок оспаривания торгов — <strong>1 год</strong> (п. 1 ст. 449 ГК РФ); если срок пропущен — уголовное дело (ст. 159 УК РФ: махинации с аккредитивом / подделка доверенности) → приговор → пересмотр по вновь открывшимся обстоятельствам (ст. 392 ГПК РФ).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('vidzyv')">📄 №2 Возражения (против ст. 1102 ГК + давность)</button>
+                <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('zaperechennia_tsesiia')">🔍 №30 Возражения на цессию ипотеки</button>
+              </div>
+            </div>
+
+            <div class="flow-step warn">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge warn">3</span><strong>Залог автомобиля (движимое имущество) — Реестр ФНП и Оценка (10 дн.)</strong></div><span class="deadline-tag" onclick="jumpToCalc('skarga_vyk')">⏱️ Оценка: 10 дн. (ст. 85 ФЗ-229)</span></div>
+              <div style="font-size:0.89rem;">
+                • Проверьте наличие записи в <strong>Реестре уведомлений о залоге движимого имущества (reestr-zalogov.ru)</strong> — добросовестный приобретатель авто без записи в реестре освобождается от залога (пп. 2 п. 1 ст. 352 ГК РФ).<br>
+                • <strong>Контрудар при изъятии / торгах авто:</strong> оспаривание постановления пристава об оценке за <strong>10 дней</strong> (ст. 85, 122 ФЗ-229, ст. 219 КАС РФ — 0 руб. госпошлины) и отсрочка/рассрочка исполнения (ст. 203 ГПК РФ).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-warn" onclick="openTemplate('skarga_vykonavets')">⚖️ №19 Админиск на оценку / пристава (0 руб.)</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('ne_pidlyagaie')">🛑 №17 Прекратить / Приостановить ИП</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1442,6 +1483,15 @@
             <strong>5. Зеркальный удар по расходам на представителя (ст. 100 ГПК РФ):</strong> не подавайте лишние ходатайства (отвод судьи №27, приостановление №25) «на всякий случай» — на каждое лишнее ходатайство юрист оппонента выставит дополнительный счет за услуги представителя!
           </div>
           <div class="trap-fix"><strong>Как закрыто в конструкторе:</strong> в формах №2 и №34 вшит запрет зачета текущих оплат на старые долги свыше 3 лет (против FIFO) и акцент на объеме потребления, а в форме №30 — связка «отчет БКИ + выписка по ссудному счету».</div>
+        </div>
+        <div class="trap-card" style="border-color:#6d28d9; background:#faf5ff;">
+          <h4>Ловушка 7. Игнорирование запросов, «неосновательное обогащение» (ст. 1102 ГК РФ) и миф о «финмониторинге» (ФЗ-115)</h4>
+          <div style="font-size:0.86rem; line-height:1.5;">
+            <strong>💡 Главное правило доказательственной подушки:</strong> лучшая защита — иметь надлежащие документы и письменные запросы (с почтовыми чеками/описями или ЭП), которые доказывают, что человек <strong>решил быть ответственным и требовал сверку и первичку, а не молчал и просто не платил</strong>. Сначала соберите письменную базу, чтобы иметь подушку безопасности и доказательств.<br>
+            <strong>1. Когда работает ст. 1102 ГК РФ (неосновательное обогащение):</strong> только когда деньги <em>фактически списаны или уплачены</em> (например, переплата по ЖКУ/займу или списание по исполнительной надписи нотариуса). Если списаний еще не было — иск по ст. 1102 ГК РФ преждевременен; при списании по отмененному судебному акту применяйте <strong>поворот исполнения (форма №20, ст. 443–445 ГПК РФ)</strong>.<br>
+            <strong>2. Почему «финмониторинг» (ФЗ-115) не списывает долг:</strong> закон о ПОД/ФТ не «отменяет» долги за ЖКУ или кредиты. В суде гораздо эффективнее работают: <strong>ст. 9 ФЗ-402 «О бухгалтерском учете»</strong> (первичные документы вместо справки-расчета), <strong>ст. 406 ГК РФ</strong> (просрочка кредитора из-за отписок — освобождение от санкций/процентов) и <strong>ст. 100, 111 ГПК РФ</strong> (снижение/отказ в расходах на представителя при игнорировании мирного запроса о сверке).
+          </div>
+          <div class="trap-fix"><strong>Как действовать:</strong> направляйте запросы на сверку/первичку с фиксацией отправки (заказное с описью / ЭП), сохраняйте отписки или факт молчания, а при списании средств используйте форму №20 или иск по ст. 1102 ГК РФ.</div>
         </div>
         </div>
       </details>
@@ -3665,435 +3715,5 @@ initResponsiveTables();
 document.getElementById('calcDate').value = new Date().toISOString().slice(0, 10);
 runDeadlineCalc();
 </script>
-<style>
-@media print {
-  @page { margin: 15mm 15mm 15mm 20mm; }
-  body, html { height: auto !important; overflow: visible !important; }
-  .print-area, #printArea { page-break-after: avoid !important; }
-}
-</style>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  // 1. Убираем "Должник" из статусов -> "Заявитель (Потребитель)"
-  document.querySelectorAll('select option').forEach(opt => {
-    if (/должник/i.test(opt.textContent)) {
-      opt.textContent = 'Заявитель (Потребитель)';
-      opt.value = 'Заявитель (Потребитель)';
-    }
-  });
-
-  // 2. Умная логика даты (1 документ vs пакет + исходящие документы пользователя)
-  function fixSmartDatePromptRU() {
-    const outBox = document.querySelector('#azResult, .az-result, #analysisResult');
-    const rawText = document.getElementById('azText')?.value || '';
-    if (!outBox || outBox.innerText.trim().length < 30) return;
-
-    const fileHeaders = rawText.match(/=====\s*ФАЙЛ:/gi);
-    const fileCount = fileHeaders ? fileHeaders.length : (rawText.trim().length > 0 ? 1 : 0);
-    const isOutgoingDoc = /(апелляционная жалоба|исковое заявление|возражения на иск|заявление об обеспечении|заявление о сохранении|жалоба на действия)/i.test(rawText.slice(0, 1500));
-
-    const promptEl = Array.from(outBox.querySelectorAll('div, button, span')).find(el =>
-      el.children.length === 0 && (
-        el.textContent.includes('Укажите «Дату получения вами»') ||
-        el.textContent.includes('Укажите дату ПОДАЧИ') ||
-        el.textContent.includes('Загружен пакет')
-      )
-    );
-
-    const timeMachineLabel = Array.from(document.querySelectorAll('label, div')).find(el =>
-      el.children.length === 0 && (
-        el.textContent.trim().startsWith('Дата получения этого документа') ||
-        el.textContent.trim().startsWith('Дата подачи / отправки')
-      )
-    );
-
-    if (fileCount > 1) {
-      if (promptEl) {
-        promptEl.innerHTML = `🗂 Загружен пакет (${fileCount} файлов): укажите даты по каждому этапу в хронологии ниже ↓`;
-        promptEl.onclick = function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          const chainBox = document.getElementById('chronologyChainBoxRU');
-          if (chainBox) chainBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        };
-      }
-      if (timeMachineLabel) {
-        timeMachineLabel.textContent = `Дата получения / подачи ПОСЛЕДНЕГО документа из пакета (${fileCount} шт.):`;
-      }
-    } else if (fileCount === 1) {
-      if (isOutgoingDoc) {
-        if (promptEl) promptEl.innerHTML = '📤 Укажите дату ПОДАЧИ / ОТПРАВКИ вашего документа (нажмите сюда):';
-        if (timeMachineLabel) timeMachineLabel.textContent = 'Дата подачи / отправки этого документа вашей стороной:';
-      } else {
-        if (promptEl) promptEl.innerHTML = '📥 Укажите «Дату получения вами» этого документа (нажмите сюда):';
-        if (timeMachineLabel) timeMachineLabel.textContent = 'Дата получения этого документа (по треку Почты России / Госуслугам):';
-      }
-    }
-  }
-
-  // 3. Пошаговый аудит цепочки дела РФ (2 режима: Защита и Наступление)
-  function injectChronologyAuditRU() {
-    const outBox = document.querySelector('#azResult, .az-result, #analysisResult');
-    if (!outBox || document.getElementById('chronologyChainBoxRU')) return;
-    if (outBox.innerText.trim().length < 40) return;
-
-    const chainDiv = document.createElement('div');
-    chainDiv.id = 'chronologyChainBoxRU';
-    chainDiv.style.cssText = 'margin-top:12px; background:#f8fafc; border:2px solid #93c5fd; border-radius:10px; padding:12px; font-size:0.86rem; color:#1e293b;';
-    chainDiv.innerHTML = `
-      <div style="font-weight:700; color:#1e3a8a; margin-bottom:8px; font-size:0.94rem;">
-        🧭 Пошаговый разбор цепочки дела (для пакета документов РФ)
-      </div>
-
-      <div style="display:flex; gap:6px; margin-bottom:10px;">
-        <button type="button" id="btnModeDefRU" onclick="switchChainModeRU('def')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #1e3a8a; background:#1e3a8a; color:#fff; font-weight:600; font-size:0.8rem; cursor:pointer;">
-          🛡️ На меня подали / Апелляция / ФССП
-        </button>
-        <button type="button" id="btnModePlfRU" onclick="switchChainModeRU('plf')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:600; font-size:0.8rem; cursor:pointer;">
-          ⚔️ Я подаю иск / запрос
-        </button>
-      </div>
-
-      <div id="chainDefFieldsRU" style="display:grid; gap:8px;">
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">1️⃣ Начало дела (иск / повестки / приказ):</label>
-          <select id="ch_start_status_ru" onchange="evaluateChronologyChainRU()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <option value="none">❌ Иск и повестки в начале дела НЕ получал(а)</option>
-            <option value="post">✉ Получал(а) Почтой России / в суде</option>
-            <option value="gos">💻 Получал(а) через Госпочту (Госуслуги)</option>
-          </select>
-        </div>
-
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">2️⃣ Решение суда 1-й инстанции / Заочное (дата ВРУЧЕНИЯ копии):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="ch_dec_recv_ru" onchange="evaluateChronologyChainRU()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <select id="ch_dec_status_ru" onchange="evaluateChronologyChainRU()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
-              <option value="none">❌ Суд НЕ направлял мотивированное решение</option>
-              <option value="recv">✅ Получено (дата слева)</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">3️⃣ Апелляционная жалоба / Отмена заочного (дата ПОДАЧИ):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="ch_app_date_ru" onchange="evaluateChronologyChainRU()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <select id="ch_app_status_ru" onchange="evaluateChronologyChainRU()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
-              <option value="sent">📨 Уже подана (дата слева)</option>
-              <option value="opened">⚖ Принято к производству</option>
-              <option value="no_move">⚠️ Оставлено «без движения» (ст. 323 ГПК)</option>
-              <option value="no">⏳ Еще НЕ подавалась</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">4️⃣ Исполнительное производство ФССП / Арест (дата обнаружения):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="ch_vp_date_ru" onchange="evaluateChronologyChainRU()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <select id="ch_vp_status_ru" onchange="evaluateChronologyChainRU()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
-              <option value="arrest_unnotified">💳 Возбуждено ИП / арест (постановление не вручалось)</option>
-              <option value="arrest_recv">📩 Получил постановление пристава официально</option>
-              <option value="no">Нет ИП / ареста</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div id="chainPlfFieldsRU" style="display:none; gap:8px;">
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">1️⃣ Досудебный запрос / Претензия (дата отправки):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="plf_req_date_ru" onchange="evaluatePlaintiffChainRU()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <select id="plf_req_status_ru" onchange="evaluatePlaintiffChainRU()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
-              <option value="no">Сразу подаю иск в суд</option>
-              <option value="zkh">⚡ Запрос в УК/РСО (3–10 раб. дн. по ПП №354)</option>
-              <option value="fz59">📄 Обращение в госорган / ГЖИ (30 дн. по ФЗ-59)</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">2️⃣ Подача иска + Обеспечительные меры (ст. 139–141 ГПК):</label>
-          <select id="plf_suit_status_ru" onchange="evaluatePlaintiffChainRU()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <option value="sent_stop">🔥 Подан иск + Заявление об обеспечении (в день поступления!)</option>
-            <option value="sent_suit">📨 Подан иск потребителя (0 руб. до 1 млн — 5 дн.)</option>
-            <option value="prep">📝 Готовлю к подаче</option>
-          </select>
-        </div>
-                <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">3️⃣ Реакция суда (определение в ГАС «Правосудие»):</label>
-          <select id="plf_court_status_ru" onchange="evaluatePlaintiffChainRU()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <option value="wait">⏳ Ожидаю определение суда</option>
-            <option value="no_move">⚠️ Оставлено «без движения» (Форма №22, ст. 136 ГПК)</option>
-            <option value="opened">✅ Принято к производству / Приняты меры обеспечения</option>
-          </select>
-        </div>
-
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">4️⃣ Исполнение решения после победы:</label>
-          <select id="plf_win_status_ru" onchange="evaluatePlaintiffChainRU()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <option value="none">Решение еще не вынесено</option>
-            <option value="ignored">🚨 Решение не исполняется (Астрент — Форма №15, ст. 308.3 ГК)</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="ch_verdict_ru" style="margin-top:10px; padding:9px 11px; border-radius:7px; background:#eff6ff; border-left:4px solid #2563eb; font-size:0.83rem; line-height:1.45;">
-        👆 Выберите свои статусы и даты выше — тренажер проверит каждый шаг.
-      </div>
-    `;
-    outBox.appendChild(chainDiv);
-    evaluateChronologyChainRU();
-  }
-
-  window.switchChainModeRU = function(mode) {
-    const defBox = document.getElementById('chainDefFieldsRU');
-    const plfBox = document.getElementById('chainPlfFieldsRU');
-    const btnDef = document.getElementById('btnModeDefRU');
-    const btnPlf = document.getElementById('btnModePlfRU');
-    if (!defBox || !plfBox) return;
-
-    if (mode === 'plf') {
-      defBox.style.display = 'none'; plfBox.style.display = 'grid';
-      btnPlf.style.background = '#1e3a8a'; btnPlf.style.color = '#fff'; btnPlf.style.borderColor = '#1e3a8a';
-      btnDef.style.background = '#fff'; btnDef.style.color = '#1e293b'; btnDef.style.borderColor = '#cbd5e1';
-      evaluatePlaintiffChainRU();
-    } else {
-      plfBox.style.display = 'none'; defBox.style.display = 'grid';
-      btnDef.style.background = '#1e3a8a'; btnDef.style.color = '#fff'; btnDef.style.borderColor = '#1e3a8a';
-      btnPlf.style.background = '#fff'; btnPlf.style.color = '#1e293b'; btnPlf.style.borderColor = '#cbd5e1';
-      evaluateChronologyChainRU();
-    }
-  };
-
-  window.evaluateChronologyChainRU = function() {
-    const startStatus = document.getElementById('ch_start_status_ru')?.value;
-    const decRecv = document.getElementById('ch_dec_recv_ru')?.value;
-    const decStatus = document.getElementById('ch_dec_status_ru')?.value;
-    const appDate = document.getElementById('ch_app_date_ru')?.value;
-    const appStatus = document.getElementById('ch_app_status_ru')?.value;
-    const vpDate = document.getElementById('ch_vp_date_ru')?.value;
-    const vpStatus = document.getElementById('ch_vp_status_ru')?.value;
-    const verdictEl = document.getElementById('ch_verdict_ru');
-    if (!verdictEl) return;
-
-    const notes = new Array();
-    const today = new Date(); today.setHours(0,0,0,0);
-
-    if (startStatus === 'none') {
-      notes.push('✅ <b>1. Начало дела:</b> Неизвещение о заседании — безусловное основание отмены решения (п. 2 ч. 4 ст. 330 ГПК РФ) и восстановления срока по ст. 112 ГПК РФ.');
-    }
-
-    if (appStatus === 'sent' || appStatus === 'opened' || appStatus === 'no_move') {
-      if (decRecv && appDate) {
-        const diffDays = Math.round((new Date(appDate) - new Date(decRecv)) / 86400000);
-        notes.push(diffDays <= 31
-          ? `✅ <b>2–3. Апелляция подана в срок:</b> между вручением решения и подачей жалобы прошло <b>${Math.max(0, diffDays)} дн.</b> (в пределах 1 месяца по ч. 2 ст. 321 ГПК РФ).`
-          : `⚠️ <b>2–3. Жалоба подана через ${diffDays} дн. после получения:</b> обязательно приложите ходатайство о восстановлении срока (Форма №9, ст. 112 ГПК РФ).`);
-      } else {
-        notes.push('✅ <b>2–3. Апелляция уже подана:</b> не ориентируйтесь на старую дату решения 1-й инстанции.');
-      }
-      if (appStatus === 'no_move') {
-        notes.push('⚠️ <b>Жалоба оставлена «без движения» (ст. 323 ГПК РФ):</b> подайте <b>Форму №22</b> в срок из определения (не забудьте квитанцию об отправке копии оппоненту!).');
-      }
-    } else {
-      if (decStatus === 'none') {
-        notes.push('🔥 <b>2. Решение не вручалось:</b> закажите ознакомление с делом (Форма №32) и подавайте Апелляцию (Форма №10) со ст. 112 ГПК РФ.');
-      } else if (decRecv) {
-        const passed = Math.round((today - new Date(decRecv)) / 86400000);
-        const left = 30 - passed;
-        notes.push(left >= 0
-          ? `⏳ <b>2–3. Срок на апелляцию идет:</b> прошло ${passed} дн., осталось около <b>${left} дн.</b> (Форма №10).`
-          : `🔴 <b>2–3. С момента вручения прошло ${passed} дн.:</b> требуется заявление о восстановлении срока (Форма №9 + №10).`);
-      }
-    }
-
-    if (vpStatus !== 'no') {
-      let vpText = '⚖ <b>4. Исполнительное производство (ФССП):</b> ';
-      if (vpDate) {
-        const vpPassed = Math.round((today - new Date(vpDate)) / 86400000);
-        const vpLeft = 10 - vpPassed;
-        vpText += vpLeft >= 0
-          ? `на обжалование действий пристава осталось <b>${vpLeft} дн.</b> (Форма №19 — 0 руб. госпошлины). `
-          : `с момента обнаружения ИП прошло ${vpPassed} дн. (10-дневный срок по ст. 219 КАС истек, нужно восстановление). `;
-      }
-      vpText += 'Сразу подайте через Госуслуги <b>Форму №16</b> для сохранения прожиточного минимума (ч. 5.1 ст. 69 ФЗ-229).';
-      notes.push(vpText);
-    }
-
-    verdictEl.innerHTML = notes.join('<br><br>');
-  };
-
-  window.evaluatePlaintiffChainRU = function() {
-    const reqDate = document.getElementById('plf_req_date_ru')?.value;
-    const reqStatus = document.getElementById('plf_req_status_ru')?.value;
-    const suitStatus = document.getElementById('plf_suit_status_ru')?.value;
-    const courtStatus = document.getElementById('plf_court_status_ru')?.value;
-    const winStatus = document.getElementById('plf_win_status_ru')?.value;
-    const verdictEl = document.getElementById('ch_verdict_ru');
-    if (!verdictEl) return;
-
-    const notes = new Array();
-    const today = new Date(); today.setHours(0,0,0,0);
-
-    if (reqStatus === 'zkh' && reqDate) {
-      const passed = Math.round((today - new Date(reqDate)) / 86400000);
-      notes.push(`⚡ <b>1. Запрос в УК/РСО (ПП РФ № 354):</b> прошло ${passed} дн. (проверка начислений — 3 раб. дня, иные запросы — 10 раб. дней).`);
-    } else if (reqStatus === 'fz59' && reqDate) {
-      const passed = Math.round((today - new Date(reqDate)) / 86400000);
-      notes.push(passed > 30
-        ? `🚨 <b>1. Обращение по ФЗ-59:</b> прошло ${passed} дн. (срок 30 дней нарушен — жалоба в прокуратуру по ст. 5.59 КоАП РФ!).`
-        : `📄 <b>1. Обращение по ФЗ-59:</b> срок ответа до 30 календарных дней от ${reqDate}.`);
-    }
-
-    if (suitStatus === 'sent_stop') {
-      notes.push('🔥 <b>2. Обеспечительные меры (ст. 141 ГПК РФ):</b> суд обязан рассмотреть заявление <b>в день поступления</b> без вызова сторон! Определение направьте в УК/РСО и ФССП.');
-    } else if (suitStatus === 'sent_suit') {
-      notes.push('📨 <b>2. Иск потребителя подан:</b> принятие к производству — <b>5 дней</b> (ст. 133 ГПК РФ), госпошлина до 1 млн руб. — <b>0 руб.</b> (ст. 333.36 НК РФ).');
-    }
-
-    if (courtStatus === 'no_move') {
-      notes.push('⚠️ <b>3. Оставлено «без движения» (ст. 136 ГПК РФ):</b> подайте <b>Форму №22</b> в срок из определения, чтобы сохранить дату подачи.');
-    } else if (courtStatus === 'opened') {
-      notes.push('✅ <b>3. Иск принят / Меры обеспечения действуют:</b> контролируйте возражения ответчика в ГАС «Правосудие».');
-    }
-
-    if (winStatus === 'ignored') {
-      notes.push('⚖ <b>4. Судебная неустойка / Астрент (ст. 308.3 ГК РФ, ч. 3 ст. 206 ГПК РФ):</b> подайте <b>Форму №15</b> для взыскания денег в вашу пользу за каждый день просрочки исполнения.');
-    }
-
-    verdictEl.innerHTML = notes.length ? notes.join('<br><br>') : '👆 Выберите этап подачи иска или запроса выше.';
-  };
-
-  // 4. Разведка по судебной практике РФ + Проверка лицензий ЦБ РФ / ФССП и «конвейера» юриста
-  const analyzeBtn = Array.from(document.querySelectorAll('button')).find(b =>
-    b.textContent.includes('Проанализировать документы')
-  );
-  if (analyzeBtn && !document.getElementById('sudPracticeBoxRU')) {
-    const intelBox = document.createElement('div');
-    intelBox.id = 'sudPracticeBoxRU';
-    intelBox.style.cssText = 'margin:10px 0; background:#f0fdf4; border:1px solid #86efac; border-radius:9px; padding:10px 12px; font-size:0.84rem; color:#14532d;';
-    intelBox.innerHTML = `
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-        <strong>🕵️ Разведка практики судов РФ и проверка оппонента:</strong>
-        <button type="button" onclick="runSudPracticeScanRU()" style="background:#15803d; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:0.8rem; font-weight:600; cursor:pointer;">
-          ⚡ Извлечь козыри из решений
-        </button>
-      </div>
-      <details style="margin-top:6px; background:#fff; border:1px solid #bbf7d0; border-radius:6px; padding:6px 9px; font-size:0.8rem; color:#1e293b;">
-        <summary style="cursor:pointer; font-weight:700; color:#15803d;">📖 Алгоритм поиска в ГАС «Правосудие» / СудАкт (3 уровня силы)</summary>
-        <ol style="padding-left:18px; margin:6px 0 2px 0; line-height:1.45;">
-                  <li style="margin-bottom:4px;"><b>Уровень 1 — Верховный Суд РФ и КСОЮ округа:</b> определения ВС РФ и кассационного суда вашего округа обязательны как ориентир для 1-й инстанции.</li>
-          <li style="margin-bottom:4px;"><b>Уровень 2 — Апелляционный суд вашего региона:</b> судья 1-й инстанции боится отмены решения своей апелляцией.</li>
-          <li><b>Уровень 3 — Районные / мировые суды против этого истца:</b> ищите по ИНН/названию УК или МФО фразу <code>"в удовлетворении исковых требований отказать"</code> и загрузите 3–10 решений сюда.</li>
-        </ol>
-      </details>
-      <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;">
-        <a href="https://cbr.ru" target="_blank" rel="noopener" style="background:#fff; border:1px solid #86efac; color:#15803d; padding:4px 8px; border-radius:5px; text-decoration:none; font-size:0.78rem; font-weight:600;">🏦 Реестр МФО / Банков (ЦБ РФ)</a>
-        <a href="https://fssp.gov.ru" target="_blank" rel="noopener" style="background:#fff; border:1px solid #86efac; color:#15803d; padding:4px 8px; border-radius:5px; text-decoration:none; font-size:0.78rem; font-weight:600;">📋 Реестр коллекторов ПКО (ФССП)</a>
-        <a href="https://minjust.gov.ru" target="_blank" rel="noopener" style="background:#fff; border:1px solid #86efac; color:#15803d; padding:4px 8px; border-radius:5px; text-decoration:none; font-size:0.78rem; font-weight:600;">⚖ Реестр адвокатов (Минюст РФ)</a>
-        <a href="https://nalog.ru" target="_blank" rel="noopener" style="background:#fff; border:1px solid #86efac; color:#15803d; padding:4px 8px; border-radius:5px; text-decoration:none; font-size:0.78rem; font-weight:600;">🏢 Выписка ЕГРЮЛ (ФНС)</a>
-      </div>
-      <button type="button" onclick="insertLawyerConveyorArgRU()" style="background:#1e40af; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:0.79rem; font-weight:600; cursor:pointer;">
-        ➕ Добавить в конструктор аргумент против «конвейерного» юриста (ст. 100 ГПК) и проверку лицензии
-      </button>
-      <div id="sudPracticeResultRU" style="display:none; margin-top:8px; background:#fff; border:1px solid #bbf7d0; border-radius:7px; padding:9px; color:#1e293b;"></div>
-    `;
-    analyzeBtn.parentNode.insertBefore(intelBox, analyzeBtn);
-  }
-
-  window.runSudPracticeScanRU = function() {
-    const rawArea = document.getElementById('azText');
-    const resDiv = document.getElementById('sudPracticeResultRU');
-    if (!rawArea || !resDiv) return;
-    const text = rawArea.value || '';
-    if (text.trim().length < 100) {
-      resDiv.style.display = 'block';
-      resDiv.innerHTML = '⚠️ Сначала загрузите 3–10 судебных решений (DOCX/PDF) в поле выше.';
-      return;
-    }
-
-    const findings = new Array();
-    if (/Верховн(ый|ого)\s+Суд/i.test(text)) findings.push('🏆 <b>Найдена позиция Верховного Суда РФ</b> — сильный ориентир для суда 1-й инстанции.');
-    if (/кассационн(ый|ого)\s+суд\s+общей\s+юрисдикции/i.test(text)) findings.push('⚖ <b>Найдена практика КСОЮ</b> — позиция кассационного округа.');
-    if (/в удовлетворении.*отказать|отказать в удовлетворении/gi.test(text)) findings.push('✅ <b>Найдены отказные решения против этого истца</b> — требования признаны необоснованными.');
-    if (/исков(ой|ую)\s+давност/gi.test(text)) findings.push('📌 <b>Исковая давность (ст. 196, 199 ГК РФ)</b> — истец заявляет требования за пределами 3 лет.');
-    if (/не доказан|не представлен.*оригинал|незаверенн/gi.test(text)) findings.push('📌 <b>Недоказанность первичными документами (ст. 56, 71 ГПК РФ)</b> — односторонние расчеты истца отклонены.');
-    if (/130%|ФЗ-353|353-ФЗ/gi.test(text)) findings.push('📌 <b>Нарушение лимита переплаты 130% по ФЗ-353</b> — проценты и штрафы снижены судом.');
-
-    resDiv.style.display = 'block';
-    resDiv.innerHTML = `<div style="font-weight:700; color:#15803d; margin-bottom:5px;">📊 Найденные аргументы из практики судов РФ:</div>` +
-      (findings.length ? `<ul style="padding-left:18px; margin:0 0 8px 0;">${findings.map(f => `<li>${f}</li>`).join('')}</ul>` : 'Явных отказных маркеров не найдено.') +
-      `<button type="button" onclick="transferPracticeToFactsRU()" style="background:#1e3a8a; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:0.8rem; cursor:pointer;">📥 Перенести в «Ключевые обстоятельства»</button>`;
-  };
-
-  window.transferPracticeToFactsRU = function() {
-    const resDiv = document.getElementById('sudPracticeResultRU');
-    const factsEl = document.getElementById('f_facts');
-    if (!resDiv || !factsEl) return;
-    const clean = resDiv.innerText.replace('📊 Найденные аргументы из практики судов РФ:', 'Релевантная судебная практика по аналогичным спорам истца:').replace('📥 Перенести в «Ключевые обстоятельства»', '').trim();
-    factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '\n\n' + clean : clean;
-    if (typeof generateDoc === 'function') generateDoc();
-    if (typeof showToast === 'function') showToast('Судебная практика добавлена в конструктор!');
-  };
-
-  window.insertLawyerConveyorArgRU = function() {
-    const factsEl = document.getElementById('f_facts');
-    if (!factsEl) return;
-    const argText =
-`4. Неразумность судебных расходов и «конвейерный» характер иска (ст. 100 ГПК РФ, ПП ВС РФ № 1 от 21.01.2016): Представитель истца осуществляет массовое шаблонное представительство по сотням однотипных дел; текст иска является типовым, не представлены платежные документы о фактической оплате услуг представителя, а в штате истца имеется собственный юридический отдел.
-5. Проверка правосубъектности и реестров ЦБ РФ / ФССП (ст. 382 ГК РФ, ФЗ-230, ФЗ-353): Истцом не подтверждено нахождение в государственном реестре МФО ЦБ РФ / реестре ПКО ФССП на момент уступки права требования и обращения в суд.`;
-
-    if (factsEl.value.includes('4. Неразумность судебных расходов')) {
-      if (typeof showToast === 'function') showToast('Аргумент по ст. 100 ГПК и реестрам уже добавлен!');
-      return;
-    }
-    factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '\n\n' + argText : argText;
-    if (typeof generateDoc === 'function') generateDoc();
-    if (typeof showToast === 'function') showToast('Аргумент против расходов представителя и проверка реестров добавлены!');
-  };
-
-  if (typeof window.generateDoc === 'function') {
-    const origGen = window.generateDoc;
-    window.generateDoc = function() {
-      origGen.apply(this, arguments);
-      const targets = document.querySelectorAll('#docPreview, #printArea, .doc-preview, #outputDoc, pre');
-      targets.forEach(el => {
-        const isInput = (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT');
-        let content = isInput ? el.value : el.innerHTML;
-        if (!content) return;
-
-        content = content
-          .replace(/Должник\s*\(Потребитель\)/gi, 'Заявитель (Потребитель)')
-          .replace(/ДОЛЖНИК\s*ПРОСИТ\s*:/gi, 'ПОТРЕБИТЕЛЬ (ЗАЯВИТЕЛЬ) ТРЕБУЕТ:')
-          .replace(/ДОЛЖНИК/g, 'ЗАЯВИТЕЛЬ (ПОТРЕБИТЕЛЬ)')
-          .replace(/Должника/g, 'Заявителя (Потребителя)')
-          .replace(/Должнику/g, 'Заявителю (Потребителю)')
-          .replace(/Должником/g, 'Заявителем (Потребителем)')
-          .replace(/Должник/g, 'Заявитель (Потребитель)')
-          .replace(/\bЯ,\s+/g, 'Потребитель (Заявитель), ')
-          .replace(/ПРОШУ\s*СУД\s*:/gi, 'ЗАЯВЛЯЕТ ТРЕБОВАНИЕ К СУДУ:')
-          .replace(/ПРОШУ\s*:/gi, 'ПОТРЕБИТЕЛЬ (ЗАЯВИТЕЛЬ) ТРЕБУЕТ:')
-          .replace(/ПРОСИТ\s*:/gi, 'ПОТРЕБИТЕЛЬ (ЗАЯВИТЕЛЬ) ТРЕБУЕТ:');
-
-        if (isInput) el.value = content;
-        else el.innerHTML = content;
-      });
-    };
-  }
-
-  const observer = new MutationObserver(() => {
-    fixSmartDatePromptRU();
-    injectChronologyAuditRU();
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
-  setTimeout(() => { fixSmartDatePromptRU(); injectChronologyAuditRU(); }, 400);
-});
-</script>
-
-
 </body>
 </html>
