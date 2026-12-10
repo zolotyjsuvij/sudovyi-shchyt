@@ -389,7 +389,17 @@
   .az-quick-pick label { flex: 1; min-width: 170px; margin: 0; cursor: pointer; }
   .drop-zone .dz-title { font-weight: 800; color: var(--primary); font-size: 0.95rem; }
   .drop-zone .dz-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
-  .file-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .az-files-wrap { display: none; margin-bottom: 10px; border: 1.5px solid #93c5fd; border-radius: 10px; background: #f8fafc; overflow: hidden; }
+  .az-files-wrap.has-files { display: block; }
+  .az-files-toggle {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 12px; background: #eff6ff; border: none; cursor: pointer;
+    font-family: inherit; font-size: 0.86rem; font-weight: 800; color: var(--primary);
+    text-align: left;
+  }
+  .az-files-toggle:hover { background: #dbeafe; }
+  .file-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border-top: 1px dashed #cbd5e1; max-height: 220px; overflow-y: auto; }
+  .file-chips.collapsed { display: none; }
   .file-chip {
     display: inline-flex; align-items: center; gap: 6px;
     background: #f1f5f9; border: 1px solid #94a3b8; border-radius: 8px;
@@ -935,7 +945,13 @@
 
         <div id="azProgress" class="az-progress"></div>
         <div id="azErrorBox" class="alert danger" style="display:none; margin-bottom:10px;"></div>
-        <div id="azFileChips" class="file-chips"></div>
+        <div id="azFilesWrap" class="az-files-wrap">
+          <button type="button" id="azFilesToggle" class="az-files-toggle" onclick="toggleAzFilesList()">
+            <span id="azFilesToggleLabel">📂 Завантажені документи (0)</span>
+            <span id="azFilesToggleArrow" style="font-size:0.8rem; font-weight:700;">▾</span>
+          </button>
+          <div id="azFileChips" class="file-chips collapsed"></div>
+        </div>
 
         <div class="form-group full">
           <label for="azText">Або вставте текст документа сюди (скопійований з «Електронного суду», PDF або Live Text / Google Об’єктива):</label>
@@ -2661,9 +2677,24 @@ function setAzProgress(msg) {
   else { el.style.display = 'block'; el.textContent = msg; }
 }
 
-function renderFileChips() {
+function toggleAzFilesList() {
   const box = document.getElementById('azFileChips');
+  const arrow = document.getElementById('azFilesToggleArrow');
+  if (!box) return;
+  const isCollapsed = box.classList.toggle('collapsed');
+  if (arrow) arrow.textContent = isCollapsed ? '▾ Показати' : '▴ Сховати';
+}
+
+function renderFileChips() {
+  const wrap = document.getElementById('azFilesWrap');
+  const box = document.getElementById('azFileChips');
+  const lbl = document.getElementById('azFilesToggleLabel');
+  const arrow = document.getElementById('azFilesToggleArrow');
+  if (!box) return;
   box.innerHTML = '';
+  if (wrap) wrap.classList.toggle('has-files', AZ_FILES.length > 0);
+  if (lbl) lbl.textContent = `📂 Завантажені документи (${AZ_FILES.length})`;
+  if (arrow) arrow.textContent = box.classList.contains('collapsed') ? '▾ Показати' : '▴ Сховати';
   AZ_FILES.forEach((f, idx) => {
     const chip = document.createElement('div');
     chip.className = 'file-chip';
