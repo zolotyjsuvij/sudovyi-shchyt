@@ -5049,62 +5049,18 @@ var regList = [
       resBox.style.display = 'none';
     };
   }
-      // Синхронізація селектора "Уточнення" зі штатним блоком маршруту (як у ru.html)
-    var s1 = document.querySelectorAll('select').item(0);
-    if (s1 && !document.getElementById('uaClarifySelect')) {
-      var lbl = document.createElement('div');
-      lbl.style.cssText = 'font-weight:600; font-size:0.84rem; margin-top:8px; margin-bottom:4px; color:#0f172a;';
-      lbl.textContent = 'Уточнення:';
-
-      var s2 = document.createElement('select');
-      s2.id = 'uaClarifySelect';
-      s2.className = s1.className;
-      s2.style.cssText = s1.style.cssText || 'width:100%; padding:9px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:8px;';
-
-      var opts = [
-        '-- Будь-яке уточнення --',
-        'Погрожують відключити / уже відключили світло, газ, воду',
-        'Арешт рахунку / зняли гроші / виконавець (ВП)',
-        'Виконавчий напис нотаріуса',
-        'Кредит / МФО / колектори / цесія',
-        'ЖКГ / завищені тарифи / лічильник або пломба',
-        'Не отримував повістку / заочне рішення',
-        'Потрібна завірена оборотка / документи (запит)'
-      ];
-      opts.forEach(function(oText) {
-        var op = document.createElement('option');
-        op.value = oText;
-        op.textContent = oText;
-        s2.appendChild(op);
-      });
-
-      s1.parentNode.insertBefore(lbl, s1.nextSibling);
-      lbl.parentNode.insertBefore(s2, lbl.nextSibling);
-
-      s2.addEventListener('change', function() {
-        var rBox = document.getElementById('smartRouteOutput') || (typeof resBox !== 'undefined' ? resBox : null);
-        if (!rBox) return;
-        var cVal = s2.options.item(s2.selectedIndex).text;
-        var extra = '';
-        if (cVal.indexOf('відключити') !== -1) extra = '<b>+ Уточнення (Відключення / ЖКГ):</b> Подайте заяву про забезпечення позову «Стоп-кран» (Форма №12 — розгляд за 2 дні, 0 грн збору).';
-        else if (cVal.indexOf('Арешт') !== -1) extra = '<b>+ Уточнення (Арешт / ВП):</b> Подайте Форму №16 (рахунок на 2 МЗП щомісяця або спецрахунок за 2 дні).';
-        else if (cVal.indexOf('напис нотаріуса') !== -1) extra = '<b>+ Уточнення (Напис нотаріуса):</b> Подайте позов про визнання напису таким, що не підлягає виконанню (Форма №17) + поворот стягнення (Форма №20).';
-        else if (cVal.indexOf('Кредит') !== -1) extra = '<b>+ Уточнення (МФО / Цесія):</b> Заявіть заперечення на цесію (Форма №30), строк давності 3 роки та зрізання гонорару адвоката (ВП ВС №922/1964/21).';
-        else if (cVal.indexOf('повістку') !== -1) extra = '<b>+ Уточнення (Заочне / Повістка):</b> Замовте безкоштовний скан справи (Форма №32) та подайте перегляд заочного (Форма №6) або апеляцію (Форма №10).';
-        else if (cVal.indexOf('оборотка') !== -1) extra = '<b>+ Уточнення (Документи):</b> Надішліть Форму №34 (вимога завіреної оборотно-сальдової відомості) або Форму №23 (запит публічної інформації).';
-
-        rBox.style.display = 'block';
-        var oldExtra = document.getElementById('uaClarifyNote');
-        if (oldExtra) oldExtra.remove();
-        if (extra) {
-          var divE = document.createElement('div');
-          divE.id = 'uaClarifyNote';
-          divE.style.cssText = 'margin-top:8px; padding-top:6px; border-top:1px dashed #10b981;';
-          divE.innerHTML = extra;
-          rBox.appendChild(divE);
-        }
-      });
-    }
+    const quizCard = roleEl.closest('.card') || roleEl.parentElement.parentElement;
+  if (quizCard) {
+    quizCard.querySelectorAll('button').forEach(btn => {
+      if (btn === btnHint || btn === btnClear || btn.textContent.includes('Зберегти алгоритм')) return;
+      btn.onclick = function(e) {
+        e.preventDefault();
+        const cleanText = btn.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim();
+        if (inputEl) inputEl.value = cleanText;
+        applySearch();
+      };
+    });
+  }
 })();
  </script>
 </body>
