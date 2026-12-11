@@ -5249,5 +5249,41 @@ var regList = [
   }
 })();
 </script>
+<!-- МОДУЛЬ 2: ПЕРЕХОПЛЮВАЧ БЛАНКІВ -->
+<div id="uaBlankInterceptorCard" class="card" style="margin:16px auto 90px auto;max-width:820px;border:2px solid #7c3aed;border-radius:14px;padding:16px;background:#fff;color:#1e293b;">
+  <h3 style="margin:0 0 8px 0;font-size:1.05rem;color:#5b21b6;">🔄 Перехоплювач бланків («Ми вашу форму не приймаємо»)</h3>
+  <p style="font-size:0.88rem;margin:0 0 10px 0;color:#475569;">Вставте текст із бланка банку, ЖЕКу чи магазину — система сформує <b>Дзеркальну Вимогу</b> за ДСТУ 4163:2020, яку юрособа зобов'язана прийняти.</p>
+  <input type="text" id="uaIntOrg" placeholder="Назва юрособи та ЄДРПОУ (напр.: ТОВ «...», 12345678)" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;">
+  <textarea id="uaIntText" rows="3" placeholder="Вставте текст із чужого бланка або опишіть суть звернення..." style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;"></textarea>
+  <button type="button" id="uaIntRunBtn" style="width:100%;padding:10px;background:#7c3aed;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;">⚡ Сформувати Дзеркальну Вимогу</button>
+  <textarea id="uaIntResult" rows="8" style="display:none;width:100%;box-sizing:border-box;margin-top:10px;padding:10px;border:1px solid #c4b5fd;border-radius:8px;font-size:0.82rem;background:#faf5ff;"></textarea>
+</div>
+<script>
+document.getElementById('uaIntRunBtn').addEventListener('click', function() {
+  var raw = document.getElementById('uaIntText').value.trim();
+  var org = document.getElementById('uaIntOrg').value.trim() || '[Повне найменування юрособи, ЄДРПОУ, адреса з ЄДР]';
+  var d = new Date().toLocaleDateString('uk-UA');
+  var clean = raw.replace(/прошу\s+/gi, '').replace(/підписанням[\s\S]*/gi, '').replace(/надаю\s+згоду[\s\S]*/gi, '').trim();
+  var doc = 'Вих. № ВХ-' + d.replace(/\./g, '') + '/01 від ' + d + '\n\n' +
+    'Кому: ' + org + '\n' +
+    'Заявник: [Прізвище Ім\'я По батькові повністю], РНОКПП: [10 цифр]\n' +
+    'Адреса для листування: [Індекс, місто, вулиця, буд., кв.], Тел.: [Телефон]\n\n' +
+    'ЗАЯВА-ВИМОГА (ст. 1, 19, 20 ЦК України, ст. 5, 7 ЗУ «Про звернення громадян»)\n\n' +
+    'Керуючись принципом юридичної рівності сторін, заявляю вимогу щодо:\n' +
+    (clean || '[Вкажіть суть дії: закриття рахунку, перерахунок, розірвання договору, повернення коштів]') + '\n\n' +
+    'ПРАВОВІ ЗАСТЕРЕЖЕННЯ:\n' +
+    '1. Документ містить усі обов\'язкові реквізити (ч. 7 ст. 5 ЗУ «Про звернення громадян», ДСТУ 4163:2020). Відмова у прийнятті через «внутрішні бланки» є незаконною (ст. 7, 19 ЗУ «Про звернення громадян»).\n' +
+    '2. Я НЕ надаю згоди на односторонню зміну умов договору, приєднання до оферт та передачу персональних даних третім особам (ст. 8, 15 ЗУ «Про захист персональних даних»).\n\n' +
+    'ВИМАГАЮ:\n' +
+    '1. Прийняти та зареєструвати цю Заяву-вимогу з відміткою на моєму примірнику (вхідний №, дата, час, посада, підпис).\n' +
+    '2. Виконати зазначену дію та надати письмову відповідь у строк, встановлений законом.\n\n' +
+    'Дата: ' + d + '          Підпис: ____________ / Власне ім\'я ПРІЗВИЩЕ / (ДСТУ 4163:2020)';
+  var out = document.getElementById('uaIntResult');
+  out.value = doc;
+  out.style.display = 'block';
+  var b = document.getElementById('docCustomText') || document.getElementById('docText');
+  if (b) { b.value = doc; b.dispatchEvent(new Event('input')); }
+});
+</script>
 </body>
 </html>
