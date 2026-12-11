@@ -289,14 +289,10 @@
     background: #f8fafc; border: 1.5px dashed #93c5fd; border-radius: 10px;
     padding: 13px; margin-top: 12px;
   }
-  .tg-box {
-    background: #e0f2fe; border: 1.5px solid #38bdf8; border-radius: 10px;
-    padding: 13px; margin-top: 12px;
-  }
   .calc-box {
     background: #f1f5f9; border: 1.5px solid #94a3b8; border-radius: 10px;
     padding: 13px; margin: 12px 0;
-  }
+    }
   .calc-result {
     margin-top: 9px; padding: 9px 11px; border-radius: 8px;
     font-weight: 600; font-size: 0.9rem; display: none;
@@ -311,7 +307,6 @@
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-accent { background: var(--accent); color: #fff; }
   .btn-danger { background: var(--danger); color: #fff; }
-  .btn-tg { background: #0284c7; color: #fff; }
   .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
 
   .doc-preview {
@@ -353,10 +348,7 @@
   }
   .check-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
 
-  /* МОБІЛЬНА ЕРГОНОМІКА: 44-48px КНОПКИ, ТАБЛИЦІ-КАРТКИ, STICKY BAR */
-  .btn, .call-btn, .role-btn, .city-toggle-btn, .sub-btn {
-    min-height: 44px;
-  }
+  .btn, .call-btn, .role-btn, .city-toggle-btn, .sub-btn { min-height: 44px; }
   .btn-row { gap: 10px; }
   .role-grid { gap: 9px; }
   .city-bar-top { gap: 8px; }
@@ -380,7 +372,6 @@
   }
   .export-secondary .btn { justify-content: center; min-height: 44px; font-size: 0.84rem; width: 100%; }
 
-  /* ФІКСОВАНА НИЖНЯ ПАНЕЛЬ ШВИДКОЇ ДОПОМОГИ */
   .sticky-bar {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 950;
     background: rgba(15, 23, 42, 0.96);
@@ -400,7 +391,6 @@
   .sticky-btn.protest { background: #dc2626; color: #fff; }
   .sticky-btn.auth { background: #f59e0b; color: #0f172a; }
 
-  /* ВІКНО-СУФЛЕР (ПРОТЕСТ / ПОВНОВАЖЕННЯ) */
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 2000;
     background: rgba(15, 23, 42, 0.78);
@@ -489,7 +479,7 @@
 <header>
   <h1>🛡️ СПОКІЙНИЙ ЗАХИСТ: Юридичний Щит</h1>
   <p>Оберіть вашу поточну ситуацію — навігатор покаже лише потрібні дії та документи (ДСТУ 4163:2020).</p>
-<p style="margin:6px auto 0;"><a href="index.html" style="color:#bfdbfe; font-weight:700; text-decoration:underline;">⚖️ Повний навігатор «Судовий Щит» (35 форм, Аналізатор, Строки)</a></p>
+  <p style="margin:6px auto 0;"><a href="index.html" style="color:#bfdbfe; font-weight:700; text-decoration:underline;">⚖️ Повний навігатор «Судовий Щит» (35 форм, Аналізатор, Строки)</a></p>
 </header>
 
 <div class="container">
@@ -531,7 +521,7 @@
     </button>
     <button type="button" id="btn-sc-prep" class="triage-btn prep" onclick="openScenario('sc-prep', this)">
       <span class="t-title">🛡️ ПОПЕРЕДЖЕННЯ / БОРГ / ДОКУМЕНТИ</span>
-      <span class="t-sub">Позовна давність, лічильники, пломби, співвласники, подача та Конструктор заяв.</span>
+      <span class="t-sub">Позовна давність, лічильники, пломби, правовласники, подача та Конструктор заяв.</span>
     </button>
   </div>
 
@@ -544,7 +534,6 @@
       <div style="font-size:0.88rem; color:var(--muted); margin-bottom:6px;">Зйомка представників при виконанні обов'язків дозволена (ст. 307 ЦК України). Промовте на початку відео:</div>
       <div class="script-box">
         <span id="scriptVideoUa">«Сьогодні [Дата], час [Година:Хвилини], адреса: <span class="dyn-city">м. Київ</span>, [вул., буд., кв.]. Споживач [Ім’я ПРІЗВИЩЕ] здійснює відкриту відеофіксацію дій осіб, які прибули до житла, для захисту прав споживача».</span>
-        
       </div>
     </div>
 
@@ -553,7 +542,6 @@
       <div style="font-size:0.88rem; color:var(--muted); margin-bottom:6px;">На гучному зв'язку під відео зателефонуйте саме <strong>Оператору мереж</strong> (Обленерго / Газмережі / Водоканал — <em>не в збут!</em>) та зніміть номер службового авто й наряд.</div>
       <div class="script-box">
         <span id="scriptVerifyWorker">«Доброго дня. За адресою <span class="dyn-city">м. Київ</span>, [вул., буд., кв.] перебувають особи [ПІБ, № посвідчення] з нарядом № [№]. Підтвердіть, що це ваша чинна бригада і ви направили їх сюди. Назвіть ваше прізвище та номер реєстрації дзвінка».</span>
-        
       </div>
     </div>
 
@@ -566,13 +554,12 @@
         <li><strong>Посвідчення з електро-/газобезпеки</strong> (допуск до небезпечних робіт).</li>
         <li><strong>Акт розмежування балансової належності</strong> (підтвердження права робіт на цій ділянці без зачіпання сусідів).</li>
       </ul>
-    </div>
+      </div>
 
     <div class="door-step">
       <div class="door-step-head"><span class="door-badge">4</span><strong>Озвучте протест («Стоп-кран») та за потреби викликайте 102</strong></div>
       <div class="script-box">
         <span id="script1">«Споживач заявляє офіційний протест. Сума нарахувань є спірною, не підтверджена завіреною оборотно-сальдовою відомістю і оскаржується споживачем. Належного попередження під підпис споживачеві не вручено, повноваження не підтверджені. За п. 7.11 ПРРЕЕ відключення заборонене. У разі втручання в мережі споживач викликає поліцію за ст. 356 КК України».</span>
-        
       </div>
       <div class="btn-row">
         <a class="btn btn-danger" href="tel:102">🚔 Подзвонити 102 (Поліція)</a>
@@ -630,7 +617,7 @@
       <div class="btn-row">
         <button type="button" class="btn btn-primary" onclick="copyTracker()">📋 Скопіювати весь журнал дзвінків</button>
         <button type="button" class="btn btn-accent" onclick="openDocTemplate('nkrekp_corner', 'details')">📸 Сформувати електронну скаргу в НКРЕКП / ДПСС</button>
-        <button type="button" class="btn btn-outline" onclick="clearTracker()">🗑️ Очистити журнал</button>
+        <button type="button" class="btn btn-outline" onclick="clearTracker()">🗑️ Очистить журнал</button>
       </div>
     </div>
   </div>
@@ -849,7 +836,7 @@
             <select id="docType" onchange="onDocTypeChange()">
               <option value="mirror_req">🪞 Вимога завіреної оборотно-сальдової відомості (Споживач)</option>
               <option value="coowner_meter">🏠 Заява-вимога співвласника: згода, смерть, оборотка, лічильник (Споживач)</option>
-              <option value="cancel_order">⚖️ Заява про скасування судового наказу — ст. 170 ЦПК (Боржник)</option>
+              <option value="cancel_order">⚖️ Заява про скасування судового наказу — ст. 170 ЦПК (Заявник)</option>
               <option value="injunction">🛑 Заява про забезпечення позову («Стоп-кран») — ст. 149 ЦПК (Споживач)</option>
               <option value="claim_act">📋 Акт-претензія за неякісну послугу (з 2 сусідами) — ст. 27 ЗУ «Про ЖКП»</option>
               <option value="ban_cutoff">🚫 Заява-протест / заборона на відключення ресурсу (Споживач)</option>
@@ -936,15 +923,6 @@
           </div>
         </div>
 
-        <div class="tg-box">
-          <strong>✈️ Надіслати документ у Telegram (копіцентр / рідним / «Збережене»):</strong>
-          <div class="lookup-row">
-            <input type="text" id="tgTarget" placeholder="@username отримувача..." oninput="saveToLocal()">
-            <button type="button" class="btn btn-tg" onclick="sendToTgAccount()">📩 У чат</button>
-            <button type="button" class="btn btn-outline" onclick="sendToTgSaved()">⭐ У «Збережене»</button>
-          </div>
-        </div>
-
         <div class="export-primary">
           <button type="button" class="btn btn-primary" onclick="copyDoc()">📋 Копіювати</button>
           <button type="button" class="btn btn-accent" onclick="window.print()">🖨️ Друк / PDF</button>
@@ -965,8 +943,6 @@
 <footer>
   <div><strong>Спокійний Захист</strong> — Правовий навігатор для смартфона (ДСТУ 4163:2020).</div>
   <div style="margin-top: 6px;">
-    📢 Telegram: <a href="https://t.me/spokiynyy_zahyst" target="_blank" style="color:var(--primary); font-weight:600;">@spokiynyy_zahyst</a>
-    &nbsp;|&nbsp;
     <button type="button" onclick="clearData()" style="background:none; border:none; color:var(--danger); text-decoration:underline; cursor:pointer;">🗑️ Очистити мої дані</button>
   </div>
   <div class="disclaimer">Правове застереження: інформаційно-довідковий інструмент для самозахисту у побутових ситуаціях; не замінює індивідуальної правничої допомоги адвоката.</div>
@@ -1086,7 +1062,7 @@ const orgDatabase = [
   ...Object.values(cityDirectory).flatMap(c => c.localOrgs || [])
 ];
 
-const fields = ['citySelect', 'customCityInput', 'docType', 'senderStatus', 'recipient', 'recAddress', 'senderName', 'senderInfo', 'details', 'attachments', 'tgTarget', 'propDoc', 'deceasedInfo', 'meterInfo', 'meterOwner', 'period', 'courtName', 'caseNumber', 'orderDate', 'receiveDate', 'debtAmount'];
+const fields = ['citySelect', 'customCityInput', 'docType', 'senderStatus', 'recipient', 'recAddress', 'senderName', 'senderInfo', 'details', 'attachments', 'propDoc', 'deceasedInfo', 'meterInfo', 'meterOwner', 'period', 'courtName', 'caseNumber', 'orderDate', 'receiveDate', 'debtAmount'];
 
 function getCurrentCityData() {
   const key = document.getElementById('citySelect').value;
@@ -1118,10 +1094,9 @@ function renderCityUI() {
   const searchCityQ = encodeURIComponent(`${data.label} міська рада виконком управління ЖКГ телефон`);
   const councilDisplay = data.councilTel.startsWith('+38') ? data.councilTel.replace('+38', '') : data.councilTel;
 
-  // Верхня згорнута плашка номерів
   const execPill = data.execTel
     ? `<a class="phone-pill blue" href="tel:${data.execTel}">🏢 Виконком: ${data.execText}</a>`
-    : `<a class="phone-pill blue" href="https://www.google.com/search?q=${searchCityQ}" target="_blank">🔍 Виконком (${data.label})</a>`;
+    : `<a class="phone-pill blue" href="https://www.google.com/search?q=${searchCityQ}" target="_blank" rel="noopener">🔍 Виконком (${data.label})</a>`;
 
   document.getElementById('cityPhonesStrip').innerHTML = `
     <a class="phone-pill red" href="tel:102">🚔 Поліція: 102</a>
@@ -1134,7 +1109,6 @@ function renderCityUI() {
     <a class="phone-pill red" href="tel:101">🚒 ДСНС: 101</a>
   `;
 
-  // Швидкі кнопки автопідстановки в Конструкторі для обраного міста
   const quickBox = document.getElementById('cityQuickOrgs');
   if (quickBox) {
     const list = [...(data.localOrgs || []), ...globalOrgs];
@@ -1154,7 +1128,6 @@ function renderCityUI() {
     });
   }
 
-  // Єдиний інтерактивний Телефонний марафон із вбудованим журналом
   const saved = getTrackerData();
   const marathonItems = [
     {
@@ -1205,7 +1178,7 @@ function renderCityUI() {
       btnHtml: `<a class="call-btn red" href="tel:101">📞 101</a>`,
       script: `«Доброго дня. Громадянин [Ім’я ПРІЗВИЩЕ], адреса: ${data.label}, [вул., буд., кв.]. Несанкціоновано припинено подачу [тепла/газу/світла], що створює загрозу життю і здоров'ю [пенсіонера / дитини]. Зареєструйте повідомлення про небезпечну подію та назвіть номер».`
     }
-  ];
+   ];
 
   const container = document.getElementById('marathonContainer');
   container.innerHTML = '';
@@ -1541,7 +1514,7 @@ function generateDoc() {
       : `Прилад обліку (${meterInfo}) є приватною власністю споживача (ст. 319, 321 ЦК України). Нарахування «за середніми нормами» без завчасного письмового повідомлення та офіційної Довідки про непридатність ЗВТ порушує ст. 15, 19 ЗУ «Про захист прав споживачів».`;
 
     body = `ЗАЯВА-ВИМОГА (ПРЕТЕНЗІЯ)
-про актуалізацію відомостей щодо співвласника, витребування документів, надання завіреної оборотно-сальдової відомості та дотримання правил обліку
+про актуалізацію відомостей щодо правовласника, витребування документів, надання завіреної оборотно-сальдової відомості та дотримання правил обліку
 
 Споживач ${senderHeader} є законним правовласником (частковим правовласником — у разі частки нерухомості) житлового приміщення (${propDoc}).
 
@@ -1571,7 +1544,7 @@ ${today}                                        ________________ / ${senderSign}
     const debtAmount = (document.getElementById('debtAmount').value || '').trim() || '[Сума]';
     header = '';
     body = `                                        До ${courtName}
-                                        Боржник: ${senderHeader}, ${senderInfo}
+                                        Заявник: ${senderHeader}, ${senderInfo}
                                         Стягувач: ${rec}, ${recAddr}
                                         Справа № ${caseNumber}
 
@@ -1579,9 +1552,9 @@ ${today}                                        ________________ / ${senderSign}
 про скасування судового наказу (ст. 170 ЦПК України)
 
     ${orderDate} видано судовий наказ у справі № ${caseNumber} про стягнення заборгованості за ЖКП у сумі ${debtAmount} грн. Копію наказу отримано ${receiveDate} (15-денний строк не пропущено).
-    Боржник вважає вимоги стягувача необґрунтованими та спірними (${details}), не підтвердженими завіреною оборотно-сальдовою відомістю та (або) заявленими поза 3-річною позовною давністю (ст. 257 ЦК України).
+    Заявник вважає вимоги стягувача необґрунтованими та спірними (${details}), не підтвердженими завіреною оборотно-сальдовою відомістю та (або) заявленими поза 3-річною позовною давністю (ст. 257 ЦК України).
 
-    На підставі ст. 170, 171 ЦПК України БОРЖНИК ПРОСИТЬ СУД:
+    На підставі ст. 170, 171 ЦПК України ЗАЯВНИК ЗАЯВЛЯЄ ВИМОГУ ДО СУДУ:
     1. Скасувати судовий наказ від ${orderDate} у справі № ${caseNumber}.
     2. Роз'яснити стягувачу право звернутися в порядку позовного провадження.
 
@@ -1605,7 +1578,7 @@ ${today}                                        ________________ / ${senderSign}
     Позивачем (Споживачем) подано позов до ${rec} про захист прав споживача та оскарження нарахувань на суму ${debtAmount} грн (0 грн судового збору за ч. 3 ст. 22 ЗУ «Про захист прав споживачів»). Відповідач надіслав попередження від ${orderDate} про відключення ресурсу (${details}).
     Відключення житла під час розгляду спору унеможливить ефективний захист прав споживача.
 
-    Керуючись ст. 149–153 ЦПК України, ПОЗИВАЧ ПРОСИТЬ СУД:
+    Керуючись ст. 149–153 ЦПК України, ПОЗИВАЧ ЗАЯВЛЯЄ ВИМОГУ ДО СУДУ:
     1. Розглянути заяву не пізніше 2 днів без повідомлення сторін (ч. 1 ст. 153 ЦПК України).
     2. Заборонити ${rec} (та іншим особам) вчиняти дії щодо обмеження чи припинення постачання ресурсу за адресою: ${senderInfo} до набрання рішенням законної сили.
 
@@ -1712,7 +1685,7 @@ ${today}                                        ________________ / ${senderSign}
                         ОПИС ВКЛАДЕННЯ
                  у цінний лист з оголошеною цінністю
 
-Куди: ${recAddr}
+Куда: ${recAddr}
 Кому: ${rec}
 Від кого: ${senderHeader}, ${senderInfo}
 
@@ -1742,122 +1715,9 @@ function sendEmail() {
   window.location.href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(title)}${ccEmail ? '&cc=' + encodeURIComponent(ccEmail) : ''}&body=${encodeURIComponent(body)}`;
 }
 
-function sendToTgAccount() {
-  const body = document.getElementById('printArea').textContent;
-  let user = document.getElementById('tgTarget').value.trim();
-  if (!user) { showToast('Введіть @username отримувача!'); document.getElementById('tgTarget').focus(); return; }
-  user = user.replace(/^@+/, '').replace(/^https?:\/\/t\.me\//i, '');
-  fallbackCopy(body, 'Скопійовано! Відкриваю чат — натисніть «Вставити».');
-  setTimeout(() => { window.open(`https://t.me/${encodeURIComponent(user)}?text=${encodeURIComponent(body)}`, '_blank'); }, 300);
-}
-
-function sendToTgSaved() {
-  const body = document.getElementById('printArea').textContent;
-  fallbackCopy(body, 'Скопійовано! Оберіть «Збережене» у Telegram.');
-  setTimeout(() => { window.open(`https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${encodeURIComponent(body)}`, '_blank'); }, 300);
-}
-
 function downloadDocWord() {
   const escaped = document.getElementById('printArea').textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
-  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman',serif;font-size:14pt;line-height:1.45;">${escaped}
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const isRU = (document.documentElement.lang === 'ru' || /Спокойная\s+Защита/i.test(document.title));
-
-  // 1. Виправляємо посилання переходу в головний навігатор (у межах своєї країни)
-  document.querySelectorAll('a, button').forEach(el => {
-    if (/Судовий\s+Щит|Судебный\s+Щит/i.test(el.textContent)) {
-      const targetHref = isRU ? 'ru.html' : 'index.html';
-      if (el.tagName === 'A') {
-        el.setAttribute('href', targetHref);
-      } else {
-        el.onclick = () => { window.location.href = targetHref; };
-      }
-    }
-  });
-
-  // 2. Заміна "співвласники" -> "правовласники" та "Боржник / Должник" в інтерфейсі
-  function cleanTerminology(root) {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-    let node;
-    while ((node = walker.nextNode())) {
-      if (!node.nodeValue) continue;
-      let val = node.nodeValue;
-      let changed = false;
-
-      if (/співвласник/i.test(val)) {
-        val = val
-          .replace(/Співвласників/g, 'Правовласників').replace(/співвласників/g, 'правовласників')
-          .replace(/Співвласникам/g, 'Правовласникам').replace(/співвласникам/g, 'правовласникам')
-          .replace(/Співвласниками/g, 'Правовласниками').replace(/співвласниками/g, 'правовласникам')
-          .replace(/Співвласники/g, 'Правовласники').replace(/співвласники/g, 'правовласники')
-          .replace(/Співвласника/g, 'Правовласника').replace(/співвласника/g, 'правовласника')
-          .replace(/Співвласнику/g, 'Правовласнику').replace(/співвласнику/g, 'правовласнику')
-          .replace(/Співвласником/g, 'Правовласником').replace(/співвласником/g, 'правовласником')
-          .replace(/Співвласник/g, 'Правовласник').replace(/співвласник/g, 'правовласник');
-        changed = true;
-      }
-
-      if (/\(Боржник\)/i.test(val)) {
-        val = val.replace(/\(Боржник\)/gi, '(Заявник / Споживач)');
-        changed = true;
-      }
-      if (/\(Должник\)/i.test(val)) {
-        val = val.replace(/\(Должник\)/gi, '(Заявитель / Потребитель)');
-        changed = true;
-      }
-
-      if (changed) node.nodeValue = val;
-    }
-  }
-  cleanTerminology(document.body);
-
-  // 3. Фільтрація згенерованих документів (3-тя особа + "ВИМАГАЄ:" / "ТРЕБУЕТ:")
-  function sanitizeGeneratedText() {
-    cleanTerminology(document.body);
-    const targets = document.querySelectorAll('#docPreview, #printArea, .doc-preview, #outputDoc, pre, textarea[readonly]');
-    targets.forEach(el => {
-      const isInput = (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT');
-      let content = isInput ? el.value : el.innerHTML;
-      if (!content) return;
-
-      if (!isRU) {
-        content = content
-          .replace(/Співвласників/g, 'Правовласників').replace(/співвласників/g, 'правовласників')
-          .replace(/Співвласники/g, 'Правовласники').replace(/співвласники/g, 'правовласники')
-          .replace(/Співвласника/g, 'Правовласника').replace(/співвласника/g, 'правовласника')
-          .replace(/БОРЖНИК/g, 'ЗАЯВНИК (СПОЖИВАЧ)')
-          .replace(/Боржника/g, 'Заявника (Споживача)')
-          .replace(/Боржнику/g, 'Заявнику (Споживачу)')
-          .replace(/Боржником/g, 'Заявником (Споживачем)')
-          .replace(/Боржник/g, 'Заявник (Споживач)')
-          .replace(/\bЯ,\s+/g, 'Заявник (Споживач), ')
-          .replace(/ПРОШУ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
-          .replace(/ПРОСИТЬ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:');
-      } else {
-        content = content
-          .replace(/ДОЛЖНИК/g, 'ЗАЯВИТЕЛЬ (ПОТРЕБИТЕЛЬ)')
-          .replace(/Должника/g, 'Заявителя (Потребителя)')
-          .replace(/Должнику/g, 'Заявителю (Потребителю)')
-          .replace(/Должником/g, 'Заявителем (Потребителем)')
-          .replace(/Должник/g, 'Заявитель (Потребитель)')
-          .replace(/\bЯ,\s+/g, 'Потребитель (Заявитель), ')
-          .replace(/ПРОШУ\s*:/gi, 'ПОТРЕБИТЕЛЬ (ЗАЯВИТЕЛЬ) ТРЕБУЕТ:')
-          .replace(/ПРОСИТ\s*:/gi, 'ПОТРЕБИТЕЛЬ (ЗАЯВИТЕЛЬ) ТРЕБУЕТ:');
-      }
-
-      if (isInput) el.value = content;
-      else el.innerHTML = content;
-    });
-  }
-
-  const observer = new MutationObserver(() => sanitizeGeneratedText());
-  observer.observe(document.body, { childList: true, subtree: true });
-  setTimeout(sanitizeGeneratedText, 300);
-});
-<\/script>
-
-</body></html>`;
+  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman',serif;font-size:14pt;line-height:1.45;">${escaped}</body></html>`;
   const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Spokiynyy_Zahyst_Dokument.doc';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
@@ -1891,7 +1751,7 @@ function openPrompter(mode) {
     title.textContent = '🪪 Перевірка повноважень (ставте галочки)';
     body.innerHTML = `
       <div class="modal-prompter" style="border-left-color:#f59e0b; font-size:0.98rem; margin-bottom:8px;">
-        «Прохання пред’явити на камеру документи, що підтверджують повноваження саме цієї бригади»:
+        «Вимога пред’явити на камеру документи, що підтверджують повноваження саме цієї бригади»:
       </div>
       <div class="modal-checklist" id="authChecklist">
         <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>1. Службове посвідчення</strong> кожного візитера (ПІБ, фото, строк дії, посада — саме бригада, не контролер).</span></label>
