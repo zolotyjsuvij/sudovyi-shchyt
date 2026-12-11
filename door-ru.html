@@ -691,7 +691,7 @@
           </table>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-outline" onclick="openDocTemplate('f107', 'details')">📮 Опис вложения (Форма 107 Почты России)</button>
+          <button type="button" class="btn btn-outline" onclick="openDocTemplate('f107', 'details')">📮 Опись вложения (Форма 107 Почты России)</button>
           <button type="button" class="btn btn-outline" onclick="openDocTemplate('gate_complaint', 'details')">🚪 Жалоба на отказ принять заявление</button>
         </div>
       </div>
@@ -845,7 +845,7 @@
   <div class="modal-card">
     <div class="modal-head">
       <h3 id="modalTitle">🛑 Протест</h3>
-      <button type="button" class="modal-close" onclick="closePrompter()" aria-label="Закрити">✕</button>
+      <button type="button" class="modal-close" onclick="closePrompter()" aria-label="Закрыть">✕</button>
     </div>
     <div id="modalBody"></div>
     <div class="btn-row" style="margin-top:14px;">
@@ -853,11 +853,7 @@
     </div>
   </div>
 </div>
-<script>
-window.addEventListener('error', function(e) {
-  alert('Помилка JS на рядку: ' + e.lineno + '\nПричина: ' + e.message);
-});
-</script>
+
 <div id="toast" class="toast"></div>
 
 <script>
@@ -1017,7 +1013,7 @@ function renderCityUI() {
   const searchCityQ = encodeURIComponent(`${data.label} государственная жилищная инспекция телефон`);
   const execPill = data.execTel
     ? `<a class="phone-pill blue" href="tel:${data.execTel}">🏢 ГЖИ: ${data.execText}</a>`
-    : `<a class="phone-pill blue" href="https://www.google.com/search?q=${searchCityQ}" target="_blank">🔍 ГЖИ (${data.label})</a>`;
+    : `<a class="phone-pill blue" href="https://www.google.com/search?q=${searchCityQ}" target="_blank" rel="noopener">🔍 ГЖИ (${data.label})</a>`;
 
   document.getElementById('cityPhonesStrip').innerHTML = `
     <a class="phone-pill red" href="tel:102">🚔 Полиция: 102</a>
@@ -1059,7 +1055,7 @@ function renderCityUI() {
     {
       idx: 1, hot: true, statusCls: 'consumer', statusTxt: 'От имени ПОТРЕБИТЕЛЯ',
       title: `2. ${data.execName} (ГЖИ)`,
-      btnHtml: data.execTel ? `<a class="call-btn red" href="tel:${data.execTel}">📞 ${data.execText}</a>` : `<a class="call-btn red" href="https://www.google.com/search?q=${searchCityQ}" target="_blank">🔍 Найти ГЖИ</a>`,
+      btnHtml: data.execTel ? `<a class="call-btn red" href="tel:${data.execTel}">📞 ${data.execText}</a>` : `<a class="call-btn red" href="https://www.google.com/search?q=${searchCityQ}" target="_blank" rel="noopener">🔍 Найти ГЖИ</a>`,
       script: `«Здравствуйте. Потребитель [И.О. Фамилия], адрес: ${data.label}, [ул., д., кв.], сообщает о незаконном отключении [света/газа/воды] со стороны [Наименование УК/РСО] без предупреждения за 20 дней и при наличии спора о начислениях (нарушение п. 119, 122 ПП РФ № 354, ст. 7.23 КоАП РФ). Прошу зарегистрировать обращение и сообщить номер регистрации».`
     },
     {
@@ -1267,7 +1263,7 @@ function filterLocalOrgs() {
 
 function searchOnlineRegistry() {
   const q = document.getElementById('orgSearchInput').value.trim();
-  window.open(`https://www.google.com/search?q=${encodeURIComponent(q ? q + ' ИНН юридический адрес ЕГРЮЛ' : 'ЕГРЮЛ ФНС поиск')}`, '_blank');
+  window.open(`https://www.google.com/search?q=${encodeURIComponent(q ? q + ' ИНН юридический адрес ЕГРЮЛ' : 'ЕГРЮЛ ФНС поиск')}`, '_blank', 'noopener');
 }
 
 function formatGostSignature(fullName) {
@@ -1406,11 +1402,9 @@ function generateDoc() {
     const meterInfo = (document.getElementById('meterInfo').value || '').trim() || '[Тип, заводской № ИПУ]';
     const meterOwner = document.getElementById('meterOwner').value;
     const period = (document.getElementById('period').value || '').trim() || 'за последние 3 года';
-    const deceasedBlock = deceasedInfo ? `Лицевой счет до настоящего времени числится на умершем лице (${deceasedInfo}). Копия свидетельства о смерти прилагается.
-` : '';
+    const deceasedBlock = deceasedInfo ? `Лицевой счет до настоящего времени числится на умершем лице (${deceasedInfo}). Копия свидетельства о смерти прилагается.\n` : '';
     const prevOwnerBlock = prevOwnerChecked
-      ? `
-Отдельно отмечается: отказ предоставить собственнику (правообладателю) расчеты по принадлежащему ему жилому помещению со ссылкой на персональные данные прежнего собственника является незаконным. В силу ст. 210 ГК РФ и п. 11 ч. 2 ст. 153 ЖК РФ обязанность по оплате коммунальных услуг возникает у собственника с момента возникновения права собственности; долги прежних собственников на нового собственника не переходят.`
+      ? `\nОтдельно отмечается: отказ предоставить собственнику (правообладателю) расчеты по принадлежащему ему жилому помещению со ссылкой на персональные данные прежнего собственника является незаконным. В силу ст. 210 ГК РФ и п. 11 ч. 2 ст. 153 ЖК РФ обязанность по оплате коммунальных услуг возникает у собственника с момента возникновения права собственности; долги прежних собственников на нового собственника не переходят.`
       : '';
     const meterClause = (meterOwner === 'company')
       ? `В отношении прибора учета электроэнергии (${meterInfo}) обязанность по его установке, замене и поверке возложена на гарантирующего поставщика / сетевую организацию за их счет (ч. 5 ст. 37 ФЗ-35 «Об электроэнергетике», п. 80(1) ПП РФ № 354).`
@@ -1435,8 +1429,7 @@ ${meterClause}
 2. В течение 3 рабочих дней (п. 31 ПП РФ № 354) предоставить заверенный детальный расчет начислений и оплат за период ${period} с помесячной разбивкой.
 3. Не допускать незаконного ограничения или приостановления коммунальных услуг при наличии спора и без письменного предупреждения за 20 дней (п. 119, 122 ПП РФ № 354).
 
-Приложения: 1. Копия выписки из ЕГРН (${propDoc}). 2. Копия свидетельства о смерти (при наличии). ${att ? '
-' + att : ''}
+Приложения: 1. Копия выписки из ЕГРН (${propDoc}). 2. Копия свидетельства о смерти (при наличии). ${att ? '\n' + att : ''}
 
 ${today}                                        ________________ / ${senderSign} /`;
   } else if (type === 'cancel_order') {
@@ -1626,30 +1619,41 @@ function sendToTgAccount() {
   if (!user) { showToast('Введите @username получателя!'); document.getElementById('tgTarget').focus(); return; }
   user = user.replace(/^@+/, '').replace(/^https?:\/\/t\.me\//i, '').replace(/\s+/g, '');
   fallbackCopy(body, 'Текст скопирован! Открываю чат — нажмите «Вставить».');
-  setTimeout(() => { window.open(`https://t.me/${encodeURIComponent(user)}`, '_blank'); }, 250);
+  setTimeout(() => { window.open(`https://t.me/${encodeURIComponent(user)}`, '_blank', 'noopener'); }, 250);
 }
 
 function sendToTgSaved() {
   const body = document.getElementById('printArea').textContent;
   const shortShare = body.length > 1200 ? body.slice(0, 1200) + '...' : body;
   fallbackCopy(body, 'Полный документ скопирован! Выберите «Избранное» в Telegram.');
-  setTimeout(() => { window.open(`https://t.me/share/url?url=${encodeURIComponent('https://zolotyjsuvij.github.io/')}&text=${encodeURIComponent(shortShare)}`, '_blank'); }, 250);
+  setTimeout(() => { window.open(`https://t.me/share/url?url=${encodeURIComponent('https://zolotyjsuvij.github.io/')}&text=${encodeURIComponent(shortShare)}`, '_blank', 'noopener'); }, 250);
 }
 
 function downloadDocWord() {
-  const escaped = document.getElementById('printArea').textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/
-/g,'<br>');
+  const escaped = document.getElementById('printArea').textContent
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\n/g, '<br>');
   const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman',serif;font-size:14pt;line-height:1.45;">${escaped}</body></html>`;
-  const blob = new Blob(['﻿', html], { type: 'application/msword' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Spokoynaya_Zashchita_RF_Dokument.doc';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  const blob = new Blob(['\uFEFF', html], { type: 'application/msword' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Spokoynaya_Zashchita_RF_Dokument.doc';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
   showToast('Файл .DOC скачан!');
 }
 
 function downloadTxt() {
   const blob = new Blob([document.getElementById('printArea').textContent], { type: 'text/plain;charset=utf-8' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Spokoynaya_Zashchita_RF.txt';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Spokoynaya_Zashchita_RF.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
   showToast('Файл .TXT скачан!');
 }
 
@@ -1743,6 +1747,6 @@ initResponsiveTables();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cleanDoorRuLight);
   else cleanDoorRuLight();
 })();
-</script>                                                                                     
+</script>
 </body>
 </html>
