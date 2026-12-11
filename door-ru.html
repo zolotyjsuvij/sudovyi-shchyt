@@ -445,6 +445,10 @@
 <body>
 
 <header>
+  <div style="display:flex; justify-content:flex-end; gap:6px; margin-bottom:4px;">
+    <a href="door.html" style="background:rgba(255,255,255,0.1); color:#cbd5e1; padding:3px 9px; border-radius:999px; font-size:0.76rem; font-weight:700; text-decoration:none; border:1px solid rgba(255,255,255,0.25);">🇺🇦 UA (Україна)</a>
+    <span style="background:rgba(255,255,255,0.22); color:#fff; padding:3px 9px; border-radius:999px; font-size:0.76rem; font-weight:800;">🇷🇺 RU (РФ)</span>
+  </div>
   <h1>🛡️ СПОКОЙНАЯ ЗАЩИТА (РФ): Юридический Щит</h1>
   <p>Выберите вашу текущую ситуацию — навигатор покажет только нужные действия и документы (ПП РФ № 354, ФЗ-59, ГОСТ Р 7.0.97-2016).</p>
   <p style="margin:6px auto 0;"><a href="ru.html" style="color:#bfdbfe; font-weight:700; text-decoration:underline;">⚖️ Полный навигатор «Судебный Щит (РФ)» (35 форм, Анализатор, Сроки)</a></p>
@@ -1209,8 +1213,7 @@ function copyTracker() {
     if (r.dt || r.op || r.num) lines.push(`${n} | Время: ${r.dt || '-'} | Оператор: ${r.op || '-'} | №: ${r.num || '-'}`);
   });
   if (lines.length === 1) { showToast('Журнал пуст — впишите хотя бы один номер.'); return; }
-  fallbackCopy(lines.join('
-'), 'Журнал звонков скопирован!');
+  fallbackCopy(lines.join('\n'), 'Журнал звонков скопирован!');
 }
 
 function clearTracker() {
