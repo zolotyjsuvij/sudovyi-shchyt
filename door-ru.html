@@ -1962,6 +1962,51 @@ initResponsiveTables();
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDoorRuStyled);
   else bootDoorRuStyled();
+})();(function() {
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button, .mode-btn, .stage-btn, [data-mode], [onclick*="setMode"]');
+    if (!btn) return;
+    const t = btn.textContent || '';
+    let idx = -1;
+    if (t.includes('СТОЯТ У ДВЕРИ')) idx = 0;
+    else if (t.includes('УЖЕ ОТКЛЮЧИЛИ')) idx = 1;
+    else if (t.includes('ПРЕДУПРЕЖДЕНИЕ / ДОЛГ')) idx = 2;
+
+    if (idx === -1) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const keys = ['door', 'cutoff', 'warn'];
+    if (typeof window.setMode === 'function') {
+      try { window.setMode(keys[idx]); } catch(_) {}
+    }
+
+    const allBtns = Array.from(document.querySelectorAll('button, .mode-btn, .stage-btn')).filter(el => {
+      const txt = el.textContent || '';
+      return txt.includes('СТОЯТ У ДВЕРИ') || txt.includes('УЖЕ ОТКЛЮЧИЛИ') || txt.includes('ПРЕДУПРЕЖДЕНИЕ / ДОЛГ');
+    }).slice(0, 3);
+
+    allBtns.forEach((b, i) => {
+      b.classList.toggle('active', i === idx);
+      b.style.outline = (i === idx) ? '2.5px solid #2563eb' : 'none';
+    });
+
+    const panes = [
+      document.getElementById('mode-door') || document.getElementById('sec-door') || document.getElementById('pane-door'),
+      document.getElementById('mode-cutoff') || document.getElementById('sec-cutoff') || document.getElementById('pane-cutoff'),
+      document.getElementById('mode-warn') || document.getElementById('sec-warn') || document.getElementById('pane-warn')
+    ];
+
+    if (panes.some(Boolean)) {
+      panes.forEach((p, i) => { if (p) p.style.display = (i === idx) ? 'block' : 'none'; });
+    } else {
+      const sections = Array.from(document.querySelectorAll('.mode-section, .stage-section, .tab-content, section')).filter(s => s.id);
+      if (sections.length >= 3) {
+        sections.slice(0, 3).forEach((s, i) => { s.style.display = (i === idx) ? 'block' : 'none'; });
+      }
+    }
+  }, true);
 })();
 </script>
 </body>
