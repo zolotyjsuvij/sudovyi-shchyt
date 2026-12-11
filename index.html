@@ -374,19 +374,22 @@
 
   /* ФІКСОВАНА НИЖНЯ ПАНЕЛЬ (4 КНОПКИ) */
   .sticky-bar {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 950;
-    background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(8px);
-    padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-    box-shadow: 0 -4px 16px rgba(0,0,0,0.22);
-    border-top: 1px solid rgba(255,255,255,0.14);
-  }
-  .sticky-btn {
-    min-height: 46px; border-radius: 10px; border: none;
-    font-weight: 800; font-size: 0.78rem; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-    font-family: inherit; padding: 4px;
-  }
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+  width: 100%; max-width: 100vw; box-sizing: border-box;
+  background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(8px);
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.22);
+  border-top: 1px solid rgba(255,255,255,0.14);
+}
+.sticky-btn {
+  min-width: 0; width: 100%; box-sizing: border-box;
+  min-height: 44px; padding: 4px 2px; border-radius: 10px;
+  font-weight: 800; font-size: 0.72rem; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-family: inherit;
+}
   .sticky-btn.calc { background: #f59e0b; color: #0f172a; }
   .sticky-btn.docs { background: #0f766e; color: #fff; }
   .sticky-btn.xray { background: #7c3aed; color: #fff; }
