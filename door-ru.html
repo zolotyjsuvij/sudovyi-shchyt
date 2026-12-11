@@ -1708,5 +1708,108 @@ renderCityUI();
 generateDoc();
 initResponsiveTables();
 </script>
+<script>
+(function() {
+  function initDoorRuClean() {
+    document.querySelectorAll('a, button, span').forEach(function(el) {
+      var t = (el.textContent || '').trim();
+      var h = el.getAttribute ? (el.getAttribute('href') || '') : '';
+      if (t.indexOf('UA (Україна)') !== -1 || t.indexOf('RU (РФ)') !== -1 || h === 'door.html') {
+        var box = el.parentElement;
+        if (box && box.children.length <= 2 && box.tagName === 'DIV') {
+          box.remove();
+        } else {
+          el.remove();
+        }
+      }
+    });
+
+    document.querySelectorAll('button, .btn, [role="button"], select').forEach(function(el) {
+      el.style.pointerEvents = 'auto';
+      el.style.cursor = 'pointer';
+      el.removeAttribute('disabled');
+    });
+
+    var cityPhones = {
+      'Москва': 'ЕДДС / Единая справочная Москвы: +7 (495) 777-77-77 | Мосжилинспекция: +7 (495) 681-77-80 | Аварийная Мосгаз: 104 | Мосэнергосбыт: +7 (499) 550-9-550',
+      'Санкт-Петербург': 'Дежурная служба СПб: 004 / +7 (812) 576-4-004 | ГЖИ СПб: +7 (812) 576-07-01 | Ленэнерго (свет): 8-800-220-0-220',
+      'Тула': 'ЕДДС г. Тулы: +7 (4872) 47-20-34 | ГЖИ Тульской области: +7 (4872) 24-51-60 | Аварийная газа: 104',
+      'Челябинск': 'ЕДДС г. Челябинска: 112 / +7 (351) 263-34-44 | ГЖИ Челябинской области: +7 (351) 727-78-88',
+      'Смоленск': 'ЕДДС г. Смоленска: +7 (4812) 21-52-80 | ГЖИ Смоленской области: +7 (4812) 20-55-88',
+      'Зеленоград': 'Единая диспетчерская ЗелАО Москвы: +7 (495) 539-53-53 | Мосжилинспекция: +7 (495) 681-77-80',
+      'Екатеринбург': 'ЕДДС г. Екатеринбурга: +7 (343) 304-12-04 | Департамент ГЖСН: +7 (343) 312-00-32',
+      'Новосибирск': 'ЕДДС г. Новосибирска: 051 / +7 (383) 218-00-51 | ГЖИ НСО: +7 (383) 303-44-69',
+      'Казань': 'Открытая Казань (ЖКХ): +7 (843) 236-41-23 | ГЖИ РТ: +7 (843) 555-69-01'
+    };
+
+    var citySelect = Array.from(document.querySelectorAll('select')).find(function(s) {
+      return Array.from(s.options).some(function(o) { return o.text.indexOf('Москва') !== -1; });
+    });
+
+    if (citySelect) {
+      var phoneBanner = document.getElementById('cityEmergencyPhones');
+      if (!phoneBanner) {
+        phoneBanner = document.createElement('div');
+        phoneBanner.id = 'cityEmergencyPhones';
+        phoneBanner.style.cssText = 'margin:10px 0; padding:10px 12px; background:#fef2f2; border:1.5px solid #ef4444; border-radius:9px; color:#991b1b; font-size:0.83rem; font-weight:600; line-height:1.4;';
+        citySelect.parentNode.insertBefore(phoneBanner, citySelect.nextSibling);
+      }
+      function updateCityPhones() {
+        var selText = citySelect.options.item(citySelect.selectedIndex).text;
+        var found = 'Единый номер экстренных служб: 112 | Полиция (самоуправство ст. 19.1 КоАП / ст. 330 УК РФ): 102 | Аварийная газовая служба: 104';
+        Object.keys(cityPhones).forEach(function(k) {
+          if (selText.indexOf(k) !== -1) found = '📞 Службы (' + k + '): ' + cityPhones[k];
+        });
+        phoneBanner.textContent = found;
+      }
+      updateCityPhones();
+      citySelect.addEventListener('change', updateCityPhones);
+    }
+
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      var tag = node.parentElement ? node.parentElement.tagName : '';
+      if (tag === 'SCRIPT' || tag === 'STYLE') continue;
+      var v = node.nodeValue
+        .replace(/Должника|должника/g, 'потребителя (лица, которому предъявлено требование)')
+        .replace(/Должнику|должнику/g, 'потребителю')
+        .replace(/Должник/g, 'Потребитель (Заявитель)')
+        .replace(/должник/g, 'потребитель (заявитель)')
+        .replace(/ПРОШУ:/g, 'ПОТРЕБИТЕЛЬ (ЗАЯВИТЕЛЬ) ТРЕБУЕТ:')
+        .replace(/Прошу:/g, 'Потребитель (Заявитель) требует:')
+        .replace(/просит/gi, 'требует')
+        .replace(/просим/gi, 'требуем');
+      if (v !== node.nodeValue) node.nodeValue = v;
+    }
+
+    document.querySelectorAll('button, a').forEach(function(btn) {
+      var lbl = (btn.textContent || '').trim();
+      if (lbl.indexOf('В «Избранное»') !== -1 || lbl.indexOf('В чат') !== -1) {
+        var clone = btn.cloneNode(true);
+        if (btn.parentNode) btn.parentNode.replaceChild(clone, btn);
+        clone.onclick = function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var out = document.querySelector('textarea, #docPreview, #outputDoc, .doc-output');
+          var text = out ? (out.value || out.innerText || '').trim() : '';
+          if (!text) { alert('Сначала заполните поля и сформируйте документ.'); return; }
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          alert('📋 Полный текст документа скопирован в буфер обмена!\n\nСейчас откроется Telegram — перейдите в «Избранное» или чат и нажмите «Вставить».');
+          window.open('https://t.me', '_blank', 'noopener');
+        };
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDoorRuClean);
+  else initDoorRuClean();
+})();                                   
+</script
 </body>
 </html>
