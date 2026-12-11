@@ -740,6 +740,57 @@
     </div>
   </div>
 
+
+  <!-- НАВІГАТОР «З ЧОГО ПОЧАТИ?» (ПОШУК ЗА СЛОВАМИ + ЕКСПРЕС-ОПИТУВАЛЬНИК) -->
+  <div id="startGuideBox" style="background:#ffffff; border:1.5px solid #5eead4; border-radius:12px; padding:12px 14px; margin-bottom:14px; box-shadow:0 2px 10px rgba(15,118,110,0.07);">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+      <div style="font-weight:800; font-size:0.92rem; color:#0f766e;">🧩 Не знаєте, з чого почати? Введіть слова ситуації або оберіть підказку:</div>
+      <button type="button" class="btn btn-sm btn-outline" onclick="downloadQuickAlgorithmTxt()">💾 Зберегти алгоритм (.txt)</button>
+    </div>
+
+    <div class="lookup-row" style="margin-top:4px; display:flex; flex-wrap:wrap; gap:8px;">
+      <input type="text" id="sgKeywordInput" placeholder="Напр.: не отримав повістку, арешт картки, зняли гроші, апеляція, програли суд, подав позов..." oninput="runStartGuideSearch()" onkeydown="if(event.key==='Enter'){event.preventDefault();runStartGuideSearch();}" style="flex:1; min-width:210px;">
+      <button type="button" class="btn btn-sm btn-accent" onclick="runStartGuideSearch()">🧭 Підказати маршрут</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="clearStartGuide()">✕</button>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;">
+      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('не отримав повідомлення немає повістки')">📭 Не отримав повідомлення / немає повістки</button>
+      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('арешт картки зняли гроші виконавець')">💳 Арешт картки / зняли гроші</button>
+      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('отримав лист судовий наказ')">📩 Отримав лист / судовий наказ</button>
+      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('програли суд апеляція')">📉 Програли суд / апеляція</button>
+      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('подав позов що далі')">🚀 Подав позов — що далі</button>
+      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('претензія до мене або від мене')">🤝 Претензії до вас або від вас</button>
+    </div>
+
+    <div class="form-grid" style="margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1;">
+      <div class="form-group">
+        <label for="sgRoleQuiz">Хто ініціатор / що сталося:</label>
+        <select id="sgRoleQuiz" onchange="runStartGuideSearch()">
+          <option value="">-- Оберіть ситуацію --</option>
+          <option value="claim_to_me">Претензія / позов / наказ ДО МЕНЕ</option>
+          <option value="claim_from_me">Я подаю позов / скаргу / запит ВІД СЕБЕ</option>
+          <option value="letter_recv">Отримав лист / повістку / ухвалу</option>
+          <option value="letter_sent">Відправив документ / скаргу — чекаю реакції</option>
+          <option value="lost_court">Програли суд / сплив строк / заочне</option>
+          <option value="money_taken">Арешт картки / списали гроші / ВП</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="sgDetailQuiz">Уточнення:</label>
+        <select id="sgDetailQuiz" onchange="runStartGuideSearch()">
+          <option value="">-- Будь-яке уточнення --</option>
+          <option value="no_notice">Не отримував повідомлення / повістку</option>
+          <option value="cutoff">Погрожують відключити / вже відключили</option>
+          <option value="debt_old">Борг старий / лічильник / цесія / адвокат</option>
+          <option value="appeal_stop">Потрібна апеляція або зупинити стягнення</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="sgResultBox" style="display:none; margin-top:10px; padding:11px 13px; border-radius:10px; background:#f0fdfa; border:1.5px solid #0f766e; color:#0f172a; font-size:0.86rem; line-height:1.5;"></div>
+  </div>
+
   <!-- ГОЛОВНИЙ ТРІАЖ (4 ГІЛКИ) -->
   <div class="triage-grid">
     <button type="button" id="btn-br-defense" class="triage-btn defense active" onclick="openBranch('br-defense', this)">
@@ -748,7 +799,7 @@
     </button>
     <button type="button" id="btn-br-offense" class="triage-btn offense" onclick="openBranch('br-offense', this)">
       <span class="t-title">🔵 2. ВИ ПОДАЄТЕ ПОЗОВ / ЗАПИТ</span>
-      <span class="t-sub">Позов споживача (0 грн) + «Стоп-кран» за 2 дні, КАС проти влади, ЗАП, Запит (5 роб. дн.).</span>
+      <span class="t-sub">Позов споживача (0 грн) + «Стоп-кран» за 2 дні, КАС проти влади, ЗАП (30 дн.), Запит публічної інформації (5 роб. дн. / 48 год).</span>
     </button>
     <button type="button" id="btn-br-exec" class="triage-btn exec" onclick="openBranch('br-exec', this)">
       <span class="t-title">⚖️ 3. СТЯГНЕННЯ, АРЕШТ, ПОВОРОТ</span>
@@ -934,14 +985,16 @@
     <div id="off-zap" class="sub-pane">
       <div class="flow-step purple">
         <div class="flow-head">
-          <div class="flow-title-wrap"><span class="step-badge purple">⚡</span><strong>Запит на публічну інформацію — відповідь за 5 робочих днів!</strong></div>
-          <span class="deadline-tag green" onclick="jumpToCalc('pub_info')">⏱️ 5 роб. дн. (ст. 20)</span>
+          <div class="flow-title-wrap"><span class="step-badge purple">⚡</span><strong>Розмежування строків: Запит (5 роб. дн. / 48 год) vs Звернення / Юрособа (15–30 днів)</strong></div>
+          <span class="deadline-tag green" onclick="jumpToCalc('pub_info')">⏱️ 5 роб. дн. / 48 год</span>
         </div>
         <div style="font-size:0.9rem;">
-          Замість 30-денного звернення надсилайте органам влади та ЖКГ-монополістам <strong>Запит на публічну інформацію</strong> (ЗУ № 2939-VI). За ігнорування — протокол Омбудсмана за <strong>ст. 212³ КУпАП</strong>.
+          • <strong>Запит на публічну інформацію (ст. 20 ЗУ № 2939-VI):</strong> діє <strong>лише щодо розпорядників публічної інформації</strong> (органи влади, ОМС, а також монополісти ЖКГ/енергетики <em>виключно в частині умов постачання, тарифів та цін</em> — п. 2 ч. 1 ст. 13 Закону) → відповідь за <strong>5 робочих днів</strong>; якщо інформація стосується <strong>загрози життю, здоров’ю, аварій чи позбавлення життєзабезпечувального ресурсу</strong> — невідкладно, але <strong>не пізніше 48 годин</strong> (ч. 2 ст. 20 Закону)!<br>
+          • <strong>Звичайне звернення / претензія до комерційної юрособи (ТОВ, КП, банку)</strong> щодо індивідуального рахунку чи звірки: діє загальний строк за <strong>ст. 20 ЗУ «Про звернення громадян»</strong> — невідкладно, але <strong>не пізніше 15 днів</strong> (без додаткового вивчення) або <strong>до 1 місяця (30 днів)</strong>.
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('zapyt_pub_info')">📄 №23 Запит на публічну інформацію</button>
+          <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('zapyt_pub_info')">📄 №23 Запит на публічну інформацію (5 роб. дн. / 48 год)</button>
+          <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('vymoga_spivvlasnykiv_zkp')">📄 №34 Претензія / вимога до юрособи</button>
         </div>
       </div>
       <div class="flow-step green">
@@ -1424,7 +1477,11 @@
           <div id="sec-bank" class="sub-pane active">
             <div class="flow-step red">
               <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge red">1</span><strong>Безкоштовний звіт з БКІ (УБКІ / ПВБКІ / МБКІ)</strong></div><span class="deadline-tag green">💰 0 грн раз на рік</span></div>
-              <div style="font-size:0.89rem;">Найшвидше за 1 хвилину отримайте кредитний звіт або виписку у застосунку <strong>Дія</strong> (через чат Дія.AI) або у <strong>Приват24 / Monobank</strong>, а як 3-й варіант — на сайті <strong>ubki.ua</strong> (безоплатно 1 раз на рік за <strong>ст. 13 ЗУ «Про організацію формування та обігу кредитних історій»</strong>). <strong>Лайфхак:</strong> якщо у поточному році вам відмовили у видачі кредиту (навіть формально в додатку банку), закон дає право отримати звіт безоплатно ще раз протягом <strong>30 днів</strong> з дня відмови. Якщо ліквідований банк (ФГВФО) поставив статус <strong>«Закритий» / 0,00 грн</strong> або зафіксував кінцеву дату договору — це залізний доказ проти колекторів!</div>
+              <div style="font-size:0.89rem;">За <strong>ст. 13 ЗУ «Про організацію формування та обігу кредитних історій»</strong> отримайте офіційний PDF-звіт безоплатно 1 раз на рік у 3 кліки:<br>
+              1) <strong>у застосунку Дія</strong> — відкрийте чат <strong>Дія.AI</strong> внизу екрана і напишіть <em>«Отримати кредитний звіт»</em> (готовий PDF з’явиться прямо в чаті за 1 хвилину);<br>
+              2) <strong>у застосунку вашого банку</strong> (Приват24, Monobank тощо — розділ <em>«Кредитна історія / Кредитний рейтинг»</em>);<br>
+              3) <strong>на сайті ubki.ua</strong> через BankID або Дія.Підпис.<br>
+              <strong>Лайфхак:</strong> якщо у поточному році вам відмовили у кредиті (навіть у додатку банку), закон дає право отримати звіт безоплатно ще раз протягом <strong>30 днів</strong> з дня відмови. Якщо ліквідований банк (ФГВФО) поставив статус <strong>«Закритий» / 0,00 грн</strong> або зафіксував кінцеву дату договору — завантажуйте цей PDF одразу в Аналізатор!</div>
             </div>
             <div class="flow-step">
               <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge">2</span><strong>«Рентген» договору цесії / факторингу (ст. 514, 516–517 ЦК)</strong></div><span class="deadline-tag blue">⚖️ ВП ВС № 444/9519/12</span></div>
@@ -1721,7 +1778,9 @@
                 <option value="skarga_vyk_vp">Скарга на виконавця (за ЗУ «Про ВП») — 10 роб. дн. (ч. 5 ст. 74 ЗУ «Про ВП»)</option>
                 <option value="skarga_vidkl">Скарга на постанову про відкладення ВП — 3 дн. (ст. 449 ЦПК / 74 ЗУ «Про ВП»)</option>
                 <option value="decl_vp">Декларація боржника виконавцю — 5 роб. дн. (п. 3 ч. 5 ст. 19 ЗУ «Про ВП»)</option>
-                <option value="pub_info">Відповідь на Запит публічної інформації — 5 роб. дн. (ст. 20 ЗУ № 2939-VI)</option>
+                <option value="pub_info">Запит публічної інформації (загальний) — 5 роб. дн. (ч. 1 ст. 20 ЗУ № 2939-VI)</option>
+                <option value="pub_info_48h">Запит щодо загрози життю / відключення ресурсу — 48 год / 2 дні (ч. 2 ст. 20 ЗУ № 2939-VI)</option>
+                <option value="zvernennya_30d">Звичайне звернення / претензія до юрособи — до 30 кал. дн. (ст. 20 ЗУ «Про звернення громадян»)</option>
                 <option value="zap_skarga">Адмінскарга за ЗАП — 30 кал. дн. (ст. 80 ЗУ № 2073-IX)</option>
                 <option value="zap_vplyv">Скарга на захід впливу (ЗАП) — 5 роб. дн. (ст. 100 ЗУ № 2073-IX)</option>
                 <option value="kas_6m">Адмінпозов до органу влади (загальний) — 6 міс. (ч. 2 ст. 122 КАС)</option>
@@ -1774,7 +1833,8 @@
               <tr><td><strong>Виконавець:</strong> Розгляд заяви про відвід виконавця</td><td><strong>До 5 робочих днів</strong></td><td>До 5 роб. днів + пошта</td><td>ст. 23 ЗУ «Про ВП»</td></tr>
               <tr><td><strong>Орган влади / ОМС (ЗАП):</strong> Реєстрація заяви / Витребування з реєстрів</td><td>Реєстрація <strong>в день надходження</strong> / реєстри — <strong>3 роб. дні</strong></td><td>В день отримання поштою</td><td>ст. 42, 48 ЗУ № 2073-IX (ЗАП)</td></tr>
               <tr><td><strong>Орган влади / ОМС (ЗАП):</strong> Рішення по справі або по адмінскарзі</td><td><strong>До 30 кал. днів</strong> (складна справа — до 45 дн.)</td><td>До 30 дн. + пошта</td><td>ст. 34, 82 ЗУ № 2073-IX (ЗАП)</td></tr>
-              <tr><td><strong>Запит на публічну інформацію</strong> (органи влади, монополісти ЖКГ)</td><td><strong>5 робочих днів</strong> (загроза життю — 48 год; великий обсяг — до 20 роб. дн.)</td><td>5 роб. днів + пошта</td><td>ст. 20 ЗУ № 2939-VI</td></tr>
+              <tr><td><strong>Запит на публічну інформацію</strong> (органи влади; монополісти ЖКГ — <em>лише щодо тарифів/умов постачання</em>)</td><td><strong>5 робочих днів</strong> (загроза життю / позбавлення життєзабезпечувального ресурсу — <strong>48 годин</strong>)</td><td>5 роб. дн. / 48 год + пошта</td><td>ст. 13, 20 ЗУ № 2939-VI</td></tr>
+              <tr><td><strong>Звичайне звернення / претензія до комерційної юрособи</strong> (індивідуальна звірка, договір)</td><td>Без дод. вивчення — <strong>до 15 днів</strong>; загальний строк — <strong>до 1 місяця (30 днів)</strong></td><td>15–30 дн. + пошта</td><td>ст. 20 ЗУ «Про звернення громадян»</td></tr>
               <tr><td><strong>Постачальник ЖКП:</strong> Акт-претензія (якість) / Письмова вимога чи звернення</td><td>Виїзд — <strong>1 доба</strong>; відповідь на акт — <strong>5 роб. дн.</strong>; звернення — <strong>15–30 днів</strong></td><td>15–30 дн. + пошта</td><td>ст. 27 ЗУ «Про ЖКП», ст. 20 ЗУ «Про звернення»</td></tr>
             </tbody>
           </table>
@@ -1884,7 +1944,9 @@ const DEADLINE_RULES = {
   skarga_vyk_vp: { label: 'Скарга на виконавця (ч. 5 ст. 74 ЗУ «Про ВП»)', val: 10, unit: 'work_days', tpl: 'skarga_vykonavets' },
   skarga_vidkl: { label: 'Скарга на відкладення ВП (ст. 449 ЦПК / 74 ЗУ «Про ВП»)', val: 3, unit: 'cal_days', tpl: 'skarga_vykonavets' },
   decl_vp: { label: 'Декларація боржника виконавцю (п. 3 ч. 5 ст. 19 ЗУ «Про ВП»)', val: 5, unit: 'work_days', tpl: 'rahunok_2mzp' },
-  pub_info: { label: 'Відповідь на Запит публічної інформації (ст. 20 ЗУ № 2939-VI)', val: 5, unit: 'work_days', tpl: 'zapyt_pub_info' },
+  pub_info: { label: 'Запит публічної інформації (ч. 1 ст. 20 ЗУ № 2939-VI)', val: 5, unit: 'work_days', tpl: 'zapyt_pub_info' },
+  pub_info_48h: { label: 'Запит щодо загрози життю / відключення ресурсу (ч. 2 ст. 20 ЗУ № 2939-VI — 48 год)', val: 2, unit: 'cal_days', tpl: 'zapyt_pub_info' },
+  zvernennya_30d: { label: 'Звичайне звернення / претензія до юрособи (ст. 20 ЗУ «Про звернення громадян»)', val: 30, unit: 'cal_days', tpl: 'vymoga_spivvlasnykiv_zkp' },
   zap_skarga: { label: 'Адміністративна скарга (ст. 80 ЗАП)', val: 30, unit: 'cal_days', tpl: 'skarga_zap' },
   zap_vplyv: { label: 'Скарга на захід впливу (ст. 100 ЗАП)', val: 5, unit: 'work_days', tpl: 'skarga_zap' },
   kas_6m: { label: 'Адмінпозов до органу влади (ч. 2 ст. 122 КАС)', val: 6, unit: 'months', tpl: 'pozov_kas' },
@@ -2747,12 +2809,12 @@ function buildDocModel() {
     legalBase = 'ст. 15–18, 63, 72, 77–85 ЗУ «Про адміністративну процедуру» № 2073-IX';
     asks = [`Зупинити дію акта від ${actDate} (ч. 4 ст. 83 ЗАП) та скасувати його як протиправний.`];
   } else if (type === 'zapyt_pub_info') {
-    otherLabel = 'Розпорядник публічної інформації:'; feeLine = 'Відповідь за 5 робочих днів (ст. 20 ЗУ № 2939-VI)';
-    title = 'ЗАПИТ'; subtitle = `на отримання публічної інформації (ЗУ № 2939-VI)`;
-    intro = `На підставі ст. 34 Конституції України та ЗУ «Про доступ до публічної інформації» заявник вимагає надати публічну інформацію.`;
-    sections = [{ h: 'І. Перелік запитуваної інформації (відповідь за 5 роб. дн.)', p: [`1. Заявник вимагає надати завірені копії/відомості: ${facts}. Відповідь надіслати на ${contacts} та/або ${addrCorr} протягом 5 робочих днів (ст. 20 Закону; відповідальність за ст. 212³ КУпАП).`] }];
-    legalBase = 'ст. 34 Конституції, ст. 1, 5, 13, 19, 20 ЗУ № 2939-VI, ст. 212³ КУпАП';
-    asks = [`Надати запитувану публічну інформацію у 5-денний строк.`];
+    otherLabel = 'Розпорядник публічної інформації / Підприємство:'; feeLine = 'Публічна інформація: 5 роб. дн. (загроза життю/відключення — 48 год, ст. 20 ЗУ № 2939-VI) | Індивідуальне звернення: 15–30 дн.';
+    title = 'ЗАПИТ НА ОТРИМАННЯ ПУБЛІЧНОЇ ІНФОРМАЦІЇ'; subtitle = `(у порядку ст. 13, 19, 20 ЗУ «Про доступ до публічної інформації» № 2939-VI)`;
+    intro = `На підставі ст. 34, 50 Конституції України та ст. 1, 5, 13, 19, 20 ЗУ «Про доступ до публічної інформації» (який поширюється на органи влади та суб’єктів господарювання, що займають монопольне становище або надають комунальні послуги, у частині інформації щодо умов постачання, цін, тарифів і безпеки) заявник звертається із цим запитом.`;
+    sections = [{ h: 'І. Перелік запитуваної інформації та строк відповіді (ст. 20 ЗУ № 2939-VI)', p: [`1. Заявник вимагає надати належним чином завірені копії та відомості: ${facts}. Відповідь прошу надіслати на ${contacts} та/або ${addrCorr} у встановлений ч. 1 ст. 20 ЗУ № 2939-VI строк — 5 робочих днів (а в частині інформації, необхідної для захисту життя та здоров’я у зв’язку із загрозою чи фактом припинення життєзабезпечувальної послуги — не пізніше 48 годин за ч. 2 ст. 20 Закону; щодо індивідуальної звірки нарахувань — у межах 15–30 днів за ст. 20 ЗУ «Про звернення громадян»).`] }];
+    legalBase = 'ст. 34, 50 Конституції України, ст. 1, 5, 13, 19, 20 ЗУ № 2939-VI, ст. 20 ЗУ «Про звернення громадян», ст. 212³ КУпАП';
+    asks = [`Надати запитувану публічну інформацію у 5-денний робочий строк (а при загрозі життю/позбавленні життєзабезпечувального ресурсу — протягом 48 годин) на вказані контакти.`];
   } else if (type === 'zvit_kontrol') {
     otherLabel = 'Боржник:'; feeLine = 'Судовий збір: не сплачується'; title = 'ЗАЯВА';
     subtitle = `про судовий контроль — звіт про виконання рішення (${caseNo})`;
@@ -3022,20 +3084,15 @@ function sendEmail() {
 function sendToTgAccount() {
   let u = document.getElementById('tgTarget').value.trim();
   if (!u) { showToast('Введіть @username отримувача!'); document.getElementById('tgTarget').focus(); return; }
-  u = u.replace(/^@+/, '').replace(/^https?:\/\/t\.me\//i, '').replace(/\s+/g, '');
+  u = u.replace(/^@+/, '').replace(/^https?:\/\/t\.me\//i, '');
   const txt = getPlainDocText();
-  fallbackCopy(txt, 'Текст скопійовано! Відкриваю чат — натисніть «Вставити».');
-  setTimeout(() => {
-    window.open(`https://t.me/${encodeURIComponent(u)}`, '_blank');
-  }, 250);
+  fallbackCopy(txt, 'Скопійовано! Відкриваю Telegram — натисніть «Вставити».');
+  setTimeout(() => window.open(`https://t.me/${encodeURIComponent(u)}?text=${encodeURIComponent(txt.slice(0, 3500))}`, '_blank'), 300);
 }
 function sendToTgSaved() {
   const txt = getPlainDocText();
-  const shortShare = txt.length > 1200 ? txt.slice(0, 1200) + '...' : txt;
-  fallbackCopy(txt, 'Повний документ скопійовано! Оберіть «Збережене» в Telegram.');
-  setTimeout(() => {
-    window.open(`https://t.me/share/url?url=${encodeURIComponent('https://zolotyjsuvij.github.io/')}&text=${encodeURIComponent(shortShare)}`, '_blank');
-  }, 250);
+  fallbackCopy(txt, 'Скопійовано! Оберіть «Збережене» у Telegram.');
+  setTimeout(() => window.open(`https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${encodeURIComponent(txt.slice(0, 3500))}`, '_blank'), 300);
 }
 
 function openPrompter(mode) {
@@ -3971,39 +4028,22 @@ function applyStageAndLevel() {
   const basicForms = ['1', '2', '6', '10', '12', '13', '16', '17', '20', '21', '32', '34'];
   const allowedByStage = stageForms[currentStage];
 
-  let visibleCount = 0;
   Array.from(docSelect.options).forEach(opt => {
     const m = opt.text.match(/^(\d+)\./);
     const formNum = m ? m[1] : opt.value;
     const passStage = !allowedByStage || allowedByStage.includes(formNum);
     const passLevel = (level !== 'basic') || basicForms.includes(formNum);
-    const show = passStage && passLevel;
-    opt.hidden = !show;
-    opt.disabled = !show;
-    if (show) visibleCount++;
+    opt.hidden = !(passStage && passLevel);
+    opt.disabled = !(passStage && passLevel);
   });
 
   const selOpt = docSelect.selectedOptions && docSelect.selectedOptions[0];
-  if (!selOpt || selOpt.hidden || selOpt.disabled) {
-    const firstVisible = Array.from(docSelect.options).find(o => !o.hidden && !o.disabled);
+  if (selOpt && selOpt.hidden) {
+    const firstVisible = Array.from(docSelect.options).find(o => !o.hidden);
     if (firstVisible) {
       docSelect.value = firstVisible.value;
       onDocTypeChange();
     }
-  }
-
-  let statusEl = document.getElementById('routerFilterStatus');
-  const routerBox = document.getElementById('smart-router');
-  if (!statusEl && routerBox) {
-    statusEl = document.createElement('div');
-    statusEl.id = 'routerFilterStatus';
-    statusEl.style.cssText = 'margin-top:8px; padding:7px 10px; border-radius:8px; background:#eff6ff; color:#1e3a8a; font-size:0.8rem; font-weight:700;';
-    routerBox.appendChild(statusEl);
-  }
-  const levelNames = { basic: '1. Експрес (базовий)', pro: '2. Посилений (контр-удар)', expert: '3. Експерт / Реанімація (усі 35)' };
-  const stageNames = { all: 'Усі розділи', pretrial: '1. Досудова', court: '2. Йде суд', enforcement: '3. Арешт / Виконавець', revive: '4. Реанімація' };
-  if (statusEl) {
-    statusEl.textContent = `Активний фільтр: ${stageNames[currentStage] || currentStage} · ${levelNames[level] || level} → доступно форм у списку: ${visibleCount}`;
   }
 }
 
@@ -4152,7 +4192,7 @@ runDeadlineCalc();
 </style>
 
 <script>
-// 1. Синхронизация подсветки 4 нижних кнопок при любых переходах
+// 1. Синхронизация подсветки 4 нижних кнопок и фильтра уровня/стадии
 (function syncStickyNavigation() {
   const origOpenToolTab = window.openToolTab;
   window.openToolTab = function(tabId, btn) {
@@ -4169,9 +4209,163 @@ runDeadlineCalc();
   };
 })();
 
-// 2. Все дополнительные модули: ЕДРСР, проверка адвоката/лицензий, хронология, автозамены и очистка текста
+window.fillGuideKeyword = function(kw) {
+  const inp = document.getElementById('sgKeywordInput');
+  if (!inp) return;
+  inp.value = kw;
+  runStartGuideSearch();
+};
+
+window.clearStartGuide = function() {
+  const inp = document.getElementById('sgKeywordInput');
+  const rQ = document.getElementById('sgRoleQuiz');
+  const dQ = document.getElementById('sgDetailQuiz');
+  const box = document.getElementById('sgResultBox');
+  if (inp) inp.value = '';
+  if (rQ) rQ.value = '';
+  if (dQ) dQ.value = '';
+  if (box) { box.style.display = 'none'; box.innerHTML = ''; }
+};
+
+window.runStartGuideSearch = function() {
+  const kw = (document.getElementById('sgKeywordInput')?.value || '').trim().toLowerCase();
+  const rQ = document.getElementById('sgRoleQuiz')?.value || '';
+  const dQ = document.getElementById('sgDetailQuiz')?.value || '';
+  const box = document.getElementById('sgResultBox');
+  if (!box) return;
+
+  const combined = `${kw} ${rQ} ${dQ}`.trim();
+  if (!combined) {
+    box.style.display = 'none';
+    return;
+  }
+
+  let plan;
+  if (/арешт|зняли грош|списал|картк|виконавч|вп|асвп|ерб|money_taken/.test(combined)) {
+    plan = {
+      title: '💳 Маршрут: Арешт картки / списали гроші / виконавче провадження',
+      steps: [
+        '1. Перевірте в АСВП та ЄРБ номер ВП і документ-підставу (судовий наказ/лист → ЦПК; напис нотаріуса/постанова → КАС).',
+        '2. Подайте виконавцю заяву на визначення рахунку на 2 МЗП за 2 робочі дні (Форма №16) або зняття арешту зі спецрахунку.',
+        '3. При скасованому або передчасному акті подайте Форму №17 (не підлягає виконанню / зупинення) та Форму №20 (поворот виконання, 0 грн).'
+      ],
+      actions: [
+        { label: '💳 №16 Рахунок 2 МЗП', fn: "openTemplate('rahunok_2mzp')" },
+        { label: '🛑 №17 Зупинити ВП', fn: "openTemplate('ne_pidlyagaie')" },
+        { label: '💸 №20 Поворот коштів', fn: "openTemplate('povorot')" }
+      ]
+    };
+  } else if (/не отрима|не отримув|повістк|повідомлен|no_notice|конверт/.test(combined)) {
+    plan = {
+      title: '📭 Маршрут: Не отримали повідомлення або повістку',
+      steps: [
+        '1. Зареєструйте Е-кабінет ЄСІТС (id.court.gov.ua) та подайте заяву про сканування справи за 5 днів безоплатно (Форма №32) для перевірки конвертів проти ЄДДР.',
+        '2. Якщо вже є наказ (15 дн. з вручення) або заочне рішення (20 дн. з вручення) — подайте Форму №1 або Форму №6 із поновленням строку.',
+        '3. Якщо рішення вже ухвалено — подавайте Апеляційну скаргу (Форма №10) + зупинення дії рішення (ч. 4 ст. 359 ЦПК).'
+      ],
+      actions: [
+        { label: '📂 №32 Скан справи (5 дн.)', fn: "openTemplate('skanuvannia_spravy')" },
+        { label: '📄 №1 Скасувати наказ', fn: "openTemplate('cancel_order')" },
+        { label: '📄 №10 Апеляція', fn: "openTemplate('apeliatsiia')" }
+      ]
+    };
+  } else if (/програл|апеляц|касац|відмов|lost_court|appeal_stop/.test(combined)) {
+    plan = {
+      title: '📉 Маршрут: Програли суд / потрібна апеляція або зупинення стягнення',
+      steps: [
+        '1. Зафіксуйте дату отримання повного тексту рішення (30 днів на апеляцію за ст. 354 ЦПК; 15 днів — на ухвалу).',
+        '2. Сформуйте Апеляційну скаргу (Форма №10) з вимогою зупинити дію рішення (ч. 4 ст. 359 ЦПК) та 0 грн збору для споживача (ВП ВС № 761/24881/16-ц).',
+        '3. При подачі в ЄСІТС обов’язково додайте іншу сторону в «Учасники» (якщо забули — одразу подайте Форму №22).'
+      ],
+      actions: [
+        { label: '📄 №10 Апеляційна скарга', fn: "openTemplate('apeliatsiia')" },
+        { label: '📄 №11 Касація до ВС', fn: "openTemplate('kasatsiia')" },
+        { label: '⏱️ Калькулятор строків', fn: "jumpToCalc('apeliatsiia')" }
+      ]
+    };
+  } else if (/подав позов|що далі|забезпечен|відключ|cutoff|claim_from_me/.test(combined)) {
+    plan = {
+      title: '🚀 Маршрут: Ви подаєте позов / запит / захищаєтесь від відключення',
+      steps: [
+        '1. Для захисту від відключення ресурсу подайте Позов споживача (0 грн збору) + Заяву про забезпечення позову за 2 дні (Форма №12, ст. 149–153 ЦПК).',
+        '2. Якщо потрібен документ чи довідка — надішліть Запит на публічну інформацію з відповіддю за 5 робочих днів (Форма №23).',
+        '3. Після перемоги проконтролюйте виконання рішення через судовий контроль (Форма №15).'
+      ],
+      actions: [
+        { label: '🛑 №12 Позов + Забезпечення', fn: "openTemplate('pozov_tsvk')" },
+        { label: '⚡ №23 Запит (5 роб. дн.)', fn: "openTemplate('zapyt_pub_info')" },
+        { label: '🚪 Біля дверей / Відключили', fn: "window.location.href='door.html'" }
+      ]
+    };
+  } else if (/відправив|надіслав|чекаю|letter_sent|без руху/.test(combined)) {
+    plan = {
+      title: '📨 Маршрут: Ви вже відправили документ — що контролювати далі',
+      steps: [
+        '1. Перевіряйте Е-кабінет ЄСІТС щодня або через день (ухвали «без руху» з’являються там і запускають строк до 10 днів).',
+        '2. Якщо отримали ухвалу «без руху» — подайте Форму №22; якщо забули додати іншого учасника в ЄСІТС — також подайте Форму №22.',
+        '3. Додайте потрібний строк у «Трекер строків», щоб не пропустити граничну дату.'
+      ],
+      actions: [
+        { label: '📄 №22 Усунення недоліків', fn: "openTemplate('usunennia_nedolikiv')" },
+        { label: '⏱️ Строки й Трекер', fn: "jumpStickyTab('tab-calc', 'btn-tab-calc', document.getElementById('sb-calc'))" }
+      ]
+    };
+  } else {
+    plan = {
+      title: '🛡️ Маршрут: Претензія / лист / позов до вас або від вас',
+      steps: [
+        '1. Завантажте документ (PDF / фото / текст) в «Аналізатор» (вкладка 0) для розвідки по ЄДРСР та перевірки адвоката/ліцензій.',
+        '2. Якщо на вас подали позов — подайте повний Відзив (Форма №2: вимога оригіналів, 3-річна давність, зменшення витрат адвоката) та заблокуйте заочне рішення (Форма №21).',
+        '3. Для досудової вимоги правовласників (без розділення рахунку) використайте Форму №34.'
+      ],
+      actions: [
+        { label: '🔎 0. Аналізатор документів', fn: "openAnalyzerTab()" },
+        { label: '🛡️ №2 Повний Відзив', fn: "openTemplate('vidzyv')" },
+        { label: '🔒 №21 Блок заочного', fn: "openTemplate('rozglyad_bez_uchasti')" }
+      ]
+    };
+  }
+
+  const btnsHtml = plan.actions.map(a => `<button type="button" class="btn btn-sm btn-primary" onclick="${a.fn}">${a.label}</button>`).join('');
+  box.innerHTML = `<div style="font-weight:800; color:#0f766e; margin-bottom:5px;">${plan.title}</div><div>${plan.steps.join('<br>')}</div><div class="btn-row" style="margin-top:8px;">${btnsHtml}</div>`;
+  box.style.display = 'block';
+};
+
+window.downloadQuickAlgorithmTxt = function() {
+  const guideTxt = `КОРОТКИЙ АЛГОРИТМ РОБОТИ З НАВІГАТОРОМ «СУДОВИЙ ЩИТ» (УКРАЇНА)
+
+1. НЕ ЗНАЄТЕ, З ЧОГО ПОЧАТИ:
+   - Введіть ключові слова (напр.: "не отримав повістку", "арешт картки", "зняли гроші", "апеляція", "програли суд", "подав позов") у блок «Не знаєте, з чого почати?» або скористайтесь опитувальником.
+
+2. ПРИЙШОВ ЛИСТ / ПОВІСТКА / НАКАЗ / ПОЗОВ:
+   - Не платіть «символічні 50–100 грн» і не підписуйте акти звірки без перевірки строку давності (3 роки, ст. 257 ЦК).
+   - Зареєструйте Е-кабінет ЄСІТС (id.court.gov.ua) та за потреби подайте Форму №32 (сканування справи за 5 днів безоплатно).
+   - Судовий наказ скасовується за 15 днів з вручення (Форма №1); заочне рішення — за 20 днів з вручення повного тексту (Форма №6).
+   - На позов подавайте Відзив (Форма №2) і блокуйте заочне рішення (Форма №21).
+
+3. АПЕЛЯЦІЯ ТА КАСАЦІЯ:
+   - Апеляція на рішення — 30 днів (Форма №10), на ухвалу — 15 днів. Вимагайте зупинення дії рішення (ч. 4 ст. 359 ЦПК) і 0 грн збору для споживача (ВП ВС № 761/24881/16-ц).
+   - У ЄСІТС обов’язково додавайте іншу сторону в «Учасники» (якщо забули — одразу подайте Форму №22).
+
+4. АРЕШТ КАРТКИ / ВИКОНАВЧЕ ПРОВАДЖЕННЯ:
+   - Перевірте справу в АСВП та ЄРБ.
+   - Подайте заяву на рахунок 2 МЗП — постанова за 2 робочі дні (Форма №16).
+   - При скасуванні акта подавайте Форму №20 (поворот виконання, 0 грн збору) і вимагайте повернення 10% виконавчого збору (ч. 7 ст. 27 ЗУ «Про ВП»).
+
+5. АНАЛІЗАТОР, РОЗВІДКА ЄДРСР ТА ПЕРЕВІРКА ОПОНЕНТА:
+   - Завантажуйте PDF, DOCX, фото (OCR) або текст в Аналізатор, перевіряйте практику в ЄДРСР, ліцензії/адвоката та фіксуйте дедлайни у «Трекері строків».
+`;
+  const blob = new Blob([guideTxt], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Algorytm_Sudovyi_Shchyt.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  if (typeof showToast === 'function') showToast('Короткий алгоритм збережено у файл Algorytm_Sudovyi_Shchyt.txt!');
+};
+
 document.addEventListener('DOMContentLoaded', function() {
-  // А. Замена "Боржник" в выпадающих списках
   document.querySelectorAll('select option').forEach(opt => {
     if (opt.textContent.includes('Боржник')) {
       opt.textContent = 'Заявник (Споживач)';
@@ -4179,53 +4373,69 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  // Б. Защита от повторного добавления каркаса обстоятельств
-  const factsEl = document.getElementById('f_facts');
-  if (factsEl) {
-    const parent = factsEl.closest('.form-group');
-    const btn = parent ? parent.querySelector('button') : null;
-    if (btn) {
-      const origOnclick = btn.onclick;
-      btn.onclick = function(e) {
-        if (factsEl.value.includes('1. ') && factsEl.value.includes('2. ')) {
-          if (typeof showToast === 'function') showToast('Каркас обставин уже додано!');
-          factsEl.focus();
-          return;
-        }
-        if (typeof origOnclick === 'function') origOnclick.call(this, e);
-      };
-    }
-  }
-
-  // В. Замена "співвласників" -> "правовласників" по тексту
   function replaceCoOwnersText(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
     let node;
     while ((node = walker.nextNode())) {
       if (node.nodeValue && /співвласник/i.test(node.nodeValue)) {
         node.nodeValue = node.nodeValue
-          .replace(/Співвласників/g, 'Правовласників')
-          .replace(/співвласників/g, 'правовласників')
-          .replace(/Співвласникам/g, 'Правовласникам')
-          .replace(/співвласникам/g, 'правовласникам')
-          .replace(/Співвласниками/g, 'Правовласниками')
-          .replace(/співвласниками/g, 'правовласниками')
-          .replace(/Співвласники/g, 'Правовласники')
-          .replace(/співвласники/g, 'правовласники')
-          .replace(/Співвласника/g, 'Правовласника')
-          .replace(/співвласника/g, 'правовласника')
-          .replace(/Співвласнику/g, 'Правовласнику')
-          .replace(/співвласнику/g, 'правовласнику')
-          .replace(/Співвласником/g, 'Правовласником')
-          .replace(/співвласником/g, 'правовласником')
-          .replace(/Співвласник/g, 'Правовласник')
-          .replace(/співвласник/g, 'правовласник');
+          .replace(/Співвласників/g, 'Правовласників').replace(/співвласників/g, 'правовласників')
+          .replace(/Співвласникам/g, 'Правовласникам').replace(/співвласникам/g, 'правовласникам')
+          .replace(/Співвласниками/g, 'Правовласниками').replace(/співвласниками/g, 'правовласниками')
+          .replace(/Співвласники/g, 'Правовласники').replace(/співвласники/g, 'правовласники')
+          .replace(/Співвласника/g, 'Правовласника').replace(/співвласника/g, 'правовласника')
+          .replace(/Співвласнику/g, 'Правовласнику').replace(/співвласнику/g, 'правовласнику')
+          .replace(/Співвласником/g, 'Правовласником').replace(/співвласником/g, 'правовласником')
+          .replace(/Співвласник/g, 'Правовласник').replace(/співвласник/g, 'правовласник');
       }
     }
   }
   replaceCoOwnersText(document.body);
 
-  // Г. Вставка блока «Розвідка по ЄДРСР» и «Перевірка ліцензій / адвоката» в Анализатор
+  function fixSmartDatePromptUA() {
+    const outBox = document.getElementById('azOutput');
+    const rawText = document.getElementById('azText')?.value || '';
+    if (!outBox || !outBox.classList.contains('show')) return;
+    const fileHeaders = rawText.match(/=====\s*ФАЙЛ:/gi);
+    const fileCount = fileHeaders ? fileHeaders.length : (rawText.trim().length > 0 ? 1 : 0);
+    const isOutgoingDoc = /(апеляційна скарга|позовна заява|відзив на позов|заява про скасування|заява про забезпечення|скарга на дії)/i.test(rawText.slice(0, 1500));
+    const promptEl = Array.from(outBox.querySelectorAll('div, button, span')).find(el =>
+      el.children.length === 0 && (
+        el.textContent.includes('Вкажіть «Дату отримання вами»') ||
+        el.textContent.includes('Вкажіть дату ПОДАЧІ') ||
+        el.textContent.includes('Завантажено пакет')
+      )
+    );
+    const timeMachineLabel = document.querySelector('label[for="azDateRecv"]');
+    if (fileCount > 1) {
+      if (promptEl) {
+        promptEl.innerHTML = `🗂 Завантажено пакет (${fileCount} файлів): звірте дати по кожному етапу в хронології нижче ↓`;
+        promptEl.onclick = function(e) {
+          e.preventDefault();
+          const chainBox = document.getElementById('chronologyChainBox');
+          if (chainBox) chainBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+      }
+      if (timeMachineLabel) timeMachineLabel.textContent = `Дата отримання / подання ОСТАННЬОГО документа з пакета (${fileCount} шт.):`;
+    } else if (fileCount === 1) {
+      if (isOutgoingDoc) {
+        if (promptEl) promptEl.innerHTML = '📤 Вкажіть дату ПОДАЧІ / ВІДПРАВКИ вашого документа (натисніть сюди):';
+        if (timeMachineLabel) timeMachineLabel.textContent = 'Дата подання / відправки цього документа вашою стороною:';
+      } else {
+        if (promptEl) promptEl.innerHTML = '📥 Вкажіть «Дату отримання вами» цього документа (натисніть сюди):';
+        if (timeMachineLabel) timeMachineLabel.textContent = 'Дата отримання цього документа (конверт / трекінг / ЄСІТС):';
+      }
+    }
+  }
+  const origRunAzUA = window.runAnalyzer;
+  if (typeof origRunAzUA === 'function') {
+    window.runAnalyzer = function() {
+      origRunAzUA.apply(this, arguments);
+      fixSmartDatePromptUA();
+    };
+  }
+
+
   const analyzeBtn = Array.from(document.querySelectorAll('button')).find(b =>
     b.textContent.includes('Проаналізувати документи')
   );
@@ -4270,7 +4480,6 @@ document.addEventListener('DOMContentLoaded', function() {
     intelBox.parentNode.insertBefore(auditDiv, intelBox.nextSibling);
   }
 
-  // Д. Пошаговый разбор цепочки дела в результатах Анализатора (#azOutput)
   const azOut = document.getElementById('azOutput');
   if (azOut && !document.getElementById('chronologyChainBox')) {
     const chainDiv = document.createElement('div');
@@ -4288,7 +4497,6 @@ document.addEventListener('DOMContentLoaded', function() {
           ⚔️ Подання позову / запиту
         </button>
       </div>
-
       <div id="chainDefFields" style="display:grid; gap:8px;">
         <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
           <label style="font-weight:700; display:block; margin-bottom:3px;">1️⃣ Початок справи (позов / ухвала / повістка):</label>
@@ -4323,7 +4531,6 @@ document.addEventListener('DOMContentLoaded', function() {
           </select>
         </div>
       </div>
-
       <div id="chainPlfFields" style="display:none; gap:8px;">
         <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
           <label style="font-weight:700; display:block; margin-bottom:3px;">1️⃣ Досудовий запит / Вимога:</label>
@@ -4357,101 +4564,14 @@ document.addEventListener('DOMContentLoaded', function() {
           </select>
         </div>
       </div>
-
       <div id="chainVerdictBox" style="margin-top:10px; padding:9px 11px; border-radius:8px; background:#eff6ff; border-left:4px solid #1e3a8a; font-size:0.85rem;">
         Оберіть статуси вище — система сформує точний план дій.
       </div>
     `;
     azOut.insertBefore(chainDiv, azOut.firstChild);
   }
-
-  // Е. Подсказка по дате в «Машині часу» (1 файл vs пакет)
-  function fixSmartDatePrompt() {
-    const outBox = document.getElementById('azOutput');
-    const rawText = document.getElementById('azText')?.value || '';
-    if (!outBox || !outBox.classList.contains('show')) return;
-
-    const fileHeaders = rawText.match(/=====\s*ФАЙЛ:/gi);
-    const fileCount = fileHeaders ? fileHeaders.length : (rawText.trim().length > 0 ? 1 : 0);
-    const isOutgoingDoc = /(апеляційна скарга|позовна заява|відзив на позов|заява про забезпечення|заява про визначення поточного рахунку|скарга на дії)/i.test(rawText.slice(0, 1500));
-
-    const promptEl = Array.from(outBox.querySelectorAll('div, button, span')).find(el =>
-      el.children.length === 0 && (
-        el.textContent.includes('Вкажіть «Дату отримання вами»') ||
-        el.textContent.includes('Вкажіть дату ПОДАННЯ') ||
-        el.textContent.includes('Завантажено пакет')
-      )
-    );
-
-    if (fileCount > 1 && promptEl) {
-      promptEl.innerHTML = `🗂 Завантажено пакет (${fileCount} файлів): вкажіть дати по кожному етапу в хронології нижче ↓`;
-      promptEl.onclick = function(e) {
-        e.preventDefault();
-        const chainBox = document.getElementById('chronologyChainBox');
-        if (chainBox) chainBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      };
-    } else if (fileCount === 1 && promptEl) {
-      promptEl.innerHTML = isOutgoingDoc
-        ? '📤 Вкажіть дату ПОДАННЯ / ВІДПРАВКИ вашого документа (натисніть сюди):'
-        : '📥 Вкажіть «Дату отримання вами» цього документа (натисніть сюди):';
-    }
-  }
-
-  // Ж. Очистка сгенерированных заявлений от "Боржник", "співвласників" и 1-го лица "Я"
-  function sanitizeLegalOutput() {
-    replaceCoOwnersText(document.body);
-    if (factsEl && factsEl.value) {
-      const parts = factsEl.value.split(/(?=1\.\s+Хронологія)/g);
-      if (parts.length > 2) factsEl.value = parts[0] + parts[1];
-    }
-    const targets = document.querySelectorAll('#docPreview, #printArea, .doc-preview, #outputDoc, pre');
-    targets.forEach(el => {
-      const isInput = (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT');
-      let content = isInput ? el.value : el.innerHTML;
-      if (!content) return;
-      content = content
-        .replace(/Співвласників/g, 'Правовласників').replace(/співвласників/g, 'правовласників')
-        .replace(/Співвласники/g, 'Правовласники').replace(/співвласники/g, 'правовласники')
-        .replace(/Співвласника/g, 'Правовласника').replace(/співвласника/g, 'правовласника')
-        .replace(/Боржник\s*\(Споживач\)/gi, 'Заявник (Споживач)')
-        .replace(/БОРЖНИК\s*ПРОСИТЬ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
-        .replace(/БОРЖНИК/g, 'ЗАЯВНИК (СПОЖИВАЧ)')
-        .replace(/Боржника/gi, 'Заявника (Споживача)')
-        .replace(/Боржнику/gi, 'Заявнику (Споживачу)')
-        .replace(/Боржником/gi, 'Заявником (Споживачем)')
-        .replace(/Боржник/gi, 'Заявник (Споживач)')
-        .replace(/Я,\s+/g, 'Заявник (Споживач), ')
-        .replace(/ПРОШУ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
-        .replace(/ПРОСИТЬ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
-        .replace(/(
-\s*){3,}$/g, '');
-      if (isInput) el.value = content;
-      else el.innerHTML = content;
-    });
-  }
-
-  if (typeof window.generateDoc === 'function') {
-    const origGen = window.generateDoc;
-    window.generateDoc = function() {
-      origGen.apply(this, arguments);
-      sanitizeLegalOutput();
-    };
-  }
-  const origPrint = window.print;
-  window.print = function() {
-    sanitizeLegalOutput();
-    origPrint.apply(this, arguments);
-  };
-
-  const observer = new MutationObserver(() => {
-    replaceCoOwnersText(document.body);
-    fixSmartDatePrompt();
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
-  setTimeout(() => { sanitizeLegalOutput(); fixSmartDatePrompt(); if (typeof applyStageAndLevel === 'function') applyStageAndLevel(); }, 350);
 });
 
-// 3. Глобальные функции для кнопок в Анализаторе и Хронологии
 window.runEdrsrPracticeScan = function() {
   const rawArea = document.getElementById('azText');
   const resDiv = document.getElementById('edrsrIntelResult');
@@ -4567,5 +4687,172 @@ window.evaluatePlaintiffChain = function() {
   box.innerHTML = tips.length ? tips.join('<br>') : '✅ Оберіть актуальні статуси по кроках 1–4 вище.';
 };
 </script>
+<script>
+(function() {
+  function applyShieldFix() {
+    // 1. Прибираємо кнопки переходу на RU-версію
+    document.querySelectorAll('a, button').forEach(function(el) {
+      var txt = (el.textContent || '').trim();
+      var href = el.getAttribute('href') || '';
+      if (txt.indexOf('🇷🇺') !== -1 || txt.indexOf('RU (РФ)') !== -1 || txt === 'RU' || href.indexOf('ru.html') !== -1 || href.indexOf('door_ru') !== -1) {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }
+    });
+
+    // 2. Замінюємо "боржник" і "просить / прошу" на імперативні формулювання
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      var pTag = node.parentElement ? node.parentElement.tagName : '';
+      if (pTag === 'SCRIPT' || pTag === 'STYLE') continue;
+      var val = node.nodeValue;
+      val = val.replace(/Єдиний реєстр боржників/gi, '___KEEP_ERB___');
+      val = val
+        .replace(/Боржника/g, 'Споживача (особи, якій висунуто вимогу)')
+        .replace(/боржника/g, 'споживача (особи, якій висунуто вимогу)')
+        .replace(/Боржнику/g, 'Споживачу')
+        .replace(/боржнику/g, 'споживачу')
+        .replace(/Боржником/g, 'Споживачем')
+        .replace(/боржником/g, 'споживачем')
+        .replace(/Боржник/g, 'Споживач (Заявник)')
+        .replace(/боржник/g, 'споживач (заявник)')
+        .replace(/___KEEP_ERB___/g, 'Єдиний реєстр боржників')
+        .replace(/ПРОШУ:/g, 'СПОЖИВАЧ (ЗАЯВНИК) ВИМАГАЄ:')
+        .replace(/Прошу:/g, 'Споживач (Заявник) вимагає:')
+        .replace(/просить/gi, 'вимагає')
+        .replace(/просимо/gi, 'вимагаємо');
+      if (val !== node.nodeValue) node.nodeValue = val;
+    }
+
+    // 3. Додаємо ЄРАУ та Ліцензії НБУ у верхній випадаючий список "🌐 Реєстри"
+    var allLinks = document.querySelectorAll('a');
+    var ubkiLink = null;
+    allLinks.forEach(function(a) {
+      if ((a.textContent || '').indexOf('УБКІ') !== -1) ubkiLink = a;
+    });
+    if (ubkiLink && ubkiLink.parentNode && !document.getElementById('topErauLink')) {
+      var aErau = document.createElement('a');
+      aErau.id = 'topErauLink';
+      aErau.href = 'https://unba.org.ua';
+      aErau.target = '_blank';
+      aErau.rel = 'noopener';
+      aErau.className = ubkiLink.className;
+      aErau.style.cssText = ubkiLink.style.cssText;
+      aErau.textContent = '⚖ ЄРАУ (Пошук адвоката)';
+      ubkiLink.parentNode.appendChild(aErau);
+
+      var aNbu = document.createElement('a');
+      aNbu.id = 'topNbuLink';
+      aNbu.href = 'https://bank.gov.ua';
+      aNbu.target = '_blank';
+      aNbu.rel = 'noopener';
+      aNbu.className = ubkiLink.className;
+      aNbu.style.cssText = ubkiLink.style.cssText;
+      aNbu.textContent = '🏦 Ліцензія НБУ / Колектори';
+      ubkiLink.parentNode.appendChild(aNbu);
+    }
+
+    // 4. Повний блок розвідки адвоката, суддів, ліцензії НБУ та збору інших справ
+    if (!document.getElementById('opponentIntelHub')) {
+      var analyzeBtn = null;
+      document.querySelectorAll('button').forEach(function(b) {
+        if ((b.textContent || '').indexOf('Проаналізувати документи') !== -1) analyzeBtn = b;
+      });
+      var anchor = analyzeBtn ? analyzeBtn.parentNode : null;
+
+      if (anchor && anchor.parentNode) {
+        var intelBox = document.createElement('div');
+        intelBox.id = 'opponentIntelHub';
+        intelBox.style.cssText = 'margin:14px 0; background:#eff6ff; border:2px solid #2563eb; border-radius:12px; padding:12px 14px; font-size:0.85rem; color:#1e3a8a; box-shadow:0 2px 8px rgba(37,99,235,0.12);';
+
+        var title = document.createElement('div');
+        title.style.cssText = 'font-weight:700; font-size:0.95rem; margin-bottom:8px; color:#1d4ed8;';
+        title.textContent = '🕵️ Розвідка опонента: перевірка адвоката, суддів, ліцензії НБУ та збір інших справ';
+        intelBox.appendChild(title);
+
+        var linksWrap = document.createElement('div');
+        linksWrap.style.cssText = 'display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;';
+
+        var regList = [
+          { text: '⚖ Реєстр адвокатів (ЄРАУ)', url: 'https://unba.org.ua' },
+          { text: '📊 Стан справ (адвокат / суддя)', url: 'https://court.gov.ua' },
+          { text: '📜 ЄДРСР (збір інших справ)', url: 'https://court.gov.ua' },
+          { text: '🏦 Ліцензія НБУ / Колектори', url: 'https://bank.gov.ua' },
+          { text: '🏢 ЄДР (керівник / статус)', url: 'https://minjust.gov.ua' }
+        ];
+
+        regList.forEach(function(item) {
+          var a = document.createElement('a');
+          a.href = item.url;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.textContent = item.text;
+          a.style.cssText = 'background:#ffffff; border:1px solid #60a5fa; color:#1d4ed8; padding:6px 10px; border-radius:7px; text-decoration:none; font-size:0.8rem; font-weight:600; display:inline-block;';
+          linksWrap.appendChild(a);
+        });
+        intelBox.appendChild(linksWrap);
+
+        var tipBox = document.createElement('div');
+        tipBox.style.cssText = 'background:#ffffff; border:1px solid #bfdbfe; border-radius:8px; padding:8px 10px; margin-bottom:10px; font-size:0.81rem; color:#1e293b; line-height:1.4;';
+        tipBox.innerHTML = '<b>Алгоритм перевірки перед подачею заяви:</b><br>1. <b>Адвокат (ЄРАУ + Стан справ):</b> перевірте чинність свідоцтва та кількість однотипних позовів за його ПІБ (1000+ справ = доказ «конвеєрного» шаблону для обнулення гонорару).<br>2. <b>Збір справ та судді (ЄДРСР):</b> знайдіть аналогічні справи цієї компанії чи вашого судді, де у позові відмовлено через відсутність первинки або ліцензії НБУ.';
+        intelBox.appendChild(tipBox);
+
+        var btnWrap = document.createElement('div');
+        btnWrap.style.cssText = 'display:flex; flex-direction:column; gap:6px;';
+
+        var btnLawyer = document.createElement('button');
+        btnLawyer.type = 'button';
+        btnLawyer.textContent = '➕ Вставити в конструктор: «Конвеєр» адвоката (ВП ВС №922/1964/21) + Ліцензія НБУ';
+        btnLawyer.style.cssText = 'background:#1e40af; color:#ffffff; border:none; border-radius:8px; padding:9px 12px; font-size:0.81rem; font-weight:600; cursor:pointer; text-align:left;';
+        btnLawyer.onclick = function() {
+          var facts = document.getElementById('f_facts');
+          if (!facts) {
+            document.querySelectorAll('textarea').forEach(function(ta) { facts = ta; });
+          }
+          if (!facts) { alert('Перейдіть у вкладку «Заяви» — поле обставин не знайдено.'); return; }
+          var addTxt = '4. Неспівмірність витрат на правничу допомогу та «конвеєрний» характер позову (ч. 4, 5 ст. 137 ЦПК України): За даними ЄРАУ та порталу «Судова влада України», представник позивача здійснює масове представництво у понад 1 000 однотипних справах за ідентичними автоматизованими шаблонами. Позов не містить індивідуального правового аналізу, відсутні первинні платіжні доручення про фактичну оплату гонорару (постанова Великої Палати ВС від 16.11.2022 у справі № 922/1964/21), що виключає стягнення витрат зі Споживача.\n5. Перевірка правосуб’єктності та ліцензії (ст. 1077 ЦК України): Позивачем не підтверджено наявність чинної ліцензії НБУ (КІС НБУ) на здійснення факторингових / фінансових операцій та внесення до Реєстру колекторських компаній.';
+          if (facts.value.indexOf('4. Неспівмірність витрат') === -1) {
+            facts.value = facts.value.trim() ? facts.value.trim() + '\n\n' + addTxt : addTxt;
+            if (typeof window.generateDoc === 'function') window.generateDoc();
+            alert('✅ Аргумент проти адвоката та ліцензії НБУ додано в конструктор!');
+          } else {
+            alert('Цей аргумент уже додано.');
+          }
+        };
+        btnWrap.appendChild(btnLawyer);
+
+        var btnCases = document.createElement('button');
+        btnCases.type = 'button';
+        btnCases.textContent = '➕ Вставити в конструктор: Збір інших справ опонента та практика судді';
+        btnCases.style.cssText = 'background:#0f766e; color:#ffffff; border:none; border-radius:8px; padding:9px 12px; font-size:0.81rem; font-weight:600; cursor:pointer; text-align:left;';
+        btnCases.onclick = function() {
+          var facts = document.getElementById('f_facts');
+          if (!facts) {
+            document.querySelectorAll('textarea').forEach(function(ta) { facts = ta; });
+          }
+          if (!facts) { alert('Перейдіть у вкладку «Заяви» — поле обставин не знайдено.'); return; }
+          var addCases = '6. Системний характер звернень та практика розгляду аналогічних справ опонента (ст. 44, ч. 4 ст. 263 ЦПК України): За даними ЄДРСР та модуля «Стан розгляду справ», позивач систематично ініціює серійні однотипні позови без надання первинних бухгалтерських документів (ст. 9 ЗУ «Про бухгалтерський облік та фінансову звітність в Україні»), у задоволенні яких суди стабільно відмовляють. Споживач вимагає врахувати усталену практику Верховного Суду та перевірити дотримання позивачем добросовісності користування процесуальними правами.';
+          if (facts.value.indexOf('6. Системний характер звернень') === -1) {
+            facts.value = facts.value.trim() ? facts.value.trim() + '\n\n' + addCases : addCases;
+            if (typeof window.generateDoc === 'function') window.generateDoc();
+            alert('✅ Аргумент про збір інших справ опонента додано в конструктор!');
+          } else {
+            alert('Цей аргумент уже додано.');
+          }
+        };
+        btnWrap.appendChild(btnCases);
+
+        intelBox.appendChild(btnWrap);
+        anchor.parentNode.insertBefore(intelBox, anchor.nextSibling);
+      }
+    }
+
+    // 5. Оживляємо зелені кнопки-підказки, "Підказати маршрут" і випадаючі списки
+    var allSelects = document.querySelectorAll('select');
+    var sel1 = allSelects.item(0);
+    var sel2 = allSelects.item(1);
+    var routeOut = document.getElementById('smartRouteOutput');
+
+    if (!routeOut && sel2 && sel2.parentNode) {
 </body>
 </html>
