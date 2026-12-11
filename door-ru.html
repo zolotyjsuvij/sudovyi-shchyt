@@ -1962,7 +1962,8 @@ initResponsiveTables();
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDoorRuStyled);
   else bootDoorRuStyled();
-})();(function() {
+})();
+  (function() {
   document.addEventListener('click', function(e) {
     const btn = e.target.closest('button, .mode-btn, .stage-btn, [data-mode], [onclick*="setMode"]');
     if (!btn) return;
@@ -1977,11 +1978,6 @@ initResponsiveTables();
     e.preventDefault();
     e.stopImmediatePropagation();
 
-    const keys = ['door', 'cutoff', 'warn'];
-    if (typeof window.setMode === 'function') {
-      try { window.setMode(keys[idx]); } catch(_) {}
-    }
-
     const allBtns = Array.from(document.querySelectorAll('button, .mode-btn, .stage-btn')).filter(el => {
       const txt = el.textContent || '';
       return txt.includes('СТОЯТ У ДВЕРИ') || txt.includes('УЖЕ ОТКЛЮЧИЛИ') || txt.includes('ПРЕДУПРЕЖДЕНИЕ / ДОЛГ');
@@ -1992,22 +1988,35 @@ initResponsiveTables();
       b.style.outline = (i === idx) ? '2.5px solid #2563eb' : 'none';
     });
 
-    const panes = [
-      document.getElementById('mode-door') || document.getElementById('sec-door') || document.getElementById('pane-door'),
-      document.getElementById('mode-cutoff') || document.getElementById('sec-cutoff') || document.getElementById('pane-cutoff'),
-      document.getElementById('mode-warn') || document.getElementById('sec-warn') || document.getElementById('pane-warn')
+    const candidates = Array.from(document.querySelectorAll('div[id], section[id]')).filter(el => {
+      const html = el.innerHTML || '';
+      return !el.contains(btn) && (
+        html.includes('Не открывайте дверь') ||
+        html.includes('Блок А: На месте') ||
+        html.includes('Деньги, долги и защита от уловок')
+      );
+    });
+
+    const findOuter = (marker) => {
+      const matches = candidates.filter(el => (el.innerHTML || '').includes(marker) && el.id && !el.id.includes('Modal'));
+      return matches.sort((a, b) => a.innerHTML.length - b.innerHTML.length).pop() || null;
+    };
+
+    const scenes = [
+      findOuter('Не открывайте дверь'),
+      findOuter('Блок А: На месте'),
+      findOuter('Деньги, долги и защита от уловок')
     ];
 
-    if (panes.some(Boolean)) {
-      panes.forEach((p, i) => { if (p) p.style.display = (i === idx) ? 'block' : 'none'; });
-    } else {
-      const sections = Array.from(document.querySelectorAll('.mode-section, .stage-section, .tab-content, section')).filter(s => s.id);
-      if (sections.length >= 3) {
-        sections.slice(0, 3).forEach((s, i) => { s.style.display = (i === idx) ? 'block' : 'none'; });
-      }
+    if (scenes.some(Boolean)) {
+      scenes.forEach((sc, i) => {
+        if (sc) sc.style.display = (i === idx) ? 'block' : 'none';
+      });
+      if (scenes[idx]) scenes[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, true);
 })();
+                                                                                            
 </script>
 </body>
 </html>
