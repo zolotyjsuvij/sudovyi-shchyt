@@ -5149,5 +5149,105 @@ var regList = [
   }
 })();
  </script>
+<!-- === МОДУЛЬ 1: ІНТЕРАКТИВНА ПОСТ-ІНСТРУКЦІЯ (ДСТУ, КОПІЇ, ВРУЧЕННЯ) === -->
+<div id="uaPostActionCard" class="card" style="margin: 16px auto; max-width: 820px; border: 2px solid #2563eb; border-radius: 14px; padding: 16px; background: #ffffff; color: #1e293b; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
+  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+    <h3 style="margin:0; font-size:1.1rem; color:#1e3a8a;">📌 Крок після генерації: як правильно підписати, завірити та вручити документ</h3>
+    <span style="font-size:0.75rem; background:#dbeafe; color:#1e40af; padding:3px 8px; border-radius:6px; font-weight:600;">ДСТУ 4163:2020 • ЗУ №393/96</span>
+  </div>
+
+  <p style="font-size:0.9rem; margin:0 0 12px 0; color:#475569;">
+    Юрособа зобов'язана прийняти ваш документ, якщо дотримано обов'язкових реквізитів та зафіксовано факт подачі. Оберіть ваш спосіб передачі:
+  </p>
+
+  <!-- Кнопки вибору способу подачі -->
+  <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
+    <button type="button" class="ua-post-tab" data-tab="dstu" style="flex:1 1 140px; padding:8px 10px; border-radius:8px; border:1px solid #2563eb; background:#2563eb; color:#fff; font-weight:600; cursor:pointer; font-size:0.85rem;">✍️ Підпис за ДСТУ</button>
+    <button type="button" class="ua-post-tab" data-tab="hand" style="flex:1 1 140px; padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.85rem;">🏢 Особисто під штамп</button>
+    <button type="button" class="ua-post-tab" data-tab="post" style="flex:1 1 140px; padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.85rem;">📮 Укрпошта (Ф.107)</button>
+    <button type="button" class="ua-post-tab" data-tab="kep" style="flex:1 1 140px; padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.85rem;">📱 Електронно / Дія.Підпис</button>
+  </div>
+
+  <!-- Контент вкладок -->
+  <div id="uaPostTabContent" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; font-size:0.9rem; line-height:1.5;">
+    <div class="ua-post-pane" data-pane="dstu">
+      <strong>1. Розв'язання колізії ПІБ та підпису (п. 5.22, 5.26 ДСТУ 4163:2020):</strong>
+      <ul style="margin:6px 0 0 18px; padding:0;">
+        <li>У своєму документі вказуйте дані у форматі <b>Власне ім'я ПРІЗВИЩЕ</b> (наприклад: <i>Олена КОВАЛЕНКО</i>) — це прямий стандарт ДСТУ для підписанта.</li>
+        <li>Друк: завжди у <b>2 примірниках</b> (один для установи, другий — ваш з відміткою про отримання).</li>
+        <li>Дата та підпис ставляться власноруч синьою кульковою ручкою перед подачею.</li>
+      </ul>
+    </div>
+    <div class="ua-post-pane" data-pane="hand" style="display:none;">
+      <strong>2. Подача в канцелярію / відділення особисто:</strong>
+      <ul style="margin:6px 0 0 18px; padding:0;">
+        <li>Передайте 2 примірники. На вашому примірнику працівник зобов'язаний поставити: <b>штамп вхідної кореспонденції, дату, вхідний номер, посаду, підпис та прізвище</b> (ст. 7 ЗУ «Про звернення громадян»).</li>
+        <li><b>Якщо відмовляються приймати («у нас свій бланк»):</b> увімкніть диктофон/відео, зафіксуйте ПІБ та посаду працівника, і в той же день відправте документ цінним листом через Укрпошту (вкладка «Укрпошта»).</li>
+      </ul>
+    </div>
+    <div class="ua-post-pane" data-pane="post" style="display:none;">
+      <strong>3. Залізобетонний доказ через Укрпошту:</strong>
+      <ul style="margin:6px 0 0 18px; padding:0;">
+        <li>Відправляйте <b>лише цінним листом з описом вкладення (Форма 107) та рекомендованим повідомленням про вручення</b>.</li>
+        <li>У 2 бланках Опису Ф.107 напишіть точну назву документа (наприклад: <i>«Вимога про надання інформації та перерахунок від 12.12.2026 на 2 арк.»</i>).</li>
+        <li>Оператор пошти ставить штамп на вашому Описі та видає фіскальний чек із трек-номером — це юридичний доказ вручення у суді навіть якщо адресат не забере лист.</li>
+      </ul>
+    </div>
+    <div class="ua-post-pane" data-pane="kep" style="display:none;">
+      <strong>4. Подача електронною поштою (ст. 5 ЗУ «Про звернення громадян»):</strong>
+      <ul style="margin:6px 0 0 18px; padding:0;">
+        <li>Збережіть ваш документ у форматі <b>PDF</b>.</li>
+        <li>Підпишіть PDF-файл через <b>Дія.Підпис</b> або КЕП (сервіс <i>czo.gov.ua</i> або <i>id.gov.ua</i>) — завантажте файл із підписом (<code>.p7s</code> або PDF з накладеним КЕП).</li>
+        <li>Надішліть на офіційний email юрособи (з ЄДРПОУ або офіційного сайту). У темі листа вкажіть: <i>«Офіційне звернення / вимога (підписано КЕП)»</i>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Генератор захисного цільового напису на копіях -->
+  <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #cbd5e1;">
+    <div style="font-weight:600; font-size:0.9rem; margin-bottom:6px; color:#0f172a;">🛡️ Захисний напис на копіях паспорта / ІПН / квитанцій (щоб не використали в інших цілях):</div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+      <input type="text" id="uaCopyRecipient" placeholder="Кому надається (напр.: АТ «ПриватБанк»)" style="flex:1 1 200px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.85rem;">
+      <input type="text" id="uaCopyPurpose" placeholder="Мета (напр.: виключно для розгляду вимоги від 12.12.2026)" style="flex:1 1 220px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.85rem;">
+      <button type="button" id="uaGenCopyStamp" style="padding:8px 14px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.85rem;">Сформувати напис</button>
+    </div>
+    <div id="uaCopyStampResult" style="display:none; margin-top:8px; padding:10px; background:#ecfdf5; border:1px solid #6ee7b7; border-radius:8px; font-size:0.85rem; color:#065f46; font-family:monospace;"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const tabs = document.querySelectorAll('.ua-post-tab');
+  const panes = document.querySelectorAll('.ua-post-pane');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab');
+      tabs.forEach(t => {
+        t.style.background = '#f8fafc';
+        t.style.color = '#1e293b';
+        t.style.borderColor = '#cbd5e1';
+      });
+      btn.style.background = '#2563eb';
+      btn.style.color = '#fff';
+      btn.style.borderColor = '#2563eb';
+      panes.forEach(p => {
+        p.style.display = p.getAttribute('data-pane') === target ? 'block' : 'none';
+      });
+    });
+  });
+
+  const genBtn = document.getElementById('uaGenCopyStamp');
+  if (genBtn) {
+    genBtn.addEventListener('click', () => {
+      const rec = (document.getElementById('uaCopyRecipient').value || '[Назва установи]').trim();
+      const pur = (document.getElementById('uaCopyPurpose').value || 'виключно для розгляду поданого звернення').trim();
+      const today = new Date().toLocaleDateString('uk-UA');
+      const resBox = document.getElementById('uaCopyStampResult');
+      resBox.textContent = `ЗГІДНО З ОРИГІНАЛОМ. Надано виключно для ${rec} з метою: ${pur}. Поширення, копіювання та передача третім особам ЗАБОРОНЕНІ (ст. 32 Конституції України, ЗУ «Про захист персональних даних»). Дата: ${today}. Підпис: ________ / Власне ім'я ПРІЗВИЩЕ /`;
+      resBox.style.display = 'block';
+    });
+  }
+})();
+</script>
 </body>
 </html>
