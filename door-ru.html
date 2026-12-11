@@ -853,7 +853,11 @@
     </div>
   </div>
 </div>
-
+<script>
+window.addEventListener('error', function(e) {
+  alert('Помилка JS на рядку: ' + e.lineno + '\nПричина: ' + e.message);
+});
+</script>
 <div id="toast" class="toast"></div>
 
 <script>
