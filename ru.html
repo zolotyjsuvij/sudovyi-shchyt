@@ -4071,6 +4071,157 @@ document.addEventListener('DOMContentLoaded', function() {
   if (typeof applyStageAndLevel === 'function') applyStageAndLevel();
 });
 </script>
+<script>
+(function() {
+  function initRuShieldClean() {
+    document.querySelectorAll('a, button, span').forEach(function(el) {
+      var t = (el.textContent || '').trim();
+      var h = el.getAttribute ? (el.getAttribute('href') || '') : '';
+      if (t.indexOf('UA (Україна)') !== -1 || t.indexOf('RU (РФ)') !== -1 || h === 'index.html') {
+        var box = el.parentElement;
+        if (box && box.children.length <= 2 && box.tagName === 'DIV') {
+          box.remove();
+        } else {
+          el.remove();
+        }
+      }
+    });
 
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      var tag = node.parentElement ? node.parentElement.tagName : '';
+      if (tag === 'SCRIPT' || tag === 'STYLE') continue;
+      var v = node.nodeValue.replace(/реестр должников/gi, '___KEEP_RD___')
+        .replace(/Должника|должника/g, 'потребителя (лица, которому предъявлено требование)')
+        .replace(/Должнику|должнику/g, 'потребителю')
+        .replace(/Должником|должником/g, 'потребителем')
+        .replace(/Должник/g, 'Потребитель (Заявитель)')
+        .replace(/должник/g, 'потребитель (заявитель)')
+        .replace(/___KEEP_RD___/g, 'реестр должников')
+        .replace(/ПРОШУ:/g, 'ПОТРЕБИТЕЛЬ (ЗАЯВИТЕЛЬ) ТРЕБУЕТ:')
+        .replace(/Прошу:/g, 'Потребитель (Заявитель) требует:')
+        .replace(/просит/gi, 'требует')
+        .replace(/просим/gi, 'требуем');
+      if (v !== node.nodeValue) node.nodeValue = v;
+    }
+
+    var fedLink = null;
+    document.querySelectorAll('a').forEach(function(a) {
+      if ((a.textContent || '').indexOf('Федресурс') !== -1) fedLink = a;
+    });
+    if (fedLink && fedLink.parentNode && !document.getElementById('topRuLawyers')) {
+      var aLaw = document.createElement('a');
+      aLaw.id = 'topRuLawyers';
+      aLaw.href = 'https://minjust.ru';
+      aLaw.target = '_blank';
+      aLaw.rel = 'noopener';
+      aLaw.className = fedLink.className;
+      aLaw.style.cssText = fedLink.style.cssText;
+      aLaw.textContent = '⚖ Реестр адвокатов РФ';
+      fedLink.parentNode.appendChild(aLaw);
+
+      var aCbr = document.createElement('a');
+      aCbr.id = 'topRuCbr';
+      aCbr.href = 'https://cbr.ru';
+      aCbr.target = '_blank';
+      aCbr.rel = 'noopener';
+      aCbr.className = fedLink.className;
+      aCbr.style.cssText = fedLink.style.cssText;
+      aCbr.textContent = '🏦 Реестры МФО / ПКО ЦБ РФ';
+      fedLink.parentNode.appendChild(aCbr);
+    }
+
+    if (!document.getElementById('ruIntelHub')) {
+      var analyzeBtn = null;
+      document.querySelectorAll('button').forEach(function(b) {
+        if ((b.textContent || '').indexOf('Проанализировать документы') !== -1) analyzeBtn = b;
+      });
+      var anchor = analyzeBtn ? analyzeBtn.parentNode : null;
+
+      if (anchor && anchor.parentNode) {
+        var box = document.createElement('div');
+        box.id = 'ruIntelHub';
+        box.style.cssText = 'margin:14px 0; background:#eff6ff; border:2px solid #2563eb; border-radius:12px; padding:12px 14px; font-size:0.85rem; color:#1e3a8a;';
+
+        var title = document.createElement('div');
+        title.style.cssText = 'font-weight:700; font-size:0.95rem; margin-bottom:8px; color:#1d4ed8;';
+        title.textContent = '🕵️ Разведка оппонента (РФ): представитель, судья, лицензии ЦБ РФ и сбор дел';
+        box.appendChild(title);
+
+        var linksWrap = document.createElement('div');
+        linksWrap.style.cssText = 'display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;';
+
+        var regs = [
+          { text: '⚖ Реестр адвокатов Минюста РФ', url: 'https://minjust.ru' },
+          { text: '🏦 Реестры МФО / ПКО / Банков ЦБ РФ', url: 'https://cbr.ru' },
+          { text: '📜 Банк судебных решений (поиск дел)', url: 'https://sudrf.ru' },
+          { text: '📑 Картотека арбитражных дел', url: 'https://arbitr.ru' },
+          { text: '🏢 ЕГРЮЛ ФНС (директор / ликвидация)', url: 'https://nalog.ru' }
+        ];
+
+        regs.forEach(function(r) {
+          var a = document.createElement('a');
+          a.href = r.url;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.textContent = r.text;
+          a.style.cssText = 'background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:6px 10px; border-radius:7px; text-decoration:none; font-size:0.8rem; font-weight:600;';
+          linksWrap.appendChild(a);
+        });
+        box.appendChild(linksWrap);
+
+        var btnAdd = document.createElement('button');
+        btnAdd.type = 'button';
+        btnAdd.textContent = '➕ Вставить в конструктор: «Конвейер» представителя (ст. 100 ГПК) + Лицензия ЦБ РФ и сбор дел';
+        btnAdd.style.cssText = 'background:#1e40af; color:#fff; border:none; border-radius:8px; padding:9px 12px; font-size:0.81rem; font-weight:600; cursor:pointer; width:100%; text-align:left;';
+        btnAdd.onclick = function() {
+          var facts = document.getElementById('f_facts');
+          if (!facts) {
+            document.querySelectorAll('textarea').forEach(function(ta) { facts = ta; });
+          }
+          if (!facts) { alert('Перейдите во вкладку «Заявления» — поле обстоятельств не найдено.'); return; }
+          var txt = '4. Несоразмерность судебных расходов и «конвейерный» характер иска (ст. 100 ГПК РФ, п. 11–13 Постановления Пленума ВС РФ от 21.01.2016 № 1): Представитель истца осуществляет массовое представление интересов по однотипным шаблонам в сотнях аналогичных дел. Иск не содержит индивидуального правового анализа, отсутствуют платежные поручения о фактической оплате услуг представителя, что исключает взыскание заявленных расходов с Потребителя.\n5. Проверка правосубъектности, реестра ЦБ РФ и судебной практики по аналогичным делам истца: Истцом не подтверждено нахождение в государственном реестре МФО / ПКО ЦБ РФ и наличие первичных бухгалтерских документов (ст. 9 ФЗ № 402-ФЗ), в связи с отсутствием которых суды массово отказывают данному истцу в аналогичных спорах.';
+          if (facts.value.indexOf('4. Несоразмерность судебных расходов') === -1) {
+            facts.value = facts.value.trim() ? facts.value.trim() + '\n\n' + txt : txt;
+            if (typeof window.generateDoc === 'function') window.generateDoc();
+            alert('✅ Аргумент против расходов представителя и проверка ЦБ РФ добавлены в конструктор!');
+          } else {
+            alert('Этот блок уже добавлен.');
+          }
+        };
+        box.appendChild(btnAdd);
+        anchor.parentNode.insertBefore(box, anchor.nextSibling);
+      }
+    }
+
+    document.querySelectorAll('button, a').forEach(function(btn) {
+      var lbl = (btn.textContent || '').trim();
+      if (lbl.indexOf('В «Избранное»') !== -1 || lbl.indexOf('В чат') !== -1) {
+        var clone = btn.cloneNode(true);
+        if (btn.parentNode) btn.parentNode.replaceChild(clone, btn);
+        clone.onclick = function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var preview = document.querySelector('#docPreview, #outputDoc, .doc-output, textarea[readonly]') || document.getElementById('f_facts');
+          var text = preview ? (preview.value || preview.innerText || '').trim() : '';
+          if (!text) { alert('Сначала заполните реквизиты и сформируйте документ.'); return; }
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          alert('📋 Полный текст документа скопирован в буфер обмена!\n\nСейчас откроется Telegram — перейдите в «Избранное» или чат и нажмите «Вставить».');
+          window.open('https://t.me', '_blank', 'noopener');
+        };
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initRuShieldClean);
+  else initRuShieldClean();
+})();
+</script>
 </body>
 </html>
