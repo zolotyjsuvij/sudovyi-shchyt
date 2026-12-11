@@ -4687,7 +4687,7 @@ window.evaluatePlaintiffChain = function() {
   box.innerHTML = tips.length ? tips.join('<br>') : '✅ Оберіть актуальні статуси по кроках 1–4 вище.';
 };
 </script>
-<script>
+ <script>
 (function() {
   function applyShieldFix() {
     // 1. Прибираємо кнопки переходу на RU-версію
@@ -4853,6 +4853,100 @@ window.evaluatePlaintiffChain = function() {
     var sel2 = allSelects.item(1);
     var routeOut = document.getElementById('smartRouteOutput');
 
-    if (!routeOut && sel2 && sel2.parentNode) {
+    if (!routeOut && sel2 && sel2.parentNode) {        routeOut = document.createElement('div');
+      routeOut.id = 'smartRouteOutput';
+      routeOut.style.cssText = 'display:none; margin-top:12px; padding:12px; background:#ecfdf5; border:2px solid #10b981; border-radius:10px; color:#064e3b; font-size:0.85rem; line-height:1.45;';
+      sel2.parentNode.insertBefore(routeOut, sel2.nextSibling);
+    }
+
+    function showRoute(text) {
+      if (!routeOut) return;
+      var q = (text || '').toLowerCase();
+      var heading = '📋 Рекомендований маршрут дій:';
+      var bodyHtml = '';
+      if (q.indexOf('арешт') !== -1 || q.indexOf('зняли') !== -1 || q.indexOf('картк') !== -1 || q.indexOf('вп') !== -1) {
+        heading = '💳 Маршрут: Арешт картки / Списали гроші / Виконавець';
+        bodyHtml = '1. Перевірте реєстр АСВП (asvpweb.minjust.gov.ua).<br>2. Подайте виконавцю <b>Форму №16</b> (рахунок на 2 МЗП щомісяця або зняття арешту зі спецрахунку за 2 дні).<br>3. Для зупинення стягнення — <b>Форму №17</b> + <b>Форму №20</b> (поворот коштів, 0 грн).';
+      } else if (q.indexOf('повідомлен') !== -1 || q.indexOf('повістк') !== -1 || q.indexOf('не отримував') !== -1 || q.indexOf('заочн') !== -1) {
+        heading = '📭 Маршрут: Не отримував повістку / Заочне рішення';
+        bodyHtml = '1. Замовте безкоштовний скан справи за 5 днів (<b>Форма №32</b>).<br>2. Звірте адресу на конверті суду з витягом із Дії (ЄДДР).<br>3. Подайте <b>Форму №6</b> (перегляд заочного за 20 днів) або <b>Форму №10</b> (апеляція + зупинення стягнення).';
+      } else if (q.indexOf('наказ') !== -1 || q.indexOf('лист') !== -1 || q.indexOf('до мене') !== -1 || q.indexOf('цесі') !== -1 || q.indexOf('адвокат') !== -1) {
+        heading = '📩 Маршрут: Прийшов судовий наказ або позов';
+        bodyHtml = '1. На Судовий наказ — <b>Форму №1</b> за 15 днів.<br>2. На Позов — <b>Форму №21</b> (блок заочного) та <b>Форму №2</b> (Відзив + давність 3 роки + зрізання витрат адвоката).<br>3. Перевірте ліцензію НБУ та «конвеєр» адвоката в ЄРАУ.';
+      } else if (q.indexOf('програли') !== -1 || q.indexOf('апеляц') !== -1 || q.indexOf('сплив строк') !== -1) {
+        heading = '📉 Маршрут: Апеляція / Реанімація справи';
+        bodyHtml = '1. Замовте скан справи (<b>Форма №32</b>).<br>2. Подайте <b>Форму №10</b> (Апеляційна скарга, 0 грн збору для споживача за ВП ВС №761/24881/16-ц).';
+      } else if (q.indexOf('від себе') !== -1 || q.indexOf('подав позов') !== -1 || q.indexOf('відключ') !== -1) {
+        heading = '🚀 Маршрут: Позов споживача або запит';
+        bodyHtml = '1. Проти відключення — <b>Форму №12</b> (0 грн + «Стоп-кран» за 2 дні).<br>2. Запит публічної інформації — <b>Форму №23</b> (5 роб. дн. / 48 год).';
+      } else {
+        heading = '🤝 Маршрут: Досудова претензія та звірка';
+        bodyHtml = '1. Не платіть «100 грн» і не підписуйте акти звірки.<br>2. Надішліть <b>Форму №34</b> (вимога завіреної оборотки та первинки) з описом Ф.107.';
+      }
+      routeOut.innerHTML = '<div style="font-weight:700; margin-bottom:6px; color:#065f46;">' + heading + '</div><div>' + bodyHtml + '</div>';
+      routeOut.style.display = 'block';
+    }
+
+    var searchInput = null;
+    document.querySelectorAll('input').forEach(function(inp) {
+      var ph = inp.placeholder || '';
+      if (ph.indexOf('повістку') !== -1 || ph.indexOf('Напр.') !== -1) searchInput = inp;
+    });
+
+    document.querySelectorAll('button').forEach(function(btn) {
+      var bTxt = (btn.textContent || '').trim();
+      if (bTxt.indexOf('Не отримав повідомлення') !== -1 || bTxt.indexOf('Арешт картки') !== -1 || bTxt.indexOf('Отримав лист') !== -1 || bTxt.indexOf('Програли суд') !== -1 || bTxt.indexOf('Подав позов') !== -1 || bTxt.indexOf('Претензії до вас') !== -1) {
+        btn.onclick = function(e) { e.preventDefault(); if (searchInput) searchInput.value = bTxt; showRoute(bTxt); };
+      }
+      if (bTxt.indexOf('Підказати маршрут') !== -1) {
+        btn.onclick = function(e) {
+          e.preventDefault();
+          var v1 = sel1 && sel1.selectedIndex >= 0 ? sel1.options.item(sel1.selectedIndex).text : '';
+          var v2 = sel2 && sel2.selectedIndex >= 0 ? sel2.options.item(sel2.selectedIndex).text : '';
+          showRoute((searchInput ? searchInput.value : '') + ' ' + v1 + ' ' + v2);
+        };
+      }
+    });
+
+    if (sel1) sel1.onchange = function() {
+      var v1 = sel1.selectedIndex >= 0 ? sel1.options.item(sel1.selectedIndex).text : '';
+      var v2 = sel2 && sel2.selectedIndex >= 0 ? sel2.options.item(sel2.selectedIndex).text : '';
+      showRoute(v1 + ' ' + v2);
+    };
+    if (sel2) sel2.onchange = function() {
+      var v1 = sel1 && sel1.selectedIndex >= 0 ? sel1.options.item(sel1.selectedIndex).text : '';
+      var v2 = sel2.selectedIndex >= 0 ? sel2.options.item(sel2.selectedIndex).text : '';
+      showRoute(v1 + ' ' + v2);
+    };
+
+    document.querySelectorAll('button, a').forEach(function(btn) {
+      var lbl = (btn.textContent || '').trim();
+      if (lbl.indexOf('У «Збережене»') !== -1 || lbl.indexOf('У чат') !== -1 || lbl.indexOf('Зберегти чернетку') !== -1) {
+        var clone = btn.cloneNode(true);
+        if (btn.parentNode) btn.parentNode.replaceChild(clone, btn);
+        clone.onclick = function(e) {
+          e.preventDefault(); e.stopPropagation();
+          if (lbl.indexOf('Зберегти чернетку') !== -1) {
+            var obj = {};
+            document.querySelectorAll('input, textarea, select').forEach(function(el) { if (el.id) obj[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
+            var blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json;charset=utf-8' });
+            var dl = document.createElement('a'); dl.href = URL.createObjectURL(blob); dl.download = 'sudovyi_shchyt.json';
+            document.body.appendChild(dl); dl.click(); document.body.removeChild(dl);
+            alert('✅ Чернетку збережено у файл sudovyi_shchyt.json!'); return;
+          }
+          var preview = document.querySelector('#docPreview, #outputDoc, .doc-output, textarea[readonly]') || document.getElementById('f_facts');
+          var text = preview ? (preview.value || preview.innerText || '').trim() : '';
+          if (!text) { alert('Спочатку заповніть реквізити та сформуйте документ.'); return; }
+          var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          alert('📋 Текст документа скопійовано у буфер обміну!\n\nЗараз відкриється Telegram — перейдіть у «Збережене» або чат і натисніть «Вставити».');
+          window.open('https://t.me', '_blank', 'noopener');
+        };
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyShieldFix);
+  else applyShieldFix();
+})();
+</script>
 </body>
 </html>
