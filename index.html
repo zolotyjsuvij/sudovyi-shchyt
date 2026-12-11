@@ -1095,7 +1095,56 @@
       <button type="button" id="btn-tab-rules" class="sub-btn" onclick="openToolTab('tab-rules', this)">📋 5. Подача ЄСІТС</button>
     </div>
 
-    <!-- 4.0 ЕКСПРЕС-АНАЛІЗАТОР ДОКУМЕНТІВ (PDF / DOCX / TXT / ФОТО OCR + МАШИНА ЧАСУ) -->
+   <!-- РОЗВІДКА ОПОНЕНТА ТА ПЕРЕВІРКА РЕЄСТРІВ (UA) -->
+<div class="card" style="background:#eff6ff; border:1.5px solid #93c5fd; margin-bottom:14px;">
+  <div style="font-weight:800; color:#1e3a8a; font-size:1rem; margin-bottom:6px;">
+    🕵️ Розвідка опонента та перевірка реєстрів (UA)
+  </div>
+  <div style="font-size:0.86rem; color:#1e40af; margin-bottom:10px; line-height:1.4;">
+    Перед подачею відзиву або скарги перевірте опонента та його представника за 4 державними базами:
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-bottom:12px;">
+    <a href="https://unba.org.ua" target="_blank" rel="noopener" style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:8px; text-decoration:none; color:#1e3a8a; font-weight:700; font-size:0.82rem; display:block;">
+      ⚖️ ЄРАУ (НААУ)<br><span style="font-weight:400; font-size:0.75rem; color:#475569;">Свідоцтво та ордер адвоката</span>
+    </a>
+    <a href="https://bank.gov.ua" target="_blank" rel="noopener" style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:8px; text-decoration:none; color:#1e3a8a; font-weight:700; font-size:0.82rem; display:block;">
+      🏦 Реєстр НБУ<br><span style="font-weight:400; font-size:0.75rem; color:#475569;">Ліцензія МФО / банку / факторинг</span>
+    </a>
+    <a href="https://minjust.gov.ua" target="_blank" rel="noopener" style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:8px; text-decoration:none; color:#1e3a8a; font-weight:700; font-size:0.82rem; display:block;">
+      🏢 ЄДР (Мін'юст)<br><span style="font-weight:400; font-size:0.75rem; color:#475569;">Директор, підписант, ліквідація</span>
+    </a>
+    <a href="https://court.gov.ua" target="_blank" rel="noopener" style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:8px; text-decoration:none; color:#1e3a8a; font-weight:700; font-size:0.82rem; display:block;">
+      📂 ЄДРСР (Суди)<br><span style="font-weight:400; font-size:0.75rem; color:#475569;">«Конвеєрні» позови та програші</span>
+    </a>
+  </div>
+
+  <div style="background:#fff; border:1px solid #dbeafe; border-radius:10px; padding:10px; margin-bottom:10px;">
+    <div style="font-weight:700; font-size:0.86rem; color:#0f172a; margin-bottom:6px;">Відмітьте знайдені порушення опонента:</div>
+    <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.84rem; margin-bottom:6px; cursor:pointer;">
+      <input type="checkbox" class="ua-intel-chk" value="no_advocate" style="margin-top:3px;">
+      <span><strong>Неналежний представник:</strong> немає свідоцтва в ЄРАУ, прострочений ордер або відсутній договір про правничу допомогу (ст. 60, 62 ЦПК України).</span>
+    </label>
+    <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.84rem; margin-bottom:6px; cursor:pointer;">
+      <input type="checkbox" class="ua-intel-chk" value="no_license" style="margin-top:3px;">
+      <span><strong>Без ліцензії НБУ / нелегальний колектор:</strong> у МФО чи факторингової компанії анульована ліцензія НБУ або її немає в Реєстрі колекторських компаній (ст. 227 ЦК України).</span>
+    </label>
+    <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.84rem; margin-bottom:6px; cursor:pointer;">
+      <input type="checkbox" class="ua-intel-chk" value="conveyor" style="margin-top:3px;">
+      <span><strong>«Конвеєрний» адвокат / завищений гонорар:</strong> сотні шаблонних позовів у ЄДРСР, немає акта виконаних робіт та квитанції про оплату (ст. 137, 141 ЦПК України).</span>
+    </label>
+    <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.84rem; cursor:pointer;">
+      <input type="checkbox" class="ua-intel-chk" value="no_kep" style="margin-top:3px;">
+      <span><strong>Порушення підпису / ЄДР:</strong> позов чи акт підписала особа без повноважень у ЄДР або документ без чинного КЕП/ЕЦП.</span>
+    </label>
+  </div>
+
+  <button type="button" onclick="insertUaIntelToDoc()" style="width:100%; background:#1d4ed8; color:#fff; border:none; border-radius:10px; padding:11px; font-weight:800; font-size:0.9rem; cursor:pointer;">
+    ➕ Вставити знайдені аргументи у текст заяви (Конструктор)
+  </button>
+  <div id="uaIntelPreview" style="display:none; margin-top:8px; background:#fff; border:1px dashed #3b82f6; border-radius:8px; padding:8px; font-size:0.82rem; color:#0f172a; white-space:pre-line;"></div>
+</div>
+ <!-- 4.0 ЕКСПРЕС-АНАЛІЗАТОР ДОКУМЕНТІВ (PDF / DOCX / TXT / ФОТО OCR + МАШИНА ЧАСУ) -->
     <div id="tab-analyzer" class="sub-pane">
       <div class="card">
         <h2>🔎 Експрес-Аналізатор документів (PDF / Word .DOCX / Фото OCR / Текст)</h2>
@@ -5060,6 +5109,43 @@ var regList = [
         applySearch();
       };
     });
+   window.insertUaIntelToDoc = function() {
+    const chks = Array.from(document.querySelectorAll('.ua-intel-chk:checked'));
+    const preview = document.getElementById('uaIntelPreview');
+    if (!chks.length) {
+      if (preview) {
+        preview.textContent = '⚠️ Спочатку відмітьте хоча б одне порушення опонента галочкою вище.';
+        preview.style.display = 'block';
+      }
+      return;
+    }
+
+    const TEXTS = {
+      no_advocate: '• Порушення вимог ст. 60, 62 ЦПК України: повноваження представника не підтверджені належним чином (відсутні актуальні відомості в ЄРАУ, ордер заповнено з порушенням або не додано договір про надання правничої допомоги). Заява підлягає поверненню без розгляду (п. 1 ч. 4 ст. 185 ЦПК України).',
+      no_license: '• Порушення ст. 227 ЦК України та Закону України «Про фінансові послуги та фінансові компанії»: у заявника відсутня чинна ліцензія НБУ на надання коштів у позику / факторинг або відомості в Реєстрі колекторських компаній НБУ, що робить вимогу та договір нікчемними.',
+      conveyor: '• Заперечення проти судових витрат на правничу допомогу (ст. 137, 141 ЦПК України): заявлені витрати є неспівмірними та необґрунтованими, позовна заява має шаблонний «конвеєрний» характер (аналогічні позови масово подаються в ЄДРСР), відсутні акт приймання-передачі наданих послуг та докази фактичної оплати.',
+      no_kep: '• Порушення вимог щодо підписання процесуальних документів (ст. 177 ЦПК України, Закон України «Про електронну ідентифікацію та електронні довірчі послуги»): документ підписано особою, відомості про яку відсутні в ЄДР як про керівника/підписанта, або без накладення чинного КЕП.'
+    };
+
+    const combined = '\n\nДОДАТКОВІ ПІДСТАВИ (РЕЗУЛЬТАТИ ПЕРЕВІРКИ РЕЄСТРІВ):\n' + chks.map(c => TEXTS[c.value] || '').join('\n');
+
+    const targetArea = document.getElementById('docCustomText') || document.getElementById('docText') || document.querySelector('#tab-builder textarea');
+    if (targetArea) {
+      targetArea.value = (targetArea.value || '') + combined;
+      targetArea.dispatchEvent(new Event('input'));
+    }
+
+    if (preview) {
+      preview.textContent = '✅ Готово! Аргументи сформовано та додано в Конструктор заяв:\n' + combined;
+      preview.style.display = 'block';
+    }
+
+    const builderBtn = document.getElementById('btn-tab-builder');
+    if (builderBtn && targetArea) {
+      builderBtn.click();
+      setTimeout(() => targetArea.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
+    }
+  };
   }
 })();
  </script>
