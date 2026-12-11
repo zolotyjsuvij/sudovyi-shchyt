@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Судебный Щит (РФ) — Ежедневная и экстренная дистанционная самозащита</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
@@ -374,21 +374,19 @@
 
   /* ФІКСОВАНА НИЖНЯ ПАНЕЛЬ (4 КНОПКИ) */
   .sticky-bar {
-  position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
-  width: 100%; max-width: 100vw; box-sizing: border-box;
-  background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(8px);
-  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
-  box-shadow: 0 -4px 16px rgba(0,0,0,0.22);
-  border-top: 1px solid rgba(255,255,255,0.14);
-}
-.sticky-btn {
-  min-width: 0; width: 100%; box-sizing: border-box;
-  min-height: 44px; padding: 4px 2px; border-radius: 10px;
-  font-weight: 800; font-size: 0.72rem; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 950;
+    background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(8px);
+    padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.22);
+    border-top: 1px solid rgba(255,255,255,0.14);
+  }
+  .sticky-btn {
+    min-height: 46px; border-radius: 10px; border: none;
+    font-weight: 800; font-size: 0.78rem; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    font-family: inherit; padding: 4px;
+  }
   .sticky-btn.calc { background: #f59e0b; color: #0f172a; }
   .sticky-btn.docs { background: #0f766e; color: #fff; }
   .sticky-btn.xray { background: #7c3aed; color: #fff; }
@@ -2593,242 +2591,7 @@ div.Section1 { page: Section1; font-family: "Times New Roman", serif; font-size:
 .doc-list li { text-align: justify; margin-bottom: 4pt; }
 .doc-sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; font-size: 12pt; }
 .doc-sign-table td:last-child { text-align: right; }
-</style></head><body><div class="Section1">${inner}</div></body></html>`; const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudebnyi_Shchit_RF_${document.getElementById('docType').value}.doc`; document.body.appendChild(a); a.click(); document.body.removeChild(a); showToast('Файл .DOC скачан!'); }
-// === МОДУЛЬ 1: ПРОВЕРКА ЛИЦЕНЗИЙ ОППОНЕНТА И «КОНВЕЙЕРНОГО» ПРЕДСТАВИТЕЛЯ (РФ) ===
-document.addEventListener('DOMContentLoaded', function() {
-  const azBtnRow = document.querySelector('#tab-analyzer .btn-row');
-  if (azBtnRow && !document.getElementById('opponentAuditBox')) {
-    const auditDiv = document.createElement('div');
-    auditDiv.id = 'opponentAuditBox';
-    auditDiv.style.cssText = 'margin:12px 0; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px; padding:11px 13px; font-size:0.84rem; color:#1e3a8a;';
-    auditDiv.innerHTML = `
-      <div style="font-weight:800; margin-bottom:6px;">🔍 Проверка лицензий оппонента, реестра ПКО и «конвейера» представителя (РФ):</div>
-      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px;">
-        <a href="https://www.cbr.ru/finorg/" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:5px 9px; border-radius:6px; text-decoration:none; font-size:0.78rem; font-weight:700;">🏦 Реестр ЦБ РФ (Банки / МФО)</a>
-        <a href="https://fssp.gov.ru/iss/svedeniya_o_yuridicheskih_licah" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:5px 9px; border-radius:6px; text-decoration:none; font-size:0.78rem; font-weight:700;">⚖️ Реестр ПКО (ФССП)</a>
-        <a href="https://egrul.nalog.ru/" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:5px 9px; border-radius:6px; text-decoration:none; font-size:0.78rem; font-weight:700;">🏢 ЕГРЮЛ ФНС РФ (статус / директор)</a>
-        <a href="https://bsr.sudrf.ru/" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:5px 9px; border-radius:6px; text-decoration:none; font-size:0.78rem; font-weight:700;">📊 Практика БСР / ГАС</a>
-      </div>
-      <button type="button" onclick="insertLawyerConveyorArg()" style="background:#1e40af; color:#fff; border:none; border-radius:7px; padding:7px 11px; font-size:0.8rem; font-weight:700; cursor:pointer;">
-        ➕ Добавить в конструктор аргумент против «конвейерного» представителя (ст. 100 ГПК РФ) и проверку реестров ЦБ/ФССП
-      </button>
-    `;
-    azBtnRow.parentNode.insertBefore(auditDiv, azBtnRow.nextSibling);
-  }
-
-  // === МОДУЛЬ 2: ПРАКТИКА ВС РФ / БСР (БЫСТРАЯ ВСТАВКА ПОЗИЦИЙ ПЛЕНУМОВ) ===
-  const oppBox = document.getElementById('opponentAuditBox');
-  if (oppBox && !document.getElementById('bsrIntelBox')) {
-    const bsrDiv = document.createElement('div');
-    bsrDiv.id = 'bsrIntelBox';
-    bsrDiv.style.cssText = 'margin:10px 0; background:#f5f3ff; border:1.5px solid #c4b5fd; border-radius:10px; padding:11px 13px; font-size:0.84rem; color:#4c1d95;';
-    bsrDiv.innerHTML = `
-      <div style="font-weight:800; margin-bottom:6px;">📚 Практика Пленумов ВС РФ (в 1 клик в Конструктор):</div>
-      <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        <button type="button" class="btn btn-sm btn-outline" onclick="transferBsrToFacts('fees')">📉 ПП ВС РФ № 1 (снижение расходов представителя)</button>
-        <button type="button" class="btn btn-sm btn-outline" onclick="transferBsrToFacts('zkh')">🏠 ПП ВС РФ № 22 (долевая ответственность ЖКХ)</button>
-        <button type="button" class="btn btn-sm btn-outline" onclick="transferBsrToFacts('cession')">🏦 ПП ВС РФ № 54 (доказывание цессии)</button>
-        <button type="button" class="btn btn-sm btn-outline" onclick="transferBsrToFacts('appeal')">⏱️ ПП ВС РФ № 16 (восстановление срока апелляции)</button>
-      </div>
-    `;
-    oppBox.parentNode.insertBefore(bsrDiv, oppBox.nextSibling);
-  }
-
-  // === МОДУЛЬ 3: ПОШАГОВЫЙ РАЗБОР ЦЕПОЧКИ ДЕЛА (ДЛЯ ПАКЕТА ДОКУМЕНТОВ) ===
-  const azOut = document.getElementById('azOutput');
-  if (azOut && !document.getElementById('chronologyChainBox')) {
-    const chainDiv = document.createElement('div');
-    chainDiv.id = 'chronologyChainBox';
-    chainDiv.style.cssText = 'margin-top:12px; background:#f8fafc; border:2px solid #93c5fd; border-radius:10px; padding:12px; font-size:0.86rem; color:#1e293b;';
-    chainDiv.innerHTML = `
-      <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px; font-size:0.93rem;">
-        🧭 Пошаговый разбор цепочки дела (для пакета из нескольких документов РФ)
-      </div>
-      <div style="display:flex; gap:6px; margin-bottom:10px;">
-        <button type="button" id="btnModeDef" onclick="switchChainMode('def')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #1e3a8a; background:#1e3a8a; color:#fff; font-weight:700; font-size:0.8rem; cursor:pointer;">
-          🛡️ На меня подали / Апелляция / ФССП
-        </button>
-        <button type="button" id="btnModePlf" onclick="switchChainMode('plf')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:700; font-size:0.8rem; cursor:pointer;">
-          ⚔️ Я подаю иск / запрос
-        </button>
-      </div>
-
-      <div id="chainDefFields" style="display:grid; gap:8px;">
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:700; display:block; margin-bottom:3px;">1️⃣ Начало дела (иск / повестка / определение):</label>
-          <select id="ch_start_status" onchange="evaluateChronologyChain()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <option value="none">❌ Иск и повестки в начале НЕ получал(а)</option>
-            <option value="post">✉ Получал(а) по Почте России / в суде</option>
-            <option value="esits">💻 Получал(а) через Госуслуги / ГАС «Правосудие»</option>
-          </select>
-        </div>
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:700; display:block; margin-bottom:3px;">2️⃣ Решение суда 1-й инстанции / Приказ / Заочное (дата ПОЛУЧЕНИЯ):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="ch_dec_recv" onchange="evaluateChronologyChain()" style="width:auto; min-width:145px; padding:4px 6px;">
-            <select id="ch_dec_status" onchange="evaluateChronologyChain()" style="flex:1; min-width:170px; padding:4px 6px;">
-              <option value="none">❌ Суд НЕ направлял мотивированное решение</option>
-              <option value="recv">✅ Получено официально (дата слева)</option>
-            </select>
-          </div>
-        </div>
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:700; display:block; margin-bottom:3px;">3️⃣ Апелляционная жалоба / Отмена приказа (дата ПОДАЧИ):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="ch_app_date" onchange="evaluateChronologyChain()" style="width:auto; min-width:145px; padding:4px 6px;">
-            <select id="ch_app_status" onchange="evaluateChronologyChain()" style="flex:1; min-width:170px; padding:4px 6px;">
-              <option value="no">⏳ Еще НЕ подавалась</option>
-              <option value="sent">📨 Уже подана (дата слева)</option>
-              <option value="no_move">⚠️ Оставлена судом «без движения» (ст. 323 ГПК РФ)</option>
-              <option value="opened">⚖️ Принята к производству апелляцией</option>
-            </select>
-          </div>
-        </div>
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:700; display:block; margin-bottom:3px;">4️⃣ Исполнительное производство ФССП / Арест (дата выявления):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="ch_vp_date" onchange="evaluateChronologyChain()" style="width:auto; min-width:145px; padding:4px 6px;">
-            <select id="ch_vp_status" onchange="evaluateChronologyChain()" style="flex:1; min-width:170px; padding:4px 6px;">
-              <option value="no">Нет ИП / ареста</option>
-              <option value="arrest_unnotified">💳 Есть арест (постановление ФССП не получал)</option>
-              <option value="arrest_recv">📩 Получил постановление ФССП официально</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div id="chainPlfFields" style="display:none; gap:8px;">
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:700; display:block; margin-bottom:3px;">1️⃣ Досудебный запрос / Претензия (дата отправки):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="plf_req_date" onchange="evaluatePlaintiffChain()" style="width:auto; min-width:145px; padding:4px 6px;">
-            <select id="plf_req_status" onchange="evaluatePlaintiffChain()" style="flex:1; min-width:170px; padding:4px 6px;">
-              <option value="no">Сразу подаю в суд</option>
-              <option value="zkh">⚡ Запрос в УК/РСО по ПП РФ № 354 (3 раб. дн.)</option>
-              <option value="fz59">📄 Обращение / Жалоба по ФЗ-59 (30 дн.)</option>
-            </select>
-          </div>
-        </div>
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:700; display:block; margin-bottom:3px;">2️⃣ Подача иска + Обеспечение (ст. 141 ГПК РФ):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="plf_suit_date" onchange="evaluatePlaintiffChain()" style="width:auto; min-width:145px; padding:4px 6px;">
-            <select id="plf_suit_status" onchange="evaluatePlaintiffChain()" style="flex:1; min-width:170px; padding:4px 6px;">
-              <option value="prep">📝 Готовлю к подаче</option>
-              <option value="sent_stop">🔥 Подан иск + Обеспечение иска (в день поступления)</option>
-              <option value="sent_suit">📨 Подан иск / админиск (5 дней на принятие)</option>
-            </select>
-          </div>
-        </div>
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:700; display:block; margin-bottom:3px;">3️⃣ Реакция суда (оставление без движения / принятие):</label>
-          <select id="plf_court_status" onchange="evaluatePlaintiffChain()" style="width:100%; padding:5px 6px;">
-            <option value="wait">⏳ Жду определение в ГАС «Правосудие» / Госуслугах</option>
-            <option value="no_move">⚠️ Оставили «без движения» (ст. 136 ГПК РФ)</option>
-            <option value="opened">✅ Принят к производству / Приняты обеспечительные меры</option>
-          </select>
-        </div>
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:700; display:block; margin-bottom:3px;">4️⃣ Решение в вашу пользу → Астрент (ст. 308.3 ГК РФ):</label>
-          <select id="plf_win_status" onchange="evaluatePlaintiffChain()" style="width:100%; padding:5px 6px;">
-            <option value="no">Решение еще не вынесено</option>
-            <option value="not_exec">🔥 Ответчик не исполняет решение (подать Форму №15 — Астрент)</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="chainVerdictBox" style="margin-top:10px; padding:9px 11px; border-radius:8px; background:#eff6ff; border-left:4px solid #1e3a8a; font-size:0.85rem;">
-        Заполните статусы выше — система сформирует точный план действий по законодательству РФ.
-      </div>
-    `;
-    azOut.insertBefore(chainDiv, azOut.firstChild);
-  }
-});
-
-window.insertLawyerConveyorArg = function() {
-  const factsEl = document.getElementById('f_facts');
-  if (!factsEl) return;
-  const argText = `4. Неразумность расходов на представителя и «конвейерный» характер иска (ст. 100 ГПК РФ, ПП ВС РФ № 1 от 21.01.2016): Исковое заявление является типовым шаблоном, представитель истца участвует в сотнях однотипных дел, не представлены первичные платежные поручения о фактической оплате услуг, что исключает взыскание завышенных судебных расходов с Потребителя.
-5. Проверка правосубъектности и реестров (ФЗ-353, ФЗ-230): Истцом не подтверждено нахождение в государственном реестре МФО ЦБ РФ / реестре ПКО ФССП России и наличие полномочий на момент уступки права требования и подачи иска.`;
-  if (factsEl.value.includes('4. Неразумность расходов')) {
-    showToast('Аргумент против «конвейерного» представителя и реестров уже добавлен!');
-    return;
-  }
-  factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '\n\n' + argText : argText;
-  generateDoc();
-  showToast('Аргумент (ст. 100 ГПК РФ + реестры ЦБ/ФССП) добавлен в Конструктор!');
-};
-
-window.transferBsrToFacts = function(kind) {
-  const factsEl = document.getElementById('f_facts');
-  if (!factsEl) return;
-  const map = {
-    fees: 'Позиция ВС РФ (п. 11–13 Постановления Пленума ВС РФ от 21.01.2016 № 1): суд вправе уменьшить размер судебных расходов на оплату услуг представителя, если заявленная сумма носит явно неразумный (чрезмерный) характер при шаблонном иске.',
-    zkh: 'Позиция ВС РФ (п. 27 Постановления Пленума ВС РФ от 27.06.2017 № 22): сособственники жилого помещения несут долевую, а не солидарную ответственность по оплате ЖКУ соразмерно своей доле в праве собственности (ст. 249 ГК РФ).',
-    cession: 'Позиция ВС РФ (Постановление Пленума ВС РФ от 21.12.2017 № 54): до представления доказательств перехода права требования к новому кредитору (полный договор цессии, акт, оплата) должник вправе не исполнять обязательство (ст. 385 ГК РФ).',
-    appeal: 'Позиция ВС РФ (Постановление Пленума ВС РФ от 22.06.2021 № 16): неполучение копии мотивированного решения суда по вине суда или почты является уважительной причиной для восстановления срока на апелляционное обжалование (ст. 112 ГПК РФ).'
-  };
-  const txt = map[kind];
-  if (!txt) return;
-  if (factsEl.value.includes(txt.slice(0, 35))) { showToast('Эта позиция Пленума ВС РФ уже добавлена!'); return; }
-  factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '\n\n' + txt : txt;
-  generateDoc();
-  showToast('Позиция Пленума ВС РФ добавлена в Конструктор!');
-};
-
-window.switchChainMode = function(mode) {
-  const defBox = document.getElementById('chainDefFields');
-  const plfBox = document.getElementById('chainPlfFields');
-  const bDef = document.getElementById('btnModeDef');
-  const bPlf = document.getElementById('btnModePlf');
-  if (!defBox || !plfBox) return;
-  if (mode === 'def') {
-    defBox.style.display = 'grid'; plfBox.style.display = 'none';
-    bDef.style.background = '#1e3a8a'; bDef.style.color = '#fff'; bDef.style.borderColor = '#1e3a8a';
-    bPlf.style.background = '#fff'; bPlf.style.color = '#1e293b'; bPlf.style.borderColor = '#cbd5e1';
-    evaluateChronologyChain();
-  } else {
-    defBox.style.display = 'none'; plfBox.style.display = 'grid';
-    bPlf.style.background = '#1e3a8a'; bPlf.style.color = '#fff'; bPlf.style.borderColor = '#1e3a8a';
-    bDef.style.background = '#fff'; bDef.style.color = '#1e293b'; bDef.style.borderColor = '#cbd5e1';
-    evaluatePlaintiffChain();
-  }
-};
-
-window.evaluateChronologyChain = function() {
-  const box = document.getElementById('chainVerdictBox');
-  if (!box) return;
-  const st = document.getElementById('ch_start_status').value;
-  const decSt = document.getElementById('ch_dec_status').value;
-  const appSt = document.getElementById('ch_app_status').value;
-  const vpSt = document.getElementById('ch_vp_status').value;
-  const tips = [];
-  if (st === 'none') tips.push('• <strong>Ненадлежащее извещение (ст. 113, п. 2 ч. 4 ст. 330 ГПК РФ):</strong> ознакомьтесь с делом (Форма №32) для проверки адресов на конвертах — это безусловное основание отмены решения.');
-  if (decSt === 'none') tips.push('• <strong>Мотивированное решение не вручено:</strong> месячный срок на апелляцию подлежит восстановлению (ст. 112 ГПК РФ, ПП ВС РФ № 16).');
-  if (appSt === 'no') tips.push('• <strong>Подайте Апелляционную жалобу (Форма №10)</strong> через суд 1-й инстанции (не забудьте приложить квитанцию об отправке копии истцу по ч. 4 ст. 322 ГПК РФ!).');
-  else if (appSt === 'no_move') tips.push('• <strong>Срочно устраните недостатки (Форма №22)</strong> в срок из определения суда (ст. 323 ГПК РФ), чтобы сохранить дату подачи.');
-  if (vpSt !== 'no') tips.push('• <strong>ИП ФССП / Арест:</strong> подайте приставу через Госуслуги Форму №16 (сохранить ПМ по ст. 69 ФЗ-229) и Форму №17 (приостановить/прекратить ИП).');
-  box.innerHTML = tips.length ? tips.join('<br>') : '✅ Выберите актуальные статусы по шагам 1–4 выше для получения плана действий.';
-};
-
-window.evaluatePlaintiffChain = function() {
-  const box = document.getElementById('chainVerdictBox');
-  if (!box) return;
-  const reqSt = document.getElementById('plf_req_status').value;
-  const suitSt = document.getElementById('plf_suit_status').value;
-  const courtSt = document.getElementById('plf_court_status').value;
-  const winSt = document.getElementById('plf_win_status').value;
-  const tips = [];
-  if (reqSt === 'zkh') tips.push('• <strong>УК/РСО (п. 31 ПП РФ № 354):</strong> ответ о проверке начислений обязателен за 3 раб. дня; при игнорировании — жалоба в ГЖИ (Форма №14).');
-  else if (reqSt === 'fz59') tips.push('• <strong>Госорган (ст. 12 ФЗ-59):</strong> ответ обязателен за 30 дней; за нарушение — штраф 5–10 тыс. руб. по ст. 5.59 КоАП РФ через прокуратуру.');
-  if (suitSt === 'prep') tips.push('• <strong>Подавайте Форму №12 (Иск потребителя — 0 руб. до 1 млн)</strong> + Обеспечение иска (рассматривается в день поступления по ст. 141 ГПК РФ).');
-  if (courtSt === 'no_move') tips.push('• <strong>Оставили без движения (ст. 136 ГПК РФ):</strong> подайте Форму №22 в срок из определения.');
-  if (winSt === 'not_exec') tips.push('• <strong>Неисполнение решения:</strong> подайте Форму №15 о присуждении судебной неустойки (астрента — ст. 308.3 ГК РФ, ч. 3 ст. 206 ГПК РФ).');
-  box.innerHTML = tips.length ? tips.join('<br>') : '✅ Выберите актуальные статусы по шагам 1–4 выше для получения плана действий.';
-};
-</script>
-
-</body></html>`;
+</style></head><body><div class="Section1">${inner}</div></body></html>`;
   const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudebnyi_Shchit_RF_${document.getElementById('docType').value}.doc`;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
@@ -2848,15 +2611,20 @@ function sendEmail() {
 function sendToTgAccount() {
   let u = document.getElementById('tgTarget').value.trim();
   if (!u) { showToast('Введите @username получателя!'); document.getElementById('tgTarget').focus(); return; }
-  u = u.replace(/^@+/, '').replace(/^https?:\/\/t\.me\//i, '');
+  u = u.replace(/^@+/, '').replace(/^https?:\/\/t\.me\//i, '').replace(/\s+/g, '');
   const txt = getPlainDocText();
-  fallbackCopy(txt, 'Скопировано! Открываю Telegram — нажмите «Вставить».');
-  setTimeout(() => window.open(`https://t.me/${encodeURIComponent(u)}?text=${encodeURIComponent(txt.slice(0, 3500))}`, '_blank'), 300);
+  fallbackCopy(txt, 'Текст скопирован! Открываю чат — нажмите «Вставить».');
+  setTimeout(() => {
+    window.open(`https://t.me/${encodeURIComponent(u)}`, '_blank');
+  }, 250);
 }
 function sendToTgSaved() {
   const txt = getPlainDocText();
-  fallbackCopy(txt, 'Скопировано! Выберите «Избранное» в Telegram.');
-  setTimeout(() => window.open(`https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${encodeURIComponent(txt.slice(0, 3500))}`, '_blank'), 300);
+  const shortShare = txt.length > 1200 ? txt.slice(0, 1200) + '...' : txt;
+  fallbackCopy(txt, 'Полный документ скопирован! Выберите «Избранное» в Telegram.');
+  setTimeout(() => {
+    window.open(`https://t.me/share/url?url=${encodeURIComponent('https://zolotyjsuvij.github.io/')}&text=${encodeURIComponent(shortShare)}`, '_blank');
+  }, 250);
 }
 
 function openPrompter(mode) {
@@ -3616,22 +3384,39 @@ function applyStageAndLevel() {
   const basicForms = ['1', '2', '6', '10', '12', '13', '16', '17', '20', '21', '32', '34'];
   const allowedByStage = stageForms[currentStage];
 
+  let visibleCount = 0;
   Array.from(docSelect.options).forEach(opt => {
     const m = opt.text.match(/^(\d+)\./);
     const formNum = m ? m[1] : opt.value;
     const passStage = !allowedByStage || allowedByStage.includes(formNum);
     const passLevel = (level !== 'basic') || basicForms.includes(formNum);
-    opt.hidden = !(passStage && passLevel);
-    opt.disabled = !(passStage && passLevel);
+    const show = passStage && passLevel;
+    opt.hidden = !show;
+    opt.disabled = !show;
+    if (show) visibleCount++;
   });
 
   const selOpt = docSelect.selectedOptions && docSelect.selectedOptions[0];
-  if (selOpt && selOpt.hidden) {
-    const firstVisible = Array.from(docSelect.options).find(o => !o.hidden);
+  if (!selOpt || selOpt.hidden || selOpt.disabled) {
+    const firstVisible = Array.from(docSelect.options).find(o => !o.hidden && !o.disabled);
     if (firstVisible) {
       docSelect.value = firstVisible.value;
       onDocTypeChange();
     }
+  }
+
+  let statusEl = document.getElementById('routerFilterStatus');
+  const routerBox = document.getElementById('smart-router');
+  if (!statusEl && routerBox) {
+    statusEl = document.createElement('div');
+    statusEl.id = 'routerFilterStatus';
+    statusEl.style.cssText = 'margin-top:8px; padding:7px 10px; border-radius:8px; background:#eff6ff; color:#1e3a8a; font-size:0.8rem; font-weight:700;';
+    routerBox.appendChild(statusEl);
+  }
+  const levelNames = { basic: '1. Експресс (базовый)', pro: '2. Усиленный (контр-удар)', expert: '3. Эксперт / Реанимация (все 35)' };
+  const stageNames = { all: 'Все разделы', pretrial: '1. Досудебная', court: '2. Идет суд', enforcement: '3. Арест / Пристав ФССП', revive: '4. Реанимация' };
+  if (statusEl) {
+    statusEl.textContent = `Активный фильтр: ${stageNames[currentStage] || currentStage} · ${levelNames[level] || level} → доступно форм в списке: ${visibleCount}`;
   }
 }
 
@@ -3775,5 +3560,261 @@ runDeadlineCalc();
   document.documentElement.style.overflowX = 'hidden';
   document.body.style.overflowX = 'hidden';
 </script>
+
+<script>
+(function syncStickyNavigation() {
+  const origOpenToolTab = window.openToolTab;
+  window.openToolTab = function(tabId, btn) {
+    if (typeof origOpenToolTab === 'function') origOpenToolTab(tabId, btn);
+    const map = {
+      'tab-analyzer': 'sb-analyzer',
+      'tab-calc': 'sb-calc',
+      'tab-builder': 'sb-builder',
+      'tab-traps': 'sb-traps'
+    };
+    document.querySelectorAll('.sticky-btn').forEach(el => el.classList.remove('is-active'));
+    const sb = document.getElementById(map[tabId]);
+    if (sb) sb.classList.add('is-active');
+  };
+})();
+
+// === МОДУЛЬ 1: ПРОВЕРКА ЛИЦЕНЗИЙ ОППОНЕНТА И «КОНВЕЙЕРНОГО» ПРЕДСТАВИТЕЛЯ (РФ) ===
+document.addEventListener('DOMContentLoaded', function() {
+  const azBtnRow = document.querySelector('#tab-analyzer .btn-row');
+  if (azBtnRow && !document.getElementById('opponentAuditBox')) {
+    const auditDiv = document.createElement('div');
+    auditDiv.id = 'opponentAuditBox';
+    auditDiv.style.cssText = 'margin:12px 0; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px; padding:11px 13px; font-size:0.84rem; color:#1e3a8a;';
+    auditDiv.innerHTML = `
+      <div style="font-weight:800; margin-bottom:6px;">🔍 Проверка лицензий оппонента, реестра ПКО и «конвейера» представителя (РФ):</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px;">
+        <a href="https://www.cbr.ru/finorg/" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:5px 9px; border-radius:6px; text-decoration:none; font-size:0.78rem; font-weight:700;">🏦 Реестр ЦБ РФ (Банки / МФО)</a>
+        <a href="https://fssp.gov.ru/iss/svedeniya_o_yuridicheskih_licah" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:5px 9px; border-radius:6px; text-decoration:none; font-size:0.78rem; font-weight:700;">⚖️ Реестр ПКО (ФССП)</a>
+        <a href="https://egrul.nalog.ru/" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:5px 9px; border-radius:6px; text-decoration:none; font-size:0.78rem; font-weight:700;">🏢 ЕГРЮЛ ФНС РФ (статус / директор)</a>
+        <a href="https://bsr.sudrf.ru/" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:5px 9px; border-radius:6px; text-decoration:none; font-size:0.78rem; font-weight:700;">📊 Практика БСР / ГАС</a>
+      </div>
+      <button type="button" onclick="insertLawyerConveyorArg()" style="background:#1e40af; color:#fff; border:none; border-radius:7px; padding:7px 11px; font-size:0.8rem; font-weight:700; cursor:pointer;">
+        ➕ Добавить в конструктор аргумент против «конвейерного» представителя (ст. 100 ГПК РФ) и проверку реестров ЦБ/ФССП
+      </button>
+    `;
+    azBtnRow.parentNode.insertBefore(auditDiv, azBtnRow.nextSibling);
+  }
+
+  // === МОДУЛЬ 2: ПРАКТИКА ВС РФ / БСР (БЫСТРАЯ ВСТАВКА ПОЗИЦИЙ ПЛЕНУМОВ) ===
+  const oppBox = document.getElementById('opponentAuditBox');
+  if (oppBox && !document.getElementById('bsrIntelBox')) {
+    const bsrDiv = document.createElement('div');
+    bsrDiv.id = 'bsrIntelBox';
+    bsrDiv.style.cssText = 'margin:10px 0; background:#f5f3ff; border:1.5px solid #c4b5fd; border-radius:10px; padding:11px 13px; font-size:0.84rem; color:#4c1d95;';
+    bsrDiv.innerHTML = `
+      <div style="font-weight:800; margin-bottom:6px;">📚 Практика Пленумов ВС РФ (в 1 клик в Конструктор):</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <button type="button" class="btn btn-sm btn-outline" onclick="transferBsrToFacts('fees')">📉 ПП ВС РФ № 1 (снижение расходов представителя)</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="transferBsrToFacts('zkh')">🏠 ПП ВС РФ № 22 (долевая ответственность ЖКХ)</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="transferBsrToFacts('cession')">🏦 ПП ВС РФ № 54 (доказывание цессии)</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="transferBsrToFacts('appeal')">⏱️ ПП ВС РФ № 16 (восстановление срока апелляции)</button>
+      </div>
+    `;
+    oppBox.parentNode.insertBefore(bsrDiv, oppBox.nextSibling);
+  }
+
+  // === МОДУЛЬ 3: ПОШАГОВЫЙ РАЗБОР ЦЕПОЧКИ ДЕЛА (ДЛЯ ПАКЕТА ДОКУМЕНТОВ) ===
+  const azOut = document.getElementById('azOutput');
+  if (azOut && !document.getElementById('chronologyChainBox')) {
+    const chainDiv = document.createElement('div');
+    chainDiv.id = 'chronologyChainBox';
+    chainDiv.style.cssText = 'margin-top:12px; background:#f8fafc; border:2px solid #93c5fd; border-radius:10px; padding:12px; font-size:0.86rem; color:#1e293b;';
+    chainDiv.innerHTML = `
+      <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px; font-size:0.93rem;">
+        🧭 Пошаговый разбор цепочки дела (для пакета из нескольких документов РФ)
+      </div>
+      <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <button type="button" id="btnModeDef" onclick="switchChainMode('def')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #1e3a8a; background:#1e3a8a; color:#fff; font-weight:700; font-size:0.8rem; cursor:pointer;">
+          🛡️ На меня подали / Апелляция / ФССП
+        </button>
+        <button type="button" id="btnModePlf" onclick="switchChainMode('plf')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:700; font-size:0.8rem; cursor:pointer;">
+          ⚔️ Я подаю иск / запрос
+        </button>
+      </div>
+
+      <div id="chainDefFields" style="display:grid; gap:8px;">
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">1️⃣ Начало дела (иск / повестка / определение):</label>
+          <select id="ch_start_status" onchange="evaluateChronologyChain()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <option value="none">❌ Иск и повестки в начале НЕ получал(а)</option>
+            <option value="post">✉ Получал(а) по Почте России / в суде</option>
+            <option value="esits">💻 Получал(а) через Госуслуги / ГАС «Правосудие»</option>
+          </select>
+        </div>
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">2️⃣ Решение суда 1-й инстанции / Приказ / Заочное (дата ПОЛУЧЕНИЯ):</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input type="date" id="ch_dec_recv" onchange="evaluateChronologyChain()" style="width:auto; min-width:145px; padding:4px 6px;">
+            <select id="ch_dec_status" onchange="evaluateChronologyChain()" style="flex:1; min-width:170px; padding:4px 6px;">
+              <option value="none">❌ Суд НЕ направлял мотивированное решение</option>
+              <option value="recv">✅ Получено официально (дата слева)</option>
+            </select>
+          </div>
+        </div>
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">3️⃣ Апелляционная жалоба / Отмена приказа (дата ПОДАЧИ):</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input type="date" id="ch_app_date" onchange="evaluateChronologyChain()" style="width:auto; min-width:145px; padding:4px 6px;">
+            <select id="ch_app_status" onchange="evaluateChronologyChain()" style="flex:1; min-width:170px; padding:4px 6px;">
+              <option value="no">⏳ Еще НЕ подавалась</option>
+              <option value="sent">📨 Уже подана (дата слева)</option>
+              <option value="no_move">⚠️ Оставлена судом «без движения» (ст. 323 ГПК РФ)</option>
+              <option value="opened">⚖️ Принята к производству апелляцией</option>
+            </select>
+          </div>
+        </div>
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">4️⃣ Исполнительное производство ФССП / Арест (дата выявления):</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input type="date" id="ch_vp_date" onchange="evaluateChronologyChain()" style="width:auto; min-width:145px; padding:4px 6px;">
+            <select id="ch_vp_status" onchange="evaluateChronologyChain()" style="flex:1; min-width:170px; padding:4px 6px;">
+              <option value="no">Нет ИП / ареста</option>
+              <option value="arrest_unnotified">💳 Есть арест (постановление ФССП не получал)</option>
+              <option value="arrest_recv">📩 Получил постановление ФССП официально</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="chainPlfFields" style="display:none; gap:8px;">
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">1️⃣ Досудебный запрос / Претензия (дата отправки):</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input type="date" id="plf_req_date" onchange="evaluatePlaintiffChain()" style="width:auto; min-width:145px; padding:4px 6px;">
+            <select id="plf_req_status" onchange="evaluatePlaintiffChain()" style="flex:1; min-width:170px; padding:4px 6px;">
+              <option value="no">Сразу подаю в суд</option>
+              <option value="zkh">⚡ Запрос в УК/РСО по ПП РФ № 354 (3 раб. дн.)</option>
+              <option value="fz59">📄 Обращение / Жалоба по ФЗ-59 (30 дн.)</option>
+            </select>
+          </div>
+        </div>
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">2️⃣ Подача иска + Обеспечение (ст. 141 ГПК РФ):</label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <input type="date" id="plf_suit_date" onchange="evaluatePlaintiffChain()" style="width:auto; min-width:145px; padding:4px 6px;">
+            <select id="plf_suit_status" onchange="evaluatePlaintiffChain()" style="flex:1; min-width:170px; padding:4px 6px;">
+              <option value="prep">📝 Готовлю к подаче</option>
+              <option value="sent_stop">🔥 Подан иск + Обеспечение иска (в день поступления)</option>
+              <option value="sent_suit">📨 Подан иск / админиск (5 дней на принятие)</option>
+            </select>
+          </div>
+        </div>
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">3️⃣ Реакция суда (оставление без движения / принятие):</label>
+          <select id="plf_court_status" onchange="evaluatePlaintiffChain()" style="width:100%; padding:5px 6px;">
+            <option value="wait">⏳ Жду определение в ГАС «Правосудие» / Госуслугах</option>
+            <option value="no_move">⚠️ Оставили «без движения» (ст. 136 ГПК РФ)</option>
+            <option value="opened">✅ Принят к производству / Приняты обеспечительные меры</option>
+          </select>
+        </div>
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">4️⃣ Решение в вашу пользу → Астрент (ст. 308.3 ГК РФ):</label>
+          <select id="plf_win_status" onchange="evaluatePlaintiffChain()" style="width:100%; padding:5px 6px;">
+            <option value="no">Решение еще не вынесено</option>
+            <option value="not_exec">🔥 Ответчик не исполняет решение (подать Форму №15 — Астрент)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="chainVerdictBox" style="margin-top:10px; padding:9px 11px; border-radius:8px; background:#eff6ff; border-left:4px solid #1e3a8a; font-size:0.85rem;">
+        Заполните статусы выше — система сформирует точный план действий по законодательству РФ.
+      </div>
+    `;
+    azOut.insertBefore(chainDiv, azOut.firstChild);
+  }
+});
+
+window.insertLawyerConveyorArg = function() {
+  const factsEl = document.getElementById('f_facts');
+  if (!factsEl) return;
+  const argText = `4. Неразумность расходов на представителя и «конвейерный» характер иска (ст. 100 ГПК РФ, ПП ВС РФ № 1 от 21.01.2016): Исковое заявление является типовым шаблоном, представитель истца участвует в сотнях однотипных дел, не представлены первичные платежные поручения о фактической оплате услуг, что исключает взыскание завышенных судебных расходов с Потребителя.
+5. Проверка правосубъектности и реестров (ФЗ-353, ФЗ-230): Истцом не подтверждено нахождение в государственном реестре МФО ЦБ РФ / реестре ПКО ФССП России и наличие полномочий на момент уступки права требования и подачи иска.`;
+  if (factsEl.value.includes('4. Неразумность расходов')) {
+    showToast('Аргумент против «конвейерного» представителя и реестров уже добавлен!');
+    return;
+  }
+  factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '\n\n' + argText : argText;
+  generateDoc();
+  showToast('Аргумент (ст. 100 ГПК РФ + реестры ЦБ/ФССП) добавлен в Конструктор!');
+};
+
+window.transferBsrToFacts = function(kind) {
+  const factsEl = document.getElementById('f_facts');
+  if (!factsEl) return;
+  const map = {
+    fees: 'Позиция ВС РФ (п. 11–13 Постановления Пленума ВС РФ от 21.01.2016 № 1): суд вправе уменьшить размер судебных расходов на оплату услуг представителя, если заявленная сумма носит явно неразумный (чрезмерный) характер при шаблонном иске.',
+    zkh: 'Позиция ВС РФ (п. 27 Постановления Пленума ВС РФ от 27.06.2017 № 22): сособственники жилого помещения несут долевую, а не солидарную ответственность по оплате ЖКУ соразмерно своей доле в праве собственности (ст. 249 ГК РФ).',
+    cession: 'Позиция ВС РФ (Постановление Пленума ВС РФ от 21.12.2017 № 54): до представления доказательств перехода права требования к новому кредитору (полный договор цессии, акт, оплата) должник вправе не исполнять обязательство (ст. 385 ГК РФ).',
+    appeal: 'Позиция ВС РФ (Постановление Пленума ВС РФ от 22.06.2021 № 16): неполучение копии мотивированного решения суда по вине суда или почты является уважительной причиной для восстановления срока на апелляционное обжалование (ст. 112 ГПК РФ).'
+  };
+  const txt = map[kind];
+  if (!txt) return;
+  if (factsEl.value.includes(txt.slice(0, 35))) { showToast('Эта позиция Пленума ВС РФ уже добавлена!'); return; }
+  factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '\n\n' + txt : txt;
+  generateDoc();
+  showToast('Позиция Пленума ВС РФ добавлена в Конструктор!');
+};
+
+window.switchChainMode = function(mode) {
+  const defBox = document.getElementById('chainDefFields');
+  const plfBox = document.getElementById('chainPlfFields');
+  const bDef = document.getElementById('btnModeDef');
+  const bPlf = document.getElementById('btnModePlf');
+  if (!defBox || !plfBox) return;
+  if (mode === 'def') {
+    defBox.style.display = 'grid'; plfBox.style.display = 'none';
+    bDef.style.background = '#1e3a8a'; bDef.style.color = '#fff'; bDef.style.borderColor = '#1e3a8a';
+    bPlf.style.background = '#fff'; bPlf.style.color = '#1e293b'; bPlf.style.borderColor = '#cbd5e1';
+    evaluateChronologyChain();
+  } else {
+    defBox.style.display = 'none'; plfBox.style.display = 'grid';
+    bPlf.style.background = '#1e3a8a'; bPlf.style.color = '#fff'; bPlf.style.borderColor = '#1e3a8a';
+    bDef.style.background = '#fff'; bDef.style.color = '#1e293b'; bDef.style.borderColor = '#cbd5e1';
+    evaluatePlaintiffChain();
+  }
+};
+
+window.evaluateChronologyChain = function() {
+  const box = document.getElementById('chainVerdictBox');
+  if (!box) return;
+  const st = document.getElementById('ch_start_status').value;
+  const decSt = document.getElementById('ch_dec_status').value;
+  const appSt = document.getElementById('ch_app_status').value;
+  const vpSt = document.getElementById('ch_vp_status').value;
+  const tips = [];
+  if (st === 'none') tips.push('• <strong>Ненадлежащее извещение (ст. 113, п. 2 ч. 4 ст. 330 ГПК РФ):</strong> ознакомьтесь с делом (Форма №32) для проверки адресов на конвертах — это безусловное основание отмены решения.');
+  if (decSt === 'none') tips.push('• <strong>Мотивированное решение не вручено:</strong> месячный срок на апелляцию подлежит восстановлению (ст. 112 ГПК РФ, ПП ВС РФ № 16).');
+  if (appSt === 'no') tips.push('• <strong>Подайте Апелляционную жалобу (Форма №10)</strong> через суд 1-й инстанции (не забудьте приложить квитанцию об отправке копии истцу по ч. 4 ст. 322 ГПК РФ!).');
+  else if (appSt === 'no_move') tips.push('• <strong>Срочно устраните недостатки (Форма №22)</strong> в срок из определения суда (ст. 323 ГПК РФ), чтобы сохранить дату подачи.');
+  if (vpSt !== 'no') tips.push('• <strong>ИП ФССП / Арест:</strong> подайте приставу через Госуслуги Форму №16 (сохранить ПМ по ст. 69 ФЗ-229) и Форму №17 (приостановить/прекратить ИП).');
+  box.innerHTML = tips.length ? tips.join('<br>') : '✅ Выберите актуальные статусы по шагам 1–4 выше для получения плана действий.';
+};
+
+window.evaluatePlaintiffChain = function() {
+  const box = document.getElementById('chainVerdictBox');
+  if (!box) return;
+  const reqSt = document.getElementById('plf_req_status').value;
+  const suitSt = document.getElementById('plf_suit_status').value;
+  const courtSt = document.getElementById('plf_court_status').value;
+  const winSt = document.getElementById('plf_win_status').value;
+  const tips = [];
+  if (reqSt === 'zkh') tips.push('• <strong>УК/РСО (п. 31 ПП РФ № 354):</strong> ответ о проверке начислений обязателен за 3 раб. дня; при игнорировании — жалоба в ГЖИ (Форма №14).');
+  else if (reqSt === 'fz59') tips.push('• <strong>Госорган (ст. 12 ФЗ-59):</strong> ответ обязателен за 30 дней; за нарушение — штраф 5–10 тыс. руб. по ст. 5.59 КоАП РФ через прокуратуру.');
+  if (suitSt === 'prep') tips.push('• <strong>Подавайте Форму №12 (Иск потребителя — 0 руб. до 1 млн)</strong> + Обеспечение иска (рассматривается в день поступления по ст. 141 ГПК РФ).');
+  if (courtSt === 'no_move') tips.push('• <strong>Оставили без движения (ст. 136 ГПК РФ):</strong> подайте Форму №22 в срок из определения.');
+  if (winSt === 'not_exec') tips.push('• <strong>Неисполнение решения:</strong> подайте Форму №15 о присуждении судебной неустойки (астрента — ст. 308.3 ГК РФ, ч. 3 ст. 206 ГПК РФ).');
+  box.innerHTML = tips.length ? tips.join('<br>') : '✅ Выберите актуальные статусы по шагам 1–4 выше для получения плана действий.';
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof applyStageAndLevel === 'function') applyStageAndLevel();
+});
+</script>
+
 </body>
 </html>

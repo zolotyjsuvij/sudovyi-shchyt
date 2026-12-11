@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Спокойная Защита — Юридический Щит (v13)</title>
+<title>Спокойная Защита (РФ) — У двери / Отключили свет, газ, воду</title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -37,11 +37,10 @@
     text-align: center;
   }
   header h1 { margin: 0 0 3px; font-size: 1.25rem; letter-spacing: -0.02em; }
-  header p { margin: 0 auto; max-width: 720px; color: #cbd5e1; font-size: 0.84rem; line-height: 1.35; }
+  header p { margin: 0 auto; max-width: 760px; color: #cbd5e1; font-size: 0.84rem; line-height: 1.35; }
 
   .container { max-width: 980px; margin: 0 auto; padding: 12px 12px 96px; }
 
-  /* КОМПАКТНАЯ ПЛАШКА ВЫБОРА ГОРОДА */
   .city-bar {
     background: #ffffff;
     border: 1.5px solid #93c5fd;
@@ -79,7 +78,6 @@
   .phone-pill.green { background: #f0fdfa; border-color: #99f6e4; color: #115e59; }
   .phone-pill.blue { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
 
-  /* КРИЗИСНЫЙ ФИЛЬТР (ТРИАЖ — 3 БОЛЬШИХ СЦЕНАРИЯ) */
   .triage-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -119,10 +117,7 @@
   .scenario { display: none; }
   .scenario.active { display: block; }
 
-  /* ПОДВКЛАДКИ ДЛЯ СЦЕНАРИЯ 3 */
-  .sub-nav {
-    display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px;
-  }
+  .sub-nav { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
   .sub-btn {
     flex: 1; min-width: 145px;
     background: #fff; border: 1.5px solid var(--border);
@@ -191,7 +186,6 @@
   }
   .copy-mini:hover, .copy-mini:active { background: #1e40af; }
 
-  /* КАРТОЧКИ ТЕЛЕФОННОГО МАРАФОНА СО ВСТРОЕННЫМ ЖУРНАЛОМ */
   .marathon-card {
     border: 1.5px solid var(--border); border-radius: 12px;
     padding: 14px; background: #fff; margin-bottom: 12px;
@@ -340,10 +334,7 @@
   }
   .check-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
 
-  /* МОБІЛЬНА ЕРГОНОМІКА: 44-48px КНОПКИ, ТАБЛИЦІ-КАРТКИ, STICKY BAR */
-  .btn, .call-btn, .role-btn, .city-toggle-btn, .sub-btn {
-    min-height: 44px;
-  }
+  .btn, .call-btn, .role-btn, .city-toggle-btn, .sub-btn { min-height: 44px; }
   .btn-row { gap: 10px; }
   .role-grid { gap: 9px; }
   .city-bar-top { gap: 8px; }
@@ -355,19 +346,11 @@
   }
   .city-select-wrap select, .city-select-wrap input { min-height: 44px; }
 
-  .export-primary {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;
-  }
-  .export-primary .btn {
-    justify-content: center; min-height: 48px; font-size: 0.94rem; width: 100%;
-  }
-  .export-secondary {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-    gap: 8px; margin-top: 10px;
-  }
+  .export-primary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .export-primary .btn { justify-content: center; min-height: 48px; font-size: 0.94rem; width: 100%; }
+  .export-secondary { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
   .export-secondary .btn { justify-content: center; min-height: 44px; font-size: 0.84rem; width: 100%; }
 
-  /* ФІКСОВАНА НИЖНЯ ПАНЕЛЬ ШВИДКОЇ ДОПОМОГИ */
   .sticky-bar {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 950;
     background: rgba(15, 23, 42, 0.96);
@@ -387,7 +370,6 @@
   .sticky-btn.protest { background: #dc2626; color: #fff; }
   .sticky-btn.auth { background: #f59e0b; color: #0f172a; }
 
-  /* ВІКНО-СУФЛЕР (ПРОТЕСТ / ПОВНОВАЖЕННЯ) */
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 2000;
     background: rgba(15, 23, 42, 0.78);
@@ -415,29 +397,21 @@
     border-radius: 12px; padding: 14px 15px; font-size: 1.1rem; line-height: 1.55;
     font-weight: 600; color: #0f172a;
   }
-  .modal-checklist {
-    display: flex; flex-direction: column; gap: 8px; margin-top: 10px;
-  }
+  .modal-checklist { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
   .modal-check-item {
     display: flex; align-items: flex-start; gap: 11px;
     padding: 11px 12px; background: #f8fafc; border: 1.5px solid #cbd5e1;
     border-radius: 10px; cursor: pointer; font-size: 0.96rem; line-height: 1.45;
     transition: all 0.15s;
   }
-  .modal-check-item input[type="checkbox"] {
-    width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; accent-color: #0f766e;
-  }
-  .modal-check-item.checked {
-    background: #f0fdfa; border-color: #0f766e; color: #115e59;
-  }
+  .modal-check-item input[type="checkbox"] { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; accent-color: #0f766e; }
+  .modal-check-item.checked { background: #f0fdfa; border-color: #0f766e; color: #115e59; }
   .modal-check-status {
     margin-top: 10px; padding: 10px 12px; border-radius: 9px;
     font-size: 0.9rem; font-weight: 700; text-align: center;
     background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5;
   }
-  .modal-check-status.ok {
-    background: #dcfce7; color: #166534; border-color: #86efac;
-  }
+  .modal-check-status.ok { background: #dcfce7; color: #166534; border-color: #86efac; }
 
   @media (max-width: 600px) {
     .triage-grid { grid-template-columns: 1fr; gap: 8px; }
@@ -451,10 +425,7 @@
       background: #f8fafc; border: 1.5px solid var(--border); border-radius: 10px;
       margin-bottom: 10px; padding: 8px 10px;
     }
-    table td {
-      border: none; border-bottom: 1px dashed #cbd5e1;
-      padding: 6px 2px; font-size: 0.9rem;
-    }
+    table td { border: none; border-bottom: 1px dashed #cbd5e1; padding: 6px 2px; font-size: 0.9rem; }
     table td:last-child { border-bottom: none; }
     table td::before {
       content: attr(data-label);
@@ -474,9 +445,9 @@
 <body>
 
 <header>
-  <h1>🛡️ СПОКОЙНАЯ ЗАЩИТА: Юридический Щит</h1>
-  <p>Выберите вашу текущую ситуацию — навигатор покажет только нужные действия и документы (ГОСТ Р 7.0.97-2016).</p>
-<p style="margin:6px auto 0;"><a href="ru.html" style="color:#bfdbfe; font-weight:700; text-decoration:underline;">⚖️ Полный навигатор «Судебный Щит» (35 форм, Анализатор, Сроки)</a></p>
+  <h1>🛡️ СПОКОЙНАЯ ЗАЩИТА (РФ): Юридический Щит</h1>
+  <p>Выберите вашу текущую ситуацию — навигатор покажет только нужные действия и документы (ПП РФ № 354, ФЗ-59, ГОСТ Р 7.0.97-2016).</p>
+  <p style="margin:6px auto 0;"><a href="ru.html" style="color:#bfdbfe; font-weight:700; text-decoration:underline;">⚖️ Полный навигатор «Судебный Щит (РФ)» (35 форм, Анализатор, Сроки)</a></p>
 </header>
 
 <div class="container">
@@ -489,18 +460,18 @@
         <select id="citySelect" onchange="onCityChange()">
           <option value="moscow">г. Москва</option>
           <option value="spb">г. Санкт-Петербург</option>
-          <option value="novosibirsk">г. Новосибирск</option>
+          <option value="tula">г. Тула</option>
+          <option value="chelyabinsk">г. Челябинск</option>
+          <option value="smolensk">г. Смоленск</option>
+          <option value="zelenograd">г. Зеленоград (ЗелАО Москвы)</option>
           <option value="ekb">г. Екатеринбург</option>
+          <option value="novosibirsk">г. Новосибирск</option>
           <option value="kazan">г. Казань</option>
-          <option value="nn">г. Нижний Новгород</option>
-          <option value="krasnodar">г. Краснодар</option>
-          <option value="rostov">г. Ростов-на-Дону</option>
-          <option value="samara">г. Самара</option>
           <option value="custom">Другой город / округ...</option>
         </select>
         <input type="text" id="customCityInput" placeholder="Введите город (напр.: г. Воронеж)" oninput="onCustomCityInput()">
       </div>
-      <a class="city-102-btn" href="tel:102">🚔 102</a>
+      <a class="city-102-btn" href="tel:102">🚔 102 / 112</a>
       <button type="button" class="city-toggle-btn" id="toggleCityPhonesBtn" onclick="toggleCityPhones()">☎️ Службы</button>
     </div>
     <div id="cityPhonesStrip" class="city-phones-strip collapsed"></div>
@@ -510,94 +481,92 @@
   <div class="triage-grid">
     <button type="button" id="btn-sc-door" class="triage-btn door active" onclick="openScenario('sc-door', this)">
       <span class="t-title">🔴 СТОЯТ У ДВЕРИ</span>
-      <span class="t-sub">Экстренные 5 минут: камера, звонок диспетчеру, 5 документов, фраза-протест и 102.</span>
+      <span class="t-sub">Экстренные 5 минут: камера, звонок диспетчеру, 5 документов, фраза-протест и 102/112.</span>
     </button>
     <button type="button" id="btn-sc-cutoff" class="triage-btn cutoff" onclick="openScenario('sc-cutoff', this)">
       <span class="t-title">⚡ УЖЕ ОТКЛЮЧИЛИ</span>
       <span class="t-sub">Акт «ПОД ПРОТЕСТОМ» + интерактивный телефонный марафон со встроенным журналом.</span>
     </button>
     <button type="button" id="btn-sc-prep" class="triage-btn prep" onclick="openScenario('sc-prep', this)">
-      <span class="t-title">🛡️ УВЕДОМЛЕНИЕ / ДОЛГ / ДОКУМЕНТЫ</span>
-      <span class="t-sub">Исковая давность, счётчики, пломбы, сособственники, подача и Конструктор заявлений.</span>
+      <span class="t-title">🛡️ ПРЕДУПРЕЖДЕНИЕ / ДОЛГ / ДОКУМЕНТЫ</span>
+      <span class="t-sub">Исковая давность 3 года, счетчики, пломбы, правообладатели, подача и Конструктор заявлений.</span>
     </button>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- СЦЕНАРИЙ 1: СТОЯТ У ДВЕРИ (МИНИМУМ ТЕКСТА, МАКСИМУМ ДЕЙСТВИЙ)         -->
+  <!-- СЦЕНАРИЙ 1: СТОЯТ У ДВЕРИ                                             -->
   <!-- ===================================================================== -->
   <div id="sc-door" class="scenario active">
     <div class="door-step">
       <div class="door-step-head"><span class="door-badge">1</span><strong>Не открывайте дверь — включите видео на смартфоне</strong></div>
-      <div style="font-size:0.88rem; color:var(--muted); margin-bottom:6px;">Съёмка представителей при исполнении обязанностей разрешена (ст. 152.1 ГК РФ, ч. 4 ст. 29 Конституции РФ). Произнесите в начале видео:</div>
+      <div style="font-size:0.88rem; color:var(--muted); margin-bottom:6px;">Съемка сотрудников при исполнении должностных обязанностей в общественных местах и на лестничной площадке разрешена (ст. 29 Конституции РФ, ст. 152.1 ГК РФ). Произнесите в начале видео:</div>
       <div class="script-box">
-        <span id="scriptVideoRf">«Сегодня [Дата], время [Часы:Минуты], адрес: <span class="dyn-city">г. Москва</span>, [ул., дом, кв.]. Потребитель [И.О. ФАМИЛИЯ] осуществляет открытую видеофиксацию действий лиц, прибывших к жилью, для защиты прав потребителя».</span>
-        
+        <span id="scriptVideoRu">«Сегодня [Дата], время [Часы:Минуты], адрес: <span class="dyn-city">г. Москва</span>, [ул., д., кв.]. Потребитель [И.О. Фамилия] осуществляет открытую видеофиксацию действий лиц, прибывших к жилому помещению, для защиты прав потребителя».</span>
       </div>
     </div>
 
     <div class="door-step">
-      <div class="door-step-head"><span class="door-badge">2</span><strong>Проверьте связь с компанией (защита от «увольнения задним числом»)</strong></div>
-      <div style="font-size:0.88rem; color:var(--muted); margin-bottom:6px;">На громкой связи под видео позвоните именно в <strong>Сетевую организацию / ГРО / УК</strong> (<em>не в сбыт!</em>) и снимите госномер служебного авто и наряд.</div>
+      <div class="door-step-head"><span class="door-badge">2</span><strong>Проверьте связь с сетевой организацией (защита от «увольнения задним числом»)</strong></div>
+      <div style="font-size:0.88rem; color:var(--muted); margin-bottom:6px;">На громкой связи под видео позвоните именно в <strong>диспетчерскую сетевой организации / УК</strong> и снимите номер служебного авто и наряд.</div>
       <div class="script-box">
-        <span id="scriptVerifyWorker">«Добрый день. По адресу <span class="dyn-city">г. Москва</span>, [ул., дом, кв.] находятся лица [ФИО, № удостоверения] с нарядом № [№]. Подтвердите, что это ваша действующая бригада и вы направили их сюда. Назовите вашу фамилию и номер регистрации звонка».</span>
-        
+        <span id="scriptVerifyWorker">«Здравствуйте. По адресу <span class="dyn-city">г. Москва</span>, [ул., д., кв.] находятся лица [ФИО, № удостоверения] с нарядом № [№]. Подтвердите, что это ваша действующая бригада и вы направили их по данному адресу. Назовите вашу фамилию и номер регистрации звонка».</span>
       </div>
     </div>
 
     <div class="door-step">
-      <div class="door-step-head"><span class="door-badge">3</span><strong>Затребуйте 5 документов на камеру (через дверь)</strong></div>
+      <div class="door-step-head"><span class="door-badge">3</span><strong>Потребуйте 5 документов на камеру (через дверь)</strong></div>
       <ul style="margin:6px 0 0 18px; padding:0; font-size:0.92rem;">
-        <li><strong>Служебное удостоверение</strong> каждого визитёра (должность — именно бригада, не контролёр).</li>
+        <li><strong>Служебное удостоверение</strong> каждого визитера (должность — именно бригада, не контролер).</li>
         <li><strong>Наряд-задание</strong> на ваш адрес с печатью и подписью руководителя.</li>
-        <li><strong>Доказательство уведомления за 20 дней</strong> (п. 119 Правил № 354: под расписку, заказным письмом либо в квитанции; листовка в ящике — не уведомление).</li>
-        <li><strong>Удостоверение по электро-/газобезопасности</strong> (допуск к опасным работам).</li>
-        <li><strong>Акт разграничения балансовой принадлежности</strong> (подтверждение права работ на этом участке без затрагивания соседей).</li>
+        <li><strong>Доказательство письменного предупреждения за 20 дней</strong> под расписку или заказным письмом с уведомлением (п. 119 ПП РФ № 354; СМС и бумажка в двери — ненадлежащее уведомление).</li>
+        <li><strong>Удостоверение по электро-/газобезопасности</strong> (группа допуска к работам).</li>
+        <li><strong>Акт разграничения балансовой принадлежности</strong> (право работ на данном участке без ущемления прав соседей).</li>
       </ul>
     </div>
 
     <div class="door-step">
-      <div class="door-step-head"><span class="door-badge">4</span><strong>Озвучьте протест («Стоп-кран») и при необходимости вызывайте 102</strong></div>
+      <div class="door-step-head"><span class="door-badge">4</span><strong>Озвучьте протест («Стоп-кран») и при необходимости вызывайте 102 / 112</strong></div>
       <div class="script-box">
-        <span id="script1">«Потребитель заявляет официальный протест. Сумма начислений спорная, не подтверждена заверенной оборотно-сальдовой ведомостью и оспаривается потребителем. Надлежащего уведомления за 20 дней по п. 119 Правил № 354 потребителю не вручено, полномочия не подтверждены. В случае вмешательства в сети потребитель вызывает полицию по ст. 330 и ст. 215.1 УК РФ».</span>
-        
+        <span id="script1">«Потребитель заявляет официальный протест. Сумма начислений является спорной, не подтверждена первичными документами и оспаривается потребителем. Надлежащего письменного предупреждения за 20 дней по п. 119 Правил № 354 потребителю не вручено, полномочия не подтверждены. Отключение незаконно (п. 119, 122 ПП РФ № 354). В случае вмешательства в сети потребитель вызывает полицию по ст. 19.1 КоАП РФ и ст. 330 УК РФ (самоуправство)».</span>
       </div>
       <div class="btn-row">
         <a class="btn btn-danger" href="tel:102">🚔 Позвонить 102 (Полиция)</a>
-        <button type="button" class="btn btn-primary" onclick="openScenario('sc-cutoff', document.getElementById('btn-sc-cutoff'))">⚡ Если всё равно отключили →</button>
+        <a class="btn btn-outline" href="tel:112">🆘 112 (Единый номер)</a>
+        <button type="button" class="btn btn-primary" onclick="openScenario('sc-cutoff', document.getElementById('btn-sc-cutoff'))">⚡ Если все равно отключили →</button>
       </div>
     </div>
 
     <details class="spoiler">
-      <summary>📖 Справка: когда отключение законно и как включить Судебный «Стоп-кран»</summary>
+      <summary>📖 Справка: когда отключение законно (ПП РФ № 354) и судебный «Стоп-кран» (ст. 141 ГПК РФ)</summary>
       <div class="alert warn">
-        <strong>⚙️ Сначала проверьте, не авария ли это:</strong> При аварии или плановом ремонте действует заявка в АДС / ЕДДС. Этот протокол — для отключения за якобы долги.
+        <strong>⚙️ Сначала проверьте, не авария ли это:</strong> при аварии или плановом ремонте действует заявка в аварийно-диспетчерскую службу / ЕДДС. Данный протокол — для отключения за якобы долги.
       </div>
       <div class="alert">
-        <strong>⚖️ Нужно ли решение суда для отключения?</strong> Нет, поставщик может отключить квартиру во внесудебном порядке, <strong>только если соблюдены все 3 условия (п. 118–122 Правил № 354)</strong>: (1) долг превышает 2 месячных норматива; (2) соблюдено уведомление не менее чем за 20 дней; (3) есть техническая возможность не затрагивать соседей (отопление и холодную воду в МКД отключать запрещено). Отдельный протокол собрания собственников для индивидуального отключения не требуется.<br>
-        <strong>🛑 Судебный «Стоп-кран»:</strong> Иск потребителя (0 руб. госпошлины до 1 млн ₽) + заявление об обеспечении иска (рассмотрение в день поступления, ст. 139–141 ГПК РФ; <strong>обязательно приложите копию уведомления с датой отключения</strong>).
+        <strong>⚖️ Жесткие условия отключения по п. 119 ПП РФ № 354:</strong> исполнитель вправе ограничить/приостановить услугу только при одновременном соблюдении условий: (1) долг превышает <strong>2 месячных размера платы</strong>, исчисленных исходя из норматива потребления; (2) вручено <strong>письменное предупреждение за 20 дней</strong> под расписку или заказным письмом с уведомлением; (3) имеется техническая возможность без нарушения прав соседей и без отключения отопления и холодной воды в многоквартирном доме (п. 122 ПП РФ № 354 — отключать ХВС и отопление в МКД запрещено!).<br>
+        <strong>🛑 Судебный «Стоп-кран» в день подачи:</strong> иск потребителя (0 руб. госпошлины до 1 млн руб.) + заявление об обеспечении иска (рассматривается <strong>в день поступления</strong> без вызова сторон по <strong>ст. 141 ГПК РФ</strong>).
         <button type="button" class="btn btn-outline" style="margin-top:6px; padding:5px 10px; font-size:0.82rem;" onclick="openDocTemplate('injunction', 'courtFields')">🛑 Сформировать Заявление об обеспечении иска</button>
       </div>
     </details>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- СЦЕНАРИЙ 2: УЖЕ ОТКЛЮЧИЛИ (ИНТЕРАКТИВНЫЙ ЧЕК-ЛИСТ + МАРАФОН)          -->
+  <!-- СЦЕНАРИЙ 2: УЖЕ ОТКЛЮЧИЛИ                                             -->
   <!-- ===================================================================== -->
   <div id="sc-cutoff" class="scenario">
     <div class="card">
       <h2>Блок А: На месте (выберите ваш статус — инструкция и формула подставятся авто)</h2>
       <div class="role-grid" id="roleSwitcher">
-        <button type="button" class="role-btn active" onclick="selectRole('owner_self', this)">🏠 Правообладатель (счёт на потребителя)</button>
-        <button type="button" class="role-btn" onclick="selectRole('owner_other', this)">⚠️ Правообладатель (счёт на другого)</button>
-        <button type="button" class="role-btn" onclick="selectRole('registered', this)">🪪 Зарегистрирован (не правообладатель)</button>
-        <button type="button" class="role-btn" onclick="selectRole('tenant', this)">🔑 Арендатор / гость</button>
+        <button type="button" class="role-btn active" onclick="selectRole('owner_self', this)">🏠 Правообладатель (счет на потребителя)</button>
+        <button type="button" class="role-btn" onclick="selectRole('owner_other', this)">⚠️ Правообладатель (счет на другого)</button>
+        <button type="button" class="role-btn" onclick="selectRole('registered', this)">🪪 Зарегистрированный (не собственник)</button>
+        <button type="button" class="role-btn" onclick="selectRole('tenant', this)">🔑 Наниматель / гость</button>
       </div>
       <div id="roleAdvice" class="alert danger">
-        <strong>Подписывать ли Акт? ДА, исключительно «ПОД ПРОТЕСТОМ».</strong> Не отказывайтесь от подписи «молча» — иначе привлекут 2 свидетелей и в деле останется только их версия. Прочеркните пустые строки (Z-прочерк), требуйте 2-й экземпляр и сфотографируйте лист ДО передачи.
+        <strong>Подписывать ли Акт? ДА, исключительно «ПОД ПРОТЕСТОМ».</strong> Не отказывайтесь от подписи «молча» — иначе составят акт с 2 свидетелями и в деле останется только их версия. Прочеркните пустые строки (Z-прочерк), потребуйте 2-й экземпляр и сфотографируйте лист ДО передачи.
       </div>
       <div class="script-box">
-        <span class="script-label" id="roleScriptLabel">✍️ Формула защитной подписи в Акте (пишите ручкой перед росчерком):</span>
-        <span id="scriptSignQuick">«ПОД ПРОТЕСТОМ. Потребитель нарушение, долг и полномочия не признаёт (ст. 158, 438 ГК РФ). Надлежащего уведомления потребителю не вручено. Замечания на 1 л. прилагаются. [Дата, Время, Подпись]»</span>
+        <span class="script-label" id="roleScriptLabel">✍️ Формула защитной подписи в Акте (пишите ручкой перед подписью):</span>
+        <span id="scriptSignQuick">«ПОД ПРОТЕСТОМ. Потребитель нарушение, долг и полномочия не признает. Письменного предупреждения за 20 дней по п. 119 ПП РФ № 354 потребителю не вручено. Возражения на 1 л. прилагаются. [Дата, Время, Подпись]»</span>
         <br><button type="button" class="copy-mini" onclick="copyText('scriptSignQuick')">📋 Скопировать формулу / фразу</button>
       </div>
     </div>
@@ -605,7 +574,7 @@
     <div class="card">
       <h2>Блок Б: Телефонный марафон со встроенным журналом (<span class="dyn-city-title">г. Москва</span>)</h2>
       <div class="alert warn">
-        <strong>🔥 Главный секрет (ч. 6 ст. 8 ФЗ № 59-ФЗ):</strong> Во время каждого звонка фиксируйте запрет пересылать жалобу нарушителю. <em>Уточнение:</em> официальный срок рассмотрения жалоб госорганами — до 30 дней, поэтому быстрое восстановление за 1 день достигается за счёт оперативной фиксированной огласки (102 + ЕДДС + аварийная диспетчерская).
+        <strong>🔥 Важное правило (ч. 6 ст. 8 Федерального закона № 59-ФЗ):</strong> направлять жалобу на рассмотрение в орган или должностному лицу, решение либо действие (бездействие) которого обжалуется, <strong>запрещено</strong>! Фиксируйте ФИО оператора и номер регистрации каждого звонка ниже.
       </div>
       <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">Нажимайте «Позвонить», раскрывайте 30-секундный скрипт и сразу записывайте ФИО оператора и № регистрации прямо в карточке (сохраняется автоматически):</p>
 
@@ -613,31 +582,31 @@
 
       <div class="btn-row">
         <button type="button" class="btn btn-primary" onclick="copyTracker()">📋 Скопировать весь журнал звонков</button>
-        <button type="button" class="btn btn-accent" onclick="openDocTemplate('corner_complaint', 'details')">📸 Сформировать жалобу в ГЖИ / РПН / ФАС</button>
+        <button type="button" class="btn btn-accent" onclick="openDocTemplate('nkrekp_corner', 'details')">📸 Сформировать жалобу в ГЖИ / Роспотребнадзор / Прокуратуру</button>
         <button type="button" class="btn btn-outline" onclick="clearTracker()">🗑️ Очистить журнал</button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- СЦЕНАРИЙ 3: ЗАЩИТА И ДОКУМЕНТЫ (4 КАТЕГОРИИ + КОНСТРУКТОР)            -->
+  <!-- СЦЕНАРИЙ 3: ПРЕДУПРЕЖДЕНИЕ / ДОЛГ / ДОКУМЕНТЫ                         -->
   <!-- ===================================================================== -->
   <div id="sc-prep" class="scenario">
     <div class="sub-nav">
       <button type="button" id="btn-sub-money" class="sub-btn active" onclick="openSub('sub-money', this)">💰 1. Деньги и долги</button>
-      <button type="button" id="btn-sub-meter" class="sub-btn" onclick="openSub('sub-meter', this)">⚖️ 2. Счётчики и пломбы</button>
-      <button type="button" id="btn-sub-coowner" class="sub-btn" onclick="openSub('sub-coowner', this)">🏠 3. Сособственники и договоры</button>
+      <button type="button" id="btn-sub-meter" class="sub-btn" onclick="openSub('sub-meter', this)">⚖️ 2. Счетчики и пломбы</button>
+      <button type="button" id="btn-sub-coowner" class="sub-btn" onclick="openSub('sub-coowner', this)">🏠 3. Правообладатели и договоры</button>
       <button type="button" id="btn-sub-filing" class="sub-btn" onclick="openSub('sub-filing', this)">✍️ 4. Подача документов</button>
       <button type="button" id="btn-sub-builder" class="sub-btn builder-btn" onclick="openSub('sub-builder', this)">📄 5. Конструктор заявлений</button>
     </div>
 
-    <!-- КАТЕГОРИЯ 1: ДЕНЬГИ И ДОЛГИ -->
+    <!-- КАТЕГОРИЯ 1 -->
     <div id="sub-money" class="sub-section active">
       <div class="card">
-        <h2>💰 Деньги, долги и 5 контр-ловушек против юристов ЖКХ</h2>
+        <h2>💰 Деньги, долги и защита от уловок УК / РСО</h2>
 
         <div class="calc-box">
-          <strong>⏳ Калькулятор исковой давности (ст. 196 ГК РФ — 3 года):</strong>
+          <strong>⏳ Калькулятор исковой давности (ст. 196, 199 ГК РФ — 3 года):</strong>
           <div class="lookup-row" style="align-items:center;">
             <input type="date" id="debtDateInput" style="max-width:210px;">
             <button type="button" class="btn btn-accent" onclick="calcLimitation()">🔍 Проверить срок долга</button>
@@ -645,183 +614,95 @@
           <div id="limitationResult" class="calc-result"></div>
         </div>
 
-        <h3>1. Безопасное назначение платежа (защита от прерывания срока давности)</h3>
-        <p style="font-size:0.9rem; margin:4px 0;">Без точного назначения УК/РСО зачтёт деньги за старые долги 5-летней давности (ст. 203 ГК РФ):</p>
+        <h3>1. Безопасное назначение платежа (защита от зачета на старый долг FIFO)</h3>
+        <p style="font-size:0.9rem; margin:4px 0;">Без указания расчетного месяца УК/РСО зачтет оплату в счет старого долга старше 3 лет (п. 32 ПП ВС РФ № 22):</p>
         <div class="script-box">
-          <span id="pay-purpose">Оплата за потребленные ЖКУ исключительно за [Месяц, Год] по показаниям [Предыдущие - Текущие]. Зачет средств в счет предыдущих периодов потребитель запрещает (ст. 319.1 ГК РФ, п. 32 ПП ВС РФ № 22).</span>
-          <br><button type="button" class="copy-mini" onclick="copyText('pay-purpose')">📋 Скопировать назначение</button>
+          <span id="pay-purpose">Оплата за потребленные коммунальные услуги исключительно за [Месяц, Год] согласно показаниям ИПУ [Предыдущие - Текущие]. Зачет средств в счет задолженности за предыдущие периоды потребитель запрещает (п. 32 ПП ВС РФ № 22, ст. 319.1 ГК РФ).</span>
+          <br><button type="button" class="copy-mini" onclick="copyText('pay-purpose')">📋 Скопировать назначение платежа</button>
         </div>
 
-        <h3>2. Отмена судебного приказа (10 дней — ст. 128, 129 ГПК РФ)</h3>
-        <p style="font-size:0.9rem; margin:4px 0;">Если ЖКХ тайно получило судебный приказ — подайте возражения в течение 10 дней со дня получения копии. Доказывать отсутствие долга не требуется: достаточно заявить о несогласии.</p>
+        <h3>2. Отмена судебного приказа (10 дней — ст. 128–129 ГПК РФ)</h3>
+        <p style="font-size:0.9rem; margin:4px 0;">Если мировой судья вынес судебный приказ — подайте возражения в течение 10 дней со дня получения копии. Доказывать отсутствие долга не требуется.</p>
         <button type="button" class="btn btn-outline" onclick="openDocTemplate('cancel_order', 'courtFields')">⚖️ Сформировать Возражения на судебный приказ</button>
 
-        <h3>3. Судебный «Стоп-кран» (обеспечение иска в день поступления — ст. 139–141 ГПК РФ)</h3>
-        <p style="font-size:0.9rem; margin:4px 0;">Иск потребителя (<strong>0 руб. госпошлины</strong> до 1 млн ₽ по ЗоЗПП) + заявление о запрете отключения до решения суда. <strong>Обязательно приложите копию уведомления с датой отключения!</strong> Неисполнение определения суда — ст. 315 УК РФ.</p>
+        <h3>3. Судебный «Стоп-кран» в день подачи (обеспечение иска — ст. 139–141 ГПК РФ)</h3>
+        <p style="font-size:0.9rem; margin:4px 0;">Иск потребителя (<strong>0 руб. госпошлины</strong> до 1 млн руб.) + заявление об обеспечении иска (рассматривается в день поступления без извещения сторон, ст. 141 ГПК РФ).</p>
         <button type="button" class="btn btn-primary" onclick="openDocTemplate('injunction', 'courtFields')">🛑 Сформировать Заявление об обеспечении иска</button>
 
-        <h3>4. Проверка смены юрлица / цессии (ст. 385 ГК РФ) и Акт о некачественной услуге (Правила № 354)</h3>
-        <p style="font-size:0.9rem; margin:4px 0;">• Сменился ИНН (старая УК → новая), а долг перенесли? Не платите без заверенного <strong>договора цессии</strong> и акта передачи долга.<br>• Некачественная услуга (холодные батареи, нет воды)? Сообщите в АДС; если не пришли — составьте <strong>Акт с 2 соседями</strong> (п. 110(1) Правил № 354).</p>
+        <h3>4. Акт о некачественной услуге (разд. X ПП РФ № 354)</h3>
+        <p style="font-size:0.9rem; margin:4px 0;">Холодные батареи или нет воды? Сообщите в АДС; если представитель не прибыл в согласованное время — составьте <strong>Акт проверки качества с 2 соседями и председателем совета дома/ТСЖ</strong> (п. 110(1) ПП РФ № 354).</p>
         <button type="button" class="btn btn-outline" onclick="openDocTemplate('claim_act', 'details')">📋 Сформировать Акт о некачественной услуге</button>
-      </div>
-
-      <div class="card">
-        <h2>🔌 Кто продаёт ресурс, а кто обслуживает сети (кому куда писать)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Ресурс</th><th>Поставщик (товар / оборотка)</th><th>Сетевая / ГРО / УК (сети / пломбы / отключения)</th><th>Куда какое требование писать?</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Электроэнергия</strong></td><td>Энергосбыт</td><td>Сетевая организация (Россети / Облэнерго) + УК</td><td>Оборотку — в Сбыт; Акт баланса, пломбы, запрет отключения — <strong>в Сетевую и УК</strong>.</td></tr>
-              <tr><td><strong>Газ</strong></td><td>Межрегионгаз / Газсбыт</td><td>ГРО (Облгаз / Горгаз)</td><td>Оборотку — в Газсбыт; поверку, пломбы, сети — <strong>в ГРО</strong>.</td></tr>
-              <tr><td><strong>Тепло / ГВС</strong></td><td><strong>2 в 1:</strong> Теплосеть / МОЭК</td><td>Теплосеть (до дома) + УК/ТСЖ (внутри)</td><td>В Теплосети можно запрашивать оба пакета в одном заявлении.</td></tr>
-              <tr><td><strong>Холодная вода</strong></td><td><strong>2 в 1:</strong> Водоканал</td><td>Водоканал + УК/ТСЖ (стояки)</td><td>В Водоканале можно запрашивать оба пакета в одном заявлении.</td></tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     </div>
 
-    <!-- КАТЕГОРИЯ 2: СЧЁТЧИКИ И ПЛОМБЫ -->
+    <!-- КАТЕГОРИЯ 2 -->
     <div id="sub-meter" class="sub-section">
       <div class="card">
-        <h2>⚖️ Поверка счётчиков и защита от фальсификаций</h2>
+        <h2>⚖️ Поверка счетчиков и защита от актов о пломбах</h2>
         <ul class="step-list">
-          <li><span class="step-num">1</span><strong>Поверка электросчётчиков за счёт поставщика (п. 5 ст. 37 ФЗ № 35-ФЗ):</strong> Обязанность по поверке, замене и эксплуатации приборов учёта электроэнергии возложена исключительно на гарантирующего поставщика / сетевую организацию.</li>
-          <li><span class="step-num green">2</span><strong>Видеофиксация пломб перед допуском контролёра:</strong> Перед проверкой снимите на видео целостность пломб, антимагнитных наклеек и показания.</li>
-          <li><span class="step-num red">3</span><strong>Запрет произвольных начислений «по нормативу»:</strong> Если электросчётчик не поверили вовремя по вине энергосбыта либо нет официального <em>Извещения о непригодности</em> (Приказ Минпромторга № 2510), игнорирование показаний нарушает Правила № 354 и ст. 10, 16 ЗоЗПП.</li>
+          <li><span class="step-num">1</span><strong>Электросчетчики меняет и поверяет гарантирующий поставщик / сетевая организация за свой счет</strong> (ч. 5 ст. 37 ФЗ-35 «Об электроэнергетике», п. 80(1) ПП РФ № 354).</li>
+          <li><span class="step-num green">2</span><strong>Видеофиксация пломб перед допуском контролера:</strong> до осмотра снимите на видео целостность пломб, антимагнитных наклеек и текущие показания.</li>
+          <li><span class="step-num red">3</span><strong>Защита от штрафа за пломбу на лестничной площадке:</strong> за сохранность приборов учета в местах общего пользования (подъездный щиток) отвечает УК/ТСЖ, а не собственник квартиры (п. 81(11) ПП РФ № 354).</li>
         </ul>
-      </div>
-
-      <div class="card">
-        <h2>🔒 Штраф за срезанную / повреждённую пломбу (подъезд vs квартира)</h2>
-        <div class="alert danger">
-          • <strong>Счётчик в подъезде (общий щиток):</strong> Потребитель <strong>не отвечает</strong> за пломбы в местах общего пользования с доступом третьих лиц (ст. 36 ЖК РФ, практика ВС РФ). Отвечает УК/ТСЖ или РСО.<br>
-          • <strong>Счётчик в квартире:</strong> Ответственность наступает только при наличии <strong>подписанного вами Акта о пломбировании / вводе в эксплуатацию</strong> (п. 81(6) Правил № 354) с точными номерами пломб.
-        </div>
-        <p style="font-size:0.9rem; margin:6px 0;"><strong>5 обязательных доказательств компании:</strong> (1) Акт пломбирования с вашей подписью; (2) Акт о вмешательстве в 2 экземплярах; (3) фото/видеофиксация с адресом и номером прибора; (4) сейф-пакет на экспертизу под вашу подпись с правом вашего присутствия; (5) доказательство вины именно потребителя.</p>
         <div class="script-box">
-          <span class="script-label">✍️ Формула оговорки в Акте (вместо молчаливого отказа от подписи):</span>
-          <span id="scriptSealProtest">«С нарушением потребитель не согласен, подписывает ПОД ПРОТЕСТОМ. Счётчик расположен в подъезде в свободном доступе третьих лиц (ответственность за сохранность пломб потребитель на себя не принимал). Акт о пломбировании с подписью потребителя не предъявлен. Следов вмешательства потребителя нет. Потребитель требует проведения экспертизы исключительно с участием потребителя. [Дата, время, подпись]»</span>
+          <span class="script-label">✍️ Формула возражений в Акте проверки ИПУ:</span>
+          <span id="scriptSealProtest">«С нарушением потребитель не согласен, подписывает ПОД ПРОТЕСТОМ. Прибор учета расположен на лестничной площадке в свободном доступе третьих лиц (зона ответственности УК/ТСЖ). Акт опломбирования с подписью потребителя не предъявлен, следов вмешательства нет. [Дата, время, подпись]»</span>
           <br><button type="button" class="copy-mini" onclick="copyText('scriptSealProtest')">📋 Скопировать формулу</button>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-primary" onclick="openDocTemplate('coowner_meter', 'coownerFields')">📄 Сформировать Заявление по счётчику и оборотке</button>
+          <button type="button" class="btn btn-primary" onclick="openDocTemplate('coowner_meter', 'coownerFields')">📄 Сформировать Претензию по счетчику и расчетам</button>
         </div>
       </div>
     </div>
 
-    <!-- КАТЕГОРИЯ 3: СОСОБСТВЕННИКИ И ДОГОВОРЫ -->
+    <!-- КАТЕГОРИЯ 3 -->
     <div id="sub-coowner" class="sub-section">
       <div class="card">
-        <h2>🏠 Сособственники, смерть абонента и публичные договоры</h2>
+        <h2>🏠 Правообладатели, умерший собственник и лицевой счет</h2>
         <ul class="step-list">
-          <li><span class="step-num">1</span><strong>Согласие сособственников (ст. 247 ГК РФ):</strong> Каждый сособственник вправе требовать оборотку и копии документов <strong>письменно без явки в офис</strong>. Если предыдущий договор заключён без вашего согласия или с поддельной подписью — требуйте его копию (ст. 327 УК РФ).</li>
-          <li><span class="step-num">2</span><strong>Смерть абонента (ст. 1175, 196 ГК РФ):</strong> Исключение умершего из лицевого счёта происходит по письменному заявлению + копии свидетельства о смерти + выписке ЕГРН. Наследники отвечают по долгам <strong>только в пределах наследства</strong> и 3-летней исковой давности.</li>
-          <li><span class="step-num">3</span><strong>Публичные договоры (ст. 426 ГК РФ, п. 6–7 Правил № 354):</strong> Не требуют подписания на бумаге в офисе. Принуждение «прийти и перезаключить договор» часто используют для подписания акта сверки и признания старого долга.</li>
+          <li><span class="step-num">1</span><strong>Долевая ответственность по ЖКХ (ст. 249, 322 ГК РФ, п. 27 ПП ВС РФ № 22):</strong> участники долевой собственности отвечают по расходам на содержание имущества и коммунальным услугам <strong>соразмерно своим долям</strong>, а не солидарно!</li>
+          <li><span class="step-num">2</span><strong>Умерший собственник (п. 2 ст. 17, п. 1 ст. 1175 ГК РФ):</strong> умерший не может быть стороной в суде; наследники отвечают только в пределах стоимости наследства и 3-летнего срока давности (ст. 196 ГК РФ).</li>
+          <li><span class="step-num">3</span><strong>Право на детальную сверку и первичные расчеты (п. 31 ПП РФ № 354):</strong> УК/РСО обязана провести проверку правильности начислений и выдать документ с расчетом за <strong>3 рабочих дня</strong>.</li>
         </ul>
-      </div>
-
-      <div class="card">
-        <h2>📊 Заверенная оборотно-сальдовая ведомость и соответствие статусов</h2>
-        <div class="alert success">
-          <strong>Право на надлежаще заверенный документ:</strong> При наличии спора одной «квитанции» недостаточно (ст. 9 ФЗ № 402-ФЗ, п. 31 Правил № 354). Потребитель вправе получить заверенную оборотно-сальдовую ведомость (п. 5.26 ГОСТ Р 7.0.97-2016 — подпись, дата, печать или УКЭП) <strong>для досудебного урегулирования спора</strong> (ст. 71 ГПК РФ) или <strong>административной процедуры</strong> в ГЖИ / Роспотребнадзоре / ФАС.
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Куда обращаетесь</th><th>От чьего имени</th><th>Правовое основание</th></tr></thead>
-            <tbody>
-              <tr><td>Администрация города, Мэрия, ЖКХ</td><td><strong>Житель муниципального образования</strong></td><td>ст. 130, 132 Конституции РФ, ФЗ № 131-ФЗ</td></tr>
-              <tr><td>УК, Энергосбыт, Водоканал, ГЖИ, РПН, ФАС</td><td><strong>Потребитель</strong></td><td>ЗоЗПП (0 руб. пошлины до 1 млн ₽), Правила № 354</td></tr>
-              <tr><td>Полиция (102), МЧС (101), Прокуратура</td><td><strong>Гражданин</strong></td><td>ст. 330, 215.1, 139 УК РФ, ст. 144 УПК РФ</td></tr>
-            </tbody>
-          </table>
-        </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-primary" onclick="openDocTemplate('mirror_req', 'details')">🪞 Требование оборотки (Потребитель)</button>
-          <button type="button" class="btn btn-outline" onclick="openDocTemplate('coowner_meter', 'coownerFields')">🏠 Претензия правообладателя</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>⚠️ Потребитель является правообладателем (долевым / частичным), но счёт на другое лицо</h2>
-        <div class="alert warn">
-          <strong>Типовая манипуляция ЖКХ:</strong> «Лицевой счёт оформлен на прежнего правообладателя / умершего, поэтому данные не дадим из-за персональных данных». По закону (ст. 153 ЖК РФ, ст. 426 ГК РФ, Правила № 354) правообладатель становится потребителем автоматически с момента регистрации права.
-        </div>
-        <ul class="step-list">
-          <li><span class="step-num">1</span><strong>Разделите «чужие данные» и «состояние объекта правообладателя»:</strong> Вы не просите паспорт или телефон третьего лица — вы требуете начисления, показания счётчиков и состояние счёта по вашему адресу без разглашения ФИО прежнего лица.</li>
-          <li><span class="step-num">2</span><strong>Фиксируйте нарушение ст. 8, 10 ЗоЗПП:</strong> Отказ правообладателю в информации о цене и расчётах — прямое нарушение закона.</li>
-          <li><span class="step-num red">3</span><strong>Не подписывайте чужие долги при «переоформлении»:</strong> По <strong>ст. 153 и ч. 3 ст. 158 ЖК РФ</strong> на нового правообладателя переходят <strong>только долги по взносам на капремонт</strong>, но <strong>НЕ долги прежнего правообладателя за ЖКУ</strong> (свет, воду, газ, отопление, содержание).</li>
-          <li><span class="step-num green">4</span><strong>Письменное требование:</strong> Приложите выписку из ЕГРН и требуйте открыть/переоформить лицевой счёт с даты регистрации права (с нулевым сальдо по чужим долгам за ЖКУ) и выдать заверенную оборотку.</li>
-        </ul>
-        <div class="script-box">
-          <span class="script-label">🗣️ Устный скрипт (для телефона, камеры или окна в офисе):</span>
-          <span id="scriptOtherOwner">«Потребитель является законным правообладателем (частичным / долевым правообладателем) этой квартиры согласно выписке из ЕГРН. По ст. 153 ЖК РФ и Правилам № 354 обязанность по оплате и статус потребителя возникают у правообладателя независимо от обновления базы организации. Потребитель не требует персональных данных третьего лица — потребитель требует расчёты и показания по объекту недвижимости на основании ст. 8, 10 ЗоЗПП. Отказ правообладателю незаконен и будет обжалован в ГЖИ и Роспотребнадзор».</span>
-          <br><button type="button" class="copy-mini" onclick="copyText('scriptOtherOwner')">📋 Скопировать ответ на «договор на другого»</button>
-        </div>
-        <h3>📋 Сводная таблица действий по статусу лица</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Статус лица</th><th>Подписывать ли Акт?</th><th>Что делать при давлении / отказе в инфо?</th><th>Правовое основание</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Правообладатель (счёт на потребителя)</strong></td><td>Да, «ПОД ПРОТЕСТОМ»</td><td>Z-прочерк, формула протеста, фото до передачи.</td><td>Ст. 158, 438 ГК РФ, Правила № 354</td></tr>
-              <tr><td><strong>Правообладатель (счёт на другого)</strong></td><td>Да, «ПОД ПРОТЕСТОМ»</td><td>Указать в акте, что вы правообладатель (ЕГРН), а счёт не переоформлен; чужие долги за ЖКУ не признавать.</td><td>Ст. 153, 158 ЖК РФ, ст. 8, 10 ЗоЗПП</td></tr>
-              <tr><td><strong>Зарегистрирован (не правообладатель)</strong></td><td>Нет (либо как передатчик)</td><td>Заявить на видео об отсутствии полномочий правообладателя.</td><td>Ст. 31 ЖК РФ (не сторона договора)</td></tr>
-              <tr><td><strong>Арендатор / гость</strong></td><td>Категорически НЕТ</td><td>Не давать паспорт, не ставить подпись, вызвать правообладателя.</td><td>Ст. 182, 209 ГК РФ (нет доверенности)</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary" onclick="openPrevOwnerClaim()">📄 Сформировать требование правообладателя (счёт на другого)</button>
+          <button type="button" class="btn btn-primary" onclick="openDocTemplate('mirror_req', 'details')">🪞 Требование детального расчета и сверки (3 раб. дня)</button>
+          <button type="button" class="btn btn-outline" onclick="openPrevOwnerClaim()">🏠 Претензия правообладателя (счет на другого)</button>
         </div>
       </div>
     </div>
 
-    <!-- КАТЕГОРИЯ 4: УНИВЕРСАЛЬНАЯ ПАМЯТКА ПОДАЧИ ДОКУМЕНТОВ -->
+    <!-- КАТЕГОРИЯ 4 -->
     <div id="sub-filing" class="sub-section">
       <div class="card">
-        <h2>✍️ Универсальная памятка: как подать документ, чтобы его не выбросили</h2>
+        <h2>✍️ Как подать заявление, чтобы его гарантированно зарегистрировали</h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Канал подачи</th><th>Какая подпись нужна</th><th>Важные нюансы</th></tr></thead>
+            <thead><tr><th>Канал подачи</th><th>Подпись</th><th>Важные детали</th></tr></thead>
             <tbody>
-              <tr><td><strong>Госуслуги / ГИС ЖКХ (dom.gosuslugi.ru)</strong></td><td><strong>ЕСИА или УКЭП («Госключ»)</strong></td><td>Госорганы РФ массово перешли на приём через ЕСИА / ГИС ЖКХ. Фото подписанного заявления и «Уголка потребителя» прикрепляйте как приложения.</td></tr>
-              <tr><td><strong>Email (ФАС delo@fas.gov.ru, УК)</strong> без ЭЦП</td><td><strong>Живая подпись на бумаге + чёткое фото (4 угла)</strong></td><td>Чётко видны дата, подпись и обратный email.</td></tr>
-              <tr><td><strong>Лично в канцелярию или Почтой России</strong></td><td><strong>Живая подпись (И.О. ФАМИЛИЯ)</strong></td><td>В офис — <strong>2 экземпляра</strong> (штамп на ваш). Почтой — <strong>ценное письмо с описью Ф.107</strong> + уведомление о вручении.</td></tr>
-              <tr><td><strong>Чужой бланк (Акт / Протокол / Предписание)</strong></td><td><strong>«ПОД ПРОТЕСТОМ» + Z-прочерк</strong></td><td>Прочеркните пустые строки, допишите замечания, <strong>сфотографируйте ДО передачи</strong>, требуйте 2-й экземпляр.</td></tr>
-              <tr><td><strong>Суд (ГАС «Правосудие» / почта)</strong></td><td><strong>Только живая подпись на бумаге или УКЭП / ЕСИА</strong></td><td>Простое фото на email суда <strong>не принимается</strong>.</td></tr>
+              <tr><td><strong>ГИС ЖКХ (dom.gosuslugi.ru) / Госуслуги</strong></td><td>Учетная запись ЕСИА / Госключ</td><td>Официальный электронный канал для жалоб в ГЖИ, УК и РСО (срок ответа на обращение по начислениям — 3–10 раб. дней).</td></tr>
+              <tr><td><strong>Лично в офис / канцелярию УК или органа</strong></td><td>Живая подпись (И.О. Фамилия)</td><td>В <strong>2 экземплярах</strong>: на вашем экземпляре обязаны поставить штамп, входящий номер, дату, должность и подпись принявшего.</td></tr>
+              <tr><td><strong>Почта России</strong></td><td>Живая подпись</td><td><strong>Заказное письмо с описью вложения (ф. 107)</strong> и уведомлением о вручении — чек и опись являются доказательством в суде.</td></tr>
+              <tr><td><strong>ГАС «Правосудие» (ej.sudrf.ru)</strong></td><td>ЕСИА / УКЭП (Госключ)</td><td>Для обеспечения иска (ст. 139 ГПК РФ) и исков КАС РФ нужна УКЭП (бесплатно выпускается в приложении «Госключ»).</td></tr>
             </tbody>
           </table>
         </div>
-
-        <h3>📌 Уголок потребителя и проходная (КПП / «ящик»)</h3>
-        <ul class="step-list">
-          <li><span class="step-num green">1</span><strong>Уголок потребителя (ст. 8–10 ЗоЗПП):</strong> Книга жалоб в ЖКХ не обязательна (ПП РФ № 2463), поэтому подавайте заявление в 2 экземплярах и проверяйте стенд (лицензия, тарифы, ИНН, контакты ГЖИ и РПН). Отсутствие стенда или отказ принять заявление — <strong>на фото/видео</strong> и в жалобу через ГИС ЖКХ.</li>
-          <li><span class="step-num red">2</span><strong>Если на КПП говорят «бросайте в ящик»:</strong> Ящик не даёт входящего номера. Звоните с проходной в канцелярию (ст. 33 Конституции РФ, ФЗ № 59-ФЗ, ст. 5.59 КоАП РФ) либо отправляйте Почтой России с описью Ф.107.</li>
-        </ul>
-        <div class="script-box">
-          <span class="script-label">📞 Скрипт с КПП в канцелярию:</span>
-          <span id="script2">«Добрый день. Потребитель [И.О. ФАМИЛИЯ] находится на проходной по адресу: <span class="dyn-city">г. Москва</span>, [Адрес]. Охрана не пропускает в канцелярию. На основании ст. 7, 8 ФЗ № 59-ФЗ потребитель требует направить сотрудника канцелярии на КПП для регистрации обращения на экземпляре потребителя».</span>
-          <br><button type="button" class="copy-mini" onclick="copyText('script2')">📋 Скопировать</button>
-        </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-outline" onclick="openDocTemplate('f107', 'details')">📮 Опись вложения (Форма 107)</button>
-          <button type="button" class="btn btn-outline" onclick="openDocTemplate('gate_complaint', 'details')">🚪 Жалоба на недопуск на КПП</button>
+          <button type="button" class="btn btn-outline" onclick="openDocTemplate('f107', 'details')">📮 Опис вложения (Форма 107 Почты России)</button>
+          <button type="button" class="btn btn-outline" onclick="openDocTemplate('gate_complaint', 'details')">🚪 Жалоба на отказ принять заявление</button>
         </div>
       </div>
     </div>
 
-    <!-- КАТЕГОРИЯ 5: КОНСТРУКТОР ДОКУМЕНТОВ (Упрощённый + Автоподстановка города) -->
+    <!-- КАТЕГОРИЯ 5: КОНСТРУКТОР ДОКУМЕНТОВ -->
     <div id="sub-builder" class="sub-section">
       <div class="card">
-        <h2>📄 Конструктор документов (ГОСТ Р 7.0.97-2016)</h2>
+        <h2>📄 Конструктор документов (РФ · ГОСТ Р 7.0.97-2016)</h2>
 
         <div class="lookup-box">
           <strong>🔍 Быстрая подстановка реквизитов для <span class="dyn-city-title">г. Москва</span> (в 1 клик):</strong>
           <div id="cityQuickOrgs" class="quick-city-orgs"></div>
           <div class="lookup-row">
-            <input type="text" id="orgSearchInput" placeholder="Или введите название / ИНН (Мосэнергосбыт, МОЭК, ФАС, ГЖИ)..." oninput="filterLocalOrgs()">
+            <input type="text" id="orgSearchInput" placeholder="Или введите название / ИНН (Мосэнергосбыт, Тула, Челябинск, Смоленск, ГЖИ)..." oninput="filterLocalOrgs()">
             <button type="button" class="btn btn-primary" onclick="searchOnlineRegistry()">🌐 Поиск в ЕГРЮЛ</button>
           </div>
           <div id="orgResults" class="lookup-results"></div>
@@ -829,29 +710,28 @@
 
         <div class="form-grid">
           <div class="form-group">
-            <label for="docType">1. Тип документа (нужные поля откроются сами):</label>
+            <label for="docType">1. Тип документа:</label>
             <select id="docType" onchange="onDocTypeChange()">
-              <option value="mirror_req">🪞 Требование заверенной оборотно-сальдовой ведомости (Потребитель)</option>
-              <option value="coowner_meter">🏠 Заявление-требование сособственника: согласие, смерть, оборотка, счётчик</option>
-              <option value="cancel_order">⚖️ Возражения об отмене судебного приказа — ст. 128, 129 ГПК РФ (Должник)</option>
-              <option value="injunction">🛑 Заявление об обеспечении иска («Стоп-кран») — ст. 139–141 ГПК РФ</option>
-              <option value="claim_act">📋 Акт о нарушении качества ЖКУ (с 2 соседями) — Правила № 354</option>
-              <option value="ban_cutoff">🚫 Заявление-протест / запрет на отключение ресурса (Потребитель)</option>
-              <option value="corner_complaint">📸 Жалоба в ГЖИ / Роспотребнадзор / ФАС (с фотодоказательствами)</option>
-              <option value="city_council">🏛️ Срочное обращение в Администрацию города / Мэрию (Житель МО)</option>
-              <option value="police_crime">🚔 Заявление в Полицию о самоуправстве — ст. 330, 215.1, 139 УК РФ</option>
-              <option value="old_tariff">💰 Протест против одностороннего изменения цены / старый тариф</option>
-              <option value="gate_complaint">🚪 Жалоба на недопуск / отказ принять заявление на КПП</option>
-              <option value="f107">📮 Опись вложения в ценное письмо (Форма 107 Почты России)</option>
+              <option value="mirror_req">🪞 Требование детального расчета и сверки (п. 31 ПП РФ № 354 — 3 раб. дня)</option>
+              <option value="coowner_meter">🏠 Претензия правообладателя: лицевой счет, умерший собственник, счетчик (ПП № 354)</option>
+              <option value="cancel_order">⚖️ Возражения относительно исполнения судебного приказа — ст. 128 ГПК РФ (10 дней)</option>
+              <option value="injunction">🛑 Заявление об обеспечении иска («Стоп-кран» в день подачи) — ст. 139–141 ГПК РФ</option>
+              <option value="claim_act">📋 Акт о некачественной коммунальной услуге (с 2 соседями) — п. 110(1) ПП № 354</option>
+              <option value="ban_cutoff">🚫 Заявление-протест и запрет на отключение ресурса (п. 119, 122 ПП РФ № 354)</option>
+              <option value="nkrekp_corner">📸 Жалоба в ГЖИ / Роспотребнадзор / Прокуратуру (ФЗ-59, ст. 7.23 КоАП РФ)</option>
+              <option value="city_council">🏛️ Обращение в Администрацию города / ЕДДС (ФЗ-59, ФЗ-131)</option>
+              <option value="police_crime">🚔 Заявление в Полицию о самоуправстве — ст. 19.1 КоАП РФ, ст. 330 УК РФ</option>
+              <option value="old_tariff">💰 Претензия против необоснованного тарифа / перерасчет (ПП РФ № 354)</option>
+              <option value="gate_complaint">🚪 Жалоба на отказ принять и зарегистрировать письменное заявление</option>
+              <option value="f107">📮 Опись вложения в заказное письмо (Форма 107 Почты России)</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="senderStatus">2. Статус заявителя (подставляется авто):</label>
+            <label for="senderStatus">2. Статус заявителя:</label>
             <select id="senderStatus" onchange="generateDoc()">
-              <option value="Потребителя">Потребитель (УК, ЖКХ, ГЖИ, РПН, ФАС)</option>
-              <option value="Жителя муниципального образования">Житель муниципального образования (Мэрия)</option>
-              <option value="Гражданина">Гражданин (Полиция, МЧС, Прокуратура)</option>
+              <option value="Потребителя">Потребитель (УК, РСО, ГЖИ, Роспотребнадзор)</option>
+              <option value="Гражданина РФ">Гражданин РФ (Администрация, Полиция, Прокуратура)</option>
             </select>
           </div>
 
@@ -866,62 +746,60 @@
           </div>
 
           <div class="form-group">
-            <label for="senderName">5. Ваши ФИО (подпись по ГОСТ: И.О. ФАМИЛИЯ):</label>
-            <input type="text" id="senderName" placeholder="Напр.: Петров Иван Николаевич" oninput="generateDoc()">
+            <label for="senderName">5. Ваше ФИО (подпись по ГОСТ: И.О. Фамилия):</label>
+            <input type="text" id="senderName" placeholder="Напр.: Иванов Иван Иванович" oninput="generateDoc()">
           </div>
 
           <div class="form-group">
-            <label for="senderInfo">6. Ваш адрес, телефон, Email, Лицевой счёт:</label>
-            <input type="text" id="senderInfo" placeholder="ул. ..., тел. +7..., email@..., л/с 123456" oninput="generateDoc()">
+            <label for="senderInfo">6. Ваш адрес, телефон, Email, Лицевой счет:</label>
+            <input type="text" id="senderInfo" placeholder="ул. ..., д. ..., кв. ..., тел. +7..., email@..., л/с 123456" oninput="generateDoc()">
           </div>
 
           <div class="form-group">
             <label for="details">7. Конкретные детали (сумма, дата, суть нарушения):</label>
-            <input type="text" id="details" placeholder="Напр.: отключение 10.12.2026 / спорный счёт 3400 руб." oninput="generateDoc()">
+            <input type="text" id="details" placeholder="Напр.: угроза отключения 15.12.2026 / спорный долг 18 500 руб." oninput="generateDoc()">
           </div>
 
           <div class="form-group">
             <label for="attachments">8. Перечень приложений:</label>
-            <input type="text" id="attachments" value="1. Фото заявления с отметкой / фотодоказательства — на 1 л.&#10;2. Копия спорного счёта — на 1 л." oninput="generateDoc()">
+            <input type="text" id="attachments" value="1. Копия квитанции / уведомления — на 1 л.&#10;2. Фото-/видеоматериалы фиксации — на 1 л." oninput="generateDoc()">
           </div>
         </div>
 
-        <!-- УСЛОВНЫЕ ПОЛЯ: СОСОБСТВЕННИК / СЧЁТЧИК -->
         <div id="coownerFields" class="extra-fields-box" style="display:none;">
-          <strong style="color:var(--primary); display:block; margin-bottom:8px;">🏠 Дополнительные поля (Сособственник / Умерший абонент / Счётчик):</strong>
+          <strong style="color:var(--primary); display:block; margin-bottom:8px;">🏠 Дополнительные поля (Правообладатель / Умерший собственник / Счетчик):</strong>
           <div class="form-grid">
             <div class="form-group"><label for="propDoc">Документ о праве собственности (выписка ЕГРН):</label><input type="text" id="propDoc" placeholder="Выписка из ЕГРН № ..." oninput="generateDoc()"></div>
-            <div class="form-group"><label for="deceasedInfo">Умерший абонент (если актуально):</label><input type="text" id="deceasedInfo" placeholder="ФИО, дата смерти" oninput="generateDoc()"></div>
-            <div class="form-group"><label for="meterInfo">Тип и заводской № счётчика:</label><input type="text" id="meterInfo" placeholder="Меркурий 201, зав. № ..." oninput="generateDoc()"></div>
+            <div class="form-group"><label for="deceasedInfo">Умерший собственник (если актуально):</label><input type="text" id="deceasedInfo" placeholder="ФИО, дата смерти" oninput="generateDoc()"></div>
+            <div class="form-group"><label for="meterInfo">Тип и заводской № счетчика:</label><input type="text" id="meterInfo" placeholder="Меркурий 201, зав. № ..." oninput="generateDoc()"></div>
             <div class="form-group">
-              <label for="meterOwner">Собственник счётчика:</label>
+              <label for="meterOwner">Принадлежность счетчика:</label>
               <select id="meterOwner" onchange="generateDoc()">
-                <option value="company">Счётчик на балансе организации</option>
-                <option value="consumer">Счётчик в частной собственности потребителя</option>
+                <option value="company">Электросчетчик (обязанность замены/поверки на ГП/СО по ч. 5 ст. 37 ФЗ-35)</option>
+                <option value="consumer">Индивидуальный счетчик воды/газа собственника</option>
               </select>
             </div>
-            <div class="form-group"><label for="period">Период для оборотки:</label><input type="text" id="period" placeholder="с 01.01.2021 г. по настоящее время" oninput="generateDoc()"></div>
+            <div class="form-group"><label for="period">Период для сверки:</label><input type="text" id="period" placeholder="за последние 3 года" oninput="generateDoc()"></div>
           </div>
           <label class="check-row">
             <input type="checkbox" id="prevOwnerAccount" onchange="generateDoc()">
-            <span>Лицевой счёт до сих пор оформлен на прежнего правообладателя / другое лицо (автоматически добавить требование о нулевом сальдо по чужим долгам за ЖКУ по ст. 153, 158 ЖК РФ и ст. 8, 10 ЗоЗПП)</span>
+            <span>Лицевой счет до сих пор оформлен на прежнего / умершего собственника (добавить требование переоформить счет без чужих долгов по ст. 210, 249 ГК РФ и п. 11 ч. 2 ст. 153 ЖК РФ)</span>
           </label>
         </div>
 
-        <!-- УСЛОВНЫЕ ПОЛЯ: СУД -->
         <div id="courtFields" class="extra-fields-box" style="display:none;">
           <strong style="color:var(--primary); display:block; margin-bottom:8px;">⚖️ Дополнительные поля для суда:</strong>
           <div class="form-grid">
-            <div class="form-group"><label for="courtName">Наименование суда / участка:</label><input type="text" id="courtName" placeholder="Мировому судье судебного участка № ..." oninput="generateDoc()"></div>
+            <div class="form-group"><label for="courtName">Наименование суда / судебного участка:</label><input type="text" id="courtName" placeholder="Тверской районный суд г. Москвы" oninput="generateDoc()"></div>
             <div class="form-group"><label for="caseNumber">№ дела:</label><input type="text" id="caseNumber" placeholder="2-1234/2026" oninput="generateDoc()"></div>
-            <div class="form-group"><label for="orderDate">Дата приказа / уведомления:</label><input type="text" id="orderDate" placeholder="01.12.2026" oninput="generateDoc()"></div>
+            <div class="form-group"><label for="orderDate">Дата приказа / предупреждения:</label><input type="text" id="orderDate" placeholder="01.12.2026" oninput="generateDoc()"></div>
             <div class="form-group"><label for="receiveDate">Дата получения копии:</label><input type="text" id="receiveDate" placeholder="08.12.2026" oninput="generateDoc()"></div>
-            <div class="form-group"><label for="debtAmount">Спорная сумма (руб.):</label><input type="text" id="debtAmount" placeholder="25 400,00" oninput="generateDoc()"></div>
+            <div class="form-group"><label for="debtAmount">Спорная сумма (руб.):</label><input type="text" id="debtAmount" placeholder="14 500,00" oninput="generateDoc()"></div>
           </div>
         </div>
 
         <div class="tg-box">
-          <strong>✈️ Отправить документ в Telegram (копицентр / родным / «Избранное»):</strong>
+          <strong>✈️ Отправить документ в Telegram (на печать / в «Избранное»):</strong>
           <div class="lookup-row">
             <input type="text" id="tgTarget" placeholder="@username получателя..." oninput="saveToLocal()">
             <button type="button" class="btn btn-tg" onclick="sendToTgAccount()">📩 В чат</button>
@@ -947,13 +825,11 @@
 </div>
 
 <footer>
-  <div><strong>Спокойная Защита</strong> — Правовой навигатор для смартфона (ГОСТ Р 7.0.97-2016).</div>
+  <div><strong>Спокойная Защита (РФ)</strong> — Правовой навигатор для смартфона (ПП РФ № 354, ФЗ-59, ГОСТ Р 7.0.97-2016).</div>
   <div style="margin-top: 6px;">
-    📢 Telegram: <a href="https://t.me/spokoynaya_zashita" target="_blank" style="color:var(--primary); font-weight:600;">@spokoynaya_zashita</a>
-    &nbsp;|&nbsp;
     <button type="button" onclick="clearData()" style="background:none; border:none; color:var(--danger); text-decoration:underline; cursor:pointer;">🗑️ Очистить мои данные</button>
   </div>
-  <div class="disclaimer">Правовое предупреждение: информационно-справочный инструмент для самозащиты в бытовых ситуациях; не заменяет индивидуальной юридической помощи адвоката.</div>
+  <div class="disclaimer">Правовое предостережение: справочно-информационный инструмент для самозащиты в бытовых ситуациях; не заменяет индивидуальную консультацию адвоката.</div>
 </footer>
 
 <div id="stickyBar" class="sticky-bar">
@@ -965,7 +841,7 @@
   <div class="modal-card">
     <div class="modal-head">
       <h3 id="modalTitle">🛑 Протест</h3>
-      <button type="button" class="modal-close" onclick="closePrompter()" aria-label="Закрыть">✕</button>
+      <button type="button" class="modal-close" onclick="closePrompter()" aria-label="Закрити">✕</button>
     </div>
     <div id="modalBody"></div>
     <div class="btn-row" style="margin-top:14px;">
@@ -980,72 +856,120 @@
 const cityDirectory = {
   moscow: {
     label: "г. Москва", councilName: "Единая справочная Правительства Москвы", councilTel: "+74957777777", councilText: "(495) 777-77-77",
-    execName: "Единый диспетчерский центр ЖКХ (ЕДЦ)", execTel: "+74955395353", execText: "(495) 539-53-53",
-    gjiTel: "+74956817780", gjiText: "(495) 681-77-80",
+    execName: "Мосжилинспекция (МЖИ)", execTel: "+74956817780", execText: "(495) 681-77-80",
+    rpnTel: "+74957853741", rpnText: "(495) 785-37-41",
     localOrgs: [
-      { short: "🛡️ Мосжилинспекция", name: "Государственная жилищная инспекция города Москвы (Мосжилинспекция)", inn: "7702051094", address: "129090, г. Москва, пр-т Мира, д. 19" },
+      { short: "🏛️ Мосжилинспекция", name: "Государственная жилищная инспекция города Москвы (Мосжилинспекция)", inn: "7702051094", address: "129090, г. Москва, проспект Мира, д. 19" },
+      { short: "🛡️ Роспотребнадзор Москвы", name: "Управление Роспотребнадзора по г. Москве", inn: "7717528710", address: "129626, г. Москва, Графский пер., д. 4, корп. 2, 3, 4" },
       { short: "⚡ Мосэнергосбыт", name: "АО «Мосэнергосбыт»", inn: "7736520080", address: "117312, г. Москва, ул. Вавилова, д. 9" },
-      { short: "🔥 МОЭК", name: "ПАО «МОЭК»", inn: "7720518494", address: "119048, г. Москва, ул. Ефремова, д. 10" },
+      { short: "🔌 Россети Московский регион", name: "ПАО «Россети Московский регион»", inn: "5036065113", address: "115114, г. Москва, 2-й Павелецкий проезд, д. 3, стр. 2" },
       { short: "💧 Мосводоканал", name: "АО «Мосводоканал»", inn: "7701984274", address: "105005, г. Москва, Плетешковский пер., д. 2" },
-      { short: "🔥 Мособлгаз", name: "АО «Мособлгаз»", inn: "5032292612", address: "143082, Московская обл., г. Одинцово, д. Раздоры, 1-й км Рублево-Успенского ш., д. 1, корп. Б" }
+      { short: "🔥 МОЭК", name: "ПАО «МОЭК»", inn: "7720518494", address: "119048, г. Москва, ул. Ефремова, д. 10" }
     ]
   },
   spb: {
-    label: "г. Санкт-Петербург", councilName: "Городской мониторинговый центр (004)", councilTel: "+78125764000", councilText: "(812) 576-40-00",
-    execName: "Дежурная служба Жилищного комитета", execTel: "+78127104454", execText: "(812) 710-44-54", gjiTel: "+78125760701", gjiText: "(812) 576-07-01",
+    label: "г. Санкт-Петербург", councilName: "Дежурная служба Правительства СПб", councilTel: "+78125764111", councilText: "(812) 576-41-11",
+    execName: "Государственная жилищная инспекция СПб", execTel: "+78125760701", execText: "(812) 576-07-01",
+    rpnTel: "+78127644238", rpnText: "(812) 764-42-38",
     localOrgs: [
-      { short: "🛡️ ГЖИ СПб", name: "Государственная жилищная инспекция Санкт-Петербурга", inn: "7841000298", address: "195112, г. Санкт-Петербург, Малоохтинский пр., д. 68" },
-      { short: "⚡ ПСК СПб", name: "АО «Петербургская сбытовая компания»", inn: "7841322249", address: "195009, г. Санкт-Петербург, ул. Михайлова, д. 11" },
+      { short: "🏛️ ГЖИ Санкт-Петербурга", name: "Государственная жилищная инспекция Санкт-Петербурга", inn: "7841000298", address: "195112, г. Санкт-Петербург, Малоохтинский пр., д. 68, лит. А" },
+      { short: "🛡️ Роспотребнадзор СПб", name: "Управление Роспотребнадзора по городу Санкт-Петербургу", inn: "7801378679", address: "191025, г. Санкт-Петербург, ул. Стремянная, д. 19" },
+      { short: "⚡ ПСК (Петроэлектросбыт)", name: "АО «Петербургская сбытовая компания»", inn: "7841322249", address: "195009, г. Санкт-Петербург, ул. Михайлова, д. 11" },
       { short: "💧 Водоканал СПб", name: "ГУП «Водоканал Санкт-Петербурга»", inn: "7830000426", address: "191015, г. Санкт-Петербург, ул. Кавалергардская, д. 42" }
     ]
   },
-  novosibirsk: {
-    label: "г. Новосибирск", councilName: "ЕДДС Новосибирска", councilTel: "+73832180051", councilText: "(383) 218-00-51",
-    execName: "Мэрия / Департамент ЖКХ", execTel: "+73832274040", execText: "(383) 227-40-40", gjiTel: "+73833034469", gjiText: "(383) 303-44-69",
-    localOrgs: [{ short: "🏛️ Мэрия Новосибирска", name: "Мэрия города Новосибирска", inn: "5406285846", address: "630099, г. Новосибирск, Красный пр-т, д. 34" }]
+  tula: {
+    label: "г. Тула", councilName: "ЕДДС г. Тулы / Администрация", councilTel: "+74872472034", councilText: "(4872) 47-20-34",
+    execName: "ГЖИ Тульской области", execTel: "+74872245160", execText: "(4872) 24-51-60",
+    rpnTel: "+74872373077", rpnText: "(4872) 37-30-77",
+    localOrgs: [
+      { short: "🏛️ Администрация г. Тулы", name: "Администрация города Тулы", inn: "7107036034", address: "300041, г. Тула, проспект Ленина, д. 2" },
+      { short: "🏢 ГЖИ Тульской области", name: "Государственная жилищная инспекция Тульской области", inn: "7107542758", address: "300041, г. Тула, проспект Ленина, д. 2" },
+      { short: "🛡️ Роспотребнадзор Тулы", name: "Управление Роспотребнадзора по Тульской области", inn: "7106064310", address: "300045, г. Тула, ул. Оборонная, д. 114" },
+      { short: "⚡ ТНС энерго Тула", name: "АО «ТНС энерго Тула»", inn: "7105037307", address: "300012, г. Тула, ул. Тимирязева, д. 99" },
+      { short: "💧 Тулагорводоканал", name: "АО «Тулагорводоканал»", inn: "7107094809", address: "300000, г. Тула, Демидовская плотина, д. 8" },
+      { short: "🔥 Тулатеплосеть", name: "АО «Тулатеплосеть»", inn: "7106511428", address: "300041, г. Тула, ул. Пушкинская, д. 53" }
+    ]
+  },
+  chelyabinsk: {
+    label: "г. Челябинск", councilName: "ЕДДС г. Челябинска (112 / ЖКХ)", councilTel: "+73512633444", councilText: "(351) 263-34-44",
+    execName: "Главное управление ГЖИ Челябинской обл.", execTel: "+73517277888", execText: "(351) 727-78-88",
+    rpnTel: "+73512636490", rpnText: "(351) 263-64-90",
+    localOrgs: [
+      { short: "🏛️ Администрация Челябинска", name: "Администрация города Челябинска", inn: "7453035275", address: "454113, г. Челябинск, пл. Революции, д. 2" },
+      { short: "🏢 ГУ ГЖИ Челябинской обл.", name: "Главное управление «Государственная жилищная инспекция Челябинской области»", inn: "7453263977", address: "454091, г. Челябинск, ул. Елькина, д. 112" },
+      { short: "🛡️ Роспотребнадзор Челябинска", name: "Управление Роспотребнадзора по Челябинской области", inn: "7448066402", address: "454092, г. Челябинск, ул. Елькина, д. 73" },
+      { short: "⚡ Уралэнергосбыт", name: "ООО «Уралэнергосбыт»", inn: "7453313477", address: "454091, г. Челябинск, проспект Ленина, д. 28Д" },
+      { short: "💧 МУП ПОВВ (Водоканал)", name: "МУП «Производственное объединение водоснабжения и водоотведения»", inn: "7453008657", address: "454008, г. Челябинск, ул. Варненская, д. 13" },
+      { short: "🔥 УСТЭК-Челябинск", name: "АО «УСТЭК-Челябинск»", inn: "7453313484", address: "454080, г. Челябинск, ул. Энгельса, д. 3" }
+    ]
+  },
+  smolensk: {
+    label: "г. Смоленск", councilName: "ЕДДС г. Смоленска / Администрация", councilTel: "+74812215280", councilText: "(4812) 21-52-80",
+    execName: "Главное управление ГЖИ Смоленской обл.", execTel: "+74812205588", execText: "(4812) 20-55-88",
+    rpnTel: "+74812382510", rpnText: "(4812) 38-25-10",
+    localOrgs: [
+      { short: "🏛️ Администрация Смоленска", name: "Администрация города Смоленска", inn: "6730012070", address: "214000, г. Смоленск, ул. Октябрьской Революции, д. 1/2" },
+      { short: "🏢 ГЖИ Смоленской области", name: "Главное управление «Государственная жилищная инспекция Смоленской области»", inn: "6730049675", address: "214008, г. Смоленск, пл. Ленина, д. 1" },
+      { short: "🛡️ Роспотребнадзор Смоленска", name: "Управление Роспотребнадзора по Смоленской области", inn: "6731049174", address: "214018, г. Смоленск, ул. Тенишевой, д. 26" },
+      { short: "⚡ СмоленскАтомЭнергоСбыт", name: "АО «АтомЭнергоСбыт» (филиал «СмоленскАтомЭнергоСбыт»)", inn: "7704228075", address: "214019, г. Смоленск, ул. Тенишевой, д. 33" },
+      { short: "💧 Горводоканал Смоленска", name: "СМУП «Горводоканал»", inn: "6730016163", address: "214000, г. Смоленск, ул. Соболева, д. 5" },
+      { short: "🔥 Квадра — Смоленская генерация", name: "ПАО «Квадра» — «Смоленская генерация»", inn: "6829012680", address: "214019, г. Смоленск, ул. Крупской, д. 42" }
+    ]
+  },
+  zelenograd: {
+    label: "г. Зеленоград (ЗелАО Москвы)", councilName: "Единая справочная Москвы / Префектура ЗелАО", councilTel: "+74957777777", councilText: "(495) 777-77-77",
+    execName: "Префектура ЗелАО / Мосжилинспекция", execTel: "+74959579856", execText: "(495) 957-98-56",
+    rpnTel: "+74997356539", rpnText: "(499) 735-65-39",
+    localOrgs: [
+      { short: "🏛️ Префектура ЗелАО", name: "Префектура Зеленоградского административного округа города Москвы", inn: "7735002975", address: "124482, г. Москва, г. Зеленоград, Центральный проспект, д. 1" },
+      { short: "🏢 Инспекция по ЗелАО (МЖИ)", name: "Жилищная инспекция по Зеленоградскому административному округу (Мосжилинспекция)", inn: "7702051094", address: "124482, г. Москва, г. Зеленоград, корп. 347" },
+      { short: "🛡️ Роспотребнадзор ЗелАО", name: "Территориальный отдел Управления Роспотребнадзора по г. Москве в ЗелАО", inn: "7717528710", address: "124489, г. Москва, г. Зеленоград, Каштановая аллея, д. 6, стр. 1" },
+      { short: "🏠 ГБУ «Жилищник ЗелАО»", name: "ГБУ города Москвы «Жилищник Зеленоградского административного округа»", inn: "7735598855", address: "124482, г. Москва, г. Зеленоград, корп. 340" },
+      { short: "⚡ Мосэнергосбыт (Зеленоград)", name: "АО «Мосэнергосбыт» (Зеленоградское отделение)", inn: "7736520080", address: "124482, г. Москва, г. Зеленоград, корп. 305" },
+      { short: "💧 ПУ «Зеленоградводоканал»", name: "Производственное управление «Зеленоградводоканал» АО «Мосводоканал»", inn: "7701984274", address: "124482, г. Москва, г. Зеленоград, Сосновая аллея, д. 6" }
+    ]
   },
   ekb: {
-    label: "г. Екатеринбург", councilName: "ЕДДС Екатеринбурга", councilTel: "+73433041204", councilText: "(343) 304-12-04",
-    execName: "Администрация / ЖКХ", execTel: "+73433041208", execText: "(343) 304-12-08", gjiTel: "+73433120032", gjiText: "(343) 312-00-32",
-    localOrgs: [{ short: "🏛️ Администрация Екатеринбурга", name: "Администрация города Екатеринбурга", inn: "6661004661", address: "620014, г. Екатеринбург, пр. Ленина, д. 24А" }]
+    label: "г. Екатеринбург", councilName: "ЕДДС г. Екатеринбурга", councilTel: "+73432223005", councilText: "(343) 222-30-05",
+    execName: "Департамент ГЖСН Свердловской обл.", execTel: "+73433120032", execText: "(343) 312-00-32",
+    rpnTel: "+73433741379", rpnText: "(343) 374-13-79",
+    localOrgs: [
+      { short: "🏛️ Администрация Екатеринбурга", name: "Администрация города Екатеринбурга", inn: "6661004661", address: "620014, г. Екатеринбург, проспект Ленина, д. 24А" },
+      { short: "⚡ Екатеринбургэнергосбыт", name: "АО «Екатеринбургэнергосбыт»", inn: "6671250899", address: "620014, г. Екатеринбург, ул. Бориса Ельцина, д. 1" }
+    ]
+  },
+  novosibirsk: {
+    label: "г. Новосибирск", councilName: "ЕДДС г. Новосибирска (051)", councilTel: "+73832180051", councilText: "(383) 218-00-51",
+    execName: "ГЖИ Новосибирской области", execTel: "+73833034469", execText: "(383) 303-44-69",
+    rpnTel: "+73832202678", rpnText: "(383) 220-26-78",
+    localOrgs: [
+      { short: "🏛️ Мэрия Новосибирска", name: "Мэрия города Новосибирска", inn: "5406285846", address: "630099, г. Новосибирск, Красный проспект, д. 34" },
+      { short: "⚡ Новосибирскэнергосбыт", name: "АО «Новосибирскэнергосбыт»", inn: "5407025576", address: "630099, г. Новосибирск, ул. Орджоникидзе, д. 32" }
+    ]
   },
   kazan: {
-    label: "г. Казань", councilName: "Открытая Казань", councilTel: "+78432364123", councilText: "(843) 236-41-23",
-    execName: "Исполком / Комитет ЖКХ", execTel: "+78432991808", execText: "(843) 299-18-08", gjiTel: "+78432369144", gjiText: "(843) 236-91-44",
-    localOrgs: [{ short: "🏛️ Исполком Казани", name: "Исполнительный комитет г. Казани", inn: "1655065113", address: "420014, г. Казань, ул. Кремлевская, д. 1" }]
-  },
-  nn: {
-    label: "г. Нижний Новгород", councilName: "ЕДДС Нижнего Новгорода", councilTel: "+78312681100", councilText: "(831) 268-11-00",
-    execName: "Администрация / ЖКХ", execTel: "+78314391506", execText: "(831) 439-15-06", gjiTel: "+78314307919", gjiText: "(831) 430-79-19",
-    localOrgs: []
-  },
-  krasnodar: {
-    label: "г. Краснодар", councilName: "ЕДДС Краснодара", councilTel: "+78612143336", councilText: "(861) 214-33-36",
-    execName: "Администрация / ЖКХ", execTel: "+78612510522", execText: "(861) 251-05-22", gjiTel: "+78612594403", gjiText: "(861) 259-44-03",
-    localOrgs: []
-  },
-  rostov: {
-    label: "г. Ростов-на-Дону", councilName: "Единая служба ЖКХ Ростова", councilTel: "+78632442664", councilText: "(863) 244-26-64",
-    execName: "Администрация / ЖКХ", execTel: "+78632404191", execText: "(863) 240-41-91", gjiTel: "+78632102214", gjiText: "(863) 210-22-14",
-    localOrgs: []
-  },
-  samara: {
-    label: "г. Самара", councilName: "ЕДДС Самары", councilTel: "+78469308112", councilText: "(846) 930-81-12",
-    execName: "Администрация / ЖКХ", execTel: "+78462665617", execText: "(846) 266-56-17", gjiTel: "+78462000256", gjiText: "(846) 200-02-56",
-    localOrgs: []
+    label: "г. Казань", councilName: "Открытая Казань / ЕДДС", councilTel: "+78432364123", councilText: "(843) 236-41-23",
+    execName: "ГЖИ Республики Татарстан", execTel: "+78432220400", execText: "(843) 222-04-00",
+    rpnTel: "+78432389854", rpnText: "(843) 238-98-54",
+    localOrgs: [
+      { short: "🏛️ Исполком г. Казани", name: "Исполнительный комитет муниципального образования г. Казани", inn: "1655065674", address: "420014, г. Казань, ул. Кремлевская, д. 1" },
+      { short: "⚡ Татэнергосбыт", name: "АО «Татэнергосбыт»", inn: "1655181115", address: "420059, г. Казань, ул. Павлюхина, д. 110В" }
+    ]
   },
   custom: {
     label: "[Ваш город]", councilName: "ЕДДС / Администрация города", councilTel: "112", councilText: "112",
-    execName: "Администрация / ЖКХ", execTel: "", execText: "Найти номер", gjiTel: "", gjiText: "Найти ГЖИ",
+    execName: "Государственная жилищная инспекция (ГЖИ)", execTel: "", execText: "Найти номер",
+    rpnTel: "+78005554943", rpnText: "8-800-555-49-43",
     localOrgs: []
   }
 };
 
 const globalOrgs = [
-  { short: "⚡ ФАС России", name: "Федеральная антимонопольная служба (ФАС России)", inn: "7703516539", address: "125993, г. Москва, ул. Садовая-Кудринская, д. 11 | Email: delo@fas.gov.ru" },
-  { short: "🛡️ Роспотребнадзор", name: "Роспотребнадзор", inn: "7707515984", address: "127994, г. Москва, Вадковский пер., д. 18, стр. 5 и 7" },
-  { short: "⚖️ Генпрокуратура", name: "Генеральная прокуратура Российской Федерации", inn: "7710146102", address: "125993, г. Москва, ул. Большая Дмитровка, д. 15а" },
-  { short: "⚖️ Омбудсмен", name: "Уполномоченный по правам человека в РФ", inn: "7709293152", address: "119121, г. Москва, Смоленский бульвар, д. 19, стр. 2" }
+  { short: "🛡️ Роспотребнадзор РФ", name: "Федеральная служба по надзору в сфере защиты прав потребителей и благополучия человека (Роспотребнадзор)", inn: "7707515984", address: "127994, г. Москва, Вадковский пер., д. 18, стр. 5 и 7" },
+  { short: "⚖️ Генпрокуратура РФ", name: "Генеральная прокуратура Российской Федерации", inn: "7710146102", address: "125993, г. Москва, ул. Большая Дмитровка, д. 15а" },
+  { short: "⚡ ФАС России", name: "Федеральная антимонопольная служба (ФАС России)", inn: "7703516539", address: "125993, г. Москва, ул. Садовая-Кудринская, д. 11" },
+  { short: "🏛️ Уполномоченный по правам человека", name: "Уполномоченный по правам человека в Российской Федерации", inn: "7710333227", address: "119121, г. Москва, Смоленский бульвар, д. 19, стр. 2" }
 ];
 
 const orgDatabase = [
@@ -1066,14 +990,14 @@ function getCurrentCityData() {
 }
 
 function getTrackerData() {
-  try { return JSON.parse(localStorage.getItem('sz_tracker_rf_v48') || '{}'); } catch(e) { return {}; }
+  try { return JSON.parse(localStorage.getItem('sz_tracker_ru_v1') || '{}'); } catch(e) { return {}; }
 }
 
 function saveTracker(idx, key, val) {
   const saved = getTrackerData();
   if (!saved[idx]) saved[idx] = { dt: '', op: '', num: '' };
   saved[idx][key] = val;
-  try { localStorage.setItem('sz_tracker_rf_v48', JSON.stringify(saved)); } catch(e) {}
+  try { localStorage.setItem('sz_tracker_ru_v1', JSON.stringify(saved)); } catch(e) {}
 }
 
 function renderCityUI() {
@@ -1082,26 +1006,21 @@ function renderCityUI() {
   document.querySelectorAll('.dyn-city').forEach(el => { el.textContent = data.label; });
   document.querySelectorAll('.dyn-city-title').forEach(el => { el.textContent = data.label; });
 
-  const searchCityQ = encodeURIComponent(`${data.label} администрация ЕДДС ЖКХ ГЖИ телефон`);
+  const searchCityQ = encodeURIComponent(`${data.label} государственная жилищная инспекция телефон`);
   const execPill = data.execTel
-    ? `<a class="phone-pill blue" href="tel:${data.execTel}">🏢 ЖКХ: ${data.execText}</a>`
-    : `<a class="phone-pill blue" href="https://www.google.com/search?q=${searchCityQ}" target="_blank">🔍 ЖКХ (${data.label})</a>`;
-  const gjiPill = data.gjiTel
-    ? `<a class="phone-pill green" href="tel:${data.gjiTel}">🛡️ ГЖИ: ${data.gjiText}</a>`
-    : `<a class="phone-pill green" href="https://www.google.com/search?q=${encodeURIComponent(data.label + ' ГЖИ горячая линия')}" target="_blank">🔍 ГЖИ (${data.label})</a>`;
+    ? `<a class="phone-pill blue" href="tel:${data.execTel}">🏢 ГЖИ: ${data.execText}</a>`
+    : `<a class="phone-pill blue" href="https://www.google.com/search?q=${searchCityQ}" target="_blank">🔍 ГЖИ (${data.label})</a>`;
 
   document.getElementById('cityPhonesStrip').innerHTML = `
     <a class="phone-pill red" href="tel:102">🚔 Полиция: 102</a>
-    <a class="phone-pill blue" href="tel:${data.councilTel}">🏛️ Мэрия / ЕДДС: ${data.councilText}</a>
+    <a class="phone-pill red" href="tel:112">🆘 Единый: 112</a>
+    <a class="phone-pill blue" href="tel:${data.councilTel}">🏛️ Администрация: ${data.councilText}</a>
     ${execPill}
-    ${gjiPill}
-    <a class="phone-pill green" href="tel:88005554943">🛡️ РПН: 8 800 555-49-43</a>
-    <a class="phone-pill green" href="tel:+74997552323">⚡ ФАС: (499) 755-23-23</a>
-    <a class="phone-pill" href="tel:88007075667">⚖️ Омбудсмен: 8 800 707-56-67</a>
+    <a class="phone-pill green" href="tel:${data.rpnTel}">🛡️ Роспотребнадзор: ${data.rpnText}</a>
+    <a class="phone-pill green" href="tel:+78005554943">📞 Единый РПН: 8-800-555-49-43</a>
     <a class="phone-pill red" href="tel:101">🚒 МЧС: 101</a>
   `;
 
-  // Быстрые кнопки автоподстановки в Конструкторе для выбранного города
   const quickBox = document.getElementById('cityQuickOrgs');
   if (quickBox) {
     const list = [...(data.localOrgs || []), ...globalOrgs];
@@ -1121,56 +1040,43 @@ function renderCityUI() {
     });
   }
 
-  // Единый интерактивный Телефонный марафон со встроенным журналом
   const saved = getTrackerData();
   const marathonItems = [
     {
       idx: 0, hot: true, statusCls: 'citizen', statusTxt: 'От имени ГРАЖДАНИНА',
-      title: '1. Полиция (102) — фиксация самоуправства',
-      btnHtml: `<a class="call-btn red" href="tel:102">📞 102</a>`,
-      script: `«Добрый день. Гражданин [И.О. ФАМИЛИЯ], адрес: ${data.label}, [ул., дом, кв.], фиксирует самоуправные действия: лица без полномочий и уведомления за 20 дней вмешались в сети и прекратили подачу [ресурса] (признаки ст. 330, 215.1, 139 УК РФ). Гражданин требует зарегистрировать в КУСП и направить наряд. Сообщите номер».`
+      title: '1. Полиция (102 / 112) — фиксация самоуправства',
+      btnHtml: `<a class="call-btn red" href="tel:102">📞 102</a> <a class="call-btn red" href="tel:112">📞 112</a>`,
+      script: `«Здравствуйте. Гражданин [И.О. Фамилия], адрес: ${data.label}, [ул., д., кв.], фиксирует самоуправные действия: неизвестные лица без полномочий и без предупреждения за 20 дней по п. 119 ПП РФ № 354 вмешались в инженерные сети и прекратили подачу [ресурса] (признаки ст. 19.1 КоАП РФ, ст. 330 УК РФ). Прошу зарегистрировать сообщение в КУСП и направить наряд. Сообщите номер КУСП».`
     },
     {
-      idx: 1, hot: false, statusCls: 'community', statusTxt: 'От имени ЖИТЕЛЯ МО',
-      title: `2. ${data.councilName}`,
-      btnHtml: `<a class="call-btn blue" href="tel:${data.councilTel}">📞 ${data.councilText}</a>` + (data.execTel ? ` <a class="call-btn blue" href="tel:${data.execTel}">📞 ЖКХ: ${data.execText}</a>` : ''),
-      script: `«Добрый день. Житель муниципального образования [И.О. ФАМИЛИЯ], адрес: ${data.label}, [ул., дом, кв.], сообщает, что в жилье без уведомления и полномочий прекращена подача [ресурса]. На основании ст. 130, 132 Конституции РФ и ФЗ № 131-ФЗ житель требует вмешательства ОМС без пересылки нарушителю (ч. 6 ст. 8 ФЗ № 59-ФЗ). Назовите номер».`
+      idx: 1, hot: true, statusCls: 'consumer', statusTxt: 'От имени ПОТРЕБИТЕЛЯ',
+      title: `2. ${data.execName} (ГЖИ)`,
+      btnHtml: data.execTel ? `<a class="call-btn red" href="tel:${data.execTel}">📞 ${data.execText}</a>` : `<a class="call-btn red" href="https://www.google.com/search?q=${searchCityQ}" target="_blank">🔍 Найти ГЖИ</a>`,
+      script: `«Здравствуйте. Потребитель [И.О. Фамилия], адрес: ${data.label}, [ул., д., кв.], сообщает о незаконном отключении [света/газа/воды] со стороны [Наименование УК/РСО] без предупреждения за 20 дней и при наличии спора о начислениях (нарушение п. 119, 122 ПП РФ № 354, ст. 7.23 КоАП РФ). Прошу зарегистрировать обращение и сообщить номер регистрации».`
     },
     {
-      idx: 2, hot: true, statusCls: 'consumer', statusTxt: 'От имени ПОТРЕБИТЕЛЯ',
-      title: `3. ГЖИ — Жилищная инспекция (${data.label})`,
-      btnHtml: data.gjiTel ? `<a class="call-btn" href="tel:${data.gjiTel}">📞 ${data.gjiText}</a>` : `<a class="call-btn" href="https://www.google.com/search?q=${encodeURIComponent(data.label + ' ГЖИ телефон')}" target="_blank">🔍 ГЖИ</a>`,
-      script: `«Добрый день. Потребитель [И.О. ФАМИЛИЯ], адрес: ${data.label}, [ул., дом, кв.], фиксирует нарушение п. 118–121 Правил № 354 и ст. 7.23 КоАП РФ со стороны [Название]: отключение без уведомления за 20 дней и при наличии спора. По ч. 6 ст. 8 ФЗ № 59-ФЗ пересылка нарушителю запрещена. Назовите номер».`
+      idx: 2, hot: false, statusCls: 'community', statusTxt: 'От имени ЖИТЕЛЯ ГОРОДА',
+      title: `3. ${data.councilName}`,
+      btnHtml: `<a class="call-btn blue" href="tel:${data.councilTel}">📞 ${data.councilText}</a>`,
+      script: `«Здравствуйте. Житель города [И.О. Фамилия], адрес: ${data.label}, [ул., д., кв.], сообщает об аварийном/незаконном отключении жизненно важного коммунального ресурса [тепла/воды/света]. На основании ФЗ-131 и ФЗ-59 прошу принять меры оперативного реагирования и сообщить номер заявки».`
     },
     {
       idx: 3, hot: false, statusCls: 'consumer', statusTxt: 'От имени ПОТРЕБИТЕЛЯ',
-      title: '4. Роспотребнадзор (Бесплатно)',
-      btnHtml: `<a class="call-btn" href="tel:88005554943">📞 8 800 555-49-43</a>`,
-      script: `«Добрый день. Потребитель [И.О. ФАМИЛИЯ], адрес: ${data.label}, [ул., дом, кв.], фиксирует нарушение ст. 8, 10 ЗоЗПП со стороны [Название]: отключение без уведомления и без заверенной оборотки. Потребитель требует зарегистрировать обращение без пересылки нарушителю (ч. 6 ст. 8 ФЗ № 59-ФЗ). Назовите номер».`
+      title: `4. Роспотребнадзор (${data.label}) и Единый консультационный центр`,
+      btnHtml: `<a class="call-btn" href="tel:${data.rpnTel}">📞 ${data.rpnText}</a> <a class="call-btn" href="tel:+78005554943">📞 8-800-555-49-43</a>`,
+      script: `«Здравствуйте. Потребитель [И.О. Фамилия], адрес: ${data.label}, [ул., д., кв.], фиксирует нарушение Закона РФ № 2300-1 «О защите прав потребителей» и Правил № 354 со стороны [Наименование]: отключение услуги без надлежащего предупреждения и отказ предоставить расчет. Прошу зафиксировать обращение и сообщить номер».`
     },
     {
       idx: 4, hot: false, statusCls: 'consumer', statusTxt: 'От имени ПОТРЕБИТЕЛЯ',
-      title: '5. ФАС России (Монополисты ЖКХ — ст. 9.21 КоАП РФ)',
-      btnHtml: `<a class="call-btn" href="tel:+74997552323">📞 (499) 755-23-23</a>`,
-      script: `«Добрый день. Потребитель [И.О. ФАМИЛИЯ], адрес: ${data.label}, [ул., дом, кв.], фиксирует нарушение ст. 9.21 КоАП РФ со стороны [Название]: незаконное прекращение подачи [ресурса] при наличии спора. Пересылка нарушителю запрещена по ч. 6 ст. 8 ФЗ № 59-ФЗ. Назовите номер».`
+      title: '5. Аварийно-диспетчерская служба (АДС) УК / РСО (фиксация факта и времени)',
+      btnHtml: `<button type="button" class="call-btn blue" onclick="openSubInPrep('sub-builder','orgSearchInput')">🔍 Контакты УК/РСО</button>`,
+      script: `«Здравствуйте. Потребитель [И.О. Фамилия], адрес: ${data.label}, [ул., д., кв.], л/с [№], фиксирует прекращение подачи [ресурса] с [Дата, Время]. На основании п. 105–108 ПП РФ № 354 прошу зарегистрировать сообщение об отсутствии коммунальной услуги и сообщить регистрационный номер заявки и вашу фамилию».`
     },
     {
-      idx: 5, hot: false, statusCls: 'human', statusTxt: 'От имени ГРАЖДАНИНА',
-      title: '6. Омбудсмен / Прокуратура (пенсионер / ребёнок / инвалид)',
-      btnHtml: `<a class="call-btn blue" href="tel:88007075667">📞 8 800 707-56-67</a>`,
-      script: `«Добрый день. Гражданин [И.О. ФАМИЛИЯ], адрес: ${data.label}, [ул., дом, кв.], сообщает: без уведомления и полномочий прекращена подача [ресурса] в жилье, где проживает [пенсионер / ребёнок]. Гражданин требует мер реагирования без пересылки нарушителю. Назовите номер».`
-    },
-    {
-      idx: 6, hot: false, statusCls: 'consumer', statusTxt: 'От имени ПОТРЕБИТЕЛЯ',
-      title: '7. Аварийно-диспетчерская служба (АДС / УК)',
-      btnHtml: `<button type="button" class="call-btn blue" onclick="openSubInPrep('sub-builder','orgSearchInput')">🔍 Контакти ЖКХ</button>`,
-      script: `«Добрый день. Потребитель [И.О. ФАМИЛИЯ], адрес: ${data.label}, [ул., дом, кв.], л/с [№], фиксирует отсутствие [ресурса] с [Дата, Время]. Уведомления за 20 дней не поступало. Зарегистрируйте заявку на восстановление и назовите её номер и Вашу фамилию».`
-    },
-    {
-      idx: 7, hot: true, statusCls: 'citizen', statusTxt: 'От имени ГРАЖДАНИНА',
-      title: '8. МЧС (101) — при угрозе жизни / здоровью (холод)',
-      btnHtml: `<a class="call-btn red" href="tel:101">📞 101</a>`,
-      script: `«Добрый день. Гражданин [И.О. ФАМИЛИЯ], адрес: ${data.label}, [ул., дом, кв.]. Несанкционированно прекращена подача [тепла/газа/света], что создаёт угрозу жизни и здоровью [пенсионера / ребёнка]. Зарегистрируйте сообщение и назовите номер».`
+      idx: 5, hot: true, statusCls: 'citizen', statusTxt: 'От имени ГРАЖДАНИНА',
+      title: '6. МЧС / ЕДДС (101 / 112) — при угрозе жизни и здоровью (зима / дети / инвалиды)',
+      btnHtml: `<a class="call-btn red" href="tel:101">📞 101</a> <a class="call-btn red" href="tel:112">📞 112</a>`,
+      script: `«Здравствуйте. Гражданин [И.О. Фамилия], адрес: ${data.label}, [ул., д., кв.]. Самовольно отключено [отопление/газ/электричество/вода], в квартире проживает [пенсионер/ребенок], возникает угроза жизни и здоровью. Прошу зафиксировать происшествие и сообщить номер регистрации».`
     }
   ];
 
@@ -1198,7 +1104,7 @@ function renderCityUI() {
       <div class="inline-log">
         <input type="text" placeholder="Дата / время звонка" value="${(r.dt||'').replace(/"/g,'&quot;')}" oninput="saveTracker(${item.idx},'dt',this.value)">
         <input type="text" placeholder="ФИО оператора" value="${(r.op||'').replace(/"/g,'&quot;')}" oninput="saveTracker(${item.idx},'op',this.value)">
-        <input type="text" placeholder="№ регистрации / заявки" value="${(r.num||'').replace(/"/g,'&quot;')}" oninput="saveTracker(${item.idx},'num',this.value)">
+        <input type="text" placeholder="№ регистрации / КУСП" value="${(r.num||'').replace(/"/g,'&quot;')}" oninput="saveTracker(${item.idx},'num',this.value)">
       </div>
     `;
     container.appendChild(div);
@@ -1253,7 +1159,7 @@ function openDocTemplate(docKey, focusId) {
 function onCityChange() {
   renderCityUI();
   saveToLocal();
-  showToast(`Выбран ${getCurrentCityData().data.label} — номера, скрипты и реквизиты обновлены!`);
+  showToast(`Выбран ${getCurrentCityData().data.label} — телефоны, скрипты и реквизиты обновлены!`);
 }
 
 function onCustomCityInput() { renderCityUI(); saveToLocal(); }
@@ -1296,18 +1202,19 @@ function copyDoc() { fallbackCopy(document.getElementById('printArea').textConte
 
 function copyTracker() {
   const saved = getTrackerData();
-  const names = ['1. Полиция (102)','2. Мэрия/ЕДДС','3. ГЖИ','4. Роспотребнадзор','5. ФАС','6. Омбудсмен','7. АДС/УК','8. МЧС (101)'];
+  const names = ['1. Полиция (102/112)','2. ГЖИ','3. Администрация / ЕДДС','4. Роспотребнадзор','5. АДС УК/РСО','6. МЧС (101/112)'];
   const lines = ['ЖУРНАЛ ОБРАЩЕНИЙ И ЗВОНКОВ:'];
   names.forEach((n, idx) => {
     const r = saved[idx] || {};
     if (r.dt || r.op || r.num) lines.push(`${n} | Время: ${r.dt || '-'} | Оператор: ${r.op || '-'} | №: ${r.num || '-'}`);
   });
   if (lines.length === 1) { showToast('Журнал пуст — впишите хотя бы один номер.'); return; }
-  fallbackCopy(lines.join('\n'), 'Журнал звонков скопирован!');
+  fallbackCopy(lines.join('
+'), 'Журнал звонков скопирован!');
 }
 
 function clearTracker() {
-  try { localStorage.removeItem('sz_tracker_rf_v48'); } catch(e) {}
+  try { localStorage.removeItem('sz_tracker_ru_v1'); } catch(e) {}
   renderCityUI();
   showToast('Журнал звонков очищен.');
 }
@@ -1317,17 +1224,17 @@ function calcLimitation() {
   const res = document.getElementById('limitationResult');
   if (!val) {
     res.style.display = 'block'; res.style.background = '#fffbeb'; res.style.color = '#92400e';
-    res.textContent = 'Выберите дату возникновения долга.'; return;
+    res.textContent = 'Выберите дату возникновения задолженности.'; return;
   }
   const limitDate = new Date(val); limitDate.setFullYear(limitDate.getFullYear() + 3);
   res.style.display = 'block';
   if (new Date() > limitDate) {
     res.style.background = '#dcfce7'; res.style.color = '#166534';
-    res.innerHTML = '✅ <strong>3-летний срок исковой давности ИСТЁК</strong> (' + limitDate.toLocaleDateString('ru-RU') + '). Заявите ст. 196, 199 ГК РФ в суде и НЕ подписывайте акты сверки / реструктуризацию!';
+    res.innerHTML = '✅ <strong>3-летний срок исковой давности ИСТЕК</strong> (' + limitDate.toLocaleDateString('ru-RU') + '). Заявите ст. 196, 199 ГК РФ в суде 1-й инстанции и НЕ подписывайте акты сверки / реструктуризацию!';
   } else {
     const days = Math.ceil((limitDate - new Date()) / 86400000);
     res.style.background = '#fef2f2'; res.style.color = '#991b1b';
-    res.innerHTML = '⏳ <strong>Срок ещё идёт</strong> (до ' + limitDate.toLocaleDateString('ru-RU') + ', ~' + days + ' дн.). Указывайте точное назначение платежа за текущий месяц.';
+    res.innerHTML = '⏳ <strong>Срок еще идет</strong> (до ' + limitDate.toLocaleDateString('ru-RU') + ', ~' + days + ' дн.). Указывайте конкретный расчетный месяц в назначении платежа.';
   }
 }
 
@@ -1353,15 +1260,15 @@ function filterLocalOrgs() {
 
 function searchOnlineRegistry() {
   const q = document.getElementById('orgSearchInput').value.trim();
-  window.open(`https://www.google.com/search?q=${encodeURIComponent(q ? q + ' ИНН ОГРН юридический адрес ЕГРЮЛ' : 'ЕГРЮЛ поиск')}`, '_blank');
+  window.open(`https://www.google.com/search?q=${encodeURIComponent(q ? q + ' ИНН юридический адрес ЕГРЮЛ' : 'ЕГРЮЛ ФНС поиск')}`, '_blank');
 }
 
 function formatGostSignature(fullName) {
-  if (!fullName.trim()) return '[И.О. ФАМИЛИЯ]';
+  if (!fullName.trim()) return '[И.О. Фамилия]';
   const parts = fullName.trim().split(/\s+/);
-  if (parts.length === 1) return parts[0].toUpperCase();
-  if (parts.length >= 3) return `${parts[1][0].toUpperCase()}.${parts[2][0].toUpperCase()}. ${parts[0].toUpperCase()}`;
-  return `${parts[1][0].toUpperCase()}. ${parts[0].toUpperCase()}`;
+  if (parts.length === 1) return parts[0];
+  if (parts.length >= 3) return `${parts[1][0].toUpperCase()}.${parts[2][0].toUpperCase()}. ${parts[0]}`;
+  return `${parts[1][0].toUpperCase()}. ${parts[0]}`;
 }
 
 function formatFullNameUpperSurname(fullName) {
@@ -1376,8 +1283,7 @@ function getTodayDate() { return new Date().toLocaleDateString('ru-RU'); }
 function onDocTypeChange() {
   const type = document.getElementById('docType').value;
   const statusEl = document.getElementById('senderStatus');
-  if (type === 'city_council') statusEl.value = 'Жителя муниципального образования';
-  else if (type === 'police_crime') statusEl.value = 'Гражданина';
+  if (type === 'city_council' || type === 'police_crime') statusEl.value = 'Гражданина РФ';
   else statusEl.value = 'Потребителя';
   generateDoc();
   const target = (type === 'coowner_meter') ? document.getElementById('coownerFields')
@@ -1392,12 +1298,12 @@ function saveToLocal() {
   fields.forEach(f => { const el = document.getElementById(f); if (el) data[f] = el.value; });
   const cb = document.getElementById('prevOwnerAccount');
   if (cb) data.prevOwnerAccount = cb.checked;
-  try { localStorage.setItem('sz_shield_rf_v47', JSON.stringify(data)); } catch(e) {}
+  try { localStorage.setItem('sz_shield_ru_v1', JSON.stringify(data)); } catch(e) {}
 }
 
 function loadFromLocal() {
   try {
-    const raw = localStorage.getItem('sz_shield_rf_v47');
+    const raw = localStorage.getItem('sz_shield_ru_v1');
     if (!raw) return;
     const data = JSON.parse(raw);
     fields.forEach(f => { const el = document.getElementById(f); if (el && data[f]) el.value = data[f]; });
@@ -1409,27 +1315,27 @@ function loadFromLocal() {
 const rolePresets = {
   owner_self: {
     cls: 'alert danger',
-    advice: '<strong>Подписывать ли Акт? ДА, исключительно «ПОД ПРОТЕСТОМ».</strong> Не отказывайтесь от подписи «молча» — иначе привлекут 2 свидетелей. Прочеркните пустые строки (Z-прочерк), требуйте 2-й экземпляр и сфотографируйте ДО передачи.',
-    label: '✍️ Формула защитной подписи в Акте (пишите ручкой перед росчерком):',
-    script: '«ПОД ПРОТЕСТОМ. Потребитель нарушение, долг и полномочия не признаёт (ст. 158, 438 ГК РФ). Надлежащего уведомления потребителю не вручено. Замечания на 1 л. прилагаются. [Дата, Время, Подпись]»'
+    advice: '<strong>Подписывать ли Акт? ДА, исключительно «ПОД ПРОТЕСТОМ».</strong> Не отказывайтесь от подписи «молча» — иначе составят акт с 2 свидетелями. Прочеркните пустые строки (Z-прочерк), потребуйте 2-й экземпляр и сфотографируйте ДО передачи.',
+    label: '✍️ Формула защитной подписи в Акте (пишите ручкой перед подписью):',
+    script: '«ПОД ПРОТЕСТОМ. Потребитель нарушение, долг и полномочия не признает. Письменного предупреждения за 20 дней по п. 119 ПП РФ № 354 потребителю не вручено. Возражения на 1 л. прилагаются. [Дата, Время, Подпись]»'
   },
   owner_other: {
     cls: 'alert warn',
-    advice: '<strong>Подписывать ли Акт? ДА, исключительно «ПОД ПРОТЕСТОМ»</strong> с фиксацией того, что вы законный правообладатель (ЕГРН), но компания скрывает расчёты и не переоформила счёт. Чужие долги за ЖКУ не признавайте (ст. 153, 158 ЖК РФ).',
-    label: '✍️ Формула защитной подписи правообладателя (если счёт на другого):',
-    script: '«ПОД ПРОТЕСТОМ. Потребитель является законным правообладателем (долевым / частичным правообладателем) жилья (выписка ЕГРН), но поставщик безосновательно скрывает информацию по счёту, ссылаясь на прежнего абонента. Потребитель долг, нарушение и полномочия не признаёт (ст. 153, 158 ЖК РФ, ст. 8, 10 ЗоЗПП). Надлежащего уведомления потребителю не вручено. [Дата, Время, Подпись]»'
+    advice: '<strong>Подписывать ли Акт? ДА, исключительно «ПОД ПРОТЕСТОМ»</strong> с указанием, что вы являетесь законным собственником/правообладателем (выписка ЕГРН), но УК/РСО не переоформила лицевой счет. Чужие долги не признавайте (ст. 210 ГК РФ, п. 11 ч. 2 ст. 153 ЖК РФ).',
+    label: '✍️ Формула защитной подписи правообладателя (если счет на другого):',
+    script: '«ПОД ПРОТЕСТОМ. Потребитель является законным правообладателем жилого помещения (выписка ЕГРН), но исполнитель не актуализировал лицевой счет. Потребитель чужой долг и полномочия на отключение не признает (ст. 210 ГК РФ, ст. 153 ЖК РФ, п. 119 ПП РФ № 354). [Дата, Время, Подпись]»'
   },
   registered: {
     cls: 'alert',
-    advice: '<strong>Подписывать ли Акт? НЕТ (либо только как передатчик).</strong> Зарегистрированное лицо, не являющееся правообладателем, не является стороной договора. Заявите на видео об отсутствии полномочий правообладателя.',
-    label: '🎥 Фраза на камеру для зарегистрированного лица (не правообладателя):',
-    script: '«Зарегистрированное лицо не является правообладателем этого жилья и не имеет доверенности или полномочий подписывать акты либо признавать долги. Все документы и требования подлежат направлению письменно законному правообладателю».'
+    advice: '<strong>Подписывать ли Акт? НЕТ.</strong> Зарегистрированный жилец, не являющийся собственником, не отвечает по долгам собственника при отсутствии договора. Заявите на видео об отсутствии полномочий собственника.',
+    label: '🎥 Фраза на камеру для зарегистрированного лица (не собственника):',
+    script: '«Зарегистрированное лицо не является собственником данного жилого помещения и не имеет доверенности или полномочий подписывать акты либо признавать задолженность. Все требования подлежат направлению письменно собственнику жилого помещения».'
   },
   tenant: {
     cls: 'alert danger',
-    advice: '<strong>Подписывать ли Акт? КАТЕГОРИЧЕСКИ НЕТ!</strong> Не давайте свой паспорт, не ставьте подпись в чужих бланках, зафиксируйте визит на видео и немедленно сообщите правообладателю (ст. 182, 209 ГК РФ).',
-    label: '🎥 Фраза на камеру для арендатора / гостя:',
-    script: '«Арендатор (гость) не имеет полномочий или доверенности представлять правообладателя (ст. 182, 209 ГК РФ), документы не подписывает и паспорт не предоставляет. Обращайтесь напрямую к правообладателю жилья».'
+    advice: '<strong>Подписывать ли Акт? КАТЕГОРИЧЕСКИ НЕТ!</strong> Не передавайте свой паспорт, не расписывайтесь в чужих бланках, зафиксируйте визит на видео и немедленно сообщите собственнику.',
+    label: '🎥 Фраза на камеру для нанимателя / гостя:',
+    script: '«Наниматель (гость) не имеет полномочий и доверенности представлять собственника (ст. 182, 185 ГК РФ), документы не подписывает и паспорт не передает. Обращайтесь непосредственно к собственнику жилого помещения».'
   }
 };
 
@@ -1451,9 +1357,9 @@ function openPrevOwnerClaim() {
 }
 
 function clearData() {
-  try { localStorage.removeItem('sz_shield_rf_v47'); localStorage.removeItem('sz_tracker_rf_v48'); } catch(e) {}
+  try { localStorage.removeItem('sz_shield_ru_v1'); localStorage.removeItem('sz_tracker_ru_v1'); } catch(e) {}
   fields.forEach(f => { const el = document.getElementById(f); if (el && f !== 'docType' && f !== 'senderStatus' && f !== 'citySelect') el.value = ''; });
-  renderCityUI(); generateDoc(); showToast('Все ваши данные удалены из браузера.');
+  renderCityUI(); generateDoc(); showToast('Все ваши данные очищены из браузера.');
 }
 
 function generateDoc() {
@@ -1466,7 +1372,7 @@ function generateDoc() {
   const senderRaw = document.getElementById('senderName').value;
   const senderHeader = formatFullNameUpperSurname(senderRaw);
   const senderSign = formatGostSignature(senderRaw);
-  const senderInfo = document.getElementById('senderInfo').value.trim() || `${cityData.label}, [ул., дом, кв., тел., email, л/с]`;
+  const senderInfo = document.getElementById('senderInfo').value.trim() || `${cityData.label}, [ул., д., кв., тел., email, л/с]`;
   const details = document.getElementById('details').value.trim() || '[указать дату, сумму или обстоятельства]';
   const att = document.getElementById('attachments').value.trim();
   const today = getTodayDate();
@@ -1479,7 +1385,7 @@ function generateDoc() {
   let header = `                                        Руководителю ${rec}
                                         ${recAddr}
 
-                                        От имени ${statusGen}:
+                                        От ${statusGen}:
                                         ${senderHeader}
                                         ${senderInfo}
 
@@ -1487,77 +1393,74 @@ function generateDoc() {
   let body = '';
 
   if (type === 'coowner_meter') {
-    const propDoc = (document.getElementById('propDoc').value || '').trim() || '[Реквизиты документа о праве собственности / выписка ЕГРН]';
+    const propDoc = (document.getElementById('propDoc').value || '').trim() || '[Реквизиты выписки из ЕГРН]';
     const deceasedInfo = (document.getElementById('deceasedInfo').value || '').trim();
     const prevOwnerChecked = document.getElementById('prevOwnerAccount') && document.getElementById('prevOwnerAccount').checked;
-    const meterInfo = (document.getElementById('meterInfo').value || '').trim() || '[Тип, заводской № счётчика]';
+    const meterInfo = (document.getElementById('meterInfo').value || '').trim() || '[Тип, заводской № ИПУ]';
     const meterOwner = document.getElementById('meterOwner').value;
-    const period = (document.getElementById('period').value || '').trim() || 'за период владения потребителя / последние 3 года';
-    const deceasedBlock = deceasedInfo ? `Лицевой счёт был открыт на имя другого лица (${deceasedInfo}). Копия свидетельства о смерти предоставлялась ранее / прилагается повторно.\n` : '';
+    const period = (document.getElementById('period').value || '').trim() || 'за последние 3 года';
+    const deceasedBlock = deceasedInfo ? `Лицевой счет до настоящего времени числится на умершем лице (${deceasedInfo}). Копия свидетельства о смерти прилагается.
+` : '';
     const prevOwnerBlock = prevOwnerChecked
-      ? `\nОтдельно подчёркивается: ссылка сотрудников организации на «защиту персональных данных» прежнего абонента для отказа предоставить потребителю (правообладателю) информацию о начислениях по объекту недвижимости является незаконной и нарушает ст. 8, 10 ЗоЗПП. Потребитель не требует персональных данных третьего лица — потребитель требует расчёты по объекту недвижимости. Согласно ст. 153 и ч. 3 ст. 158 ЖК РФ долги прежнего правообладателя за ЖКУ НЕ переходят на нового правообладателя (за исключением взносов на капремонт).`
+      ? `
+Отдельно отмечается: отказ предоставить собственнику (правообладателю) расчеты по принадлежащему ему жилому помещению со ссылкой на персональные данные прежнего собственника является незаконным. В силу ст. 210 ГК РФ и п. 11 ч. 2 ст. 153 ЖК РФ обязанность по оплате коммунальных услуг возникает у собственника с момента возникновения права собственности; долги прежних собственников на нового собственника не переходят.`
       : '';
-    const deceasedDemand = prevOwnerChecked
-      ? `1. Открыть / переоформить лицевой счёт на потребителя как на законного правообладателя (частичного / долевого правообладателя) с даты регистрации права (с нулевым начальным сальдо по долгам прежних лиц за ЖКУ) без требования личной явки в офис.\n`
-      : (deceasedInfo
-        ? `1. Внести изменения в учётные данные по лицевому счёту, исключив сведения об умершем лице (${deceasedInfo}) и зафиксировав данные потребителя как правообладателя (частичного / долевого правообладателя) без требования личной явки в офис.\n`
-        : `1. Зафиксировать актуальные данные потребителя как правообладателя (частичного / долевого правообладателя) жилого помещения без требования личной явки в офис.\n`);
     const meterClause = (meterOwner === 'company')
-      ? `В жилье потребителя установлен прибор учёта (${meterInfo}), находящийся на балансе организации. По п. 5 ст. 37 ФЗ № 35-ФЗ и Правилам № 354 поверка и замена электросчётчиков осуществляются за счёт поставщика. Любые действия с прибором оформляются Актом в 2 экземплярах с фиксацией показаний и пломб.`
-      : `Прибор учёта (${meterInfo}) является частной собственностью потребителя (ст. 209 ГК РФ). Начисление «по нормативу» без соблюдения порядка уведомления и официального Извещения о непригодности средства измерений нарушает ст. 10, 16 ЗоЗПП.`;
+      ? `В отношении прибора учета электроэнергии (${meterInfo}) обязанность по его установке, замене и поверке возложена на гарантирующего поставщика / сетевую организацию за их счет (ч. 5 ст. 37 ФЗ-35 «Об электроэнергетике», п. 80(1) ПП РФ № 354).`
+      : `Прибор учета (${meterInfo}) находится в собственности потребителя; проверка и опломбирование оформляются Актом в 2 экземплярах (п. 81–85 ПП РФ № 354).`;
 
-    body = `ЗАЯВЛЕНИЕ-ТРЕБОВАНИЕ (ПРЕТЕНЗИЯ)
-об актуализации сведений о сособственнике, истребовании документов, предоставлении заверенной оборотно-сальдовой ведомости и соблюдении правил учёта
+    body = `ДОСУДЕБНАЯ ПРЕТЕНЗИЯ (ТРЕБОВАНИЕ)
+об актуализации данных лицевого счета правообладателя, проведении сверки и предоставлении детального расчета (ПП РФ № 354)
 
-Потребитель ${senderHeader} является законным правообладателем (частичным / долевым правообладателем — при наличии доли) жилого помещения (${propDoc}).
+Потребитель ${senderHeader} является законным правообладателем жилого помещения (${propDoc}).
 
-1. ПРАВА ПРАВООБЛАДАТЕЛЯ И ПУБЛИЧНЫЙ ДОГОВОР
-${deceasedBlock}По ст. 153 ЖК РФ, ст. 247, 426 ГК РФ и Правилам № 354 правообладатель является надлежащим потребителем и вправе получать информацию о начислениях письменно, без явки в офис.${prevOwnerBlock}
+1. ПРАВА ПРАВООБЛАДАТЕЛЯ И ДОЛЕВАЯ ОТВЕТСТВЕННОСТЬ
+${deceasedBlock}В соответствии со ст. 210, 249, 322 ГК РФ, ст. 153 ЖК РФ и п. 27 Постановления Пленума ВС РФ № 22 участники долевой собственности отвечают по расходам на ЖКХ соразмерно своим долям, а не солидарно.${prevOwnerBlock}
 
-2. ЗАВЕРЕННАЯ ОБОРОТНО-САЛЬДОВАЯ ВЕДОМОСТЬ И ИСКОВАЯ ДАВНОСТЬ
-Потребитель вправе получить надлежаще заверенную оборотно-сальдовую ведомость (п. 5.26 ГОСТ Р 7.0.97-2016) для досудебного урегулирования спора (ст. 71 ГПК РФ) или административной процедуры. Возложение долгов умершего лица без соблюдения ст. 1175 и ст. 196 ГК РФ (3 года) незаконно.
+2. ПРОВЕРКА НАЧИСЛЕНИЙ И ИСКОВАЯ ДАВНОСТЬ
+На основании п. 31 Правил предоставления коммунальных услуг (утв. Постановлением Правительства РФ от 06.05.2011 № 354) исполнитель обязан производить непосредственно при обращении потребителя проверку правильности исчисления предъявленного к уплате размера платы и не позднее 3 рабочих дней выдавать документы, содержащие правильно начисленные платежи. Требования за пределами 3 лет не подлежат взысканию (ст. 196 ГК РФ).
 
-3. УЧЁТ И ПОВЕРКА ПРИБОРА УЧЁТА
+3. ПРИБОР УЧЕТА
 ${meterClause}
 
 ПОТРЕБИТЕЛЬ ТРЕБУЕТ:
-${deceasedDemand}2. Предоставить заверенную копию предыдущего договора и документов, на основании которых открыт лицевой счёт.
-3. Предоставить заверенную (п. 5.26 ГОСТ Р 7.0.97-2016) оборотно-сальдовую ведомость за период ${period} с помесячной разбивкой.
-4. Предоставить заверенные копии Акта разграничения балансовой принадлежности и Акта ввода счётчика в эксплуатацию.
-5. Производить начисления по фактическим показаниям и не допускать отключения при наличии спора (п. 118–121 Правил № 354).
+1. Актуализировать сведения по лицевому счету на имя правообладателя ${senderHeader} без возложения задолженности прежних / умерших лиц.
+2. В течение 3 рабочих дней (п. 31 ПП РФ № 354) предоставить заверенный детальный расчет начислений и оплат за период ${period} с помесячной разбивкой.
+3. Не допускать незаконного ограничения или приостановления коммунальных услуг при наличии спора и без письменного предупреждения за 20 дней (п. 119, 122 ПП РФ № 354).
 
-Приложения: 1. Копия документа о праве собственности (${propDoc}). 2. Копия свидетельства о смерти (при наличии). 3. Копия документа заявителя («исключительно для идентификации»). ${att ? '\n' + att : ''}
+Приложения: 1. Копия выписки из ЕГРН (${propDoc}). 2. Копия свидетельства о смерти (при наличии). ${att ? '
+' + att : ''}
 
 ${today}                                        ________________ / ${senderSign} /`;
   } else if (type === 'cancel_order') {
-    const courtName = (document.getElementById('courtName').value || '').trim() || '[Мировому судье судебного участка № ___]';
+    const courtName = (document.getElementById('courtName').value || '').trim() || '[Мировому судье судебного участка № ...]';
     const caseNumber = (document.getElementById('caseNumber').value || '').trim() || '[№ дела]';
     const orderDate = (document.getElementById('orderDate').value || '').trim() || '[Дата приказа]';
     const receiveDate = (document.getElementById('receiveDate').value || '').trim() || '[Дата получения]';
     const debtAmount = (document.getElementById('debtAmount').value || '').trim() || '[Сумма]';
     header = '';
     body = `                                        ${courtName}
-                                        Должник: ${senderHeader}, ${senderInfo}
+                                        Заявитель (Потребитель): ${senderHeader}, ${senderInfo}
                                         Взыскатель: ${rec}, ${recAddr}
                                         Дело № ${caseNumber}
 
 ВОЗРАЖЕНИЯ
 относительно исполнения судебного приказа (ст. 128, 129 ГПК РФ)
 
-    ${orderDate} вынесен судебный приказ по делу № ${caseNumber} о взыскании задолженности за ЖКУ в сумме ${debtAmount} руб. Копия получена ${receiveDate} (10-дневный срок не пропущен).
-    Должник с приказом не согласен, считает требования необоснованными и спорными (${details}), не подтверждёнными заверенной обороткой и (или) заявленными за пределами 3-летней исковой давности (ст. 196 ГК РФ).
+    ${orderDate} вынесен судебный приказ по делу № ${caseNumber} о взыскании задолженности за ЖКХ в сумме ${debtAmount} руб. Копия судебного приказа получена ${receiveDate} (10-дневный срок соблюден).
+    Заявитель не согласен с судебным приказом в полном объеме, оспаривает сумму и основания начисления (${details}), заявляет о пропуске 3-летнего срока исковой давности (ст. 196 ГК РФ).
 
-    На основании ст. 128, 129 ГПК РФ ДОЛЖНИК ПРОСИТ:
+    На основании ст. 128, 129, 443 ГПК РФ ЗАЯВИТЕЛЬ (ПОТРЕБИТЕЛЬ) ТРЕБУЕТ:
     1. Отменить судебный приказ от ${orderDate} по делу № ${caseNumber}.
-    2. Разъяснить взыскателю право обратиться в порядке искового производства.
+    2. В случае списания средств — произвести поворот исполнения судебного приказа.
 
-Приложения: 1. Подтверждение даты получения копии приказа.
+Приложения: 1. Доказательства даты получения копии приказа. 2. Копия возражений.
 
 ${today}                                        ________________ / ${senderSign} /`;
   } else if (type === 'injunction') {
-    const courtName = (document.getElementById('courtName').value || '').trim() || '[Наименование районного/городского суда]';
-    const caseNumber = (document.getElementById('caseNumber').value || '').trim() || '[вместе с иском]';
-    const orderDate = (document.getElementById('orderDate').value || '').trim() || '[Дата уведомления]';
+    const courtName = (document.getElementById('courtName').value || '').trim() || '[Наименование районного суда]';
+    const caseNumber = (document.getElementById('caseNumber').value || '').trim() || '[одновременно с иском]';
+    const orderDate = (document.getElementById('orderDate').value || '').trim() || '[Дата предупреждения]';
     const debtAmount = (document.getElementById('debtAmount').value || '').trim() || '[Сумма]';
     header = '';
     body = `                                        В ${courtName}
@@ -1566,108 +1469,113 @@ ${today}                                        ________________ / ${senderSign}
                                         Дело № ${caseNumber}
 
 ЗАЯВЛЕНИЕ
-об обеспечении иска (ст. 139–141 ГПК РФ)
+о принятии обеспечительных мер (ст. 139–141 ГПК РФ)
 
-    Истцом (Потребителем) подан иск к ${rec} о защите прав потребителя и оспаривании начислений на сумму ${debtAmount} руб. (0 руб. госпошлины по п. 3 ст. 17 ЗоЗПП). Ответчик направил уведомление от ${orderDate} об отключении ресурса (${details}).
-    Отключение жилья до разрешения спора сделает невозможной эффективную защиту прав потребителя.
+    Истцом (Потребителем) подан иск к ${rec} о защите прав потребителя и оспаривании начислений на сумму ${debtAmount} руб. (0 руб. госпошлины по пп. 4 п. 2 ст. 333.36 НК РФ). Ответчик направил предупреждение от ${orderDate} об отключении коммунального ресурса (${details}).
+    Отключение жилого помещения до разрешения спора по существу сделает невозможным исполнение решения суда и причинит значительный ущерб потребителю.
 
-    Руководствуясь ст. 139–141 ГПК РФ, ИСТЕЦ ПРОСИТ СУД:
-    1. Рассмотреть заявление в день поступления без извещения сторон (ст. 141 ГПК РФ).
-    2. Запретить ${rec} (и иным лицам) совершать действия по ограничению/приостановлению подачи ресурса по адресу: ${senderInfo} до вступления решения в законную силу.
+    Руководствуясь ст. 139–141 ГПК РФ, ИСТЕЦ (ПОТРЕБИТЕЛЬ) ТРЕБУЕТ:
+    1. Рассмотреть настоящее заявление в день его поступления в суд без извещения сторон (ст. 141 ГПК РФ).
+    2. Запретить ${rec} совершать действия по ограничению или приостановлению подачи коммунального ресурса по адресу: ${senderInfo} до вступления решения суда в законную силу.
 
-Приложения: 1. Копия искового заявления. 2. Копия уведомления об отключении от ${orderDate}.
+Приложения: 1. Копия искового заявления. 2. Копия предупреждения об отключении от ${orderDate}.
 
 ${today}                                        ________________ / ${senderSign} /`;
   } else if (type === 'claim_act') {
     header = '';
     body = `АКТ
-о нарушении качества предоставления коммунальных услуг (раздел X Правил № 354)
+о предоставлении коммунальных услуг ненадлежащего качества (п. 110(1) ПП РФ № 354)
 
 ${cityData.label}                                        ${today}
 
-    Потребитель: ${senderHeader} (${senderInfo}) составил(а) акт о том, что исполнитель ${rec} (${recAddr}) нарушает требования к качеству ЖКУ: ${details}.
-    Сообщение в АДС передано [Дата, время / № заявки]. Представитель не явился (либо отказался от подписания).
-    На основании п. 110(1) Правил № 354 Акт подписан потребителем и двумя соседями и является основанием для перерасчёта.
+    Потребитель: ${senderHeader} (${senderInfo}) составил настоящий акт о том, что исполнитель ${rec} (${recAddr}) нарушает требования к качеству коммунальных услуг: ${details}.
+    Сообщение передано в аварийно-диспетчерскую службу [Дата, время, № заявки]. Представитель исполнителя в установленный срок не явился (либо отказался от подписания акта).
+    На основании п. 110(1) Правил, утв. ПП РФ № 354, настоящий Акт подписан потребителем и двумя незаинтересованными лицами (соседями) и является основанием для перерасчета.
 
 Потребитель: ________________________ / ${senderSign} /
-Сосед 1 (кв. ___): ________________________ / [И.О. ФАМИЛИЯ] /
-Сосед 2 (кв. ___): ________________________ / [И.О. ФАМИЛИЯ] /`;
+Свидетель 1 (кв. ___): ________________________ / [И.О. Фамилия] /
+Свидетель 2 (кв. ___): ________________________ / [И.О. Фамилия] /`;
   } else if (type === 'mirror_req') {
     body = `ТРЕБОВАНИЕ ПОТРЕБИТЕЛЯ
-о предоставлении надлежащим образом заверенной оборотно-сальдовой ведомости, акта сверки и документов
+о проведении проверки правильности начислений и выдаче заверенного детального расчета (п. 31 ПП РФ № 354)
 
-    Потребителем получен платёжный документ / требование от ${rec} (${details}).
-    На основании ст. 8, 10 ЗоЗПП, п. 31 Правил № 354, ст. 9 ФЗ № 402-ФЗ, п. 5.26 ГОСТ Р 7.0.97-2016, в целях досудебного урегулирования спора (и формирования доказательств для административной процедуры или суда по ст. 71 ГПК РФ) потребитель требует предоставить заверенные копии:
+    Потребителем получен платежный документ / требование от ${rec} (${details}).
+    На основании п. 31 Правил предоставления коммунальных услуг (утв. Постановлением Правительства РФ от 06.05.2011 № 354), ст. 8, 10 Закона РФ № 2300-1 «О защите прав потребителей» и ГОСТ Р 7.0.97-2016 потребитель требует в течение 3 рабочих дней:
 
-    1. Оборотно-сальдовой ведомости (карточки лицевого счёта) с помесячной разбивкой начислений, оплат и пени (подпись главного бухгалтера/руководителя и печать либо УКЭП).
-    2. Акта сверки взаимных расчётов и первичных учётных документов.
-    3. Действующей лицензии и (для сетевой организации / УК) Акта разграничения балансовой принадлежности.
+    1. Провести проверку правильности исчисления предъявленного к уплате размера платы и выдать заверенный документ с помесячной разбивкой начислений, оплат и пеней.
+    2. Предоставить копии актов контрольного снятия показаний ИПУ и сведений о поверке приборов учета.
 
-Приложения:\n${att}
+Приложения:
+${att}
 
 ${today}                                        ________________ / ${senderSign} /`;
   } else if (type === 'ban_cutoff') {
     body = `ЗАЯВЛЕНИЕ-ПРОТЕСТ И ЗАПРЕТ
-о недопущении прекращения подачи жизнеобеспечивающего ресурса
+о недопустимости ограничения / приостановления коммунальной услуги (п. 119, 122 ПП РФ № 354)
 
-    Потребитель заявляет официальный ПРОТЕСТ против необоснованных начислений и угроз отключения со стороны ${rec} (${details}). Сумма спорная, не подтверждена заверенной обороткой и оспаривается (ст. 158, 438 ГК РФ).
-    Согласно п. 118–121 Правил № 354 отключение при споре или без уведомления за 20 дней ЗАПРЕЩАЕТСЯ.
+    Потребитель заявляет официальный ПРОТЕСТ против необоснованных начислений и угроз отключения со стороны ${rec} (${details}). Сумма является спорной и не подтверждена первичными документами.
+    Согласно п. 119, 122 ПП РФ № 354 отключение без письменного предупреждения за 20 дней и при отсутствии задолженности свыше 2 месячных нормативов запрещено.
 
     ПОТРЕБИТЕЛЬ ТРЕБУЕТ:
-    1. Воздержаться от действий по отключению ресурса до разрешения спора.
-    2. Предупредить сотрудников об ответственности по ст. 330, 215.1 и 139 УК РФ.
+    1. Не допускать действий по ограничению или приостановлению подачи коммунального ресурса до разрешения спора.
+    2. Предупредить сотрудников об ответственности по ст. 7.23, 19.1 КоАП РФ и ст. 330 УК РФ.
 
-Приложения:\n${att}
+Приложения:
+${att}
 
 ${today}                                        ________________ / ${senderSign} /`;
-  } else if (type === 'corner_complaint') {
-    body = `СРОЧНАЯ ЖАЛОБА ПОТРЕБИТЕЛЯ
-на незаконное отключение ресурса и нарушение Правил № 354
+  } else if (type === 'nkrekp_corner') {
+    body = `ЖАЛОБА ПОТРЕБИТЕЛЯ
+на незаконное отключение коммунального ресурса и нарушение Правил № 354 (ФЗ-59, ст. 7.23 КоАП РФ)
 
-    Потребитель фиксирует грубое нарушение прав потребителя со стороны ${rec} (${details}): отключение произведено без уведомления за 20 дней, без полномочий и при наличии спора.
-    Потребитель обращает внимание на ч. 6 ст. 8 ФЗ № 59-ФЗ: пересылка жалобы нарушителю законом запрещена.
+    Потребитель сообщает о грубом нарушении прав потребителя со стороны ${rec} (${details}): отключение ресурса произведено без письменного предупреждения за 20 дней (п. 119 ПП РФ № 354) и при наличии спора о начислениях.
+    На основании ч. 6 ст. 8 Федерального закона № 59-ФЗ пересылка настоящей жалобы на рассмотрение организации/должностному лицу, действия которого обжалуются, запрещена.
 
     ПОТРЕБИТЕЛЬ ТРЕБУЕТ:
-    1. Провести проверку и выдать предписание о немедленном восстановлении ресурса.
-    2. Привлечь виновных по ст. 7.23 / ст. 9.21 КоАП РФ и направить ответ по существу.
+    1. Провести проверку, выдать предписание о немедленном восстановлении подачи ресурса и привлечь виновных лиц к ответственности по ст. 7.23, 14.8 КоАП РФ.
+    2. Направить письменный ответ по существу на указанный адрес и email.
 
-Приложения:\n${att}
+Приложения:
+${att}
 
 ${today}                                        ________________ / ${senderSign} /`;
   } else if (type === 'city_council') {
-    body = `СРОЧНОЕ ОБРАЩЕНИЕ ЖИТЕЛЯ МУНИЦИПАЛЬНОГО ОБРАЗОВАНИЯ
-о незаконном отключении жизнеобеспечивающего ресурса
+    body = `ОБРАЩЕНИЕ ГРАЖДАНИНА
+о незаконном отключении жизненно важного коммунального ресурса (ФЗ-59, ФЗ-131)
 
-    Житель муниципального образования (${senderHeader}, ${senderInfo}) фиксирует критическую ситуацию (${details}).
-    Руководствуясь ст. 130, 132 Конституции РФ и ФЗ № 131-ФЗ, житель требует незамедлительно вмешаться для восстановления подачи ресурса без пересылки обращения нарушителю (ч. 6 ст. 8 ФЗ № 59-ФЗ).
+    Гражданин РФ (${senderHeader}, ${senderInfo}) сообщает о критической ситуации (${details}).
+    Руководствуясь Федеральными законами № 59-ФЗ и № 131-ФЗ, заявитель требует принять безотлагательные меры для восстановления подачи ресурса и направить письменный ответ по существу без пересылки жалобы нарушителю (ч. 6 ст. 8 ФЗ-59).
 
-Приложения:\n${att}
+Приложения:
+${att}
 
 ${today}                                        ________________ / ${senderSign} /`;
   } else if (type === 'police_crime') {
     body = `ЗАЯВЛЕНИЕ
-о совершении преступления (ст. 330, ст. 215.1, ст. 139 УК РФ)
+о совершении самоуправства (ст. 19.1 КоАП РФ, ст. 330 УК РФ)
 
-    Гражданин сообщает о совершении самоуправных действий в отношении жилья и сетей (${details}). Лица без полномочий и уведомления за 20 дней прекратили подачу ресурса.
-    На основании ст. 144, 145 УПК РФ гражданин требует зарегистрировать заявление в КУСП, провести проверку, установить виновных и выдать талон-уведомление.
+    Заявитель сообщает о совершении самоуправных действий в отношении жилого помещения и инженерных сетей (${details}). Лица без подтвержденных полномочий и без соблюдения порядка п. 119 ПП РФ № 354 прекратили подачу коммунального ресурса.
+    На основании ст. 144–145 УПК РФ и ФЗ «О полиции» заявитель требует зарегистрировать сообщение в КУСП, провести проверку, установить виновных лиц и выдать талон-уведомление.
 
-Приложения:\n${att}
+Приложения:
+${att}
 
 ${today}                                        ________________ / ${senderSign} /`;
   } else if (type === 'old_tariff') {
-    body = `ЗАЯВЛЕНИЕ-ПРОТЕСТ
-против одностороннего изменения цены договора
+    body = `ПРЕТЕНЗИЯ ПОТРЕБИТЕЛЯ
+против необоснованного применения тарифа и завышения начислений (ПП РФ № 354)
 
-    Потребителем получен счёт от ${rec} (${details}) с изменённой стоимостью услуг. Потребитель заявляет ПРОТЕСТ против одностороннего изменения условий (ст. 310, 450, 438 ГК РФ), продолжает оплату по прежнему тарифу и требует заверенную оборотку.
+    Потребителем получен платежный документ от ${rec} (${details}) с завышенными начислениями. Потребитель требует произвести перерасчет в соответствии с утвержденными тарифами, предоставить заверенный расчет за 3 рабочих дня (п. 31 ПП РФ № 354) и выплатить штраф в пользу потребителя при нарушении порядка расчета (п. 6 ст. 157 ЖК РФ).
 
-Приложения:\n${att}
+Приложения:
+${att}
 
 ${today}                                        ________________ / ${senderSign} /`;
   } else if (type === 'gate_complaint') {
     body = `ЖАЛОБА
-на незаконный отказ в приёме и регистрации письменного обращения
+на незаконный отказ в приеме и регистрации письменного заявления потребителя
 
-    ${today} по адресу ${rec} (${recAddr}) сотрудники охраны отказали потребителю в допуске и регистрации обращения на экземпляре потребителя (${details}), что нарушает ст. 33 Конституции РФ и ст. 7, 8 ФЗ № 59-ФЗ (ст. 5.59 КоАП РФ). Потребитель требует зарегистрировать обращение и дать ответ по существу.
+    ${today} по адресу ${rec} (${recAddr}) сотрудники отказали потребителю в приеме и регистрации письменного обращения с отметкой о вручении на втором экземпляре (${details}), что нарушает ст. 33 Конституции РФ, ФЗ-59 и Закон РФ № 2300-1. Потребитель требует зарегистрировать обращение и дать ответ по существу.
 
 Приложения: 1. Обращение по существу — на 1 л.
 
@@ -1676,16 +1584,16 @@ ${today}                                        ________________ / ${senderSign}
     header = '';
     body = `                                                        Ф. 107
                         ОПИСЬ ВЛОЖЕНИЯ
-                 в ценное письмо с объявленной ценностью
+            в ценное (заказное) почтовое отправление
 
 Куда: ${recAddr}
 Кому: ${rec}
 От кого: ${senderHeader}, ${senderInfo}
 
 -------------------------------------------------------------------------
-№ п/п | Наименование документов                   | Листов| Ценность
+№ п/п | Наименование предметов                    | Кол-во | Ценность
 -------------------------------------------------------------------------
-  1   | Письменное заявление / требование (${details}) | 1 | 1,00 руб.
+  1   | Письменное заявление / претензия (${details}) |   1   | 1,00 руб.
   2   | Приложения согласно перечню в заявлении   |   2   | 1,00 руб.
 -------------------------------------------------------------------------
 ИТОГО                                             |   3   | 2,00 руб.
@@ -1701,138 +1609,39 @@ function sendEmail() {
   const title = select.options[select.selectedIndex].text.replace(/^[^\wА-Яа-яЁё]+/, '');
   const body = document.getElementById('printArea').textContent;
   const recAddr = document.getElementById('recAddress').value;
-  let toEmail = '';
   const m = recAddr.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
-  if (m) toEmail = m[0];
-  else if (select.value === 'corner_complaint') toEmail = 'delo@fas.gov.ru';
-  window.location.href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  window.location.href = `mailto:${encodeURIComponent(m ? m[0] : '')}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 
 function sendToTgAccount() {
   const body = document.getElementById('printArea').textContent;
   let user = document.getElementById('tgTarget').value.trim();
   if (!user) { showToast('Введите @username получателя!'); document.getElementById('tgTarget').focus(); return; }
-  user = user.replace(/^@+/, '').replace(/^https?:\/\/t\.me\//i, '');
-  fallbackCopy(body, 'Скопировано! Открываю чат — нажмите «Вставить».');
-  setTimeout(() => { window.open(`https://t.me/${encodeURIComponent(user)}?text=${encodeURIComponent(body)}`, '_blank'); }, 300);
+  user = user.replace(/^@+/, '').replace(/^https?:\/\/t\.me\//i, '').replace(/\s+/g, '');
+  fallbackCopy(body, 'Текст скопирован! Открываю чат — нажмите «Вставить».');
+  setTimeout(() => { window.open(`https://t.me/${encodeURIComponent(user)}`, '_blank'); }, 250);
 }
 
 function sendToTgSaved() {
   const body = document.getElementById('printArea').textContent;
-  fallbackCopy(body, 'Скопировано! Выберите «Избранное» в Telegram.');
-  setTimeout(() => { window.open(`https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${encodeURIComponent(body)}`, '_blank'); }, 300);
+  const shortShare = body.length > 1200 ? body.slice(0, 1200) + '...' : body;
+  fallbackCopy(body, 'Полный документ скопирован! Выберите «Избранное» в Telegram.');
+  setTimeout(() => { window.open(`https://t.me/share/url?url=${encodeURIComponent('https://zolotyjsuvij.github.io/')}&text=${encodeURIComponent(shortShare)}`, '_blank'); }, 250);
 }
 
 function downloadDocWord() {
-  const escaped = document.getElementById('printArea').textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
-  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman',serif;font-size:14pt;line-height:1.45;">${escaped}
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const isRU = (document.documentElement.lang === 'ru' || /Спокойная\s+Защита/i.test(document.title));
-
-  // 1. Виправляємо посилання переходу в головний навігатор (у межах своєї країни)
-  document.querySelectorAll('a, button').forEach(el => {
-    if (/Судовий\s+Щит|Судебный\s+Щит/i.test(el.textContent)) {
-      const targetHref = isRU ? 'ru.html' : 'index.html';
-      if (el.tagName === 'A') {
-        el.setAttribute('href', targetHref);
-      } else {
-        el.onclick = () => { window.location.href = targetHref; };
-      }
-    }
-  });
-
-  // 2. Заміна "співвласники" -> "правовласники" та "Боржник / Должник" в інтерфейсі
-  function cleanTerminology(root) {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-    let node;
-    while ((node = walker.nextNode())) {
-      if (!node.nodeValue) continue;
-      let val = node.nodeValue;
-      let changed = false;
-
-      if (/співвласник/i.test(val)) {
-        val = val
-          .replace(/Співвласників/g, 'Правовласників').replace(/співвласників/g, 'правовласників')
-          .replace(/Співвласникам/g, 'Правовласникам').replace(/співвласникам/g, 'правовласникам')
-          .replace(/Співвласниками/g, 'Правовласниками').replace(/співвласниками/g, 'правовласникам')
-          .replace(/Співвласники/g, 'Правовласники').replace(/співвласники/g, 'правовласники')
-          .replace(/Співвласника/g, 'Правовласника').replace(/співвласника/g, 'правовласника')
-          .replace(/Співвласнику/g, 'Правовласнику').replace(/співвласнику/g, 'правовласнику')
-          .replace(/Співвласником/g, 'Правовласником').replace(/співвласником/g, 'правовласником')
-          .replace(/Співвласник/g, 'Правовласник').replace(/співвласник/g, 'правовласник');
-        changed = true;
-      }
-
-      if (/\(Боржник\)/i.test(val)) {
-        val = val.replace(/\(Боржник\)/gi, '(Заявник / Споживач)');
-        changed = true;
-      }
-      if (/\(Должник\)/i.test(val)) {
-        val = val.replace(/\(Должник\)/gi, '(Заявитель / Потребитель)');
-        changed = true;
-      }
-
-      if (changed) node.nodeValue = val;
-    }
-  }
-  cleanTerminology(document.body);
-
-  // 3. Фільтрація згенерованих документів (3-тя особа + "ВИМАГАЄ:" / "ТРЕБУЕТ:")
-  function sanitizeGeneratedText() {
-    cleanTerminology(document.body);
-    const targets = document.querySelectorAll('#docPreview, #printArea, .doc-preview, #outputDoc, pre, textarea[readonly]');
-    targets.forEach(el => {
-      const isInput = (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT');
-      let content = isInput ? el.value : el.innerHTML;
-      if (!content) return;
-
-      if (!isRU) {
-        content = content
-          .replace(/Співвласників/g, 'Правовласників').replace(/співвласників/g, 'правовласників')
-          .replace(/Співвласники/g, 'Правовласники').replace(/співвласники/g, 'правовласники')
-          .replace(/Співвласника/g, 'Правовласника').replace(/співвласника/g, 'правовласника')
-          .replace(/БОРЖНИК/g, 'ЗАЯВНИК (СПОЖИВАЧ)')
-          .replace(/Боржника/g, 'Заявника (Споживача)')
-          .replace(/Боржнику/g, 'Заявнику (Споживачу)')
-          .replace(/Боржником/g, 'Заявником (Споживачем)')
-          .replace(/Боржник/g, 'Заявник (Споживач)')
-          .replace(/\bЯ,\s+/g, 'Заявник (Споживач), ')
-          .replace(/ПРОШУ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
-          .replace(/ПРОСИТЬ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:');
-      } else {
-        content = content
-          .replace(/ДОЛЖНИК/g, 'ЗАЯВИТЕЛЬ (ПОТРЕБИТЕЛЬ)')
-          .replace(/Должника/g, 'Заявителя (Потребителя)')
-          .replace(/Должнику/g, 'Заявителю (Потребителю)')
-          .replace(/Должником/g, 'Заявителем (Потребителем)')
-          .replace(/Должник/g, 'Заявитель (Потребитель)')
-          .replace(/\bЯ,\s+/g, 'Потребитель (Заявитель), ')
-          .replace(/ПРОШУ\s*:/gi, 'ПОТРЕБИТЕЛЬ (ЗАЯВИТЕЛЬ) ТРЕБУЕТ:')
-          .replace(/ПРОСИТ\s*:/gi, 'ПОТРЕБИТЕЛЬ (ЗАЯВИТЕЛЬ) ТРЕБУЕТ:');
-      }
-
-      if (isInput) el.value = content;
-      else el.innerHTML = content;
-    });
-  }
-
-  const observer = new MutationObserver(() => sanitizeGeneratedText());
-  observer.observe(document.body, { childList: true, subtree: true });
-  setTimeout(sanitizeGeneratedText, 300);
-});
-</script>
-
-</body></html>`;
-  const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Spokoynaya_Zashita_Dokument.doc';
+  const escaped = document.getElementById('printArea').textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/
+/g,'<br>');
+  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman',serif;font-size:14pt;line-height:1.45;">${escaped}</body></html>`;
+  const blob = new Blob(['﻿', html], { type: 'application/msword' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Spokoynaya_Zashchita_RF_Dokument.doc';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   showToast('Файл .DOC скачан!');
 }
 
 function downloadTxt() {
   const blob = new Blob([document.getElementById('printArea').textContent], { type: 'text/plain;charset=utf-8' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Spokoynaya_Zashita_GOST_R_7_0_97_2016.txt';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Spokoynaya_Zashchita_RF.txt';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   showToast('Файл .TXT скачан!');
 }
@@ -1850,21 +1659,21 @@ function openPrompter(mode) {
       body.innerHTML = `<div class="modal-prompter">${txt}</div>`;
     } else {
       const txt = document.getElementById('script1').textContent.trim();
-      title.textContent = '🛑 Протест (читать вслух на камеру)';
+      title.textContent = '🛑 Протест (читать вголос на камеру)';
       body.innerHTML = `<div class="modal-prompter">${txt}</div>`;
     }
   } else {
     title.textContent = '🪪 Проверка полномочий (ставьте галочки)';
     body.innerHTML = `
       <div class="modal-prompter" style="border-left-color:#f59e0b; font-size:0.98rem; margin-bottom:8px;">
-        «Просьба предъявить на камеру документы, подтверждающие полномочия именно этой бригады»:
+        «Прошу предъявить на камеру документы, подтверждающие полномочия именно этой бригады»:
       </div>
       <div class="modal-checklist" id="authChecklist">
-        <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>1. Служебное удостоверение</strong> каждого визитёра (ФИО, фото, срок действия, должность — именно бригада, не контролёр).</span></label>
+        <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>1. Служебное удостоверение</strong> каждого визитера (ФИО, фото, срок действия, должность — именно бригада, не контролер).</span></label>
         <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>2. Доверенность или приказ руководителя</strong> (если не руководитель из ЕГРЮЛ — без доверенности по ст. 182, 185 ГК РФ полномочий нет).</span></label>
-        <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>3. Наряд-задание</strong> именно на этот адрес с номером, датой, печатью и подписью руководителя.</span></label>
-        <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>4. Удостоверение по электро-/газобезопасности</strong> (действующий допуск к работам повышенной опасности).</span></label>
-        <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>5. Доказательство уведомления за 20 дней</strong> (п. 119 Правил № 354) и <strong>Акт балансовой принадлежности</strong>.</span></label>
+        <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>3. Наряд-задание</strong> именно на этот адрес с номером, датою, печатью и подписью руководителя.</span></label>
+        <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>4. Удостоверение по электро-/газобезопасности</strong> (действующий допуск к работам).</span></label>
+        <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>5. Доказательство письменного предупреждения за 20 дней</strong> (п. 119 ПП РФ № 354) и <strong>Акт разграничения балансовой принадлежности</strong>.</span></label>
       </div>
       <div id="authCheckStatus" class="modal-check-status">Проверено: 0 из 5 — если хотя бы одного нет, отключение незаконно!</div>
     `;
