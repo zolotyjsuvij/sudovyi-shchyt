@@ -4130,7 +4130,26 @@ runDeadlineCalc();
 </style>
 
 <script>
+// 1. Синхронизация подсветки 4 нижних кнопок при любых переходах
+(function syncStickyNavigation() {
+  const origOpenToolTab = window.openToolTab;
+  window.openToolTab = function(tabId, btn) {
+    if (typeof origOpenToolTab === 'function') origOpenToolTab(tabId, btn);
+    const map = {
+      'tab-analyzer': 'sb-analyzer',
+      'tab-calc': 'sb-calc',
+      'tab-builder': 'sb-builder',
+      'tab-traps': 'sb-traps'
+    };
+    document.querySelectorAll('.sticky-btn').forEach(el => el.classList.remove('is-active'));
+    const sb = document.getElementById(map[tabId]);
+    if (sb) sb.classList.add('is-active');
+  };
+})();
+
+// 2. Все дополнительные модули: ЕДРСР, проверка адвоката/лицензий, хронология, автозамены и очистка текста
 document.addEventListener('DOMContentLoaded', function() {
+  // А. Замена "Боржник" в выпадающих списках
   document.querySelectorAll('select option').forEach(opt => {
     if (opt.textContent.includes('Боржник')) {
       opt.textContent = 'Заявник (Споживач)';
@@ -4138,6 +4157,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
+  // Б. Защита от повторного добавления каркаса обстоятельств
   const factsEl = document.getElementById('f_facts');
   if (factsEl) {
     const parent = factsEl.closest('.form-group');
@@ -4155,495 +4175,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  function sanitizeLegalOutput() {
-    if (factsEl && factsEl.value) {
-      const parts = factsEl.value.split(/(?=1\.\s+Хронологія)/g);
-      if (parts.length > 2) {
-        factsEl.value = parts[0] + parts[1];
-      }
-    }
-
-    const targets = document.querySelectorAll('#docPreview, #printArea, .doc-preview, #outputDoc, pre');
-    targets.forEach(el => {
-      const isInput = (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT');
-      let content = isInput ? el.value : el.innerHTML;
-      if (!content) return;
-
-      content = content
-        .replace(/Боржник\s*\(Споживач\)/gi, 'Заявник (Споживач)')
-        .replace(/БОРЖНИК\s*ПРОСИТЬ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
-        .replace(/БОРЖНИК/g, 'ЗАЯВНИК (СПОЖИВАЧ)')
-        .replace(/Боржника/gi, 'Заявника (Споживача)')
-        .replace(/Боржнику/gi, 'Заявнику (Споживачу)')
-        .replace(/Боржником/gi, 'Заявником (Споживачем)')
-        .replace(/Боржник/gi, 'Заявник (Споживач)')
-        .replace(/\bЯ,\s+/g, 'Заявник (Споживач), ')
-        .replace(/ПРОШУ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
-        .replace(/ПРОСИТЬ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
-        .replace(/(\n\s*){3,}$/g, '');
-
-      if (isInput) el.value = content;
-      else el.innerHTML = content;
-    });
-  }
-
-  if (typeof window.generateDoc === 'function') {
-    const origGen = window.generateDoc;
-    window.generateDoc = function() {
-      origGen.apply(this, arguments);
-      sanitizeLegalOutput();
-    };
-  }
-
-  const origPrint = window.print;
-  window.print = function() {
-    sanitizeLegalOutput();
-    origPrint.apply(this, arguments);
-  };
-
-  setTimeout(sanitizeLegalOutput, 300);
-});
-</script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  function clarifyDatePrompt() {
-    const outBox = document.querySelector('#azResult, .az-result, #analysisResult');
-    if (!outBox) return;
-
-    const text = outBox.innerText || '';
-    const dateBtn = Array.from(outBox.querySelectorAll('button, div, span')).find(el =>
-      el.textContent.includes('Вкажіть «Дату отримання вами»')
-    );
-
-    if (dateBtn) {
-      let specificLabel = '⏱ Вкажіть дату отримання ОСТАННЬОГО документа (рішення, ухвали або постанови ВП):';
-      if (text.includes('Апеляційна скарга') && text.includes('відкрито ВП')) {
-        specificLabel = '⏱ Вкажіть дату ПОДАЧІ АПЕЛЯЦІЇ (або дату виявлення ВП):';
-      } else if (text.includes('Апеляційна скарга')) {
-        specificLabel = '⏱ Вкажіть дату ОТРИМАННЯ ПОВНОГО РІШЕННЯ 1-ї інстанції (для звірки 30 днів апеляції):';
-      } else if (text.includes('відкрито ВП') || text.includes('провадження №')) {
-        specificLabel = '⏱ Вкажіть дату, коли ви ДІЗНАЛИСЯ про відкриття ВП / арешт картки:';
-      }
-      dateBtn.innerHTML = specificLabel;
-    }
-
-    if (!document.getElementById('chronologyChainBox') && outBox.innerHTML.trim().length > 50) {
-      const chainDiv = document.createElement('div');
-      chainDiv.id = 'chronologyChainBox';
-      chainDiv.style.cssText = 'margin-top:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; font-size:0.86rem; color:#1e293b;';
-      chainDiv.innerHTML = `
-        <div style="font-weight:700; color:#1e3a8a; margin-bottom:8px; font-size:0.92rem;">
-          🧭 Покроковий аудит ланцюжка справи (від початку до сьогодні)
-        </div>
-
-        <div style="display:flex; gap:6px; margin-bottom:10px;">
-          <button type="button" id="btnModeDef" onclick="switchChainMode('def')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #1e3a8a; background:#1e3a8a; color:#fff; font-weight:600; font-size:0.8rem; cursor:pointer;">
-            🛡️ Захист відповідача / Арешт
-          </button>
-          <button type="button" id="btnModePlf" onclick="switchChainMode('plf')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:600; font-size:0.8rem; cursor:pointer;">
-            ⚔️ Подання позову / запиту
-          </button>
-        </div>
-
-        <!-- РЕЖИМ 1: ЗАХИСТ (НА МЕНЕ ПОДАЛИ) -->
-        <div id="chainDefFields" style="display:grid; gap:8px;">
-          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-            <label style="font-weight:600; display:block; margin-bottom:3px;">1️⃣ Початок справи (ухвала про відкриття / повістка):</label>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <input type="date" id="ch_start_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-              <select id="ch_start_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
-                <option value="none">❌ Не отримував(ла) — виявлено пізніше</option>
-                <option value="post">✉ Отримано поштою / у суді</option>
-                <option value="esits">💻 Отримано в Е-кабінеті ЄСІТС</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-            <label style="font-weight:600; display:block; margin-bottom:3px;">2️⃣ Рішення / Наказ / Заочне (дата отримання повного тексту):</label>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <input type="date" id="ch_dec_recv" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-              <select id="ch_dec_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
-                <option value="none">❌ Повний текст рішення судом НЕ направлявся</option>
-                <option value="recv">✅ Отримано офіційно (дата ліворуч)</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-            <label style="font-weight:600; display:block; margin-bottom:3px;">3️⃣ Апеляційна скарга / Скасування наказу:</label>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <input type="date" id="ch_app_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-              <select id="ch_app_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
-                <option value="no">⏳ Ще НЕ подавалась</option>
-                <option value="sent">📨 Уже подано до апеляційного суду (дата ліворуч)</option>
-                <option value="opened">⚖ Відкрито апеляційне провадження</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-            <label style="font-weight:600; display:block; margin-bottom:3px;">4️⃣ Виконавче провадження / Арешт (дата виявлення):</label>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <input type="date" id="ch_vp_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-              <select id="ch_vp_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
-                <option value="no">Немає ВП / арешту</option>
-                <option value="arrest_unnotified">💳 Наявний арешт (постанову про відкриття ВП поштою не отримувано)</option>
-                <option value="arrest_recv">📩 Отримано постанову про відкриття ВП офіційно</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- РЕЖИМ 2: НАСТУП (Я ПОДАЮ ПОЗОВ / ЗАПИТ / ЗАБЕЗПЕЧЕННЯ) -->
-        <div id="chainPlfFields" style="display:none; gap:8px;">
-          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-            <label style="font-weight:600; display:block; margin-bottom:3px;">1️⃣ Досудовий запит / Вимога (Форма №23 / №34):</label>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <input type="date" id="plf_req_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-              <select id="plf_req_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
-                <option value="no">Не подавалось — звернення одразу до суду</option>
-                <option value="pub_info">⚡ Запит публічної інформації (5 роб. дн.)</option>
-                <option value="claim">📄 Досудова вимога / скарга ЗАП (30 дн.)</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-            <label style="font-weight:600; display:block; margin-bottom:3px;">2️⃣ Подання позову + «Стоп-кран» (забезпечення позову):</label>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <input type="date" id="plf_suit_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-              <select id="plf_suit_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
-                <option value="prep">📝 На етапі підготовки до подання</option>
-                <option value="sent_stop">🔥 Подано позов + заяву про забезпечення позову (2 дні)</option>
-                <option value="sent_suit">📨 Подано позов / адмінпозов (5 днів)</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-            <label style="font-weight:600; display:block; margin-bottom:3px;">3️⃣ Реакція суду (ухвала «без руху» або відкриття):</label>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <input type="date" id="plf_court_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-              <select id="plf_court_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
-                <option value="wait">⏳ Очікується ухвала в ЄСІТС</option>
-                <option value="no_move">⚠️ Залишено «без руху» (строк до 10 дн.)</option>
-                <option value="opened">✅ Відкрито провадження / застосовано забезпечення позову</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-            <label style="font-weight:600; display:block; margin-bottom:3px;">4️⃣ Рішення на вашу користь → Судовий контроль:</label>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <input type="date" id="plf_win_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-              <select id="plf_win_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:180px;">
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  // 1. Пояснюємо біля поля дати в «Машині часу», дату ЯКОГО САМЕ документа вводити
-  const lastDocSelect = Array.from(document.querySelectorAll('select')).find(s =>
-    s.innerText.includes('Автовизначення з тексту')
-  );
-
-  if (lastDocSelect) {
-    const updateDateLabels = () => {
-      const valText = lastDocSelect.options[lastDocSelect.selectedIndex]?.text || '';
-      const parentBox = lastDocSelect.closest('div');
-      if (!parentBox) return;
-
-      const labels = Array.from(parentBox.querySelectorAll('label, div, span'));
-      const dateLbl = labels.find(el => el.textContent.trim().startsWith('Дата отримання цього документа'));
-      if (dateLbl) {
-        if (valText.includes('Автовизначення')) {
-          dateLbl.innerHTML = '<b>Дата отримання ОСТАННЬОГО документа</b> (наприклад, ухвали або постанови ВП — або оберіть конкретний документ вище):';
-        } else {
-          dateLbl.innerHTML = `<b>Дата отримання документа «${valText}»:</b>`;
-        }
-      }
-    };
-    lastDocSelect.addEventListener('change', updateDateLabels);
-    setTimeout(updateDateLabels, 300);
-  }
-
-  // 2. Вбудовуємо покроковий аудит ланцюжка справи прямо під кнопкою «Проаналізувати документи» / у висновок
-  function injectChronologyAudit() {
-    const outBox = document.querySelector('#azResult, .az-result, #analysisResult');
-    if (!outBox || document.getElementById('chronologyChainBox')) return;
-    if (outBox.innerText.trim().length < 40) return;
-
-    // Уточнюємо жовту кнопку дати у висновку
-    const yellowDate = Array.from(outBox.querySelectorAll('button, div, span')).find(el =>
-      el.textContent.includes('Вкажіть «Дату отримання вами»')
-    );
-    if (yellowDate) {
-      yellowDate.innerHTML = '⏱ <b>Не знаєте, яку дату ввести?</b> Заповніть покроковий ланцюжок нижче — система розбере кожен документ окремо:';
-    }
-
-    const chainDiv = document.createElement('div');
-    chainDiv.id = 'chronologyChainBox';
-    chainDiv.style.cssText = 'margin-top:12px; background:#f8fafc; border:2px solid #93c5fd; border-radius:10px; padding:12px; font-size:0.86rem; color:#1e293b;';
-    chainDiv.innerHTML = `
-      <div style="font-weight:700; color:#1e3a8a; margin-bottom:8px; font-size:0.94rem;">
-        🧭 Покроковий розбір ланцюжка справи (для пакету з кількох документів)
-      </div>
-
-      <div style="display:flex; gap:6px; margin-bottom:10px;">
-        <button type="button" id="btnModeDef" onclick="switchChainMode('def')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #1e3a8a; background:#1e3a8a; color:#fff; font-weight:600; font-size:0.8rem; cursor:pointer;">
-          🛡️ Захист відповідача / Апеляція / ВП
-        </button>
-        <button type="button" id="btnModePlf" onclick="switchChainMode('plf')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:600; font-size:0.8rem; cursor:pointer;">
-          ⚔️ Подання позову / запиту
-        </button>
-      </div>
-
-      <!-- РЕЖИМ 1: ЗАХИСТ / АПЕЛЯЦІЯ / ВП -->
-      <div id="chainDefFields" style="display:grid; gap:8px;">
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">1️⃣ Початок справи (позов / ухвала про відкриття / повістка):</label>
-          <select id="ch_start_status" onchange="evaluateChronologyChain()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <option value="none">❌ Позов і повістки на початку НЕ отримував(ла)</option>
-            <option value="post">✉ Отримував(ла) поштою / в суді</option>
-            <option value="esits">💻 Отримував(ла) в Е-кабінеті ЄСІТС</option>
-          </select>
-        </div>
-
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">2️⃣ Рішення суду 1-ї інстанції (дата ОТРИМАННЯ повного тексту):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="ch_dec_recv" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <select id="ch_dec_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
-              <option value="none">❌ Суд НЕ надсилав повний текст</option>
-              <option value="recv">✅ Отримано (дата зліва)</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">3️⃣ Апеляційна скарга (дата ПОДАЧІ скарги):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="ch_app_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <select id="ch_app_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
-              <option value="sent">📨 Вже подана (дата зліва)</option>
-              <option value="opened">⚖ Є ухвала про відкриття апеляції</option>
-              <option value="no_move">⚠️ Є ухвала апеляції «без руху»</option>
-              <option value="no">⏳ Ще НЕ подавалась</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">4️⃣ Виконавче провадження / Арешт (дата, коли ДІЗНАЛИСЯ):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="ch_vp_date" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <select id="ch_vp_status" onchange="evaluateChronologyChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
-              <option value="arrest_unnotified">💳 Відкрито ВП / арешт (поштою не отримував)</option>
-              <option value="arrest_recv">📩 Отримано постанову про відкриття ВП офіційно</option>
-              <option value="no">Немає ВП / арешту</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- РЕЖИМ 2: Я ПОДАЮ ПОЗОВ / ЗАПИТ -->
-      <div id="chainPlfFields" style="display:none; gap:8px;">
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">1️⃣ Досудовий запит / Вимога (дата відправки):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="plf_req_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <select id="plf_req_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
-              <option value="no">Одразу подаю в суд</option>
-              <option value="pub_info">⚡ Запит публічної інформації (5 роб. дн.)</option>
-              <option value="claim">📄 Досудова вимога / скарга ЗАП (30 дн.)</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">2️⃣ Подання позову + «Стоп-кран» (забезпечення):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="plf_suit_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <select id="plf_suit_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
-              <option value="sent_stop">🔥 Подано позов + заяву про забезпечення позову (2 дні)</option>
-              <option value="sent_suit">📨 Подано позов / адмінпозов (5 днів)</option>
-              <option value="prep">📝 На етапі підготовки до подання</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">3️⃣ Реакція суду (дата ухвали в ЄСІТС):</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <input type="date" id="plf_court_date" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px;">
-            <select id="plf_court_status" onchange="evaluatePlaintiffChain()" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; flex:1; min-width:170px;">
-              <option value="wait">⏳ Чекаю ухвалу суду</option>
-              <option value="no_move">⚠️ Залишили «без руху» (до 10 дн. на Форму №22)</option>
-              <option value="opened">✅ Відкрито провадження / застосовано забезпечення позову</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
-          <label style="font-weight:600; display:block; margin-bottom:3px;">4️⃣ Виконання рішення після перемоги:</label>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const analyzeBtn = Array.from(document.querySelectorAll('button')).find(b =>
-    b.textContent.includes('Проаналізувати документи')
-  );
-  if (!analyzeBtn || document.getElementById('edrsrIntelBox')) return;
-
-  const intelBox = document.createElement('div');
-  intelBox.id = 'edrsrIntelBox';
-  intelBox.style.cssText = 'margin:10px 0; background:#f0fdf4; border:1px solid #86efac; border-radius:9px; padding:10px 12px; font-size:0.84rem; color:#14532d;';
-  intelBox.innerHTML = `
-    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-      <strong>🕵️ Розвідка по ЄДРСР (аналіз слабких місць опонента):</strong>
-      <button type="button" onclick="runEdrsrPracticeScan()" style="background:#15803d; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:0.8rem; font-weight:600; cursor:pointer;">
-        ⚡ Витягти козирі з рішень
-      </button>
-    </div>
-
-    <details style="margin-top:6px; background:#fff; border:1px solid #bbf7d0; border-radius:6px; padding:6px 9px; font-size:0.8rem; color:#1e293b;">
-      <summary style="cursor:pointer; font-weight:700; color:#15803d;">📖 Як правильно шукати в ЄДРСР для 1-ї інстанції (натисніть для алгоритму)</summary>
-      <ol style="padding-left:18px; margin:6px 0 2px 0; line-height:1.45;">
-        <li style="margin-bottom:4px;"><b>Рівень 1 — Верховний Суд (Касація, 2024–2026):</b> найсильніший козир! Суд 1-ї інстанції зобов’язаний враховувати висновки ВС (ч. 4 ст. 263 ЦПК). Шукайте в ЄДРСР по назві опонента + форма «Постанова» + інстанція «Касаційна».</li>
-        <li style="margin-bottom:4px;"><b>Рівень 2 — Апеляційний суд вашої області:</b> суддя 1-ї інстанції боїться скасування, тому підкоряється практиці «своєї» апеляції. Шукайте постанови вашої області, де опоненту відмовили.</li>
-        <li><b>Рівень 3 — 1-ша інстанція проти цього опонента:</b> введіть у пошук ЄДРСР код ЄДРПОУ опонента та фразу <code>"у задоволенні позову" "відмовити"</code> — скачайте 3–10 свіжих рішень (DOC/PDF) і завантажте їх сюди.</li>
-      </ol>
-    </details>
-
-    <div id="edrsrIntelResult" style="display:none; margin-top:8px; background:#fff; border:1px solid #bbf7d0; border-radius:7px; padding:9px; color:#1e293b;"></div>
-  `;
-
-  analyzeBtn.parentNode.insertBefore(intelBox, analyzeBtn);
-
-  window.runEdrsrPracticeScan = function() {
-    const rawArea = document.getElementById('azText');
-    const resDiv = document.getElementById('edrsrIntelResult');
-    if (!rawArea || !resDiv) return;
-
-    const text = rawArea.value || '';
-    if (text.trim().length < 100) {
-      resDiv.style.display = 'block';
-      resDiv.innerHTML = '⚠️ Спочатку завантажте 3–10 файлів рішень з ЄДРСР (DOC/PDF) у поле вище.';
-      return;
-    }
-
-    const findings = new Array();
-
-    // Визначаємо рівень інстанції завантажених рішень
-    if (/Верховн(ий|ого)\s+Суд/i.test(text)) {
-      findings.push('🏆 <b>Знайдено позицію Верховного Суду (Касація):</b> обов’язкова до врахування судом 1-ї інстанції згідно з ч. 4 ст. 263 ЦПК України!');
-    }
-    if (/Апеляційн(ий|ого)\s+суд/i.test(text)) {
-      findings.push('⚖ <b>Знайдено практику Апеляційного суду:</b> сильний орієнтир для судді 1-ї інстанції, щоб уникнути скасування рішення.');
-    }
-
-    const patterns = [
-      { rx: /у задоволенні позову.*відмовити|відмовити у задоволенні позовних вимог/gi, label: '✅ <b>Відмовні рішення проти опонента</b> — вимоги визнано необґрунтованими.' },
-      { rx: /залишити без розгляду/gi, label: '✅ <b>Залишення без розгляду</b> — системні порушення форми позову, строків або повноважень представника.' },
-      { rx: /не надано належних та допустимих доказів|не доведено належними доказами/gi, label: '📌 <b>Недоведеність первинними документами (ст. 76–81 ЦПК)</b> — суд відхиляє односторонні розрахунки та таблиці позивача.' },
-      { rx: /позовн[аої]\s+давн[іо]ст/gi, label: '📌 <b>Позовна давність (ст. 257, 267 ЦК)</b> — позивач регулярно включає в позов вимоги старше 3 років.' },
-      { rx: /договір.*не укладався|відсутній підпис|акт розмежування/gi, label: '📌 <b>Дефект договору / акту розмежування</b> — не доведено факт укладення договору або межі відповідальності.' },
-      { rx: /повірк[аиу]\s+лічильник|показник[иів]\s+лічильник/gi, label: '📌 <b>Спори щодо лічильника / повірки</b> — суд стає на бік споживача за відсутності належних актів фіксації.' },
-      { rx: /534\s*ЦК|черговість погашення/gi, label: '📌 <b>Незаконне зарахування поточних платежів на старий борг (ст. 534 ЦК)</b> — такі перерахунки визнаються неправомірними.' }
-    ];
-
-    patterns.forEach(p => {
-      if (p.rx.test(text)) findings.push(p.label);
-    });
-
-    const vsMatches = text.match(/справ[аиі]\s*№\s*\d+\/\d+\/\d+(-ц|-а|-г)?/gi) || new Array();
-    const uniqueCases = Array.from(new Set(vsMatches.map(s => s.replace(/\s+/g, ' ').trim()))).slice(0, 8);
-
-    resDiv.style.display = 'block';
-    let html = '<div style="font-weight:700; color:#15803d; margin-bottom:5px;">📊 Знайдені аргументи з практики ЄДРСР:</div>';
-    html += findings.length
-      ? '<ul style="padding-left:18px; margin:0 0 8px 0; line-height:1.45;">' + findings.map(f => `<li style="margin-bottom:4px;">${f}</li>`).join('') + '</ul>'
-      : '<p style="margin:0 0 6px 0;">Явних відмовних маркерів не знайдено — переконайтеся, що завантажені саме рішення про відмову в позові.</p>';
-
-    if (uniqueCases.length) {
-      html += `<div style="font-size:0.8rem; background:#f8fafc; padding:6px 8px; border-radius:5px; border:1px solid #cbd5e1; margin-bottom:8px;">
-        <b>📚 Згадані прецедентні справи:</b> ${uniqueCases.join(', ')}
-      </div>`;
-    }
-
-    html += `<button type="button" onclick="transferEdrsrToFacts()" style="background:#1e3a8a; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:0.8rem; cursor:pointer;">
-      📥 Перенести ці аргументи у «Ключові обставини» конструктора
-    </button>`;
-
-    resDiv.innerHTML = html;
-  };
-
-  window.transferEdrsrToFacts = function() {
-    const resDiv = document.getElementById('edrsrIntelResult');
-    const factsEl = document.getElementById('f_facts');
-    if (!resDiv || !factsEl) return;
-
-    const cleanSummary = resDiv.innerText
-      .replace('📊 Знайдені аргументи з практики ЄДРСР:', 'Релевантна судова практика ЄДРСР щодо опонента (ч. 4 ст. 263 ЦПК):')
-      .replace('📥 Перенести ці аргументи у «Ключові обставини» конструктора', '')
-      .trim();
-
-    factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '\n\n' + cleanSummary : cleanSummary;
-    if (typeof generateDoc === 'function') generateDoc();
-    if (typeof showToast === 'function') showToast('Практику ЄДРСР додано у конструктор!');
-  };
-});
-</script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const edrsrBox = document.getElementById('edrsrIntelBox');
-  const targetAnchor = edrsrBox || Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Проаналізувати документи'));
-  if (!targetAnchor || document.getElementById('opponentAuditBox')) return;
-
-  const auditDiv = document.createElement('div');
-  auditDiv.id = 'opponentAuditBox';
-  auditDiv.style.cssText = 'margin:10px 0; background:#eff6ff; border:1px solid #93c5fd; border-radius:9px; padding:10px 12px; font-size:0.84rem; color:#1e3a8a;';
-  auditDiv.innerHTML = `
-    <div style="font-weight:700; margin-bottom:6px;">🔍 Перевірка ліцензій опонента та «конвеєра» адвоката:</div>
-    <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-      <a href="https://bank.gov.ua" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:4px 8px; border-radius:5px; text-decoration:none; font-size:0.78rem; font-weight:600;">
-        🏦 Ліцензія НБУ (КІС НБУ)
-      </a>
-      <a href="https://unba.org.ua" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:4px 8px; border-radius:5px; text-decoration:none; font-size:0.78rem; font-weight:600;">
-        ⚖ Реєстр адвокатів (ЄРАУ)
-      </a>
-      <a href="https://sudovispravy.com.ua" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:4px 8px; border-radius:5px; text-decoration:none; font-size:0.78rem; font-weight:600;">
-        📊 Кількість справ адвоката
-      </a>
-      <a href="https://minjust.gov.ua" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:4px 8px; border-radius:5px; text-decoration:none; font-size:0.78rem; font-weight:600;">
-        🏢 ЄДР (статус/директор)
-      </a>
-    </div>
-    <button type="button" onclick="insertLawyerConveyorArg()" style="background:#1e40af; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:0.79rem; font-weight:600; cursor:pointer;">
-      ➕ Додати в конструктор аргумент проти гонорару «конвеєрного» адвоката та перевірку ліцензії
-    </button>
-  `;
-
-  targetAnchor.parentNode.insertBefore(auditDiv, targetAnchor.nextSibling);
-
-  window.insertLawyerConveyorArg = function() {
-    const factsEl = document.getElementById('f_facts');
-    if (!factsEl) return;
-
-    const argText = 
-`4. Неспівмірність витрат на правничу допомогу та «конвеєрний» характер позову (ч. 4, 5 ст. 137 ЦПК України): За даними відкритих судових реєстрів, представник позивача здійснює масове представництво у понад 1 000 однотипних справах за ідентичними шаблонами заяв. Позовна заява не містить індивідуального правового аналізу, не надано первинних платіжних доручень про фактичну оплату гонорару (постанова ВП ВС від 16.11.2022 у справі № 922/1964/21), що виключає стягнення заявлених витрат зі Споживача.
-5. Перевірка правосуб’єктності та ліцензії (ст. 1077 ЦК України): Позивачем не підтверджено наявність чинної ліцензії НБУ на здійснення факторингових / фінансових операцій на момент укладення договору відступлення права вимоги та подання позову.`;
-
-    if (factsEl.value.includes('4. Неспівмірність витрат')) {
-      if (typeof showToast === 'function') showToast('Аргумент щодо адвоката та ліцензії вже додано!');
-      return;
-    }
-
-    factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '\n\n' + argText : argText;
-    if (typeof generateDoc === 'function') generateDoc();
-    if (typeof showToast === 'function') showToast('Аргумент проти гонорару адвоката та ліцензії додано!');
-  };
-});
-</script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  // 1. Заміна "співвласників" -> "правовласників" по всьому тексту сторінки та в шаблонах
+  // В. Замена "співвласників" -> "правовласників" по тексту
   function replaceCoOwnersText(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
     let node;
@@ -4671,20 +4203,156 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   replaceCoOwnersText(document.body);
 
-  // 2. Виправлення логіки дати залежно від кількості файлів (1 файл vs пакет) та сторони (отримано vs подано нами)
-  function fixSmartDatePrompt() {
-    const outBox = document.querySelector('#azResult, .az-result, #analysisResult');
-    const rawText = document.getElementById('azText')?.value || '';
-    if (!outBox || outBox.innerText.trim().length < 30) return;
+  // Г. Вставка блока «Розвідка по ЄДРСР» и «Перевірка ліцензій / адвоката» в Анализатор
+  const analyzeBtn = Array.from(document.querySelectorAll('button')).find(b =>
+    b.textContent.includes('Проаналізувати документи')
+  );
+  if (analyzeBtn && !document.getElementById('edrsrIntelBox')) {
+    const intelBox = document.createElement('div');
+    intelBox.id = 'edrsrIntelBox';
+    intelBox.style.cssText = 'margin:10px 0; background:#f0fdf4; border:1px solid #86efac; border-radius:9px; padding:10px 12px; font-size:0.84rem; color:#14532d;';
+    intelBox.innerHTML = `
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <strong>🕵️ Розвідка по ЄДРСР (аналіз слабких місць опонента):</strong>
+        <button type="button" onclick="runEdrsrPracticeScan()" style="background:#15803d; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:0.8rem; font-weight:600; cursor:pointer;">
+          ⚡ Витягти козирі з рішень
+        </button>
+      </div>
+      <details style="margin-top:6px; background:#fff; border:1px solid #bbf7d0; border-radius:6px; padding:6px 9px; font-size:0.8rem; color:#1e293b;">
+        <summary style="cursor:pointer; font-weight:700; color:#15803d;">📖 Як правильно шукати в ЄДРСР для 1-ї інстанції (натисніть для алгоритму)</summary>
+        <ol style="padding-left:18px; margin:6px 0 2px 0; line-height:1.45;">
+          <li style="margin-bottom:4px;"><b>Рівень 1 — Верховний Суд (Касація, 2024–2026):</b> найсильніший козир! Суд 1-ї інстанції зобов’язаний враховувати висновки ВС (ч. 4 ст. 263 ЦПК).</li>
+          <li style="margin-bottom:4px;"><b>Рівень 2 — Апеляційний суд вашої області:</b> шукайте постанови вашої області, де опоненту відмовили.</li>
+          <li><b>Рівень 3 — 1-ша інстанція проти цього опонента:</b> введіть у пошук ЄДРСР код ЄДРПОУ опонента та фразу <code>"у задоволенні позову" "відмовити"</code> — скачайте 3–10 свіжих рішень (DOC/PDF) і завантажте їх сюди.</li>
+        </ol>
+      </details>
+      <div id="edrsrIntelResult" style="display:none; margin-top:8px; background:#fff; border:1px solid #bbf7d0; border-radius:7px; padding:9px; color:#1e293b;"></div>
+    `;
+    analyzeBtn.parentNode.insertBefore(intelBox, analyzeBtn);
 
-    // Рахуємо кількість завантажених файлів за маркерними заголовками ===== ФАЙЛ: ... =====
+    const auditDiv = document.createElement('div');
+    auditDiv.id = 'opponentAuditBox';
+    auditDiv.style.cssText = 'margin:10px 0; background:#eff6ff; border:1px solid #93c5fd; border-radius:9px; padding:10px 12px; font-size:0.84rem; color:#1e3a8a;';
+    auditDiv.innerHTML = `
+      <div style="font-weight:700; margin-bottom:6px;">🔍 Перевірка ліцензій опонента та «конвеєра» адвоката:</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+        <a href="https://bank.gov.ua" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:4px 8px; border-radius:5px; text-decoration:none; font-size:0.78rem; font-weight:600;">🏦 Ліцензія НБУ (КІС НБУ)</a>
+        <a href="https://unba.org.ua" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:4px 8px; border-radius:5px; text-decoration:none; font-size:0.78rem; font-weight:600;">⚖ Реєстр адвокатів (ЄРАУ)</a>
+        <a href="https://sudovispravy.com.ua" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:4px 8px; border-radius:5px; text-decoration:none; font-size:0.78rem; font-weight:600;">📊 Кількість справ адвоката</a>
+        <a href="https://minjust.gov.ua" target="_blank" rel="noopener" style="background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:4px 8px; border-radius:5px; text-decoration:none; font-size:0.78rem; font-weight:600;">🏢 ЄДР (статус/директор)</a>
+      </div>
+      <button type="button" onclick="insertLawyerConveyorArg()" style="background:#1e40af; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:0.79rem; font-weight:600; cursor:pointer;">
+        ➕ Додати в конструктор аргумент проти гонорару «конвеєрного» адвоката та перевірку ліцензії
+      </button>
+    `;
+    intelBox.parentNode.insertBefore(auditDiv, intelBox.nextSibling);
+  }
+
+  // Д. Пошаговый разбор цепочки дела в результатах Анализатора (#azOutput)
+  const azOut = document.getElementById('azOutput');
+  if (azOut && !document.getElementById('chronologyChainBox')) {
+    const chainDiv = document.createElement('div');
+    chainDiv.id = 'chronologyChainBox';
+    chainDiv.style.cssText = 'margin-top:12px; background:#f8fafc; border:2px solid #93c5fd; border-radius:10px; padding:12px; font-size:0.86rem; color:#1e293b;';
+    chainDiv.innerHTML = `
+      <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px; font-size:0.93rem;">
+        🧭 Покроковий розбір ланцюжка справи (для пакету з кількох документів)
+      </div>
+      <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <button type="button" id="btnModeDef" onclick="switchChainMode('def')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #1e3a8a; background:#1e3a8a; color:#fff; font-weight:700; font-size:0.8rem; cursor:pointer;">
+          🛡️ Захист відповідача / Апеляція / ВП
+        </button>
+        <button type="button" id="btnModePlf" onclick="switchChainMode('plf')" style="flex:1; padding:7px 8px; border-radius:7px; border:2px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:700; font-size:0.8rem; cursor:pointer;">
+          ⚔️ Подання позову / запиту
+        </button>
+      </div>
+
+      <div id="chainDefFields" style="display:grid; gap:8px;">
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">1️⃣ Початок справи (позов / ухвала / повістка):</label>
+          <select id="ch_start_status" onchange="evaluateChronologyChain()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <option value="none">❌ Позов і повістки на початку НЕ отримував(ла)</option>
+            <option value="post">✉ Отримував(ла) поштою / в суді</option>
+            <option value="esits">💻 Отримував(ла) в Е-кабінеті ЄСІТС</option>
+          </select>
+        </div>
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">2️⃣ Рішення суду 1-ї інстанції / Наказ / Заочне:</label>
+          <select id="ch_dec_status" onchange="evaluateChronologyChain()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <option value="none">❌ Суд НЕ надсилав повний текст рішення</option>
+            <option value="recv">✅ Повний текст отримано офіційно</option>
+          </select>
+        </div>
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">3️⃣ Апеляційна скарга / Скасування наказу:</label>
+          <select id="ch_app_status" onchange="evaluateChronologyChain()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <option value="no">⏳ Ще НЕ подавалась</option>
+            <option value="sent">📨 Вже подана до апеляційного суду</option>
+            <option value="no_move">⚠️ Є ухвала апеляції «без руху» (ст. 357 ЦПК)</option>
+            <option value="opened">⚖ Відкрито апеляційне провадження</option>
+          </select>
+        </div>
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">4️⃣ Виконавче провадження / Арешт:</label>
+          <select id="ch_vp_status" onchange="evaluateChronologyChain()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <option value="no">Немає ВП / арешту</option>
+            <option value="arrest_unnotified">💳 Відкрито ВП / арешт (поштою не отримував)</option>
+            <option value="arrest_recv">📩 Отримано постанову про відкриття ВП офіційно</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="chainPlfFields" style="display:none; gap:8px;">
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">1️⃣ Досудовий запит / Вимога:</label>
+          <select id="plf_req_status" onchange="evaluatePlaintiffChain()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <option value="no">Одразу подаю в суд</option>
+            <option value="pub_info">⚡ Запит публічної інформації (5 роб. дн.)</option>
+            <option value="claim">📄 Досудова вимога / скарга ЗАП (30 дн.)</option>
+          </select>
+        </div>
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">2️⃣ Подання позову + «Стоп-кран» (забезпечення):</label>
+          <select id="plf_suit_status" onchange="evaluatePlaintiffChain()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <option value="prep">📝 На етапі підготовки до подання</option>
+            <option value="sent_stop">🔥 Подано позов + заяву про забезпечення (2 дні)</option>
+            <option value="sent_suit">📨 Подано позов / адмінпозов (5 днів)</option>
+          </select>
+        </div>
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">3️⃣ Реакція суду в ЄСІТС:</label>
+          <select id="plf_court_status" onchange="evaluatePlaintiffChain()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <option value="wait">⏳ Чекаю ухвалу суду</option>
+            <option value="no_move">⚠️ Залишили «без руху» (до 10 дн. на Форму №22)</option>
+            <option value="opened">✅ Відкрито провадження / застосовано забезпечення</option>
+          </select>
+        </div>
+        <div style="background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">
+          <label style="font-weight:700; display:block; margin-bottom:3px;">4️⃣ Виконання рішення після перемоги:</label>
+          <select id="plf_win_status" onchange="evaluatePlaintiffChain()" style="width:100%; padding:5px 6px; border:1px solid #cbd5e1; border-radius:5px;">
+            <option value="no">Рішення ще не ухвалено</option>
+            <option value="not_exec">🔥 Боржник не виконує рішення (подати Форму №15)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="chainVerdictBox" style="margin-top:10px; padding:9px 11px; border-radius:8px; background:#eff6ff; border-left:4px solid #1e3a8a; font-size:0.85rem;">
+        Оберіть статуси вище — система сформує точний план дій.
+      </div>
+    `;
+    azOut.insertBefore(chainDiv, azOut.firstChild);
+  }
+
+  // Е. Подсказка по дате в «Машині часу» (1 файл vs пакет)
+  function fixSmartDatePrompt() {
+    const outBox = document.getElementById('azOutput');
+    const rawText = document.getElementById('azText')?.value || '';
+    if (!outBox || !outBox.classList.contains('show')) return;
+
     const fileHeaders = rawText.match(/=====\s*ФАЙЛ:/gi);
     const fileCount = fileHeaders ? fileHeaders.length : (rawText.trim().length > 0 ? 1 : 0);
-
-    // Визначаємо, чи є документ вихідним від нашої сторони
     const isOutgoingDoc = /(апеляційна скарга|позовна заява|відзив на позов|заява про забезпечення|заява про визначення поточного рахунку|скарга на дії)/i.test(rawText.slice(0, 1500));
 
-    // Знаходимо жовту плашку "Вкажіть «Дату отримання вами»" у блоці висновку
     const promptEl = Array.from(outBox.querySelectorAll('div, button, span')).find(el =>
       el.children.length === 0 && (
         el.textContent.includes('Вкажіть «Дату отримання вами»') ||
@@ -4693,93 +4361,189 @@ document.addEventListener('DOMContentLoaded', function() {
       )
     );
 
-    // Знаходимо підпис у блоці "Машина часу" зверху
-    const timeMachineLabel = Array.from(document.querySelectorAll('label, div')).find(el =>
-      el.children.length === 0 && (
-        el.textContent.trim().startsWith('Дата отримання цього документа') ||
-        el.textContent.trim().startsWith('Дата подання / відправки')
-      )
-    );
-
-    if (fileCount > 1) {
-      // ПАКЕТ ДОКУМЕНТІВ (2 і більше файлів): не кидаємо в одне поле, а ведемо на покрокову хронологію
-      if (promptEl) {
-        promptEl.innerHTML = `🗂 Завантажено пакет (${fileCount} файлів): вкажіть дати по кожному етапу в хронології нижче ↓`;
-        promptEl.onclick = function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          const chainBox = document.getElementById('chronologyChainBox');
-          if (chainBox) chainBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        };
-      }
-      if (timeMachineLabel) {
-        timeMachineLabel.textContent = `Дата отримання / подання ОСТАННЬОГО документа з пакету (${fileCount} шт.):`;
-      }
-    } else if (fileCount === 1) {
-      // ОДИН ДОКУМЕНТ: розрізняємо "подано нами" vs "отримано від суду/опонента"
-      if (isOutgoingDoc) {
-        if (promptEl) {
-          promptEl.innerHTML = '📤 Вкажіть дату ПОДАННЯ / ВІДПРАВКИ вашого документа (натисніть сюди):';
-        }
-        if (timeMachineLabel) {
-          timeMachineLabel.textContent = 'Дата подання / відправки цього документа вашою стороною:';
-        }
-      } else {
-        if (promptEl) {
-          promptEl.innerHTML = '📥 Вкажіть «Дату отримання вами» цього документа (натисніть сюди):';
-        }
-        if (timeMachineLabel) {
-          timeMachineLabel.textContent = 'Дата отримання цього документа (за поштовим треком / ЄСІТС):';
-        }
-      }
+    if (fileCount > 1 && promptEl) {
+      promptEl.innerHTML = `🗂 Завантажено пакет (${fileCount} файлів): вкажіть дати по кожному етапу в хронології нижче ↓`;
+      promptEl.onclick = function(e) {
+        e.preventDefault();
+        const chainBox = document.getElementById('chronologyChainBox');
+        if (chainBox) chainBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+    } else if (fileCount === 1 && promptEl) {
+      promptEl.innerHTML = isOutgoingDoc
+        ? '📤 Вкажіть дату ПОДАННЯ / ВІДПРАВКИ вашого документа (натисніть сюди):'
+        : '📥 Вкажіть «Дату отримання вами» цього документа (натисніть сюди):';
     }
   }
 
-  // 3. Очистка всіх згенерованих заяв від "Боржник", "співвласників" та першої особи "Я"
+  // Ж. Очистка сгенерированных заявлений от "Боржник", "співвласників" и 1-го лица "Я"
+  function sanitizeLegalOutput() {
+    replaceCoOwnersText(document.body);
+    if (factsEl && factsEl.value) {
+      const parts = factsEl.value.split(/(?=1\.\s+Хронологія)/g);
+      if (parts.length > 2) factsEl.value = parts[0] + parts[1];
+    }
+    const targets = document.querySelectorAll('#docPreview, #printArea, .doc-preview, #outputDoc, pre');
+    targets.forEach(el => {
+      const isInput = (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT');
+      let content = isInput ? el.value : el.innerHTML;
+      if (!content) return;
+      content = content
+        .replace(/Співвласників/g, 'Правовласників').replace(/співвласників/g, 'правовласників')
+        .replace(/Співвласники/g, 'Правовласники').replace(/співвласники/g, 'правовласники')
+        .replace(/Співвласника/g, 'Правовласника').replace(/співвласника/g, 'правовласника')
+        .replace(/Боржник\s*\(Споживач\)/gi, 'Заявник (Споживач)')
+        .replace(/БОРЖНИК\s*ПРОСИТЬ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
+        .replace(/БОРЖНИК/g, 'ЗАЯВНИК (СПОЖИВАЧ)')
+        .replace(/Боржника/gi, 'Заявника (Споживача)')
+        .replace(/Боржнику/gi, 'Заявнику (Споживачу)')
+        .replace(/Боржником/gi, 'Заявником (Споживачем)')
+        .replace(/Боржник/gi, 'Заявник (Споживач)')
+        .replace(/Я,\s+/g, 'Заявник (Споживач), ')
+        .replace(/ПРОШУ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
+        .replace(/ПРОСИТЬ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
+        .replace(/(
+\s*){3,}$/g, '');
+      if (isInput) el.value = content;
+      else el.innerHTML = content;
+    });
+  }
+
   if (typeof window.generateDoc === 'function') {
     const origGen = window.generateDoc;
     window.generateDoc = function() {
       origGen.apply(this, arguments);
-      replaceCoOwnersText(document.body);
-
-      const targets = document.querySelectorAll('#docPreview, #printArea, .doc-preview, #outputDoc, pre');
-      targets.forEach(el => {
-        const isInput = (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT');
-        let content = isInput ? el.value : el.innerHTML;
-        if (!content) return;
-
-        content = content
-          .replace(/Співвласників/g, 'Правовласників')
-          .replace(/співвласників/g, 'правовласників')
-          .replace(/Співвласники/g, 'Правовласники')
-          .replace(/співвласники/g, 'правовласники')
-          .replace(/Співвласника/g, 'Правовласника')
-          .replace(/співвласника/g, 'правовласника')
-          .replace(/Боржник\s*\(Споживач\)/gi, 'Заявник (Споживач)')
-          .replace(/БОРЖНИК\s*ПРОСИТЬ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
-          .replace(/БОРЖНИК/g, 'ЗАЯВНИК (СПОЖИВАЧ)')
-          .replace(/Боржника/gi, 'Заявника (Споживача)')
-          .replace(/Боржнику/gi, 'Заявнику (Споживачу)')
-          .replace(/Боржником/gi, 'Заявником (Споживачем)')
-          .replace(/Боржник/gi, 'Заявник (Споживач)')
-          .replace(/\bЯ,\s+/g, 'Заявник (Споживач), ')
-          .replace(/ПРОШУ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:')
-          .replace(/ПРОСИТЬ\s*:/gi, 'ЗАЯВНИК (СПОЖИВАЧ) ВИМАГАЄ:');
-
-        if (isInput) el.value = content;
-        else el.innerHTML = content;
-      });
+      sanitizeLegalOutput();
     };
   }
+  const origPrint = window.print;
+  window.print = function() {
+    sanitizeLegalOutput();
+    origPrint.apply(this, arguments);
+  };
 
   const observer = new MutationObserver(() => {
     replaceCoOwnersText(document.body);
     fixSmartDatePrompt();
   });
   observer.observe(document.body, { childList: true, subtree: true });
-  setTimeout(fixSmartDatePrompt, 400);
+  setTimeout(() => { sanitizeLegalOutput(); fixSmartDatePrompt(); }, 350);
 });
-</script>
 
+// 3. Глобальные функции для кнопок в Анализаторе и Хронологии
+window.runEdrsrPracticeScan = function() {
+  const rawArea = document.getElementById('azText');
+  const resDiv = document.getElementById('edrsrIntelResult');
+  if (!rawArea || !resDiv) return;
+  const text = rawArea.value || '';
+  if (text.trim().length < 100) {
+    resDiv.style.display = 'block';
+    resDiv.innerHTML = '⚠️ Спочатку завантажте 3–10 файлів рішень з ЄДРСР (DOC/PDF) у поле вище.';
+    return;
+  }
+  const findings = [];
+  if (/Верховн(ий|ого)\s+Суд/i.test(text)) findings.push('🏆 <b>Знайдено позицію Верховного Суду (Касація):</b> обов’язкова до врахування судом 1-ї інстанції згідно з ч. 4 ст. 263 ЦПК України!');
+  if (/Апеляційн(ий|ого)\s+суд/i.test(text)) findings.push('⚖ <b>Знайдено практику Апеляційного суду:</b> сильний орієнтир для судді 1-ї інстанції.');
+  const patterns = [
+    { rx: /у задоволенні позову.*відмовити|відмовити у задоволенні позовних вимог/gi, label: '✅ <b>Відмовні рішення проти опонента</b> — вимоги визнано необґрунтованими.' },
+    { rx: /залишити без розгляду/gi, label: '✅ <b>Залишення без розгляду</b> — порушення форми позову, строків або повноважень.' },
+    { rx: /не надано належних та допустимих доказів|не доведено належними доказами/gi, label: '📌 <b>Недоведеність первинними документами (ст. 76–81 ЦПК)</b>.' },
+    { rx: /позовн[аої]\s+давн[іо]ст/gi, label: '📌 <b>Позовна давність (ст. 257, 267 ЦК)</b> — вимоги старше 3 років.' },
+    { rx: /534\s*ЦК|черговість погашення/gi, label: '📌 <b>Незаконне зарахування поточних платежів на старий борг (ст. 534 ЦК)</b>.' }
+  ];
+  patterns.forEach(p => { if (p.rx.test(text)) findings.push(p.label); });
+  const vsMatches = text.match(/справ[аиі]\s*№\s*\d+\/\d+\/\d+(-ц|-а|-г)?/gi) || [];
+  const uniqueCases = Array.from(new Set(vsMatches.map(s => s.replace(/\s+/g, ' ').trim()))).slice(0, 8);
+
+  resDiv.style.display = 'block';
+  let html = '<div style="font-weight:700; color:#15803d; margin-bottom:5px;">📊 Знайдені аргументи з практики ЄДРСР:</div>';
+  html += findings.length
+    ? '<ul style="padding-left:18px; margin:0 0 8px 0; line-height:1.45;">' + findings.map(f => `<li style="margin-bottom:4px;">${f}</li>`).join('') + '</ul>'
+    : '<p style="margin:0 0 6px 0;">Явних відмовних маркерів не знайдено.</p>';
+  if (uniqueCases.length) html += `<div style="font-size:0.8rem; background:#f8fafc; padding:6px 8px; border-radius:5px; border:1px solid #cbd5e1; margin-bottom:8px;"><b>📚 Згадані справи:</b> ${uniqueCases.join(', ')}</div>`;
+  html += `<button type="button" onclick="transferEdrsrToFacts()" style="background:#1e3a8a; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:0.8rem; cursor:pointer;">📥 Перенести ці аргументи у «Ключові обставини» конструктора</button>`;
+  resDiv.innerHTML = html;
+};
+
+window.transferEdrsrToFacts = function() {
+  const resDiv = document.getElementById('edrsrIntelResult');
+  const factsEl = document.getElementById('f_facts');
+  if (!resDiv || !factsEl) return;
+  const cleanSummary = resDiv.innerText
+    .replace('📊 Знайдені аргументи з практики ЄДРСР:', 'Релевантна судова практика ЄДРСР щодо опонента (ч. 4 ст. 263 ЦПК):')
+    .replace('📥 Перенести ці аргументи у «Ключові обставини» конструктора', '').trim();
+  factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '
+
+' + cleanSummary : cleanSummary;
+  if (typeof generateDoc === 'function') generateDoc();
+  if (typeof showToast === 'function') showToast('Практику ЄДРСР додано у конструктор!');
+};
+
+window.insertLawyerConveyorArg = function() {
+  const factsEl = document.getElementById('f_facts');
+  if (!factsEl) return;
+  const argText = `4. Неспівмірність витрат на правничу допомогу та «конвеєрний» характер позову (ч. 4, 5 ст. 137 ЦПК України): За даними відкритих судових реєстрів, представник позивача здійснює масове представництво у понад 1 000 однотипних справах за ідентичними шаблонами заяв, не надано первинних платіжних доручень про фактичну оплату гонорару (постанова ВП ВС від 16.11.2022 у справі № 922/1964/21), що виключає стягнення заявлених витрат зі Споживача.
+5. Перевірка правосуб’єктності та ліцензії (ст. 1077 ЦК України): Позивачем не підтверджено наявність чинної ліцензії НБУ на здійснення факторингових / фінансових операцій.`;
+  if (factsEl.value.includes('4. Неспівмірність витрат')) {
+    if (typeof showToast === 'function') showToast('Аргумент щодо адвоката та ліцензії вже додано!');
+    return;
+  }
+  factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '
+
+' + argText : argText;
+  if (typeof generateDoc === 'function') generateDoc();
+  if (typeof showToast === 'function') showToast('Аргумент проти гонорару адвоката та ліцензії додано!');
+};
+
+window.switchChainMode = function(mode) {
+  const defBox = document.getElementById('chainDefFields');
+  const plfBox = document.getElementById('chainPlfFields');
+  const bDef = document.getElementById('btnModeDef');
+  const bPlf = document.getElementById('btnModePlf');
+  if (!defBox || !plfBox) return;
+  if (mode === 'def') {
+    defBox.style.display = 'grid'; plfBox.style.display = 'none';
+    bDef.style.background = '#1e3a8a'; bDef.style.color = '#fff'; bDef.style.borderColor = '#1e3a8a';
+    bPlf.style.background = '#fff'; bPlf.style.color = '#1e293b'; bPlf.style.borderColor = '#cbd5e1';
+    evaluateChronologyChain();
+  } else {
+    defBox.style.display = 'none'; plfBox.style.display = 'grid';
+    bPlf.style.background = '#1e3a8a'; bPlf.style.color = '#fff'; bPlf.style.borderColor = '#1e3a8a';
+    bDef.style.background = '#fff'; bDef.style.color = '#1e293b'; bDef.style.borderColor = '#cbd5e1';
+    evaluatePlaintiffChain();
+  }
+};
+
+window.evaluateChronologyChain = function() {
+  const box = document.getElementById('chainVerdictBox');
+  if (!box) return;
+  const st = document.getElementById('ch_start_status').value;
+  const decSt = document.getElementById('ch_dec_status').value;
+  const appSt = document.getElementById('ch_app_status').value;
+  const vpSt = document.getElementById('ch_vp_status').value;
+  const tips = [];
+  if (st === 'none') tips.push('• <strong>Неналежне повідомлення (ст. 128, п. 3 ч. 3 ст. 376 ЦПК):</strong> замовте скан справи (Форма №32) для перевірки конвертів проти ЄДДР — це безумовна підстава скасування рішення.');
+  if (decSt === 'none') tips.push('• <strong>Повний текст не вручено:</strong> 30-денний строк на апеляцію не сплив (ч. 2 ст. 354 ЦПК, ВП ВС № 9901/128/20).');
+  if (appSt === 'no') tips.push('• <strong>Подайте Апеляційну скаргу (Форма №10)</strong> напряму до апеляційного суду + зупинення дії рішення (ч. 4 ст. 359 ЦПК).');
+  else if (appSt === 'no_move') tips.push('• <strong>Усуньте недоліки (Форма №22)</strong> протягом 10 днів (ст. 357 ЦПК), щоб зберегти дату подачі.');
+  if (vpSt !== 'no') tips.push('• <strong>ВП / Арешт:</strong> подайте виконавцю Форму №16 (2 МЗП за 2 роб. дні) та в суд Форму №17 (ст. 432 ЦПК).');
+  box.innerHTML = tips.length ? tips.join('<br>') : '✅ Оберіть актуальні статуси по кроках 1–4 вище.';
+};
+
+window.evaluatePlaintiffChain = function() {
+  const box = document.getElementById('chainVerdictBox');
+  if (!box) return;
+  const reqSt = document.getElementById('plf_req_status').value;
+  const suitSt = document.getElementById('plf_suit_status').value;
+  const courtSt = document.getElementById('plf_court_status').value;
+  const winSt = document.getElementById('plf_win_status').value;
+  const tips = [];
+  if (reqSt === 'pub_info') tips.push('• <strong>Запит публічної інформації (ст. 20 ЗУ № 2939-VI):</strong> відповідь за 5 роб. дн.; за ігнорування — скарга Омбудсмену за ст. 212³ КУпАП.');
+  else if (reqSt === 'claim') tips.push('• <strong>Досудова вимога / скарга ЗАП (ст. 82 ЗУ № 2073-IX):</strong> строк розгляду 30 днів (+ зупинення дії акта за ч. 4 ст. 83 ЗАП).');
+  if (suitSt === 'prep') tips.push('• <strong>Подавайте Форму №12 (Позов споживача — 0 грн збору)</strong> + Забезпечення позову (розгляд за 2 дні, ст. 153 ЦПК).');
+  if (courtSt === 'no_move') tips.push('• <strong>Залишили без руху (ст. 185 ЦПК):</strong> подайте Форму №22 за 10 днів.');
+  if (winSt === 'not_exec') tips.push('• <strong>Невиконання рішення:</strong> подайте Форму №15 про судовий контроль (штраф керівнику 20–40 ПМ, ст. 453 ЦПК / 382 КАС).');
+  box.innerHTML = tips.length ? tips.join('<br>') : '✅ Оберіть актуальні статуси по кроках 1–4 вище.';
+};
+</script>
 </body>
 </html>

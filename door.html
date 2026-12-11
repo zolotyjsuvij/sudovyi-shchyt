@@ -1855,7 +1855,7 @@ document.addEventListener('DOMContentLoaded', function() {
   observer.observe(document.body, { childList: true, subtree: true });
   setTimeout(sanitizeGeneratedText, 300);
 });
-</script>
+<\/script>
 
 </body></html>`;
   const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
