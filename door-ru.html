@@ -1805,6 +1805,50 @@ initResponsiveTables();
         };
       }
     });
+        // 6. Принудительное включение кликабельности 3 главных вкладок и модальных окон
+    var tabKeywords = ['СТОЯТ У ДВЕРИ', 'УЖЕ ОТКЛЮЧИЛИ', 'ПРЕДУПРЕЖДЕНИЕ / ДОЛГ'];
+    var mainTabs = [];
+    document.querySelectorAll('button, div[onclick], a').forEach(function(el) {
+      var txt = (el.textContent || '').trim();
+      for (var k = 0; k < tabKeywords.length; k++) {
+        if (txt.indexOf(tabKeywords[k]) !== -1 && txt.length < 250) {
+          el.style.pointerEvents = 'auto';
+          el.style.cursor = 'pointer';
+          el.style.position = 'relative';
+          el.style.zIndex = '20';
+          Array.from(el.querySelectorAll('*')).forEach(function(child) {
+            child.style.pointerEvents = 'none';
+          });
+          mainTabs.push({ el: el, idx: k });
+        }
+      }
+    });
+
+    mainTabs.forEach(function(item) {
+      var origClick = item.el.onclick;
+      item.el.addEventListener('click', function(e) {
+        if (typeof origClick === 'function') {
+          try { origClick.call(item.el, e); } catch (err) {}
+        }
+        var secIds = ['tab-door', 'tab-cut', 'tab-docs', 'sec0', 'sec1', 'sec2', 'panel0', 'panel1', 'panel2'];
+        var targetId = secIds.item ? secIds.item(item.idx) : secIds[item.idx];
+        var targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.style.display = 'block';
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    document.querySelectorAll('button, a').forEach(function(btn) {
+      var t = (btn.textContent || '').trim();
+      if (t.indexOf('Полномочия') !== -1 || t.indexOf('Протест') !== -1 || t.indexOf('Службы') !== -1) {
+        btn.style.pointerEvents = 'auto';
+        btn.style.cursor = 'pointer';
+        Array.from(btn.querySelectorAll('*')).forEach(function(ch) { ch.style.pointerEvents = 'none'; });
+      }
+    });
+                     
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDoorRuClean);
