@@ -4732,54 +4732,58 @@ window.evaluatePlaintiffChain = function() {
     });
     if (ubkiLink && ubkiLink.parentNode && !document.getElementById('topErauLink')) {
       var aErau = document.createElement('a');
-      aErau.id = 'topErauLink';
-      aErau.href = 'https://unba.org.ua';
-      aErau.target = '_blank';
-      aErau.rel = 'noopener';
-      aErau.className = ubkiLink.className;
-      aErau.style.cssText = ubkiLink.style.cssText;
-      aErau.textContent = '⚖ ЄРАУ (Пошук адвоката)';
-      ubkiLink.parentNode.appendChild(aErau);
-
-      var aNbu = document.createElement('a');
-      aNbu.id = 'topNbuLink';
-      aNbu.href = 'https://bank.gov.ua';
-      aNbu.target = '_blank';
-      aNbu.rel = 'noopener';
-      aNbu.className = ubkiLink.className;
-      aNbu.style.cssText = ubkiLink.style.cssText;
-      aNbu.textContent = '🏦 Ліцензія НБУ / Колектори';
-      ubkiLink.parentNode.appendChild(aNbu);
-    }
-
-    // 4. Повний блок розвідки адвоката, суддів, ліцензії НБУ та збору інших справ
-    if (!document.getElementById('opponentIntelHub')) {
-      var analyzeBtn = null;
-      document.querySelectorAll('button').forEach(function(b) {
-        if ((b.textContent || '').indexOf('Проаналізувати документи') !== -1) analyzeBtn = b;
-      });
-      var anchor = analyzeBtn ? analyzeBtn.parentNode : null;
-
-      if (anchor && anchor.parentNode) {
-        var intelBox = document.createElement('div');
-        intelBox.id = 'opponentIntelHub';
-        intelBox.style.cssText = 'margin:14px 0; background:#eff6ff; border:2px solid #2563eb; border-radius:12px; padding:12px 14px; font-size:0.85rem; color:#1e3a8a; box-shadow:0 2px 8px rgba(37,99,235,0.12);';
-
-        var title = document.createElement('div');
-        title.style.cssText = 'font-weight:700; font-size:0.95rem; margin-bottom:8px; color:#1d4ed8;';
-        title.textContent = '🕵️ Розвідка опонента: перевірка адвоката, суддів, ліцензії НБУ та збір інших справ';
-        intelBox.appendChild(title);
-
-        var linksWrap = document.createElement('div');
-        linksWrap.style.cssText = 'display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;';
-
-        var regList = [
-          { text: '⚖ Реєстр адвокатів (ЄРАУ)', url: 'https://unba.org.ua' },
-          { text: '📊 Стан справ (адвокат / суддя)', url: 'https://court.gov.ua' },
-          { text: '📜 ЄДРСР (збір інших справ)', url: 'https://court.gov.ua' },
-          { text: '🏦 Ліцензія НБУ / Колектори', url: 'https://bank.gov.ua' },
-          { text: '🏢 ЄДР (керівник / статус)', url: 'https://minjust.gov.ua' }
-        ];
+aErau.id = 'topErauLink';
+aErau.href = 'https://erau.unba.org.ua/';
+aErau.target = '_blank';
+aErau.rel = 'noopener';
+aErau.className = ubkiLink.className;
+aErau.style.cssText = ubkiLink.style.cssText;
+aErau.textContent = '⚖ ЄРАУ (Реєстр адвокатів)';
+ubkiLink.parentNode.appendChild(aErau);
+var aCourtHelp = document.createElement('a');
+aCourtHelp.id = 'topCourtHelpLink';
+aCourtHelp.href = 'https://courthelp.pro/lawyers';
+aCourtHelp.target = '_blank';
+aCourtHelp.rel = 'noopener';
+aCourtHelp.className = ubkiLink.className;
+aCourtHelp.style.cssText = ubkiLink.style.cssText;
+aCourtHelp.textContent = '📈 Досьє адвокатів (CourtHelp)';
+ubkiLink.parentNode.appendChild(aCourtHelp);
+var aNbu = document.createElement('a');
+aNbu.id = 'topNbuLink';
+aNbu.href = 'https://bank.gov.ua/ua/supervision/nonbanks/registers-lists';
+aNbu.target = '_blank';
+aNbu.rel = 'noopener';
+aNbu.className = ubkiLink.className;
+aNbu.style.cssText = ubkiLink.style.cssText;
+aNbu.textContent = '🏦 Реєстри та ліцензії НБУ';
+ubkiLink.parentNode.appendChild(aNbu);
+}
+// 4. Повний блок розвідки адвоката, суддів, ліцензії НБУ та збору інших справ
+if (!document.getElementById('opponentIntelHub')) {
+var analyzeBtn = null;
+document.querySelectorAll('button').forEach(function(b) {
+if ((b.textContent || '').indexOf('Проаналізувати документи') !== -1) analyzeBtn = b;
+});
+var anchor = analyzeBtn ? analyzeBtn.parentNode : null;
+if (anchor && anchor.parentNode) {
+var intelBox = document.createElement('div');
+intelBox.id = 'opponentIntelHub';
+intelBox.style.cssText = 'margin:14px 0; background:#eff6ff; border:2px solid #2563eb; border-radius:12px; padding:12px 14px; font-size:0.85rem; color:#1e3a8a; box-shadow:0 2px 8px rgba(37,99,235,0.12);';
+var title = document.createElement('div');
+title.style.cssText = 'font-weight:700; font-size:0.95rem; margin-bottom:8px; color:#1d4ed8;';
+title.textContent = '🕵️ Розвідка опонента: адвокат, суддя, ліцензії НБУ та збір справ';
+intelBox.appendChild(title);
+var linksWrap = document.createElement('div');
+linksWrap.style.cssText = 'display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;';
+var regList = [
+{ text: '⚖ Реєстр адвокатів (ЄРАУ)', url: 'https://erau.unba.org.ua/' },
+{ text: '📈 Досьє адвоката / судді (CourtHelp)', url: 'https://courthelp.pro/lawyers' },
+{ text: '🔢 Кількість справ адвоката', url: 'https://sudovispravy.com.ua/participants' },
+{ text: '📜 ЄДРСР (Пошук рішень)', url: 'https://reyestr.court.gov.ua/' },
+{ text: '🏦 Ліцензії НБУ та колектори', url: 'https://bank.gov.ua/ua/supervision/nonbanks/registers-lists' },
+{ text: '🏢 ЄДР (Керівник / статус)', url: 'https://usr.minjust.gov.ua/content/free-search' }
+];
 
         regList.forEach(function(item) {
           var a = document.createElement('a');
