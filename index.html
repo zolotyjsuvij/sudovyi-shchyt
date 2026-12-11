@@ -3022,15 +3022,20 @@ function sendEmail() {
 function sendToTgAccount() {
   let u = document.getElementById('tgTarget').value.trim();
   if (!u) { showToast('Введіть @username отримувача!'); document.getElementById('tgTarget').focus(); return; }
-  u = u.replace(/^@+/, '').replace(/^https?:\/\/t\.me\//i, '');
+  u = u.replace(/^@+/, '').replace(/^https?:\/\/t\.me\//i, '').replace(/\s+/g, '');
   const txt = getPlainDocText();
-  fallbackCopy(txt, 'Скопійовано! Відкриваю Telegram — натисніть «Вставити».');
-  setTimeout(() => window.open(`https://t.me/${encodeURIComponent(u)}?text=${encodeURIComponent(txt.slice(0, 3500))}`, '_blank'), 300);
+  fallbackCopy(txt, 'Текст скопійовано! Відкриваю чат — натисніть «Вставити».');
+  setTimeout(() => {
+    window.open(`https://t.me/${encodeURIComponent(u)}`, '_blank');
+  }, 250);
 }
 function sendToTgSaved() {
   const txt = getPlainDocText();
-  fallbackCopy(txt, 'Скопійовано! Оберіть «Збережене» у Telegram.');
-  setTimeout(() => window.open(`https://t.me/share/url?url=${encodeURIComponent(' ')}&text=${encodeURIComponent(txt.slice(0, 3500))}`, '_blank'), 300);
+  const shortShare = txt.length > 1200 ? txt.slice(0, 1200) + '...' : txt;
+  fallbackCopy(txt, 'Повний документ скопійовано! Оберіть «Збережене» в Telegram.');
+  setTimeout(() => {
+    window.open(`https://t.me/share/url?url=${encodeURIComponent('https://zolotyjsuvij.github.io/')}&text=${encodeURIComponent(shortShare)}`, '_blank');
+  }, 250);
 }
 
 function openPrompter(mode) {
@@ -3966,22 +3971,39 @@ function applyStageAndLevel() {
   const basicForms = ['1', '2', '6', '10', '12', '13', '16', '17', '20', '21', '32', '34'];
   const allowedByStage = stageForms[currentStage];
 
+  let visibleCount = 0;
   Array.from(docSelect.options).forEach(opt => {
     const m = opt.text.match(/^(\d+)\./);
     const formNum = m ? m[1] : opt.value;
     const passStage = !allowedByStage || allowedByStage.includes(formNum);
     const passLevel = (level !== 'basic') || basicForms.includes(formNum);
-    opt.hidden = !(passStage && passLevel);
-    opt.disabled = !(passStage && passLevel);
+    const show = passStage && passLevel;
+    opt.hidden = !show;
+    opt.disabled = !show;
+    if (show) visibleCount++;
   });
 
   const selOpt = docSelect.selectedOptions && docSelect.selectedOptions[0];
-  if (selOpt && selOpt.hidden) {
-    const firstVisible = Array.from(docSelect.options).find(o => !o.hidden);
+  if (!selOpt || selOpt.hidden || selOpt.disabled) {
+    const firstVisible = Array.from(docSelect.options).find(o => !o.hidden && !o.disabled);
     if (firstVisible) {
       docSelect.value = firstVisible.value;
       onDocTypeChange();
     }
+  }
+
+  let statusEl = document.getElementById('routerFilterStatus');
+  const routerBox = document.getElementById('smart-router');
+  if (!statusEl && routerBox) {
+    statusEl = document.createElement('div');
+    statusEl.id = 'routerFilterStatus';
+    statusEl.style.cssText = 'margin-top:8px; padding:7px 10px; border-radius:8px; background:#eff6ff; color:#1e3a8a; font-size:0.8rem; font-weight:700;';
+    routerBox.appendChild(statusEl);
+  }
+  const levelNames = { basic: '1. Експрес (базовий)', pro: '2. Посилений (контр-удар)', expert: '3. Експерт / Реанімація (усі 35)' };
+  const stageNames = { all: 'Усі розділи', pretrial: '1. Досудова', court: '2. Йде суд', enforcement: '3. Арешт / Виконавець', revive: '4. Реанімація' };
+  if (statusEl) {
+    statusEl.textContent = `Активний фільтр: ${stageNames[currentStage] || currentStage} · ${levelNames[level] || level} → доступно форм у списку: ${visibleCount}`;
   }
 }
 
@@ -4426,7 +4448,7 @@ document.addEventListener('DOMContentLoaded', function() {
     fixSmartDatePrompt();
   });
   observer.observe(document.body, { childList: true, subtree: true });
-  setTimeout(() => { sanitizeLegalOutput(); fixSmartDatePrompt(); }, 350);
+  setTimeout(() => { sanitizeLegalOutput(); fixSmartDatePrompt(); if (typeof applyStageAndLevel === 'function') applyStageAndLevel(); }, 350);
 });
 
 // 3. Глобальные функции для кнопок в Анализаторе и Хронологии
