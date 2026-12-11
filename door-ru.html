@@ -1710,8 +1710,7 @@ initResponsiveTables();
 </script>
 <script>
 (function() {
-  function bootDoorRu() {
-    // 1. Убираем переключатель UA / RU в шапке
+  function bootDoorRuStyled() {
     document.querySelectorAll('a, button, span').forEach(function(el) {
       var t = (el.textContent || '').trim();
       var h = el.getAttribute ? (el.getAttribute('href') || '') : '';
@@ -1722,7 +1721,6 @@ initResponsiveTables();
       }
     });
 
-    // 2. Убираем "должник" и "прошу / просит"
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false), n;
     while ((n = w.nextNode())) {
       if (n.parentElement && (n.parentElement.tagName === 'SCRIPT' || n.parentElement.tagName === 'STYLE')) continue;
@@ -1738,73 +1736,172 @@ initResponsiveTables();
       if (v !== n.nodeValue) n.nodeValue = v;
     }
 
-    // 3. База телефонов служб по городам РФ + подстановка при выборе города
-    var cities = {
-      'Москва': 'Единая диспетчерская ЖКХ: +7 (495) 539-53-53 | Мосжилинспекция: +7 (495) 681-77-80 | Мосэнергосбыт: +7 (499) 550-9-550 | Аварийная Мосгаз: 104 | Роспотребнадзор: +7 (495) 785-37-41',
-      'Санкт-Петербург': 'Городской мониторинговый центр: 004 / +7 (812) 576-4-004 | ГЖИ СПб: +7 (812) 576-07-01 | Ленэнерго: 8-800-220-0-220 | ПетербургГаз: +7 (812) 610-04-04',
-      'Тула': 'ЕДДС г. Тулы: +7 (4872) 47-20-34 | ГЖИ Тульской области: +7 (4872) 24-51-60 | ТНС энерго Тула: +7 (4872) 52-34-10',
-      'Челябинск': 'ЕДДС г. Челябинска: 112 / +7 (351) 263-34-44 | ГЖИ Челябинской области: +7 (351) 727-78-88 | Уралэнергосбыт: 8-800-222-25-00',
-      'Смоленск': 'ЕДДС г. Смоленска: +7 (4812) 21-52-80 | ГЖИ Смоленской области: +7 (4812) 20-55-88 | АтомЭнергоСбыт: +7 (4812) 68-75-50',
-      'Зеленоград': 'Единая диспетчерская ЗелАО Москвы: +7 (495) 539-53-53 | Мосжилинспекция: +7 (495) 681-77-80 | Мосэнергосбыт: +7 (499) 550-9-550',
-      'Екатеринбург': 'ЕДДС г. Екатеринбурга: +7 (343) 304-12-04 | Департамент ГЖСН: +7 (343) 312-00-32 | Екатеринбургэнергосбыт: 8-800-700-41-12',
-      'Новосибирск': 'ЕДДС г. Новосибирска: 051 / +7 (383) 218-00-51 | ГЖИ НСО: +7 (383) 303-44-69 | Новосибирскэнергосбыт: +7 (383) 273-98-98',
-      'Казань': 'Открытая Казань (ЖКХ): +7 (843) 236-41-23 | ГЖИ РТ: +7 (843) 555-69-01 | Татэнергосбыт: 8-800-200-25-26'
+    var citiesData = {
+      'Москва': [
+        { label: 'Единая диспетчерская ЖКХ: +7 (495) 539-53-53', tel: '+74955395353', bg: '#eff6ff', bd: '#93c5fd', col: '#1d4ed8' },
+        { label: 'Мосжилинспекция: +7 (495) 681-77-80', tel: '+74956817780', bg: '#f0fdf4', bd: '#86efac', col: '#15803d' },
+        { label: 'Мосэнергосбыт: +7 (499) 550-9-550', tel: '+74995509550', bg: '#fefce8', bd: '#fde047', col: '#a16207' },
+        { label: 'Аварийная Мосгаз: 104', tel: '104', bg: '#fef2f2', bd: '#fca5a5', col: '#b91c1c' },
+        { label: 'Роспотребнадзор: +7 (495) 785-37-41', tel: '+74957853741', bg: '#f8fafc', bd: '#cbd5e1', col: '#334155' }
+      ],
+      'Санкт-Петербург': [
+        { label: 'Городской мониторинговый центр: 004', tel: '004', bg: '#eff6ff', bd: '#93c5fd', col: '#1d4ed8' },
+        { label: 'ГЖИ СПб: +7 (812) 576-07-01', tel: '+78125760701', bg: '#f0fdf4', bd: '#86efac', col: '#15803d' },
+        { label: 'Ленэнерго: 8-800-220-0-220', tel: '88002200220', bg: '#fefce8', bd: '#fde047', col: '#a16207' },
+        { label: 'ПетербургГаз: +7 (812) 610-04-04', tel: '+78126100404', bg: '#fef2f2', bd: '#fca5a5', col: '#b91c1c' }
+      ],
+      'Тула': [
+        { label: 'ЕДДС г. Тулы: +7 (4872) 47-20-34', tel: '+74872472034', bg: '#eff6ff', bd: '#93c5fd', col: '#1d4ed8' },
+        { label: 'ГЖИ Тульской области: +7 (4872) 24-51-60', tel: '+74872245160', bg: '#f0fdf4', bd: '#86efac', col: '#15803d' },
+        { label: 'ТНС энерго Тула: +7 (4872) 52-34-10', tel: '+74872523410', bg: '#fefce8', bd: '#fde047', col: '#a16207' }
+      ],
+      'Челябинск': [
+        { label: 'ЕДДС г. Челябинска: +7 (351) 263-34-44', tel: '+73512633444', bg: '#eff6ff', bd: '#93c5fd', col: '#1d4ed8' },
+        { label: 'ГЖИ Челябинской области: +7 (351) 727-78-88', tel: '+73517277888', bg: '#f0fdf4', bd: '#86efac', col: '#15803d' },
+        { label: 'Уралэнергосбыт: 8-800-222-25-00', tel: '88002222500', bg: '#fefce8', bd: '#fde047', col: '#a16207' }
+      ],
+      'Смоленск': [
+        { label: 'ЕДДС г. Смоленска: +7 (4812) 21-52-80', tel: '+74812215280', bg: '#eff6ff', bd: '#93c5fd', col: '#1d4ed8' },
+        { label: 'ГЖИ Смоленской области: +7 (4812) 20-55-88', tel: '+74812205588', bg: '#f0fdf4', bd: '#86efac', col: '#15803d' },
+        { label: 'АтомЭнергоСбыт: +7 (4812) 68-75-50', tel: '+74812687550', bg: '#fefce8', bd: '#fde047', col: '#a16207' }
+      ],
+      'Зеленоград': [
+        { label: 'Единая диспетчерская ЗелАО: +7 (495) 539-53-53', tel: '+74955395353', bg: '#eff6ff', bd: '#93c5fd', col: '#1d4ed8' },
+        { label: 'Мосжилинспекция: +7 (495) 681-77-80', tel: '+74956817780', bg: '#f0fdf4', bd: '#86efac', col: '#15803d' },
+        { label: 'Мосэнергосбыт: +7 (499) 550-9-550', tel: '+74995509550', bg: '#fefce8', bd: '#fde047', col: '#a16207' }
+      ],
+      'Екатеринбург': [
+        { label: 'ЕДДС г. Екатеринбурга: +7 (343) 304-12-04', tel: '+73433041204', bg: '#eff6ff', bd: '#93c5fd', col: '#1d4ed8' },
+        { label: 'Департамент ГЖСН: +7 (343) 312-00-32', tel: '+73433120032', bg: '#f0fdf4', bd: '#86efac', col: '#15803d' },
+        { label: 'Екатеринбургэнергосбыт: 8-800-700-41-12', tel: '88007004112', bg: '#fefce8', bd: '#fde047', col: '#a16207' }
+      ],
+      'Новосибирск': [
+        { label: 'ЕДДС г. Новосибирска: 051', tel: '051', bg: '#eff6ff', bd: '#93c5fd', col: '#1d4ed8' },
+        { label: 'ГЖИ НСО: +7 (383) 303-44-69', tel: '+73833034469', bg: '#f0fdf4', bd: '#86efac', col: '#15803d' },
+        { label: 'Новосибирскэнергосбыт: +7 (383) 273-98-98', tel: '+73832739898', bg: '#fefce8', bd: '#fde047', col: '#a16207' }
+      ],
+      'Казань': [
+        { label: 'Открытая Казань (ЖКХ): +7 (843) 236-41-23', tel: '+78432364123', bg: '#eff6ff', bd: '#93c5fd', col: '#1d4ed8' },
+        { label: 'ГЖИ РТ: +7 (843) 555-69-01', tel: '+78435556901', bg: '#f0fdf4', bd: '#86efac', col: '#15803d' },
+        { label: 'Татэнергосбыт: 8-800-200-25-26', tel: '88002002526', bg: '#fefce8', bd: '#fde047', col: '#a16207' }
+      ]
     };
 
-    var citySel = document.querySelectorAll('select').item(0);
-    if (citySel) {
-      var srvBox = document.getElementById('ruServicesBanner');
-      if (!srvBox) {
-        srvBox = document.createElement('div');
-        srvBox.id = 'ruServicesBanner';
-        srvBox.style.cssText = 'margin:10px 0; padding:10px 12px; background:#fef2f2; border:1.5px solid #ef4444; border-radius:10px; color:#991b1b; font-size:0.83rem; font-weight:600; line-height:1.45;';
-        citySel.parentNode.insertBefore(srvBox, citySel.nextSibling);
-      }
-      function refreshCity() {
-        var opt = citySel.options.item(citySel.selectedIndex);
-        var cName = opt ? opt.text.trim() : 'г. Москва';
-        var info = 'Единый экстренный номер: 112 | Полиция (самоуправство ст. 19.1 КоАП / ст. 330 УК РФ): 102 | Аварийная газовая служба: 104 | Роспотребнадзор РФ: 8-800-555-49-43';
-        Object.keys(cities).forEach(function(k) {
-          if (cName.indexOf(k) !== -1) info = '☎ Службы (' + k + '): ' + cities[k];
-        });
-        srvBox.textContent = info;
-      }
-      refreshCity();
-      citySel.onchange = refreshCity;
-    }
+    var defaultServices = [
+      { label: 'Полиция (самоуправство ст. 19.1 КоАП / ст. 330 УК): 102', tel: '102', bg: '#eff6ff', bd: '#93c5fd', col: '#1d4ed8' },
+      { label: 'Единая служба спасения: 112', tel: '112', bg: '#fef2f2', bd: '#fca5a5', col: '#b91c1c' },
+      { label: 'Аварийная газовая служба: 104', tel: '104', bg: '#fefce8', bd: '#fde047', col: '#a16207' },
+      { label: 'Роспотребнадзор РФ: 8-800-555-49-43', tel: '88005554943', bg: '#f0fdf4', bd: '#86efac', col: '#15803d' }
+    ];
 
-    // 4. Принудительно оживляем ВСЕ кнопки на странице (вкладки, подвкладки, копирование, модалки)
-    document.querySelectorAll('button, a, div[onclick]').forEach(function(el) {
-      el.style.pointerEvents = 'auto';
-      el.style.cursor = 'pointer';
-      el.removeAttribute('disabled');
-      el.querySelectorAll('*').forEach(function(ch) {
-        ch.style.pointerEvents = 'none';
-      });
+    var citySel = document.querySelectorAll('select').item(0);
+    var srvBtn = null;
+    document.querySelectorAll('button, a').forEach(function(b) {
+      if ((b.textContent || '').indexOf('Службы') !== -1) srvBtn = b;
     });
 
-    // Универсальный перехватчик кликов для кнопок, у которых сломался штатный onclick
+    var srvDrawer = document.getElementById('ruSrvDrawer');
+    if (!srvDrawer && srvBtn && srvBtn.parentNode) {
+      srvDrawer = document.createElement('div');
+      srvDrawer.id = 'ruSrvDrawer';
+      srvDrawer.style.cssText = 'display:none; margin:10px 0; padding:10px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; flex-wrap:wrap; gap:6px; box-shadow:0 2px 6px rgba(0,0,0,0.05);';
+      srvBtn.parentNode.parentNode.insertBefore(srvDrawer, srvBtn.parentNode.nextSibling);
+    }
+
+    function populateServicesDrawer() {
+      if (!srvDrawer || !citySel) return;
+      var opt = citySel.options.item(citySel.selectedIndex);
+      var cName = opt ? opt.text.trim() : 'г. Москва';
+      var list = defaultServices;
+      Object.keys(citiesData).forEach(function(k) {
+        if (cName.indexOf(k) !== -1) list = citiesData[k];
+      });
+      srvDrawer.innerHTML = '';
+      list.forEach(function(item) {
+        var a = document.createElement('a');
+        a.href = 'tel:' + item.tel;
+        a.style.cssText = 'display:inline-flex; align-items:center; gap:5px; padding:6px 10px; border-radius:8px; font-size:0.8rem; font-weight:700; text-decoration:none; background:' + item.bg + '; border:1px solid ' + item.bd + '; color:' + item.col + ';';
+        a.textContent = '📞 ' + item.label;
+        srvDrawer.appendChild(a);
+      });
+    }
+
+    if (citySel) {
+      populateServicesDrawer();
+      citySel.onchange = populateServicesDrawer;
+    }
+
+    if (srvBtn && srvDrawer) {
+      var cleanSrvBtn = srvBtn.cloneNode(true);
+      srvBtn.parentNode.replaceChild(cleanSrvBtn, srvBtn);
+      cleanSrvBtn.onclick = function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var isOpen = srvDrawer.style.display === 'flex';
+        srvDrawer.style.display = isOpen ? 'none' : 'flex';
+        cleanSrvBtn.innerHTML = isOpen ? '☎ Службы' : '☎ Скрыть';
+      };
+    }
+
+    function openStyledModal(titleHtml, bodyHtml, borderColor) {
+      var oldM = document.getElementById('ruCustomModal');
+      if (oldM) oldM.remove();
+
+      var overlay = document.createElement('div');
+      overlay.id = 'ruCustomModal';
+      overlay.style.cssText = 'position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:99999; display:flex; align-items:center; justify-content:center; padding:14px;';
+
+      var card = document.createElement('div');
+      card.style.cssText = 'background:#ffffff; border-radius:14px; border-top:5px solid ' + borderColor + '; max-width:440px; width:100%; padding:16px; box-shadow:0 10px 25px rgba(0,0,0,0.2); max-height:85vh; overflow-y:auto;';
+
+      card.innerHTML = '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">' +
+        '<div style="font-weight:800; font-size:1rem; color:#0f172a;">' + titleHtml + '</div>' +
+        '<button type="button" id="closeRuModalX" style="background:#f1f5f9; border:none; border-radius:8px; width:30px; height:30px; font-weight:700; cursor:pointer;">✕</button>' +
+        '</div>' +
+        '<div style="font-size:0.86rem; color:#1e293b; line-height:1.45;">' + bodyHtml + '</div>' +
+        '<button type="button" id="closeRuModalOk" style="margin-top:14px; width:100%; background:#1e3a8a; color:#ffffff; border:none; border-radius:10px; padding:11px; font-weight:700; font-size:0.9rem; cursor:pointer;">✓ Понятно / Закрыть</button>';
+
+      overlay.appendChild(card);
+      document.body.appendChild(overlay);
+
+      document.getElementById('closeRuModalX').onclick = function() { overlay.remove(); };
+      document.getElementById('closeRuModalOk').onclick = function() { overlay.remove(); };
+      overlay.onclick = function(ev) { if (ev.target === overlay) overlay.remove(); };
+    }
+
+    document.querySelectorAll('button, a').forEach(function(btn) {
+      var t = (btn.textContent || '').trim();
+      if (t.indexOf('Полномочия') !== -1) {
+        var c1 = btn.cloneNode(true);
+        btn.parentNode.replaceChild(c1, btn);
+        c1.onclick = function(e) {
+            e.preventDefault();
+          e.stopPropagation();
+          var html = '<div style="background:#fefce8;border:1px solid #fde047;border-radius:8px;padding:8px;margin-bottom:8px;font-weight:600;color:#854d0e;">«Потребитель требует предъявить на камеру документы, подтверждающие полномочия этой бригады»:</div>' +
+            '<label style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;"><input type="checkbox" style="margin-top:3px;"><span><b>1. Служебное удостоверение</b> каждого визитера (ФИО, фото, срок действия, должность — именно бригада, не контролер).</span></label>' +
+            '<label style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;"><input type="checkbox" style="margin-top:3px;"><span><b>2. Доверенность или приказ руководителя</b> (если не директор из ЕГРЮЛ — без доверенности полномочий нет).</span></label>' +
+            '<label style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;"><input type="checkbox" style="margin-top:3px;"><span><b>3. Наряд-задание</b> именно на этот адрес с номером, датой, печатью и подписью руководителя.</span></label>' +
+            '<label style="display:flex;gap:8px;align-items:flex-start;"><input type="checkbox" style="margin-top:3px;"><span><b>4. Удостоверение по электро-/газобезопасности</b> (действующий допуск к опасным работам).</span></label>';
+          openStyledModal('🪪 Проверка полномочий (ставьте галочки)', html, '#eab308');
+        };
+      }
+      if (t.indexOf('Протест') !== -1 && t.length < 30) {
+        var c2 = btn.cloneNode(true);
+        btn.parentNode.replaceChild(c2, btn);
+        c2.onclick = function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var html = '<div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:8px;padding:10px;color:#991b1b;font-weight:600;">«Потребитель заявляет официальный протест. Сумма начислений является спорной, не подтверждена первичными документами и оспаривается потребителем. Надлежащего письменного предупреждения за 20 дней по п. 119 ПП РФ № 354 потребителю не вручено, полномочия не подтверждены. Отключение запрещено (п. 119, 122 ПП РФ № 354). В случае вмешательства в сети потребитель вызывает полицию по ст. 19.1 КоАП РФ и ст. 330 УК РФ (самоуправство)».</div>';
+          openStyledModal('🔴 Протест (читать вслух на камеру)', html, '#dc2626');
+        };
+      }
+    });
+
     document.addEventListener('click', function(e) {
       var btn = e.target.closest('button, a, div[onclick]');
       if (!btn) return;
       var txt = (btn.textContent || '').trim();
 
-      // Кнопки "Службы", "Полномочия", "Протест"
-      if (txt.indexOf('Службы') !== -1) {
-        var sb = document.getElementById('ruServicesBanner');
-        if (sb) {
-          sb.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          alert(sb.textContent);
-        }
-      }
-      if (txt.indexOf('Полномочия') !== -1) {
-        alert('🪪 ПРАВА ПОТРЕБИТЕЛЯ (ПП РФ № 354, ст. 29 Конституции РФ):\n1. Съемка визитеров на лестничной площадке разрешена.\n2. Потребуйте удостоверение, наряд-задание и доказательство вручения письменного предупреждения за 20 дней под расписку (п. 119 ПП № 354).\n3. Отключение отопления и холодной воды в МКД запрещено (п. 122 ПП № 354).');
-      }
-      if (txt.indexOf('Протест') !== -1 && txt.length < 30) {
-        alert('🛑 ФРАЗА-ПРОТЕСТ (ОЗВУЧИТЬ НА КАМЕРУ):\n«Потребитель заявляет официальный протест. Сумма начислений спорная, письменного предупреждения за 20 дней по п. 119 ПП РФ № 354 не вручено. В случае вмешательства в сети вызывается полиция по ст. 19.1 КоАП РФ и ст. 330 УК РФ (самоуправство)».');
-      }
-
-      // Навигация к разделам по нажатию на 3 главные карточки или 5 вкладок
       var jumpMap = [
         { key: 'СТОЯТ У ДВЕРИ', target: 'Не открывайте дверь' },
         { key: 'УЖЕ ОТКЛЮЧИЛИ', target: 'Блок Б: Телефонный марафон' },
@@ -1829,7 +1926,6 @@ initResponsiveTables();
         }
       });
 
-      // Кнопки "Скопировать..."
       if (txt.indexOf('Скопировать') !== -1) {
         var parentBox = btn.parentElement;
         var copyText = parentBox ? parentBox.innerText.replace(txt, '').trim() : '';
@@ -1840,30 +1936,32 @@ initResponsiveTables();
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-          alert('✅ Текст скопирован в буфер обмена!');
+          btn.textContent = '✅ Скопировано!';
+          setTimeout(function() { btn.textContent = txt; }, 2000);
         }
       }
 
-      // Telegram ("В Избранное" / "В чат")
       if (txt.indexOf('В «Избранное»') !== -1 || txt.indexOf('В чат') !== -1) {
         e.preventDefault();
         var out = document.querySelector('textarea, #docPreview, #outputDoc, .doc-output');
         var docVal = out ? (out.value || out.innerText || '').trim() : '';
-        if (!docVal) { alert('Сначала заполните поля в Конструкторе документов.'); return; }
+        if (!docVal) {
+          openStyledModal('⚠ Внимание', 'Сначала заполните реквизиты и сформируйте документ в Конструкторе.', '#f59e0b');
+          return;
+        }
         var ta2 = document.createElement('textarea');
         ta2.value = docVal;
         document.body.appendChild(ta2);
         ta2.select();
         document.execCommand('copy');
         document.body.removeChild(ta2);
-        alert('📋 Документ скопирован! Откройте Telegram и нажмите «Вставить».');
-        window.open('https://t.me', '_blank', 'noopener');
+        openStyledModal('📋 Документ скопирован', 'Полный текст документа скопирован в буфер обмена.<br><br><a href="https://t.me" target="_blank" rel="noopener" style="display:block;text-align:center;background:#0284c7;color:#fff;padding:10px;border-radius:8px;text-decoration:none;font-weight:700;">✈ Открыть Telegram</a>', '#0284c7');
       }
     }, true);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDoorRu);
-  else bootDoorRu();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootDoorRuStyled);
+  else bootDoorRuStyled();
 })();
 </script>
 </body>
