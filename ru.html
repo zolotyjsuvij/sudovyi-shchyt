@@ -639,6 +639,10 @@
 <body>
 
 <header>
+  <div style="display:flex; justify-content:flex-end; gap:6px; margin-bottom:4px;">
+    <a href="index.html" style="background:rgba(255,255,255,0.1); color:#cbd5e1; padding:3px 9px; border-radius:999px; font-size:0.76rem; font-weight:700; text-decoration:none; border:1px solid rgba(255,255,255,0.25);">🇺🇦 UA (Україна)</a>
+    <span style="background:rgba(255,255,255,0.22); color:#fff; padding:3px 9px; border-radius:999px; font-size:0.76rem; font-weight:800;">🇷🇺 RU (РФ)</span>
+  </div>
   <h1>⚖️ СУДЕБНЫЙ ЩИТ (РФ) — Ежедневная и экстренная самозащита</h1>
   <p>Профили дел + Резервная копия (.json) · Анализатор PDF / DOCX / Фото OCR · 35 форм (ГОСТ Р 7.0.97-2016) · ГПК / КАС / КоАП / ФЗ-229 / ЗоЗПП РФ</p>
 </header>
@@ -738,6 +742,57 @@
       <div style="font-size:0.86rem; color:#064e3b; margin-bottom:8px;" id="detector-desc"></div>
       <div id="detector-actions" class="btn-row" style="margin-top:4px;"></div>
     </div>
+  </div>
+
+
+  <!-- НАВИГАТОР «С ЧЕГО НАЧАТЬ?» (ПОИСК ПО СЛОВАМ + ЭКСПРЕСС-ОПРОСНИК) -->
+  <div id="startGuideBox" style="background:#ffffff; border:1.5px solid #5eead4; border-radius:12px; padding:12px 14px; margin-bottom:14px; box-shadow:0 2px 10px rgba(15,118,110,0.07);">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+      <div style="font-weight:800; font-size:0.92rem; color:#0f766e;">🧩 Не знаете, с чего начать? Введите слова ситуации или выберите подсказку:</div>
+      <button type="button" class="btn btn-sm btn-outline" onclick="downloadQuickAlgorithmTxtRU()">💾 Сохранить алгоритм (.txt)</button>
+    </div>
+
+    <div class="lookup-row" style="margin-top:4px; display:flex; flex-wrap:wrap; gap:8px;">
+      <input type="text" id="sgKeywordInput" placeholder="Напр.: не получил повестку, арест карты, сняли деньги, апелляция, проиграли суд, подал иск..." oninput="runStartGuideSearchRU()" onkeydown="if(event.key==='Enter'){event.preventDefault();runStartGuideSearchRU();}" style="flex:1; min-width:210px;">
+      <button type="button" class="btn btn-sm btn-accent" onclick="runStartGuideSearchRU()">🧭 Подсказать маршрут</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="clearStartGuideRU()">✕</button>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;">
+      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeywordRU('не получил уведомление нет повестки')">📭 Не получил уведомление / нет повестки</button>
+      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeywordRU('арест карты сняли деньги пристав')">💳 Арест карты / сняли деньги</button>
+      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeywordRU('получил письмо судебный приказ')">📩 Получил письмо / судебный приказ</button>
+      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeywordRU('проиграли суд апелляция')">📉 Проиграли суд / апелляция</button>
+      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeywordRU('подал иск что дальше')">🚀 Подал иск — что дальше</button>
+      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeywordRU('претензия ко мне или от меня')">🤝 Претензии к вам или от вас</button>
+    </div>
+
+    <div class="form-grid" style="margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1;">
+      <div class="form-group">
+        <label for="sgRoleQuiz">Кто инициатор / что произошло:</label>
+        <select id="sgRoleQuiz" onchange="runStartGuideSearchRU()">
+          <option value="">-- Выберите ситуацию --</option>
+          <option value="claim_to_me">Претензия / иск / приказ КО МНЕ</option>
+          <option value="claim_from_me">Я подаю иск / жалобу / запрос ОТ СЕБЯ</option>
+          <option value="letter_recv">Получил письмо / повестку / определение</option>
+          <option value="letter_sent">Отправил документ / жалобу — жду реакции</option>
+          <option value="lost_court">Проиграли суд / истек срок / заочное</option>
+          <option value="money_taken">Арест карты / списали деньги / ФССП</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="sgDetailQuiz">Уточнение:</label>
+        <select id="sgDetailQuiz" onchange="runStartGuideSearchRU()">
+          <option value="">-- Любое уточнение --</option>
+          <option value="no_notice">Не получал уведомление / повестку</option>
+          <option value="cutoff">Угрожают отключить / уже отключили</option>
+          <option value="debt_old">Старый долг / счетчик / цессия / представитель</option>
+          <option value="appeal_stop">Нужна апелляция или остановить взыскание</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="sgResultBox" style="display:none; margin-top:10px; padding:11px 13px; border-radius:10px; background:#f0fdfa; border:1.5px solid #0f766e; color:#0f172a; font-size:0.86rem; line-height:1.5;"></div>
   </div>
 
   <!-- ГЛАВНЫЙ ТРИАЖ (4 ВЕТКИ) -->
@@ -924,15 +979,16 @@
     <div id="off-zap" class="sub-pane">
       <div class="flow-step purple">
         <div class="flow-head">
-          <div class="flow-title-wrap"><span class="step-badge purple">⚡</span><strong>Запрос информации / обращение в госорган или ГЖИ (ФЗ-59 / ФЗ-8)</strong></div>
-          <span class="deadline-tag green" onclick="jumpToCalc('pub_info')">⏱️ Ответ: до 30 дн. (ЖКХ: 10 раб. дн.)</span>
+          <div class="flow-title-wrap"><span class="step-badge purple">⚡</span><strong>Разграничение сроков ответа: 3 раб. дня vs 10 раб. дней vs 30 дней (ФЗ-59)</strong></div>
+          <span class="deadline-tag green" onclick="jumpToCalc('pub_info')">⏱️ 3 раб. дн. / 10 раб. дн. / 30 дн.</span>
         </div>
         <div style="font-size:0.9rem;">
-          • <strong>Госорганы (ФЗ-59, ФЗ-8):</strong> регистрация за 3 дня, письменный мотивированный ответ за <strong>30 дней</strong>. За игнорирование или отписку не по существу — штраф должностному лицу <strong>5 000 – 10 000 руб.</strong> по <strong>ст. 5.59 КоАП РФ</strong> через прокуратуру.<br>
-          • <strong>УК / РСО (ПП РФ № 354, № 416):</strong> ответ на запрос о проверке правильности начислений — за <strong>3 рабочих дня</strong>, на иные запросы — до <strong>10 рабочих дней</strong>!
+          • <strong>Госорганы, ГЖИ, Роспотребнадзор, Прокуратура (ст. 12 ФЗ № 59-ФЗ):</strong> регистрация за 3 дня, письменный ответ — <strong>до 30 календарных дней</strong> (обращения об угрозе жизни, здоровью и безопасности — безотлагательно). За игнорирование/отписку — штраф должностному лицу <strong>5 000 – 10 000 руб.</strong> по <strong>ст. 5.59 КоАП РФ</strong>.<br>
+          • <strong>УК / РСО (ПП РФ № 354 и № 416):</strong> сокращенный срок <strong>3 рабочих дня</strong> действует <em>только по специальным пунктам</em> — проверка правильности начислений и выдача расчета (п. 31(к) ПП № 354) или выдача актов/показаний ОДПУ (п. 34 ПП № 416). На иные запросы по управлению МКД — <strong>до 10 рабочих дней</strong> (п. 36 ПП № 416), а на произвольную претензию коммерческому юрлицу (банку, ПКО) — <strong>до 30 дней</strong>.
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('zapyt_pub_info')">📄 №23 Запрос информации (ФЗ-59 / ПП №354)</button>
+          <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('zapyt_pub_info')">📄 №23 Запрос информации / расчета</button>
+          <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('vymoga_spivvlasnykiv_zkp')">📄 №34 Досудебная претензия</button>
         </div>
       </div>
       <div class="flow-step green">
@@ -3810,6 +3866,206 @@ window.evaluatePlaintiffChain = function() {
   if (winSt === 'not_exec') tips.push('• <strong>Неисполнение решения:</strong> подайте Форму №15 о присуждении судебной неустойки (астрента — ст. 308.3 ГК РФ, ч. 3 ст. 206 ГПК РФ).');
   box.innerHTML = tips.length ? tips.join('<br>') : '✅ Выберите актуальные статусы по шагам 1–4 выше для получения плана действий.';
 };
+
+
+window.fillGuideKeywordRU = function(kw) {
+  const inp = document.getElementById('sgKeywordInput');
+  if (!inp) return;
+  inp.value = kw;
+  runStartGuideSearchRU();
+};
+
+window.clearStartGuideRU = function() {
+  const inp = document.getElementById('sgKeywordInput');
+  const rQ = document.getElementById('sgRoleQuiz');
+  const dQ = document.getElementById('sgDetailQuiz');
+  const box = document.getElementById('sgResultBox');
+  if (inp) inp.value = '';
+  if (rQ) rQ.value = '';
+  if (dQ) dQ.value = '';
+  if (box) { box.style.display = 'none'; box.innerHTML = ''; }
+};
+
+window.runStartGuideSearchRU = function() {
+  const kw = (document.getElementById('sgKeywordInput')?.value || '').trim().toLowerCase();
+  const rQ = document.getElementById('sgRoleQuiz')?.value || '';
+  const dQ = document.getElementById('sgDetailQuiz')?.value || '';
+  const box = document.getElementById('sgResultBox');
+  if (!box) return;
+
+  const combined = `${kw} ${rQ} ${dQ}`.trim();
+  if (!combined) {
+    box.style.display = 'none';
+    return;
+  }
+
+  let plan;
+  if (/арест|сняли деньг|списал|карт|пристав|фссп|ип|money_taken/.test(combined)) {
+    plan = {
+      title: '💳 Маршрут: Арест карты / списали деньги / исполнительное производство ФССП',
+      steps: [
+        '1. Проверьте в Банке данных ФССП (fssp.gov.ru/iss/ip) и на Госуслугах номер ИП и документ-основание (судебный приказ, лист или исполнительная надпись нотариуса).',
+        '2. Подайте через Госуслуги заявление о сохранении прожиточного минимума (Форма №16, ч. 5.1 ст. 69 ФЗ-229) и снятии ареста со спецвыплат (ст. 101 ФЗ-229).',
+        '3. При отмене приказа/решения подайте Форму №17 (прекращение ИП) и Форму №20 (поворот исполнения, ст. 443–445 ГПК РФ) + возврат сбора 12% (ч. 10 ст. 112 ФЗ-229).'
+      ],
+      actions: [
+        { label: '💳 №16 Сохранить ПМ', fn: "openTemplate('rahunok_2mzp')" },
+        { label: '🛑 №17 Прекратить ИП', fn: "openTemplate('ne_pidlyagaie')" },
+        { label: '💸 №20 Поворот исполнения', fn: "openTemplate('povorot')" }
+      ]
+    };
+  } else if (/не получил|не получал|повестк|уведомлен|no_notice|конверт/.test(combined)) {
+    plan = {
+      title: '📭 Маршрут: Не получили уведомление или повестку',
+      steps: [
+        '1. Подайте через ГАС «Правосудие» / Госуслуги ходатайство об электронном ознакомлении с делом (Форма №32, ст. 35 ГПК РФ), чтобы проверить адреса на судебных конвертах.',
+        '2. Если вынесен судебный приказ (10 дн. с получения) или заочное решение (7 дн. с вручения) — подайте Форму №1 или Форму №6 с ходатайством о восстановлении срока (ст. 112 ГПК РФ).',
+        '3. Если решение уже принято — подавайте Апелляционную жалобу (Форма №10) со ссылкой на неизвещение (п. 2 ч. 4 ст. 330 ГПК РФ).'
+      ],
+      actions: [
+        { label: '📂 №32 Ознакомление с делом', fn: "openTemplate('skanuvannia_spravy')" },
+        { label: '📄 №1 Отменить приказ', fn: "openTemplate('cancel_order')" },
+        { label: '📄 №10 Апелляция', fn: "openTemplate('apeliatsiia')" }
+      ]
+    };
+  } else if (/проиграл|апелляц|кассац|отказ|lost_court|appeal_stop/.test(combined)) {
+    plan = {
+      title: '📉 Маршрут: Проиграли суд / нужна апелляция или приостановление',
+      steps: [
+        '1. Зафиксируйте дату получения мотивированного решения (1 месяц на апелляцию по ст. 321 ГПК РФ; 15 дней — на частную жалобу).',
+        '2. Направьте копию апелляционной жалобы другим лицам, участвующим в деле, заказным письмом с описью вложения (ч. 4 ст. 322 ГПК РФ) и приложите квитанцию к жалобе (Форма №10).',
+        '3. Для потребителей при цене иска до 1 млн руб. госпошлина — 0 руб. (пп. 4 п. 2 ст. 333.36 НК РФ).'
+      ],
+      actions: [
+        { label: '📄 №10 Апелляционная жалоба', fn: "openTemplate('apeliatsiia')" },
+        { label: '📄 №11 Кассация в КСОЮ', fn: "openTemplate('kasatsiia')" },
+        { label: '⏱️ Калькулятор сроков', fn: "jumpToCalc('apeliatsiia')" }
+      ]
+    };
+  } else if (/подал иск|что дальше|обеспечен|отключ|cutoff|claim_from_me/.test(combined)) {
+    plan = {
+      title: '🚀 Маршрут: Вы подаете иск / запрос / защищаетесь от отключения ЖКХ',
+      steps: [
+        '1. Для защиты от отключения света/газа/воды подайте Иск потребителя (0 руб. до 1 млн) + Заявление об обеспечении иска (Форма №12 — рассматривается в день поступления по ст. 141 ГПК РФ).',
+        '2. Для проверки начислений ЖКХ отправьте запрос по п. 31 ПП РФ № 354 (ответ за 3 раб. дня; в госорган по ФЗ-59 — до 30 дней) — Форма №23.',
+        '3. После победы при неисполнении решения подайте заявление о присуждении судебной неустойки — астрента (Форма №15, ст. 308.3 ГК РФ).'
+      ],
+      actions: [
+        { label: '🛑 №12 Иск + Обеспечение (1 дн.)', fn: "openTemplate('pozov_tsvk')" },
+        { label: '⚡ №23 Запрос информации', fn: "openTemplate('zapyt_pub_info')" },
+        { label: '🚪 У двери / Отключили', fn: "window.location.href='door-ru.html'" }
+      ]
+    };
+  } else if (/отправил|направил|жду|letter_sent|без движения/.test(combined)) {
+    plan = {
+      title: '📨 Маршрут: Вы уже отправили документ — что контролировать дальше',
+      steps: [
+        '1. Проверяйте Госуслуги и карточку дела в ГАС «Правосудие» каждые 2–3 дня (определения об оставлении без движения появляются там).',
+        '2. Если суд оставил заявление/жалобу без движения (ст. 136, 323 ГПК РФ) — подайте Заявление об устранении недостатков (Форма №22) в указанный судом срок.',
+        '3. Внесите контрольную дату в «Трекер сроков».'
+      ],
+      actions: [
+        { label: '📄 №22 Устранение недостатков', fn: "openTemplate('usunennia_nedolikiv')" },
+        { label: '⏱️ Сроки и Трекер', fn: "jumpStickyTab('tab-calc', 'btn-tab-calc', document.getElementById('sb-calc'))" }
+      ]
+    };
+  } else {
+    plan = {
+      title: '🛡️ Маршрут: Претензия / письмо / иск к вам или от вас',
+      steps: [
+        '1. Загрузите документ (PDF / DOCX / фото / текст) в «Анализатор» (вкладка 0) для проверки ловушек, дат и реестров ЦБ РФ / ФССП.',
+        '2. Если на вас подали иск — подайте полные Возражения (Форма №2: требование оригиналов, 3-летняя давность, ст. 333 ГК, ст. 100 ГПК) и заблокируйте заочное решение (Форма №21).',
+        '3. Для досудебной претензии и отказа от звонков коллекторов (ст. 8 ФЗ-230) используйте Форму №34.'
+      ],
+      actions: [
+        { label: '🔎 0. Анализатор документов', fn: "openAnalyzerTab()" },
+        { label: '🛡️ №2 Полные Возражения', fn: "openTemplate('vidzyv')" },
+        { label: '🔒 №21 Блок заочного', fn: "openTemplate('rozglyad_bez_uchasti')" }
+      ]
+    };
+  }
+
+  const btnsHtml = plan.actions.map(a => `<button type="button" class="btn btn-sm btn-primary" onclick="${a.fn}">${a.label}</button>`).join('');
+  box.innerHTML = `<div style="font-weight:800; color:#0f766e; margin-bottom:5px;">${plan.title}</div><div>${plan.steps.join('<br>')}</div><div class="btn-row" style="margin-top:8px;">${btnsHtml}</div>`;
+  box.style.display = 'block';
+};
+
+window.downloadQuickAlgorithmTxtRU = function() {
+  const guideTxt = `КРАТКИЙ АЛГОРИТМ РАБОТЫ С НАВИГАТОРОМ «СУДЕБНЫЙ ЩИТ (РФ)»
+
+1. НЕ ЗНАЕТЕ, С ЧЕГО НАЧАТЬ:
+   - Введите наводящие слова (напр.: "не получил повестку", "арест карты", "сняли деньги", "апелляция", "проиграли суд", "подал иск") в блок «Не знаете, с чего начать?» или выберите ситуацию в опроснике.
+
+2. ПРИШЛО ПИСЬМО / ПОВЕСТКА / ПРИКАЗ / ИСК:
+   - Почта России хранит судебные письма всего 7 дней (ст. 165.1 ГК РФ). Не платите «символические 100 руб.» по старому долгу и не подписывайте акты сверки (ст. 203 ГК РФ).
+   - Подайте ходатайство об электронном ознакомлении с делом через ГАС «Правосудие» / Госуслуги (Форма №32, ст. 35 ГПК РФ).
+   - Судебный приказ отменяется за 10 дней со дня получения (Форма №1, ст. 128–129 ГПК РФ); заочное решение — за 7 дней с вручения копии (Форма №6, ст. 237 ГПК РФ).
+   - На иск подавайте Возражения (Форма №2) и заявление о рассмотрении в отсутствие без заочного решения (Форма №21).
+
+3. АПЕЛЛЯЦИЯ И КАССАЦИЯ:
+   - Апелляция на решение — 1 месяц через суд 1-й инстанции (Форма №10, ст. 321 ГПК РФ), на определение — 15 дней. Обязательно прикладывайте квитанцию об отправке копии другой стороне (ч. 4 ст. 322 ГПК РФ).
+   - Потребители до 1 млн руб. освобождены от госпошлины (ст. 333.36 НК РФ).
+
+4. АРЕСТ КАРТЫ / ПРИСТАВЫ ФССП:
+   - Проверьте ИП в fssp.gov.ru/iss/ip и на Госуслугах.
+   - Подайте заявление о сохранении прожиточного минимума (Форма №16, ч. 5.1 ст. 69 ФЗ-229) и снятии ареста со спецвыплат (ст. 101 ФЗ-229).
+   - При отмене судебного акта подавайте Форму №20 (поворот исполнения, ст. 443–445 ГПК РФ) и требуйте возврата исполнительского сбора 12% (ч. 10 ст. 112 ФЗ-229).
+
+5. АНАЛИЗАТОР И ПРОВЕРКА ОППОНЕНТА:
+   - Загружайте PDF, DOCX, фото (OCR) или текст в Анализатор, проверяйте реестры ЦБ РФ / ФССП / ЕГРЮЛ и фиксируйте дедлайны в «Трекере сроков».
+`;
+  const blob = new Blob([guideTxt], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Algoritm_Sudebnyi_Shchit_RF.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  if (typeof showToast === 'function') showToast('Краткий алгоритм сохранен в файл Algoritm_Sudebnyi_Shchit_RF.txt!');
+};
+
+function fixSmartDatePromptRU() {
+  const outBox = document.getElementById('azOutput');
+  const rawText = document.getElementById('azText')?.value || '';
+  if (!outBox || !outBox.classList.contains('show')) return;
+  const fileHeaders = rawText.match(/=====\s*ФАЙЛ:/gi);
+  const fileCount = fileHeaders ? fileHeaders.length : (rawText.trim().length > 0 ? 1 : 0);
+  const isOutgoingDoc = /(апелляционная жалоба|исковое заявление|возражения на иск|заявление об обеспечении|заявление о сохранении|жалоба на действия)/i.test(rawText.slice(0, 1500));
+  const promptEl = Array.from(outBox.querySelectorAll('div, button, span')).find(el =>
+    el.children.length === 0 && (
+      el.textContent.includes('Укажите «Дату получения вами»') ||
+      el.textContent.includes('Укажите дату ПОДАЧИ') ||
+      el.textContent.includes('Загружен пакет')
+    )
+  );
+  const timeMachineLabel = document.querySelector('label[for="azDateRecv"]');
+  if (fileCount > 1) {
+    if (promptEl) {
+      promptEl.innerHTML = `🗂 Загружен пакет (${fileCount} файлов): сверьте даты по каждому этапу в хронологии ниже ↓`;
+      promptEl.onclick = function(e) {
+        e.preventDefault();
+        const chainBox = document.getElementById('chronologyChainBox');
+        if (chainBox) chainBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+    }
+    if (timeMachineLabel) timeMachineLabel.textContent = `Дата получения / подачи ПОСЛЕДНЕГО документа из пакета (${fileCount} шт.):`;
+  } else if (fileCount === 1) {
+    if (isOutgoingDoc) {
+      if (promptEl) promptEl.innerHTML = '📤 Укажите дату ПОДАЧИ / ОТПРАВКИ вашего документа (нажмите сюда):';
+      if (timeMachineLabel) timeMachineLabel.textContent = 'Дата подачи / отправки этого документа вашей стороной:';
+    } else {
+      if (promptEl) promptEl.innerHTML = '📥 Укажите «Дату получения вами» этого документа (нажмите сюда):';
+      if (timeMachineLabel) timeMachineLabel.textContent = 'Дата получения этого документа (конверт / ШПИ Почты России / Госуслуги):';
+    }
+  }
+}
+const origRunAzRU = window.runAnalyzer;
+if (typeof origRunAzRU === 'function') {
+  window.runAnalyzer = function() {
+    origRunAzRU.apply(this, arguments);
+    fixSmartDatePromptRU();
+  };
+}
 
 document.addEventListener('DOMContentLoaded', function() {
   if (typeof applyStageAndLevel === 'function') applyStageAndLevel();
