@@ -5374,6 +5374,24 @@ window.openUaShieldCase = function(type) {
   });
 })();
   </script>
+  <script>
+(function() {
+  var btns = Array.from(document.querySelectorAll('a, button')).filter(function(el) {
+    return el.textContent && el.textContent.indexOf('102') !== -1;
+  });
+  var targetBox = document.querySelector('#uaShieldGuideBox')?.parentElement;
+  btns.forEach(function(btn) {
+    if (btn.closest('.sticky-bar') || btn.style.position === 'fixed' || getComputedStyle(btn).position === 'fixed') {
+      if (targetBox) {
+        btn.style.cssText = 'display:block; width:100%; text-align:center; margin-top:10px; padding:10px; background:#dc2626; color:#fff; border-radius:8px; font-weight:700; text-decoration:none; position:static;';
+        targetBox.appendChild(btn);
+      } else {
+        btn.style.display = 'none';
+      }
+    }
+  });
+})();
+  </script>
 </body>
 </html>
 
