@@ -5327,6 +5327,53 @@ window.runUaInt = function() {
   });
 })();
 </script>
+<script>
+window.openUaShieldCase = function(type) {
+  var g = document.getElementById('uaShieldGuideBox');
+  var b = document.getElementById('uaShieldDocBox');
+  var c = document.getElementById('uaShieldCopyBtn');
+  var d = new Date().toLocaleDateString('uk-UA');
+
+  if (type === 'jkh') {
+    g.innerHTML = '<b>ЖКГ (ст. 27 ЗУ «Про ЖКП»):</b> 1. Зафіксуйте заявку на гарячій лінії. 2. Якщо представник не прийшов — підпишіть Акт-претензію самі + <b>2 сусіди</b>. 3. Надішліть цінним листом з описом Ф.107.';
+    b.value = 'АКТ-ПРЕТЕНЗІЯ (ст. 27 ЗУ «Про житлово-комунальні послуги»)\nДата: ' + d + '\nСпоживач: [ПІБ, адреса, о/р №]. Виконавець: [Назва компанії, ЄДРПОУ].\nЗафіксовано порушення якості послуги: [опис проблеми]. Заявка № [Номер]. Представник не прибув.\nВИМАГАЮ провести перерахунок.\nСпоживач: ________ / Власне імя ПРІЗВИЩЕ /\nПідписи 2 сусідів (ч. 5 ст. 27 ЗУ «Про ЖКП»):\n1. ________ / Власне імя ПРІЗВИЩЕ /, кв. ___\n2. ________ / Власне імя ПРІЗВИЩЕ /, кв. ___';
+  } else if (type === 'bank') {
+    g.innerHTML = '<b>Фінмоніторинг (ст. 1074, 1075 ЦК):</b> Банк не має права утримувати ваші гроші. При закритті рахунку зобовязаний переказати залишок на ваш рахунок в іншому банку.';
+    b.value = 'Кому: [Назва банку, ЄДРПОУ]\nВід: [ПІБ, РНОКПП, Тел]\nВИМОГА (ст. 1074, 1075 ЦК України)\nВимагаю у 3-денний строк зняти обмеження з рахунку IBAN [UA...] або, у разі розірвання договору, перерахувати залишок власних коштів на рахунок IBAN [UA... в іншому банку].\nДата: ' + d + '   Підпис: ________ / Власне імя ПРІЗВИЩЕ /';
+  } else if (type === 'shop') {
+    g.innerHTML = '<b>Навязана страховка / послуга (ст. 19 ЗУ №1023-XII):</b> Навязування додаткових послуг незаконне. Якщо ви не користувалися сертифікатом/страховкою — вимагайте 100% повернення коштів.';
+    b.value = 'Кому: [Назва продавця / страхової, ЄДРПОУ]\nВід: [ПІБ, РНОКПП, Адреса]\nЗАЯВА-ВИМОГА (ст. 10, 18, 19 ЗУ «Про захист прав споживачів»)\nВідмовляюсь від навязаної додаткової послуги [Назва] за чеком/договором № [Номер] від ' + d + '. Послуга не надавалась. Вимагаю повернути [Сума] грн на IBAN [UA...] у 7-денний строк.\nДата: ' + d + '   Підпис: ________ / Власне імя ПРІЗВИЩЕ /';
+  } else if (type === 'buy') {
+    g.innerHTML = '<b>Перевірка авто/квартири за 15 хв:</b> 1. Витяг ДРРП у Дії (40 грн) на арешти/іпотеки. 2. ЄРБ (erb.minjust.gov.ua) за ПІБ/РНОКПП продавця. 3. Судовий реєстр (ЄДРСР) на спори подружжя. 4. VIN-код авто у Дії/МВС.';
+    b.value = 'ЗАСТЕРЕЖЕННЯ ПРОДАВЦЯ\nПродавець [ПІБ, РНОКПП] гарантує відсутність арештів, іпотек, судових спорів та боргів у ЄРБ. У разі виявлення прихованих обтяжень зобовязується повернути 100% суми за 3 дні.\nДата: ' + d + '   Підпис: ________ / Власне імя ПРІЗВИЩЕ /';
+  }
+
+  g.style.display = 'block';
+  b.style.display = 'block';
+  if (c) c.style.display = 'block';
+
+  var t = document.getElementById('docCustomText') || document.getElementById('docText');
+  if (t) { t.value = b.value; t.dispatchEvent(new Event('input')); }
+};
+      </script>
+  <script>
+(function() {
+  var btns = Array.from(document.querySelectorAll('a, button')).filter(function(el) {
+    return el.textContent && el.textContent.indexOf('102') !== -1;
+  });
+  var targetBox = document.querySelector('#uaShieldGuideBox')?.parentElement;
+  btns.forEach(function(btn) {
+    if (btn.closest('.sticky-bar') || btn.style.position === 'fixed' || getComputedStyle(btn).position === 'fixed') {
+      if (targetBox) {
+        btn.style.cssText = 'display:block; width:100%; text-align:center; margin-top:10px; padding:10px; background:#dc2626; color:#fff; border-radius:8px; font-weight:700; text-decoration:none; position:static;';
+        targetBox.appendChild(btn);
+      } else {
+        btn.style.display = 'none';
+      }
+    }
+  });
+})();
+  </script>
 </body>
 </html>
 
