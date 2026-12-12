@@ -741,6 +741,76 @@
   .f107-tbl th, .f107-tbl td { border: 1px solid #0f172a; padding: 6px 8px; }
   .f107-tbl th { background: #f1f5f9; text-align: center; }
 
+
+  /* === РЕЖИМ ДЛЯ ПЕНСІОНЕРІВ (ПРОСТИЙ ПОКРОКОВИЙ) + ПЛАН Б === */
+  .mode-btn-hdr {
+    background: #fef08a; color: #713f12; border: 1.5px solid #f59e0b;
+    border-radius: 8px; padding: 4px 10px; font-weight: 800; font-size: 0.78rem;
+    cursor: pointer; margin-left: 8px; vertical-align: middle; font-family: inherit;
+  }
+  .mode-btn-hdr:hover { background: #fde047; }
+  .simple-hub {
+    display: none; background: #fff; border: 2px solid #0f766e; border-radius: 16px;
+    padding: 16px; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(15,118,110,0.12);
+  }
+  body.simple-mode .simple-hub { display: block; }
+  body.simple-mode .top-strip,
+  body.simple-mode .entry-hub,
+  body.simple-mode #smartRouterDetails,
+  body.simple-mode #startGuideDetails,
+  body.simple-mode .triage-grid { display: none !important; }
+
+  .simple-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 11px; margin-top: 12px;
+  }
+  .simple-card {
+    background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px;
+    padding: 15px 14px; text-align: left; cursor: pointer; font-family: inherit;
+    display: flex; flex-direction: column; gap: 5px; transition: 0.15s; text-decoration: none; color: inherit;
+  }
+  .simple-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15,23,42,0.1); }
+  .simple-card strong { font-size: 1.05rem; line-height: 1.28; }
+  .simple-card span { font-size: 0.86rem; color: #334155; line-height: 1.38; }
+  .simple-card.sc-red { border-color: #f87171; background: #fef2f2; }
+  .simple-card.sc-red strong { color: #991b1b; }
+  .simple-card.sc-amber { border-color: #fbbf24; background: #fffbeb; }
+  .simple-card.sc-amber strong { color: #92400e; }
+  .simple-card.sc-teal { border-color: #2dd4bf; background: #f0fdfa; }
+  .simple-card.sc-teal strong { color: #115e59; }
+  .simple-card.sc-blue { border-color: #60a5fa; background: #eff6ff; }
+  .simple-card.sc-blue strong { color: #1e3a8a; }
+  .simple-card.sc-green { border-color: #4ade80; background: #f0fdf4; }
+  .simple-card.sc-green strong { color: #166534; }
+  .simple-card.sc-purple { border-color: #a78bfa; background: #f5f3ff; }
+  .simple-card.sc-purple strong { color: #5b21b6; }
+
+  .planb-banner {
+    background: #fffbeb; border: 1.5px solid #f59e0b; border-left: 5px solid #d97706;
+    border-radius: 10px; padding: 11px 13px; margin-top: 10px; font-size: 0.85rem; color: #78350f;
+  }
+  .hotline-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 10px;
+  }
+  .hotline-btn {
+    display: flex; flex-direction: column; gap: 2px; padding: 10px 11px;
+    border-radius: 10px; border: 1.5px solid #93c5fd; background: #eff6ff;
+    color: #1e3a8a; text-decoration: none; font-weight: 700; font-size: 0.86rem;
+  }
+  .hotline-btn span { font-size: 0.75rem; font-weight: 500; color: #475569; }
+  .copy-quote-box {
+    background: #f8fafc; border: 1.5px solid #94a3b8; border-left: 5px solid #0f766e;
+    border-radius: 10px; padding: 11px 13px; margin: 8px 0; font-size: 0.88rem; line-height: 1.48;
+  }
+  .mode-picker-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px;
+  }
+  .mode-pick-card {
+    border: 2px solid #cbd5e1; border-radius: 14px; padding: 14px; cursor: pointer;
+    text-align: left; background: #fff; font-family: inherit; display: flex; flex-direction: column; gap: 6px;
+  }
+  .mode-pick-card.mp-simple { border-color: #0f766e; background: #f0fdfa; }
+  .mode-pick-card.mp-full { border-color: #1e3a8a; background: #eff6ff; }
+
 </style>
 </head>
 <body>
@@ -752,8 +822,9 @@
       <button type="button" id="fs-lg" onclick="setFontScale('lg')">А+</button>
       <button type="button" id="fs-xl" onclick="setFontScale('xl')">А++</button>
     </span>
+    <button type="button" id="modeToggleBtn" class="mode-btn-hdr" onclick="toggleSimpleMode()" title="Перемкнути між Простим режимом для пенсіонерів та Повним режимом">👴 Простий режим</button>
   </h1>
-  <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 44 форми (ДСТУ 4163:2020) · 12 прихованих важелів</p>
+  <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 54 форми (ДСТУ 4163:2020) · 12 прихованих важелів</p>
   <div id="legalStatusBadge" style="display:inline-block; padding:5px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; margin-top:8px; background:#dcfce7; color:#166534; border:1px solid #86efac;">
     ✅ Нормативна база України актуальна на <b>2026 рік</b> (ПМ: 3 328 грн · 2 МЗП: 17 294 грн · Ліміт готівки НБУ: 50 000 грн)
   </div>
@@ -761,11 +832,50 @@
 
 <div class="container">
 
+  <!-- ПРОСТИЙ РЕЖИМ (ДЛЯ ПЕНСІОНЕРІВ ТА СМАРТФОНА — ОДНА КНОПКА, ОДИН КРОК) -->
+  <div id="simpleHub" class="simple-hub">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+      <div>
+        <div style="font-weight:800; font-size:1.12rem; color:#0f766e;">👴 Простий покроковий режим — оберіть, що сталося:</div>
+        <div style="font-size:0.86rem; color:#475569;">Спокійно, без зайвих таблиць. Натисніть одну картку — відкриється зрозумілий крок і готова заява.</div>
+      </div>
+      <button type="button" class="btn btn-sm btn-outline" onclick="setUiMode('full')">⚡ Перейти в Повний режим (54 форми)</button>
+    </div>
+
+    <div class="simple-grid">
+      <button type="button" class="simple-card sc-amber" onclick="openPrompter('oral_refusal')">
+        <strong>✋ 1. Мені відмовляють усно (План Б)</strong>
+        <span>Не приймають заяву, кажуть «немає коштів / воєнний стан / ідіть у суд». 4 спокійні кроки + прямі гарячі лінії.</span>
+      </button>
+      <button type="button" class="simple-card sc-green" onclick="simpleGoSector('sec-rights')">
+        <strong>🎁 2. Мої права за статусом (Пільги без «7 кіл»)</strong>
+        <span>Ветеран праці (зубопротезування, лікування), протезування/ДЗР, програми громади, путівки — як отримати без відписок.</span>
+      </button>
+      <button type="button" class="simple-card sc-teal" onclick="simpleGoSector('sec-life')">
+        <strong>🏥 3. Лікарня, Робота і Школа / Садок</strong>
+        <span>Довіреність у лікарні без нотаріуса, НСЗУ, захист пенсіонера/медика на роботі, підпис із застереженням, захист дитини.</span>
+      </button>
+      <button type="button" class="simple-card sc-red" onclick="simpleGoBranch('br-exec')">
+        <strong>💳 4. Заблокували пенсійну картку / рахунок</strong>
+        <span>Як за 2 дні розблокувати 17 294 грн (2 МЗП) або зняти арешт із пенсії / соцвиплат (Форма №16).</span>
+      </button>
+      <button type="button" class="simple-card sc-blue" onclick="simpleGoBranch('br-defense')">
+        <strong>⚖️ 5. Прийшов лист із суду / судовий наказ</strong>
+        <span>Що робити за 15 днів, як скасувати наказ або подати відзив дистанційно, не виходячи з дому.</span>
+      </button>
+      <a class="simple-card sc-purple" href="door.html">
+        <strong>💡 6. Світло, газ, вода — погрожують відключити</strong>
+        <span>Спокійний протокол біля дверей, перевірка бригади, «Стоп-кран» за 2 дні та вимога звірки ЖКГ.</span>
+      </a>
+    </div>
+  </div>
+
   <!-- ВЕРХНЯ ПЛАШКА РЕЄСТРІВ -->
   <div class="top-strip">
     <div class="top-strip-row">
       <div class="top-strip-title">💻 Дистанційна перевірка справи, реєстрів, БКІ та КЕП</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-warn" onclick="openPrompter('oral_refusal')">✋ Відмовляють усно? (План Б)</button>
         <button type="button" class="btn btn-sm btn-accent" onclick="openPanicWizard()">🧭 Майстер 1-2-3</button>
         <button type="button" class="btn btn-sm btn-outline" onclick="openPrompter('antipattern')">🚫 Чого НЕ робити</button>
         <a class="btn btn-sm btn-warn" href="door.html">🚪 Біля дверей / Відключили</a>
@@ -831,7 +941,7 @@
             <select id="complexity-level" onchange="applyStageAndLevel(true)" aria-label="Рівень складності">
               <option value="basic">1. Експрес (базові форми)</option>
               <option value="pro" selected>2. Посилений (контр-удар)</option>
-              <option value="expert">3. Експерт / Реанімація (усі 44)</option>
+              <option value="expert">3. Експерт / Реанімація (усі 54)</option>
             </select>
           </div>
         </div>
@@ -845,7 +955,7 @@
 
         <!-- НАОЧНИЙ ІНДИКАТОР РЕЗУЛЬТАТУ ФІЛЬТРАЦІЇ (ЩОБ КОРИСТУВАЧ ОДРАЗУ БАЧИВ ЗМІНИ!) -->
         <div id="srLiveStatus" style="margin-top:10px; padding:9px 11px; border-radius:9px; background:#eff6ff; border:1px solid #93c5fd; font-size:0.84rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-          <span id="srLiveText">📋 Показано всі <strong>44 форми</strong> у Конструкторі.</span>
+          <span id="srLiveText">📋 Показано всі <strong>54 форми</strong> у Конструкторі.</span>
           <button type="button" class="btn btn-sm btn-primary" onclick="jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'))">📄 Перейти до відфільтрованих форм →</button>
         </div>
 
@@ -941,8 +1051,8 @@
       <span class="t-sub">2 МЗП за 2 дні, мораторії на житло, ЦПК vs КАС для виконавця, поворот виконання (0 грн).</span>
     </button>
     <button type="button" id="btn-br-tools" class="triage-btn tools" onclick="openBranch('br-tools', this)">
-      <span class="t-title">🔎 4. АНАЛІЗАТОР, ЗАЯВИ (44), СТРОКИ</span>
-      <span class="t-sub">Сканер PDF/DOCX/Фото з підсвіткою пасток, 35 форм (ЄСІТС/Word), Галузі, Калькулятор строків.</span>
+      <span class="t-title">🔎 4. АНАЛІЗАТОР, ЗАЯВИ (54), СТРОКИ</span>
+      <span class="t-sub">Сканер PDF/DOCX/Фото з підсвіткою пасток, 54 форми (ЄСІТС/Word), Галузі, Калькулятор строків.</span>
     </button>
   </div>
 
@@ -1261,7 +1371,7 @@
   <div id="br-tools" class="branch">
     <div class="sub-nav">
       <button type="button" id="btn-tab-analyzer" class="sub-btn" onclick="openToolTab('tab-analyzer', this)">🔎 0. Аналізатор (PDF/Фото)</button>
-      <button type="button" id="btn-tab-builder" class="sub-btn active" onclick="openToolTab('tab-builder', this)">📄 1. Заяви (44)</button>
+      <button type="button" id="btn-tab-builder" class="sub-btn active" onclick="openToolTab('tab-builder', this)">📄 1. Заяви (54)</button>
       <button type="button" id="btn-tab-sectors" class="sub-btn" onclick="openToolTab('tab-sectors', this)">🎯 2. Галузі + 🔍 Рентген</button>
       <button type="button" id="btn-tab-traps" class="sub-btn" onclick="openToolTab('tab-traps', this)">🛡️ 3. Пастки (12 важелів)</button>
       <button type="button" id="btn-tab-calc" class="sub-btn" onclick="openToolTab('tab-calc', this)">⏱️ 4. Строки й Трекер</button>
@@ -1448,8 +1558,8 @@
     <!-- 4.1 КОНСТРУКТОР (32 ФОРМИ) -->
     <div id="tab-builder" class="sub-pane active">
       <div class="card">
-        <h2>📄 Конструктор дистанційних документів (44 форми · Двоколонкова шапка + ДСТУ 4163:2020)</h2>
-        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заповніть реквізити один раз — усі 44 форми автоматично підставлять ваші дані. Для ЄСІТС є окрема кнопка копіювання тексту без шапки.</p>
+        <h2>📄 Конструктор дистанційних документів (54 форми · Двоколонкова шапка + ДСТУ 4163:2020)</h2>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заповніть реквізити один раз — усі 54 форми автоматично підставлять ваші дані. Для ЄСІТС є окрема кнопка копіювання тексту без шапки.</p>
         <details class="fold-card" style="border-color:#93c5fd; margin-bottom:12px;">
           <summary style="background:#eff6ff;">⚖️ Логіка судді: 3 фільтри перемоги на будь-якій стадії</summary>
           <div class="fold-body" style="font-size:0.87rem; line-height:1.5;">
@@ -1486,7 +1596,7 @@
 
         <div class="form-grid">
           <div class="form-group full">
-            <label for="docType">1. Оберіть процесуальний документ (44 готові форми):</label>
+            <label for="docType">1. Оберіть процесуальний документ (54 готові форми):</label>
             <select id="docType" onchange="onDocTypeChange()">
               <optgroup label="🔴 Гілка 1: Захист відповідача / боржника">
                 <option value="cancel_order">1. Заява про скасування судового наказу + поворот виконання (ст. 170, 171 ЦПК)</option>
@@ -1541,6 +1651,20 @@
                 <option value="akt_vidmovy_42">42. Власний Акт фіксації відмови прийняти документ або порушення прав (за участю 2 свідків — ст. 95 ЦПК)</option>
                 <option value="zayava_214_kpk_43">43. Заява про вчинення кримінального правопорушення в порядку ст. 214 КПК України (внесення в ЄРДР за 24 год)</option>
                 <option value="tck_pozov_44">44. Адміністративний позов про скасування постанови ТЦК та СП — ст. 210, 210-1 КУпАП (10 днів, ст. 286 КАС)</option>
+              </optgroup>
+              <optgroup label="🏥 Гілка 5: Лікарня, Робота (Ветерани/Пенсіонери), Школа та План Б (№45–№51)">
+                <option value="med_dovirenist_45">45. Медична довіреність пацієнта у стаціонарі (для посвідчення головним лікарем — ч. 4 ст. 245 ЦК)</option>
+                <option value="med_vymoga_46">46. Вимога пацієнта про меддокументацію та безоплатні ліки за Нацпереліком / НСЗУ (ст. 39 Основ)</option>
+                <option value="robota_zahyst_47">47. Заява працівника (пенсіонера / ветерана праці / медика) про збереження умов праці та незаконність «комісії» (ст. 9, 32, 42 КЗпП)</option>
+                <option value="protokol_rozbizh_48">48. Протокол розбіжностей до трудового договору або цивільного договору приєднання (ст. 9 КЗпП, ст. 634 ЦК)</option>
+                <option value="shkola_pd_zahyst_49">49. Заява батьків (Садок / Школа): запит Статуту й медліцензії + заборона медвтручань і передачі ПД третім особам (соцзахисту)</option>
+                <option value="shkola_dostup_50">50. Вимога батьків щодо забезпечення доступу до дитини в закладі освіти (ст. 55 ЗУ «Про освіту», ст. 151 СК)</option>
+                <option value="vidmova_pysm_51">51. Універсальна Заява-вимога про надання мотивованої письмової відмови (План Б для будь-якого кабінету)</option>
+              </optgroup>
+              <optgroup label="🎁 Гілка 6: Реалізація прав за статусом — Ветерани, Протезування, Громада (№52–№54)">
+                <option value="veteran_pravo_52">52. Заява-вимога Ветерана праці / Пенсіонера (зубопротезування, ДЗР, реабілітація, путівка — «Подвійний замок»)</option>
+                <option value="gromada_programa_53">53. Заява члена територіальної громади про місцеві цільові програми (лікування, путівки, молоді сім’ї) + запит Статуту</option>
+                <option value="skarga_vidpyska_54">54. Скарга «згори» (Мінсоцполітики / ОДА / 1545 / ЗАП) на відписку «немає коштів» або усну відмову (ст. 72, 78 ЗАП, ЄСПЛ «Кечко»)</option>
               </optgroup>
             </select>
             <div id="docHintBox" class="hint-box"></div>
@@ -1706,6 +1830,13 @@
           <button type="button" class="btn btn-outline" onclick="sendEmail()">📧 Email</button>
         </div>
 
+        <div class="planb-banner">
+          <strong>✋ Якщо цю заяву відмовляються приймати на місці (План Б без крику і без суду):</strong>
+          1) Спокійно попросіть <b>письмову відмову</b> на вашій заяві (ст. 7, 15 ЗУ «Про звернення громадян»);
+          2) Зробіть 1 фото таблички кабінету та <b>прямо звідти подзвоніть на гарячу лінію</b> (1545 / НБУ / НСЗУ / ПФУ / Укрпошта) і запишіть № заявки;
+          3) Або надішліть поштою цінним листом із <b>Ф.107 + РПО всередині</b>.
+          <button type="button" class="btn btn-sm btn-warn" style="margin-left:6px; min-height:30px; padding:3px 9px;" onclick="openPrompter('oral_refusal')">📞 Відкрити гарячі лінії та скрипти</button>
+        </div>
         <div class="preview-toolbar">
           <span>👁️ Попередній вигляд документа (як на папері / PDF):</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -1729,6 +1860,8 @@
           <button type="button" class="sub-btn" onclick="openSub('sectorBox','sec-pdr',this)">🚗 Штрафи ПДР і Адмінпостанови</button>
           <button type="button" class="sub-btn" onclick="openSub('sectorBox','sec-mortgage',this)">🏠 Іпотека та Застава (житло / авто)</button>
           <button type="button" id="btn-sec-tck" class="sub-btn" onclick="openSub('sectorBox','sec-tck',this)">🪖 ТЦК, ВЛК, Військові штрафи</button>
+          <button type="button" id="btn-sec-life" class="sub-btn" style="border-color:#0f766e; color:#0f766e;" onclick="openSub('sectorBox','sec-life',this)">🏥 Лікарня, Робота і Школа</button>
+          <button type="button" id="btn-sec-rights" class="sub-btn" style="border-color:#16a34a; color:#166534; background:#f0fdf4;" onclick="openSub('sectorBox','sec-rights',this)">🎁 Права за статусом (Ветерани, Громада)</button>
         </div>
 
         <div id="sectorBox">
@@ -1883,6 +2016,109 @@
               <div class="btn-row">
                 <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('pozov_kas')">📄 №13 Адмінпозов на рішення ВЛК (КАС)</button>
                 <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('zapyt_pub_info')">📄 №23 Запит копій медсправи / постанови (5 роб. дн.)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ЛІКАРНЯ, РОБОТА (ВЕТЕРАНИ/ПЕНСІОНЕРИ) І ШКОЛА/САДОК -->
+          <div id="sec-life" class="sub-pane">
+            <div class="flow-step green">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge green">1</span><strong>🏥 Медицина та НСЗУ: довіреність без нотаріуса, Форма 003-6/о та безоплатні ліки</strong></div><span class="deadline-tag green">📞 НСЗУ: 16-77</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Медична довіреність у стаціонарі (ч. 4 ст. 245 ЦК України):</strong> якщо людина лежить у лікарні, нотаріус НЕ потрібен — довіреність на близьку людину, посвідчена <b>головним або черговим лікарем</b>, прирівнюється до нотаріальної (право знайомитися з історією хвороби, контролювати призначення і ліки за ст. 284–285 ЦК, ст. 39, 43 Основ про охорону здоров’я).<br>
+                • <strong>Інформована згода (Форма № 003-6/о):</strong> за ст. 43 Основ ви маєте право <b>викреслювати зайві пункти</b> (присутність студентів, фото/відео, передачу даних третім особам).<br>
+                • <strong>НСЗУ та «Є Ліки»:</strong> з е-направленням сімейного лікаря МРТ, КТ, УЗД, аналізи та спеціалісти безоплатні в <b>будь-якій лікарні з договором НСЗУ</b> (навіть приватній). Наявність безкоштовних ліків у стаціонарі (Нацперелік, Постанова КМУ № 333) перевіряйте на <code>eliky.in.ua</code> — це миттєво зупиняє «списки в аптеку».
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('med_dovirenist_45')">📄 №45 Меддовіреність (головлікар)</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('med_vymoga_46')">📄 №46 Вимога меддокументів і ліків НСЗУ</button>
+                <a class="btn btn-sm btn-outline" href="tel:1677">📞 Гаряча лінія НСЗУ: 16-77</a>
+              </div>
+            </div>
+
+            <div class="flow-step warn">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge warn">2</span><strong>💼 Трудовий щит: пенсіонери, ветерани праці, медики та «добровільно-примусові» заяви</strong></div><span class="deadline-tag warn">⚖️ ст. 9, 32, 42, 103 КЗпП</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Захист стажу, кваліфікації та статусу:</strong> Ветерани праці (ЗУ № 3721-XII) та працівники з вищою кваліфікацією/категорією і тривалим стажем (15–30+ років) мають <b>переважне право на залишення на роботі</b> (ст. 42 КЗпП). Погроза роботодавця «створити комісію» і знизити категорію медику — <b>блеф</b>: атестацію медиків проводить лише МОЗ/департамент, а на час ВС дію категорій автоматично продовжено.<br>
+                • <strong>Приховане зменшення зарплати (ст. 9, 32, 103 КЗпП, ч. 2 ст. 3 ЗУ № 2136-IX):</strong> навіть у воєнний стан роботодавець зобов’язаний <b>письмово повідомити про точний новий розмір оплати ДО запровадження змін</b>. Будь-які умови, що погіршують права працівника, недійсні (ст. 9 КЗпП).<br>
+                • <strong>✍️ Формула «Підпис із застереженням»</strong> (якщо тиснуть підписати заяву/наказ, де приховані умови — допишіть від руки ПЕРЕД підписом і сфотографуйте!):
+                <div class="copy-quote-box">
+                  <span id="workCaveatQuote">«Ознайомлений(а). Підпис ставиться виключно за умови збереження поточного розміру заробітної плати, посадового окладу, доплат за вищу категорію/стаж та всіх істотних умов праці. У разі будь-якого погіршення умов праці або зменшення оплати цей підпис вважати моєю категоричною НЕЗГОДОЮ (ст. 9, 32 КЗпП України). [Дата, підпис]»</span>
+                  <div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-accent" onclick="fallbackCopy(document.getElementById('workCaveatQuote').textContent,'Формулу застереження скопійовано!')">📋 Скопіювати формулу</button></div>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-warn" onclick="openTemplate('robota_zahyst_47')">📄 №47 Заява про збереження умов праці / проти «комісії»</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('protokol_rozbizh_48')">📄 №48 Протокол розбіжностей до договору</button>
+              </div>
+            </div>
+
+            <div class="flow-step purple">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge purple">3</span><strong>🏫 Садок і Школа: алгоритм «ДО заяви», Статут, доступ батьків та захист від соцзахисту</strong></div><span class="deadline-tag blue">⚖️ ст. 30, 55 ЗУ «Про освіту»</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Крок 1 (ДО подачі заяви):</strong> вимагайте для ознайомлення <b>Статут закладу</b>, освітню ліцензію та окремо <b>Ліцензію МОЗ на медичну практику</b> (ст. 30 ЗУ «Про освіту»). Без медліцензії та письмової згоди батьків (Форма 063-2/о) школа не має права проводити щеплення, Манту, огляди чи психологічні тести (ст. 43 Основ про охорону здоров’я). Для прийому потрібна лише довідка № 086/о (без розкриття діагнозів).<br>
+                • <strong>Крок 2 (Доступ батьків під час ВС):</strong> батьки є законними представниками дитини (ст. 55 ЗУ «Про освіту», ст. 151 СК). Безпекові обмеження не позбавляють права забрати дитину або бути присутніми при будь-яких бесідах із нею.<br>
+                • <strong>Крок 3 (Заборона передачі ПД у соцзахист / третім особам):</strong> разом із пакетом документів подайте у 2 примірниках <b>Заяву про обмеження обробки персональних даних</b> (ст. 8, 14 ЗУ про ПД) — дані передаються виключно для освітнього процесу, передача третім особам (соцзахисту, опіці тощо) без письмової згоди батьків чи рішення суду заборонена.
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('shkola_pd_zahyst_49')">📄 №49 Заява при вступі (Статут + Заборона передачі ПД/медвтручань)</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('shkola_dostup_50')">📄 №50 Вимога доступу батьків до дитини</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ПОЗИТИВНИЙ БЛОК: ПРАВА ЗА СТАТУСОМ (ВЕТЕРАНИ, ПРОТЕЗУВАННЯ, ГРОМАДА) -->
+          <div id="sec-rights" class="sub-pane">
+            <div class="alert success" style="margin-top:0;">
+              <strong>🎁 Це не «прохання про допомогу» — це реалізація вашого законного права!</strong> Ви сплачували податки, маєте статус ветерана праці, пенсіонера, батьків чи члена територіальної громади. Нижче — які гарантії закладені в законах і як отримати їх <b>без «семи кіл пекла» та відписок «немає коштів»</b>.
+            </div>
+
+            <div class="flow-step green">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge green">1</span><strong>🏅 Ветеран праці (ЗУ № 3721-XII, ст. 6–7): перелік безоплатних гарантій</strong></div><span class="deadline-tag green">⚖️ ЗУ № 3721-XII</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Безоплатне першочергове зубопротезування</strong> (крім дорогоцінних металів) та першочергове обслуговування в медзакладах й аптеках.<br>
+                • <strong>Щорічне медобстеження і диспансеризація</strong> + право на реабілітацію / санаторно-курортне оздоровлення (за держ- або місцевими програмами та пакетами НСЗУ).<br>
+                • <strong>На роботі:</strong> щорічна відпустка у зручний час + додаткова відпустка без збереження зарплати до 14 днів на рік + перевага при скороченні (ст. 42 КЗпП).<br>
+                • <strong>Земля та ЖКГ:</strong> звільнення від земельного податку в межах норм (ст. 281 ПКУ), пільги на оплату ЖКП (з урахуванням доходу, Постанова КМУ № 389).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('veteran_pravo_52')">📄 №52 Вимога Ветерана праці / Пенсіонера («Подвійний замок»)</button>
+              </div>
+            </div>
+
+            <div class="flow-step">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge">2</span><strong>🦾 Протезування, слухові апарати, ДЗР та реабілітація (без 7 кіл пекла)</strong></div><span class="deadline-tag blue">⚖️ Постанова КМУ № 321</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Що надається безоплатно:</strong> протези, ортези, ортопедичне взуття, палиці, милиці, ходунки, крісла колісні, протипролежневі матраци (Постанова КМУ № 321), а також слухові апарати та ендопротези за програмами МОЗ/міських громад.<br>
+                • <strong>Короткий шлях (1 подача замість 7 кабінетів):</strong> подайте заяву одноразово через <b>ЦНАП</b> або онлайн-кабінет <b>Соцпорталу Мінсоцполітики (soc.gov.ua)</b> — висновок МСЕК/ЛКК підтягується до електронного направлення, і ви самі обираєте підприємство-виробника. За <b>ст. 16, 48 ЗАП</b> орган НЕ має права ганяти вас за довідками, які є в держреєстрах!
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('veteran_pravo_52')">📄 №52 Заява на протезування / ДЗР / реабілітацію</button>
+              </div>
+            </div>
+
+            <div class="flow-step purple">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge purple">3</span><strong>🏙️ Член територіальної громади: приховані місцеві програми (путівки, лікування, молоді сім’ї)</strong></div><span class="deadline-tag blue">⚖️ ст. 26, 34 ЗУ про ОМС</span></div>
+              <div style="font-size:0.89rem;">
+                • У кожній громаді (Київ, Полтава, обласні та районні громади) діють затверджені міськрадою <b>Місцеві цільові програми соціального захисту</b>: адресна матеріальна допомога на лікування/операцію, безоплатне зубопротезування від міста, путівки на оздоровлення дітей і пенсіонерів, підтримка молодих сімей та багатодітних.<br>
+                • <strong>Як дізнатися і отримати:</strong> подайте <b>Форму №53</b> — запит Статуту громади і переліку діючих програм (5 роб. днів за ЗУ № 2939-VI) + одночасна заява на включення до програми.
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('gromada_programa_53')">📄 №53 Заява члена громади (місцева програма + Статут)</button>
+              </div>
+            </div>
+
+            <div class="flow-step red">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge red">4</span><strong>🔒 Механіка «Подвійний замок» (погляд очима чиновника — як зламати відписку «немає коштів»)</strong></div><span class="deadline-tag">⚖️ ЗАП · ЄСПЛ «Кечко»</span></div>
+              <div style="font-size:0.89rem;">
+                Чому соцзахист відписує «коштів немає / ставайте в чергу»? Бо чиновник боїться лише двох речей: <b>контролю згори</b> і <b>порушення процедури ЗАП</b>. Щоб заяву виконали, а не поклали в шухляду:<br>
+                1. <strong>Пишіть вимогу, а не прохання</strong> — із посиланням на ЗАП (ст. 15, 16, 72: обов’язок видати мотивоване рішення, а не відписку).<br>
+                2. <strong>Вказуйте в шапці «Копія для контролю: Мінсоцполітики України / Урядова лінія 1545»</strong> і реально дублюйте фото заяви на email міністерства + дзвоніть на <b>1545</b> (зафіксуйте № заявки!).<br>
+                3. <strong>Блок проти «немає бюджету»:</strong> у формах №52–№54 вже вшито вимогу: <em>якщо кошти цього року вичерпані — надати письмове рішення з порядковим номером у реєстрі, включити потребу до бюджетного запиту наступного року (ст. 34–35 БКУ) та вказати альтернативні чинні програми (НСЗУ/громада)</em> + посилання на практику <b>ЄСПЛ «Кечко проти України»</b> (відсутність асигнувань не скасовує гарантоване законом право).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('skarga_vidpyska_54')">📄 №54 Скарга «згори» (ЗАП + 1545 + Мінсоцполітики) на відписку</button>
+                <button type="button" class="btn btn-sm btn-warn" onclick="openPrompter('oral_refusal')">✋ Якщо відмовляють усно (План Б)</button>
               </div>
             </div>
           </div>
@@ -2225,8 +2461,8 @@
         </div>
       <div class="alert" style="margin-top:12px; background:#eff6ff; border-color:#2563eb; color:#1e3a8a;">
         <strong>🔌 Постачальники (ПУП) та оператори мереж (ОСР), у т.ч. у західних областях:</strong><br>
-        • <b>Електроенергія — постачальники універсальних послуг (ПУП, рахунки/оплата):</b> Енергозбут, YASNO, <b>«Львівенергозбут»</b>, <b>«Тернопільелектропостач»</b>, <b>«Волиньелектрозбут»</b>, <b>«Закарпаттяенергозбут»</b>, <b>«Прикарпатенерготрейд»</b>, <b>«Чернівціенергозбут»</b>, <b>«Рівненська обласна ЕК»</b>, <b>«Хмельницькенергозбут»</b>.<br>
-        • <b>Електроенергія — оператори систем розподілу (ОСР, мережі/лічильник/баланс):</b> Обленерго, ДТЕК Мережі, <b>«Львівобленерго»</b>, <b>«Волиньобленерго»</b>, <b>«Закарпаттяобленерго»</b>, <b>«Прикарпаттяобленерго»</b>, <b>«Чернівціобленерго»</b>, <b>«Рівнеобленерго»</b>, <b>«Хмельницькобленерго»</b>.<br>
+        • <b>Електроенергія — постачальники універсальних послуг (ПУП, рахунки/оплата):</b> <b>ТОВ «Полтаваенергозбут»</b>, YASNO, Енергозбут, <b>«Львівенергозбут»</b>, <b>«Тернопільелектропостач»</b>, <b>«Волиньелектрозбут»</b>, <b>«Закарпаттяенергозбут»</b>, <b>«Прикарпатенерготрейд»</b>, <b>«Чернівціенергозбут»</b>, <b>«Рівненська обласна ЕК»</b>, <b>«Хмельницькенергозбут»</b>.<br>
+        • <b>Електроенергія — оператори систем розподілу (ОСР, мережі/лічильник/баланс):</b> <b>АТ «Полтаваобленерго»</b>, ДТЕК Мережі, Обленерго, <b>«Львівобленерго»</b>, <b>«Волиньобленерго»</b>, <b>«Закарпаттяобленерго»</b>, <b>«Прикарпаттяобленерго»</b>, <b>«Чернівціобленерго»</b>, <b>«Рівнеобленерго»</b>, <b>«Хмельницькобленерго»</b>.<br>
         • <b>Газ:</b> постачання — ГК «Нафтогаз України»; розподіл/мережі/лічильники — «Газмережі» / регіональні оператори ГРМ.<br>
         <strong>📞 Актуальні мобільні та гарячі лінії:</strong><br>
         • <b>Урядова гаряча лінія (ЖКГ, аварії, комунальні проблеми):</b> <code>1545</code> (цілодобово) або з-за кордону: <code>+38 (044) 284-19-15</code>.<br>
@@ -2511,7 +2747,7 @@ function updateDocHint(t) {
 }
 
 const DEFENDANT_1ST_FORMS = ['vidzyv','zaperechennia_sproshen','zaperechennia_vidpovid','vytrebuvannia','rozglyad_bez_uchasti','perevirka_povnovazhen','zupynennia_provadzhennia','adresa_lystuvannia','zaperechennia_tsesiia','vykliuchennia_dokaziv','tretia_osoba_spivvlasnyk'];
-const NON_CONSUMER_FORMS = ['pozov_kas','pdr_pozov_40','tck_pozov_44','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi','zayava_214_kpk_43'];
+const NON_CONSUMER_FORMS = ['med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pozov_kas','pdr_pozov_40','tck_pozov_44','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi','zayava_214_kpk_43'];
 
 function syncWrittenProcLabel(t) {
   const lbl = document.getElementById('lbl_written_proc');
@@ -3424,9 +3660,170 @@ function buildDocModel() {
       `Стягнути судові витрати за рахунок бюджетних асигнувань Відповідача (ст. 139 КАС України).`
     ];
     if (writtenAsk) asks.push(writtenAsk);
+  } else if (type === 'med_dovirenist_45') {
+    otherLabel = 'Заклад охорони здоров’я (для посвідчення головним / черговим лікарем):';
+    feeLine = 'Посвідчується головним або черговим лікарем стаціонару безоплатно (прирівнюється до нотаріальної — ч. 4 ст. 245 ЦК України)';
+    title = 'ДОВІРЕНІСТЬ';
+    subtitle = 'на представлення інтересів пацієнта в закладі охорони здоров’я (у порядку ч. 4 ст. 245 ЦК України)';
+    intro = `${pibUp} (дата народження: ${dob}; паспорт: ${pass}; РНОКПП: ${rnokpp}; адреса: ${addrCorr}), перебуваючи на стаціонарному лікуванні у ${court}, перебуваючи при здоровому розумі та ясній пам’яті, діючи добровільно, цією довіреністю уповноважує довірену особу: ${otherName} (${otherMeta}) представляти інтереси пацієнта у всіх закладах охорони здоров’я, перед лікарями, адміністрацією та НСЗУ.`;
+    sections = [{ h: 'І. Обсяг повноважень довіреної особи (ст. 284, 285 ЦК, ст. 39, 43 Основ законодавства про охорону здоров’я)', p: [
+      `1. Отримувати повну й достовірну інформацію про стан здоров’я, діагноз, методи лікування, знайомитися з історією хвороби та отримувати завірені копії всіх медичних документів, аналізів і виписок.`,
+      `2. Контролювати призначення та безоплатне забезпечення лікарськими засобами за Національним переліком (Постанова КМУ № 333) та Програмою медичних гарантій НСЗУ; подавати заяви, скарги та приймати рішення щодо медичних втручань у разі неможливості пацієнта висловити волю. Додатково: ${facts}.`,
+      `3. Довіреність видана строком на 1 (один) рік. ПОСВІДЧУВАЛЬНИЙ НАПИС (ч. 4 ст. 245 ЦК України): «Цю довіреність посвідчено мною, [посада: головним / черговим лікарем], [ПІБ лікаря] ${court}. Особу довірителя встановлено, дієздатність перевірено. Дата, підпис, печатка лікарні».`
+    ]}];
+    legalBase = 'ч. 4 ст. 245, ст. 284, 285 ЦК України, ст. 39, 43 Основ законодавства України про охорону здоров’я';
+    asks = [`Посвідчити цю довіреність у порядку ч. 4 ст. 245 ЦК України, видати оригінал довіреній особі та долучити копію до медичної карти стаціонарного хворого.`];
+  } else if (type === 'med_vymoga_46') {
+    otherLabel = 'Керівник закладу охорони здоров’я (лікарні / поліклініки):';
+    feeLine = 'Безоплатно · Копія для контролю: НСЗУ (тел. 16-77) · ст. 39 Основ законодавства про охорону здоров’я';
+    title = 'ЗАЯВА-ВИМОГА ПАЦІЄНТА';
+    subtitle = 'про надання копій медичної документації та забезпечення безоплатними послугами і ліками за Програмою медичних гарантій (НСЗУ)';
+    intro = `Пацієнт (або довірена особа), ${pibUp}, звертається до ${otherName} щодо реалізації гарантованого законом права на медичну інформацію та безоплатну медичну допомогу.`;
+    sections = [{ h: 'І. Право на безоплатні ліки за Нацпереліком та копії історії хвороби', p: [
+      `1. Відповідно до ст. 284, 285 ЦК України, ст. 39 Основ законодавства про охорону здоров’я та Постанови КМУ № 333 (Національний перелік основних лікарських засобів) пацієнт має право на безоплатне отримання ліків, наявних у закладі (eliky.in.ua), послуг за Програмою медичних гарантій НСЗУ та належно завірених копій медичної документації.`,
+      `2. Фактичні обставини (перелік запитуваних копій, виданий «список в аптеку», відмова у безоплатному обстеженні за е-направленням): ${facts}.`
+    ]}];
+    legalBase = 'ст. 49 Конституції України, ст. 284, 285 ЦК України, ст. 39, 43 Основ законодавства про охорону здоров’я, Постанова КМУ № 333';
+    asks = [
+      `Надати належно завірені копії запитуваної медичної документації (виписки, результати аналізів, лист призначень).`,
+      `Забезпечити пацієнта безоплатними лікарськими засобами з Національного переліку та послугами за договором із НСЗУ.`,
+      `У разі відмови — надати мотивовану письмову відповідь із посиланням на норми закону для подальшого звернення до НСЗУ (16-77) та МОЗ.`
+    ];
+  } else if (type === 'robota_zahyst_47') {
+    otherLabel = 'Роботодавець (Керівник підприємства / установи):';
+    feeLine = 'Подається у 2 примірниках під штамп або поштою (Ф.107) · ст. 9, 32, 42, 103 КЗпП України, ЗУ № 3721-XII';
+    title = 'ЗАЯВА ПРАЦІВНИКА';
+    subtitle = 'про збереження істотних умов праці, незгоду зі зменшенням заробітної плати, фіксацію статусу (ветеран праці / пенсіонер / вища категорія) та незаконність позапроцедурних «комісій»';
+    intro = `${pibUp} є працівником ${otherName}, має тривалий безперервний стаж, відповідну кваліфікацію/категорію та (за наявності) статус ветерана праці / пенсіонера.`;
+    sections = [{ h: 'І. Недійсність погіршення умов праці та гарантії законодавства (ст. 9, 32, 42, 103 КЗпП)', p: [
+      `1. Відповідно до ст. 9 КЗпП України будь-які умови договорів або заяв, що погіршують становище працівника порівняно із законодавством, є недійсними. Навіть у період воєнного стану (ч. 2 ст. 3 ЗУ № 2136-IX) роботодавець зобов’язаний письмово повідомити працівника про зміну істотних умов праці (розмір оплати, доплат, графік) ДО запровадження таких змін.`,
+      `2. Працівники зі статусом ветерана праці (ЗУ № 3721-XII), вищою кваліфікацією та тривалим стажем мають переважне право на залишення на роботі (ст. 42 КЗпП). Створення внутрішньої «комісії» для зниження кваліфікаційної категорії (зокрема медичних працівників, атестація яких зупинена на час ВС) або примус до підписання заяв «за власним бажанням» / без вказання нового окладу є протиправним.`,
+      `3. Обставини тиску / прихованої зміни оплати / вимушеного простою або відкликання заяви за ст. 38 КЗпП: ${facts}.`
+    ]}];
+    legalBase = 'ст. 43 Конституції України, ст. 9, 21, 32, 38, 42, 103 КЗпП України, ЗУ № 2136-IX, ст. 6, 7 ЗУ № 3721-XII';
+    asks = [
+      `Зберегти чинні істотні умови праці, посадовий оклад, доплати за категорію/стаж та не допускати будь-якого прихованого зменшення заробітної плати без належного письмового повідомлення.`,
+      `Надати завірену копію наказу/розпорядження та розрахункового листа із детальним розрахунком нарахувань.`,
+      `У разі відмови — надати мотивовану письмову відповідь із посиланням на норми закону (для звернення до Держпраці).`
+    ];
+  } else if (type === 'protokol_rozbizh_48') {
+    otherLabel = 'Контрагент / Роботодавець (Сторона договору):';
+    feeLine = 'Подається у 2 примірниках разом із договором · ст. 9 КЗпП України, ст. 634, 646 ЦК України';
+    title = 'ПРОТОКОЛ РОЗБІЖНОСТЕЙ';
+    subtitle = `до проєкту договору (контракту) від ${actDate} (${caseNo})`;
+    intro = `${pibUp} розглянув(ла) наданий ${otherName} проєкт договору та погоджується на його укладення виключно за умови викладення спірних пунктів у редакції, що відповідає законодавству України.`;
+    sections = [{ h: 'І. Перелік спірних пунктів та редакція Заявника (ст. 9 КЗпП, ст. 634 ЦК, ст. 18 ЗУ № 1023-XII)', p: [
+      `1. Спірні умови (штрафи, приховані комісії, одностороння зміна оплати/тарифів, передача персональних даних третім особам, обмеження права на розірвання) суперечать імперативним нормам закону і підлягають виключенню або зміні.`,
+      `2. Конкретні пункти договору та запропонована редакція: ${facts}.`
+    ]}];
+    legalBase = 'ст. 9, 21 КЗпП України, ст. 627, 634, 646 ЦК України, ст. 18 ЗУ «Про захист прав споживачів»';
+    asks = [
+      `Розглянути цей Протокол розбіжностей та підписати договір у редакції, що відповідає законодавству України.`,
+      `У разі відмови — надати мотивовану письмову відповідь із посиланням на норми закону.`
+    ];
+  } else if (type === 'shkola_pd_zahyst_49') {
+    otherLabel = 'Директору закладу освіти (школи / дитячого садка):';
+    feeLine = 'Подається у 2 примірниках разом із заявою про зарахування · ст. 30, 55 ЗУ «Про освіту», ст. 8, 14 ЗУ про ПД';
+    title = 'ЗАЯВА ЗАКОННИХ ПРЕДСТАВНИКІВ ДИТИНИ';
+    subtitle = 'про ознайомлення зі Статутом і медичною ліцензією, обмеження обробки персональних даних (заборона передачі третім особам / соцзахисту) та заборону медичних/психологічних втручань без письмової згоди';
+    intro = `${pibUp}, діючи як законний представник дитини (ст. 55 ЗУ «Про освіту», ст. 151, 154 СК України, ст. 242 ЦК України), подає цю заяву щодо умов перебування дитини у ${otherName} та порядку використання переданих документів.`;
+    sections = [
+      { h: 'І. Опис переданих документів та обмеження обробки персональних даних (ст. 32 Конституції, ст. 6, 8, 14 ЗУ про ПД)', p: [
+        `1. Персональні дані дитини та сім’ї передаються закладу освіти ВИКЛЮЧНО для реалізації освітнього процесу в межах Статуту закладу. Законні представники КАТЕГОРИЧНО ЗАБОРОНЯЮТЬ передачу персональних даних дитини та батьків будь-яким третім особам (включно з органами соцзахисту, службами у справах дітей, медичними установами, громадськими організаціями) без попередньої письмової згоди батьків, крім випадків прямої вимоги закону за рішенням суду.`
+      ]},
+      { h: 'ІІ. Медична таємниця, ліцензія МОЗ та заборона втручань без згоди (ст. 43 Основ про охорону здоров’я)', p: [
+        `2. Без попередньої письмової інформованої згоди батьків (Форма № 063-2/о) працівникам закладу заборонено проводити будь-які медичні огляди, проби (Манту тощо), щеплення, анкетування чи психологічні бесіди/тестування з дитиною. Додаткові умови та перелік переданих документів: ${facts}.`
+      ]}
+    ];
+    legalBase = 'ст. 32, 53 Конституції України, ст. 30, 55 ЗУ «Про освіту», ст. 151, 154 СК України, ст. 6, 8, 11, 14 ЗУ «Про захист персональних даних», ст. 43 Основ законодавства про охорону здоров’я';
+    asks = [
+      `Надати для ознайомлення чинний Статут закладу освіти, ліцензію на освітню діяльність, ліцензію МОЗ на медичну практику (за наявності) та кошторис/звіт про використання коштів (ст. 30 ЗУ «Про освіту»).`,
+      `Долучити цю заяву до особової справи дитини та суворо дотримуватися заборони на передачу персональних даних третім особам і на проведення будь-яких медичних/психологічних втручань без письмової згоди батьків.`,
+      `У разі відмови — надати мотивовану письмову відповідь із посиланням на норми закону.`
+    ];
+  } else if (type === 'shkola_dostup_50') {
+    otherLabel = 'Директору закладу освіти (школи / дитячого садка):';
+    feeLine = 'Подається у 2 примірниках · ст. 55 ЗУ «Про освіту», ст. 151, 154 СК України';
+    title = 'ВИМОГА ЗАКОННИХ ПРЕДСТАВНИКІВ';
+    subtitle = 'щодо забезпечення законного права доступу батьків до дитини в закладі освіти (ст. 55 ЗУ «Про освіту», ст. 151 СК України)';
+    intro = `${pibUp} є законним представником дитини, яка навчається/виховується у ${otherName}.`;
+    sections = [{ h: 'І. Неправомірність обмеження прав батьків на доступ до дитини', p: [
+      `1. За ст. 55 ЗУ «Про освіту» та ст. 151, 154 СК України батьки мають першочергове право захищати інтереси дитини, забирати її та бути присутніми при будь-яких заходах чи розмовах за участю дитини. Безпекові правила воєнного стану не скасовують законного представництва батьків.`,
+      `2. Зафіксовані факти недопуску / обставини: ${facts}.`
+    ]}];
+    legalBase = 'ст. 55 ЗУ «Про освіту», ст. 151, 154 СК України, ст. 242 ЦК України';
+    asks = [
+      `Забезпечити безперешкодну реалізацію права батьків на доступ до дитини та передачу дитини у визначеній безпечній зоні закладу.`,
+      `У разі наявності обмежень — надати письмове посилання на конкретний нормативно-правовий акт (рішення/наказ) із завіреною копією.`
+    ];
+  } else if (type === 'vidmova_pysm_51') {
+    otherLabel = 'Керівнику установи / відділення / органу:';
+    feeLine = 'План Б · Подається у 2 примірниках або поштою (Ф.107) · ст. 5, 7, 15 ЗУ «Про звернення громадян», ст. 72 ЗАП';
+    title = 'ЗАЯВА-ВИМОГА';
+    subtitle = 'про реєстрацію письмового звернення та надання мотивованої письмової відмови з посиланням на норму закону';
+    intro = `${actDate} заявник, ${pibUp}, звернувся(лася) до ${otherName} щодо реалізації свого законного права, однак отримав(ла) усну відмову у прийнятті документів / наданні послуги.`;
+    sections = [{ h: 'І. Заборона усних відмов та обов’язок реєстрації звернення', p: [
+      `1. Відповідно до ст. 40 Конституції України, ст. 5, 7, 15 ЗУ «Про звернення громадян» та ст. 42, 72 ЗУ «Про адміністративну процедуру» № 2073-IX відмова у прийнятті письмового звернення у вільній формі заборонена, а будь-яка відмова у задоволенні вимог має бути оформлена письмово з обов’язковим обґрунтуванням і посиланням на конкретну норму закону.`,
+      `2. Суть питання, ПІБ працівника, час звернення та номер заявки на гарячій лінії (за наявності): ${facts}.`
+    ]}];
+    legalBase = 'ст. 40 Конституції України, ст. 5, 7, 15 ЗУ «Про звернення громадян», ст. 42, 72 ЗУ «Про адміністративну процедуру» № 2073-IX';
+    asks = [
+      `Зареєструвати це звернення з проставленням вхідного номера, дати, посади та підпису на другому примірнику заявника.`,
+      `Задовольнити вимогу по суті, а в разі відмови — надати мотивовану письмову відмову із посиланням на конкретні статті законів України (для подальшого оскарження регулятору / вищестоящому органу).`
+    ];
+  } else if (type === 'veteran_pravo_52') {
+    otherLabel = 'Орган соціального захисту / Фонд соцзахисту / ЦНАП / Медзаклад:';
+    feeLine = 'Копія для контролю: Міністерство соціальної політики України (info@mlsp.gov.ua) · Урядова лінія 1545 · ЗУ № 3721-XII, ЗАП № 2073-IX';
+    title = 'ЗАЯВА-ВИМОГА ПРО РЕАЛІЗАЦІЮ ГАРАНТОВАНОГО ЗАКОНОМ ПРАВА';
+    subtitle = 'ветерана праці / пенсіонера / особи з інвалідністю (зубопротезування, протезування/ДЗР, реабілітація, оздоровлення — у порядку ЗУ № 3721-XII, Постанови КМУ № 321 та ЗАП № 2073-IX)';
+    intro = `${pibUp} (статус: ветеран праці / пенсіонер / особа з інвалідністю; РНОКПП: ${rnokpp}) реалізує гарантоване державою право, передбачене ст. 6, 7 ЗУ «Про основні засади соціального захисту ветеранів праці та інших громадян похилого віку в Україні» № 3721-XII та Постановою КМУ № 321.`;
+    sections = [
+      { h: 'І. Суть законної вимоги та заборона вимагати зайві довідки (ст. 15, 16, 48 ЗАП № 2073-IX)', p: [
+        `1. Заявник вимагає забезпечити реалізацію права на безоплатну послугу / виріб (зубопротезування, протезування/ортезування, ДЗР, реабілітацію, санаторно-курортне лікування): ${facts}.`,
+        `2. Згідно зі ст. 16, 48 ЗУ «Про адміністративну процедуру» № 2073-IX адміністративний орган зобов’язаний самостійно витребовувати відомості з державних реєстрів і не має права відмовляти у прийнятті заяви.`
+      ]},
+      { h: 'ІІ. Застереження проти формальної відписки «немає коштів» (ст. 72 ЗАП, ст. 34–35 БКУ, ЄСПЛ «Кечко проти України»)', p: [
+        `3. Згідно з практикою Європейського суду з прав людини («Кечко проти України», п. 26) відсутність бюджетних асигнувань не може бути підставою для позбавлення особи гарантованого законом права. У разі тимчасового вичерпання асигнувань поточного року орган зобов’язаний офіційно зафіксувати право заявника, присвоїти порядковий номер у черзі, включити потребу до бюджетного запиту на наступний рік (ст. 34–35 Бюджетного кодексу України) та письмово повідомити про альтернативні чинні програми (НСЗУ / міський бюджет).`
+      ]}
+    ];
+    legalBase = 'ст. 46, 49 Конституції України, ст. 6, 7 ЗУ № 3721-XII, Постанова КМУ № 321, ст. 15, 16, 48, 72 ЗУ «Про адміністративну процедуру» № 2073-IX, ст. 34–35 БКУ';
+    asks = [
+      `Прийняти цю заяву, самостійно перевірити необхідні відомості в реєстрах (ст. 48 ЗАП) та забезпечити реалізацію гарантованого законом права заявника.`,
+      `Надати мотивоване письмове рішення (ст. 72 ЗАП), а в разі вичерпання річного бюджету — офіційно присвоїти порядковий номер у реєстрі/черзі, включити потребу до бюджетного запиту на наступний рік та вказати альтернативні чинні програми (НСЗУ / місцевий бюджет).`
+    ];
+  } else if (type === 'gromada_programa_53') {
+    otherLabel = 'Міська / Селищна / Сільська рада (Виконавчий комітет / Департамент соцполітики):';
+    feeLine = 'Член територіальної громади · Запит програм/Статуту: 5 роб. дн. (ЗУ № 2939-VI) · Рішення по програмі: до 30 дн. (ЗАП)';
+    title = 'ЗАЯВА ЧЛЕНА ТЕРИТОРІАЛЬНОЇ ГРОМАДИ ТА ЗАПИТ';
+    subtitle = 'про надання переліку діючих місцевих цільових програм соціальної підтримки (Статуту громади) та реалізацію права на участь у програмі (лікування, путівки, підтримка пенсіонерів / молодих сімей)';
+    intro = `${pibUp} є членом територіальної громади (${addrCorr}) та реалізує права, гарантовані ст. 140, 143 Конституції України, ст. 26, 34 ЗУ «Про місцеве самоврядування в Україні» та Статутом територіальної громади.`;
+    sections = [{ h: 'І. Запит інформації про цільові програми громади та заява на включення', p: [
+      `1. На підставі ст. 13, 20 ЗУ «Про доступ до публічної інформації» № 2939-VI (строк відповіді — 5 робочих днів) прошу надати перелік чинних на 2026 рік місцевих цільових програм підтримки для моєї категорії (пенсіонери, ветерани праці, діти, молоді сім’ї, лікування/операція, оздоровлення/путівки, зубопротезування) із зазначенням відповідального департаменту та переліку документів.`,
+      `2. Одночасно прошу розглянути питання про включення заявника до відповідної чинної програми громади. Обставини та підстави: ${facts}.`
+    ]}];
+    legalBase = 'ст. 140, 143 Конституції України, ст. 26, 34 ЗУ «Про місцеве самоврядування в Україні», ст. 13, 20 ЗУ № 2939-VI, ст. 15, 72 ЗАП № 2073-IX';
+    asks = [
+      `У 5-денний робочий строк надіслати на ${contacts} та ${addrCorr} перелік чинних цільових програм громади для зазначеної категорії та витяг зі Статуту громади в частині соціальних гарантій.`,
+      `Зареєструвати заяву на участь у відповідній місцевій програмі та надати мотивоване письмове рішення (ст. 72 ЗАП) без пересилання заяви на формальні відписки.`
+    ];
+  } else if (type === 'skarga_vidpyska_54') {
+    otherLabel = 'Вищестоящий орган (Мінсоцполітики України / Департамент соцзахисту ОДА / Міський голова):';
+    feeLine = 'Адміністративна скарга за ЗАП (ст. 78–83 ЗУ № 2073-IX) · Безоплатно · Заборона пересилання порушнику (ч. 4 ст. 7 ЗУ про звернення)';
+    title = 'АДМІНІСТРАТИВНА СКАРГА (КОНТРОЛЬ ЗГОРИ)';
+    subtitle = `на протиправну формальну відписку («відсутність коштів») або усну відмову підпорядкованого органу (${actDate}, ${caseNo})`;
+    intro = `${pibUp} оскаржує дії/бездіяльність та формальну відписку (${actDate}, отримано ${recvDate}) щодо реалізації гарантованого законом права, з яким заявник звертався раніше.`;
+    sections = [{ h: 'І. Порушення ст. 72 ЗАП, ЗУ «Про звернення громадян» та рішення ЄСПЛ «Кечко проти України»', p: [
+      `1. Замість мотивованого адміністративного акта (ст. 72 ЗУ № 2073-IX) та реальної реалізації права заявнику надано усну відмову або формальну відписку з посиланням на «відсутність коштів» / «звертайтеся до суду».`,
+      `2. Деталі відмови, номер заявки на Урядовій гарячій лінії 1545 та копії попередніх заяв: ${facts}. Згідно з ч. 4 ст. 7 ЗУ «Про звернення громадян» пересилання цієї скарги органу, дії якого оскаржуються, КАТЕГОРИЧНО ЗАБОРОНЕНО.`
+    ]}];
+    legalBase = 'ст. 40, 46, 49 Конституції України, ч. 4 ст. 7 ЗУ «Про звернення громадян», ст. 15, 16, 72, 78–85 ЗУ «Про адміністративну процедуру» № 2073-IX, практика ЄСПЛ «Кечко проти України»';
+    asks = [
+      `Провести перевірку факту надання формальної відписки / усної відмови БЕЗ пересилання скарги органу, дії якого оскаржуються (ч. 4 ст. 7 ЗУ «Про звернення громадян»).`,
+      `Зобов’язати підпорядкований орган скасувати відмову, виконати вимоги закону (включити до програми/реєстру з порядковим номером або забезпечити послугою/виробом) та надати заявнику мотивоване рішення (ст. 72 ЗАП).`
+    ];
   }
 
-  const isExecOrOrg = ['rahunok_2mzp','pererahunok_zkp','vymoga_spivvlasnykiv_zkp','skarga_zap','zapyt_pub_info','vidklykannia_pd','povernennia_tovaru_14','vidmova_posluga_19','povernennia_avansu','zakryttia_iban_41','akt_vidmovy_42','zayava_214_kpk_43'].includes(type);
+  const isExecOrOrg = ['rahunok_2mzp','med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pererahunok_zkp','vymoga_spivvlasnykiv_zkp','skarga_zap','zapyt_pub_info','vidklykannia_pd','povernennia_tovaru_14','vidmova_posluga_19','povernennia_avansu','zakryttia_iban_41','akt_vidmovy_42','zayava_214_kpk_43'].includes(type);
   const askHeading = isExecOrOrg
     ? `${role.split(' ')[0].toUpperCase()} (СПОЖИВАЧ) ВИМАГАЄ:`
     : `${role.split(' ')[0].toUpperCase()} ЗАЯВЛЯЄ ВИМОГУ:`;
@@ -3700,6 +4097,31 @@ function openPrompter(mode) {
       <div class="btn-row">
         <button type="button" class="btn btn-sm btn-purple" onclick="closePrompter(); openTemplate('povorot')">💸 №20 Поворот виконання (0 грн)</button>
         <button type="button" class="btn btn-sm btn-warn" onclick="closePrompter(); openTemplate('skarga_vykonavets')">⚖️ №19 Повернути збір 10%</button>
+      </div>
+    </div>`;
+  }
+  } else if (mode === 'oral_refusal') {
+    title.textContent = '✋ План Б: Вам відмовляють усно (спокійний алгоритм без суду)';
+    body.innerHTML = `<div style="font-size:0.9rem; line-height:1.52;">
+      <div class="alert success" style="margin-top:0;"><strong>Золоте правило спокою:</strong> У вас завжди є 2 варіанти — або заяву прийняли (План А), або ви спокійно вмикаєте План Б. Не сваріться і не доводьте нічого на підвищених тонах!</div>
+      <ol style="margin:6px 0 10px 18px; padding:0;">
+        <li style="margin-bottom:6px;"><strong>Спокійна фраза:</strong> <em>«Я вас почув(ла). Будь ласка, напишіть цю відмову письмово прямо на моїй заяві — із посадою, ПІБ і нормою закону (ст. 7, 15 ЗУ «Про звернення громадян»)».</em></li>
+        <li style="margin-bottom:6px;"><strong>Керівник + 1 тихе фото:</strong> попросіть покликати керівника відділення. Поки чекаєте — сфотографуйте табличку кабінету (телефон сам збереже дату, час і місце візиту).</li>
+        <li style="margin-bottom:6px;"><strong>Дзвінок на гарячу лінію прямо на місці:</strong> не виходячи з кабінету, наберіть лінію нижче і спокійно скажіть: <em>«Я [ПІБ], перебуваю у відділенні [Назва, адреса]. Працівник усно відмовляється прийняти заяву / видати письмову відмову. Зафіксуйте звернення і назвіть номер заявки».</em></li>
+        <li><strong>Спокійний вихід:</strong> якщо все одно не прийняли — просто вийдіть і надішліть цю заяву <b>Укрпоштою з описом Ф.107</b> (вписавши номер РПО всередину листа) або подайте <b>Форму №54</b> «згори».</li>
+      </ol>
+      <strong style="color:var(--primary);">📞 Гарячі лінії, яких установи реально бояться (натисніть, щоб подзвонити):</strong>
+      <div class="hotline-grid">
+        <a class="hotline-btn" href="tel:1545">🇺🇦 1545 (Урядова)<span>ЖКГ, соцзахист, школи, ЦНАП (24/7)</span></a>
+        <a class="hotline-btn" href="tel:1677">🏥 16-77 (НСЗУ)<span>Лікарні, вимагання грошей, ліки</span></a>
+        <a class="hotline-btn" href="tel:0800505240">🏦 0 800 505 240 (НБУ)<span>Банки, рахунки, страховки, колектори</span></a>
+        <a class="hotline-btn" href="tel:0800503753">👴 0 800 503 753 (ПФУ)<span>Пенсії, пільги, субсидії</span></a>
+        <a class="hotline-btn" href="tel:0800300545">📮 0 800 300 545<span>Укрпошта (відмова у Ф.107 / РПО)</span></a>
+        <a class="hotline-btn" href="tel:0800501720">⚖️ 0 800 50 17 20<span>Омбудсмен (права людини / дитини)</span></a>
+      </div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button type="button" class="btn btn-sm btn-warn" onclick="closePrompter(); openTemplate('vidmova_pysm_51')">📄 №51 Вимога письмової відмови</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="closePrompter(); openTemplate('skarga_vidpyska_54')">📄 №54 Скарга «згори» (1545 / ЗАП)</button>
       </div>
     </div>`;
   }
@@ -4525,16 +4947,16 @@ function applyStageAndLevel(notifyUser) {
     enforcement: '3. Арешт / Виконавець',
     revive: '4. Реанімація справи'
   };
-  const levelNames = { basic: 'Експрес (базові)', pro: 'Посилений (контр-удар)', expert: 'Експерт (усі 44)' };
+  const levelNames = { basic: 'Експрес (базові)', pro: 'Посилений (контр-удар)', expert: 'Експерт (усі 54)' };
 
   const stageForms = {
     all: null,
-    pretrial: ['12', '14', '23', '28', '30', '34', '36', '37', '38', '39', '41', '42', '43'],
+    pretrial: ['12', '14', '23', '28', '30', '34', '36', '37', '38', '39', '41', '42', '43', '45', '46', '47', '48', '49', '50', '51', '52', '53', '54'],
     court: ['1', '2', '3', '4', '5', '6', '7', '8', '21', '22', '24', '25', '26', '27', '29', '30', '31', '32', '33', '40', '44'],
     enforcement: ['15', '16', '17', '18', '19', '20', '32'],
     revive: ['1', '6', '9', '10', '11', '17', '19', '20', '22', '29', '32']
   };
-  const basicForms = ['1', '2', '6', '10', '12', '13', '16', '17', '20', '21', '32', '34', '36', '37', '38', '40', '41', '42', '44'];
+  const basicForms = ['1', '2', '6', '10', '12', '13', '16', '17', '20', '21', '32', '34', '36', '37', '38', '40', '41', '42', '44', '45', '46', '47', '49', '51', '52', '53', '54'];
   const allowedByStage = stageForms[currentStage];
 
   let visibleCount = 0;
@@ -6313,7 +6735,15 @@ window.updateJurisHint = function(t) {
     skarga_vykonavets: '🧭 Підсудність (ВП ВС): якщо ВП відкрито за судовим рішенням/наказом → суд, який розглянув справу 1-ї інстанції (ЦПК ст. 447). Якщо за написом нотаріуса, постановою ТЦК чи ПДР → Окружний адмінсуд (КАС ст. 287)!',
     rahunok_2mzp: '🧭 Куди подавати: безпосередньо державному або приватному виконавцю, який наклав арешт (дивіться ПІБ та email у постанові або в АСВП).',
     zakryttia_iban_41: '🧭 Куди подавати: до відділення банку (під штамп на 2-му примірнику) або на офіційну юридичну адресу банку з ЄДР (цінний лист Ф.107 / email з Дія.Підпис).',
-    zayava_214_kpk_43: '🧭 Куди подавати: до районного управління поліції (або прокуратури) за місцем вчинення правопорушення.'
+    zayava_214_kpk_43: '🧭 Куди подавати: до районного управління поліції (або прокуратури) за місцем вчинення правопорушення.',
+    med_dovirenist_45: '🧭 Де посвідчити: у головного або чергового лікаря стаціонару, де перебуває пацієнт (нотаріус не потрібен — ч. 4 ст. 245 ЦК).',
+    med_vymoga_46: '🧭 Куди подавати: головному лікарю (у 2 прим. під штамп); при відмові — дзвінок на 16-77 (НСЗУ).',
+    robota_zahyst_47: '🧭 Куди подавати: керівнику/відділу кадрів у 2 прим. під штамп або Укрпоштою з описом Ф.107.',
+    shkola_pd_zahyst_49: '🧭 Куди подавати: директору школи/садка у 2 прим. під штамп РАЗОМ із заявою про зарахування.',
+    vidmova_pysm_51: '🧭 Куди подавати: прямо у відділенні/канцелярії, де вам відмовляють усно, або поштою з Ф.107.',
+    veteran_pravo_52: '🧭 Куди подавати: до соцзахисту / ЦНАП / Фонду соцзахисту + обов’язково дублюйте копію на info@mlsp.gov.ua та дзвоніть на 1545!',
+    gromada_programa_53: '🧭 Куди подавати: до виконкому вашої міської/селищної ради (у 2 прим. або на офіційний email).',
+    skarga_vidpyska_54: '🧭 Куди подавати: до вищестоящого органу (Мінсоцполітики info@mlsp.gov.ua, ОДА, 1545) — заборонено пересилати порушнику!'
   };
   const defRule = '🧭 Підсудність: подавайте до того самого суду, у провадженні якого перебуває справа (або до юридичної особи на її адресу з ЄДР — для досудових вимог).';
   box.textContent = map[t] || defRule;
@@ -6807,5 +7237,87 @@ window.setDocPreviewMode = function(mode) {
 };
 </script>
 
+
+<!-- СТАРТОВЕ ВІКНО ВИБОРУ РЕЖИМУ (ПЕНСІОНЕР / ПОВНИЙ) -->
+<div id="modePickerModal" class="modal-backdrop">
+  <div class="modal-card" style="max-width:600px;">
+    <div class="modal-head">
+      <h3>👋 Оберіть зручний режим «Судового Щита»</h3>
+      <button type="button" class="modal-close" onclick="chooseInitialMode('full')" aria-label="Закрити">✕</button>
+    </div>
+    <p style="margin:0 0 10px; font-size:0.9rem; color:#334155;">Ви завжди зможете перемкнути режим однією кнопкою у верхній частині сторінки.</p>
+    <div class="mode-picker-grid">
+      <button type="button" class="mode-pick-card mp-simple" onclick="chooseInitialMode('simple')">
+        <strong style="font-size:1.05rem; color:#0f766e;">👴 Простий режим (для пенсіонерів / смартфона)</strong>
+        <span style="font-size:0.86rem; color:#334155;">Великий шрифт, приховані складні таблиці. Лише 6 зрозумілих кнопок: Відмова (План Б), Права ветерана/пенсіонера, Лікарня/Робота/Школа, Арешт картки, Суд, ЖКГ.</span>
+      </button>
+      <button type="button" class="mode-pick-card mp-full" onclick="chooseInitialMode('full')">
+        <strong style="font-size:1.05rem; color:#1e3a8a;">⚡ Повний режим (Експерт)</strong>
+        <span style="font-size:0.86rem; color:#334155;">Усі 54 готові форми, Аналізатор PDF/Фото OCR, Рентген доказів, калькулятор строків, судового збору та 12 прихованих важелів.</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const UI_MODE_KEY = 'sud_shchyt_ui_mode_v2';
+
+  window.setUiMode = function(mode, silent) {
+    const isSimple = (mode === 'simple');
+    document.body.classList.toggle('simple-mode', isSimple);
+    const btn = document.getElementById('modeToggleBtn');
+    if (btn) btn.textContent = isSimple ? '⚡ Повний режим' : '👴 Простий режим';
+    if (isSimple && typeof window.setFontScale === 'function') {
+      window.setFontScale('lg');
+    }
+    try { localStorage.setItem(UI_MODE_KEY, isSimple ? 'simple' : 'full'); } catch(e) {}
+    if (!silent && typeof showToast === 'function') {
+      showToast(isSimple ? 'Увімкнено Простий режим (великий шрифт і 6 кроків)' : 'Увімкнено Повний режим (54 форми)');
+    }
+  };
+
+  window.toggleSimpleMode = function() {
+    const isSimple = document.body.classList.contains('simple-mode');
+    window.setUiMode(isSimple ? 'full' : 'simple');
+  };
+
+  window.chooseInitialMode = function(mode) {
+    const m = document.getElementById('modePickerModal');
+    if (m) m.classList.remove('open');
+    window.setUiMode(mode);
+  };
+
+  window.simpleGoSector = function(secId) {
+    openBranch('br-tools', document.getElementById('btn-br-tools'), true);
+    openToolTab('tab-sectors', document.getElementById('btn-tab-sectors'));
+    const btn = document.getElementById('btn-' + secId);
+    openSub('sectorBox', secId, btn);
+    setTimeout(() => {
+      const el = document.getElementById(secId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
+  window.simpleGoBranch = function(brId) {
+    const btn = document.getElementById('btn-' + brId);
+    openBranch(brId, btn, false);
+  };
+
+  function initModePicker() {
+    let saved = null;
+    try { saved = localStorage.getItem(UI_MODE_KEY); } catch(e) {}
+    if (saved === 'simple' || saved === 'full') {
+      window.setUiMode(saved, true);
+    } else {
+      const m = document.getElementById('modePickerModal');
+      if (m) m.classList.add('open');
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initModePicker);
+  else initModePicker();
+})();
+</script>
 </body>
 </html>
