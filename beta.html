@@ -811,6 +811,124 @@
   .mode-pick-card.mp-simple { border-color: #0f766e; background: #f0fdfa; }
   .mode-pick-card.mp-full { border-color: #1e3a8a; background: #eff6ff; }
 
+
+  /* === V3: ЄДИНА МАПА ЖИТТЯ (10 СФЕР) + 5-КНОПКОВА НИЖНЯ ПАНЕЛЬ + ПОШУК ФОРМ === */
+  .sticky-bar {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+  .sticky-btn.spheres { background: #1e3a8a; color: #fff; }
+  .sticky-btn.planb { background: #d97706; color: #fff; }
+
+  .life-map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 8px;
+  }
+  .hub-card .hub-badge {
+    display: inline-block; font-size: 0.7rem; font-weight: 800;
+    padding: 2px 7px; border-radius: 999px; background: rgba(15,23,42,0.07);
+    color: #334155; width: fit-content; margin-top: 2px;
+  }
+  .hub-card.c-med { border-color: #34d399; background: #ecfdf5; }
+  .hub-card.c-med strong { color: #065f46; }
+  .hub-card.c-work { border-color: #fbbf24; background: #fffbeb; }
+  .hub-card.c-work strong { color: #92400e; }
+  .hub-card.c-school { border-color: #a78bfa; background: #f5f3ff; }
+  .hub-card.c-school strong { color: #5b21b6; }
+  .hub-card.c-rights { border-color: #4ade80; background: #f0fdf4; }
+  .hub-card.c-rights strong { color: #166534; }
+  .hub-card.c-life { border-color: #60a5fa; background: #eff6ff; }
+  .hub-card.c-life strong { color: #1e40af; }
+  .hub-card.c-lawyer { border-color: #f472b6; background: #fdf2f8; }
+  .hub-card.c-lawyer strong { color: #9d174d; }
+
+  .form-search-wrap {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    margin-bottom: 8px; padding: 8px 10px; background: #f0fdfa;
+    border: 1.5px solid #5eead4; border-radius: 10px;
+  }
+  .form-search-wrap input {
+    flex: 1; min-width: 190px; min-height: 38px; padding: 6px 10px; font-size: 0.88rem;
+  }
+  .form-search-count {
+    font-size: 0.78rem; font-weight: 800; color: #115e59; white-space: nowrap;
+  }
+  .inline-ext-link {
+    color: #1d4ed8; font-weight: 700; text-decoration: underline;
+  }
+  .detector500-box {
+    background: #fdf2f8; border: 1.5px solid #f472b6; border-left: 5px solid #be185d;
+    border-radius: 12px; padding: 13px 15px; margin-bottom: 14px;
+  }
+  .d500-hit {
+    padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid #fbcfe8;
+    margin-bottom: 6px; font-size: 0.85rem; line-height: 1.42;
+  }
+
+
+  /* === V4: ЕКСТРЕНИЙ ТРІАЖ + ЗОЛОТЕ ПРАВИЛО + ЧЕК-ЛИСТ + РЕГІОНИ === */
+  .mode-btn-emerg {
+    background: #dc2626; color: #fff; border: 1.5px solid #fca5a5;
+    border-radius: 8px; padding: 4px 10px; font-weight: 800; font-size: 0.78rem;
+    cursor: pointer; margin-left: 6px; vertical-align: middle; font-family: inherit;
+  }
+  .mode-btn-emerg:hover { background: #b91c1c; }
+  .golden-remote-banner {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+    color: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+    border-left: 6px solid #f59e0b; box-shadow: 0 4px 14px rgba(15,23,42,0.16);
+  }
+  .golden-remote-banner h3 { margin: 0 0 6px; color: #fef08a; font-size: 1rem; }
+  .golden-remote-banner p { margin: 0; font-size: 0.87rem; line-height: 1.48; color: #e2e8f0; }
+
+  .triage-step-box {
+    background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 15px;
+  }
+  .triage-q { font-size: 1.08rem; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
+  .triage-opts { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  .triage-opt-btn {
+    padding: 13px 14px; border-radius: 12px; border: 2px solid #93c5fd;
+    background: #fff; color: #0f172a; font-weight: 700; font-size: 0.94rem;
+    text-align: left; cursor: pointer; font-family: inherit; transition: 0.15s;
+  }
+  .triage-opt-btn:hover { background: #eff6ff; border-color: #1e3a8a; transform: translateY(-1px); }
+  .triage-opt-btn.red { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .triage-opt-btn.warn { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
+  .triage-final-script {
+    background: #fff; border: 2px solid #0f766e; border-left: 6px solid #0f766e;
+    border-radius: 12px; padding: 13px; margin: 10px 0; font-size: 0.96rem; font-weight: 600; line-height: 1.5;
+  }
+
+  .preflight-box {
+    background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 11px;
+    padding: 12px 14px; margin-top: 12px;
+  }
+  .preflight-box h4 { margin: 0 0 6px; font-size: 0.92rem; color: #92400e; }
+  .preflight-chk {
+    display: flex; align-items: flex-start; gap: 8px; padding: 5px 0;
+    font-size: 0.84rem; color: #0f172a; cursor: pointer;
+  }
+  .preflight-chk input { width: 18px; height: 18px; min-height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: #0f766e; }
+
+  .region-picker-card {
+    background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 12px;
+    padding: 12px 14px; margin-top: 12px;
+  }
+  .region-info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px; margin-top: 10px;
+  }
+  .region-info-item {
+    background: #fff; border: 1px solid #bfdbfe; border-radius: 9px;
+    padding: 9px 11px; font-size: 0.83rem; line-height: 1.42;
+  }
+  .esits-clean-pre {
+    background: #f8fafc; border: 1.5px solid #6d28d9; border-radius: 10px;
+    padding: 12px; font-family: monospace; font-size: 0.82rem; white-space: pre-wrap;
+    max-height: 360px; overflow-y: auto; line-height: 1.45;
+  }
+  .mode-pick-card.mp-emerg { border-color: #dc2626; background: #fef2f2; }
+
 </style>
 </head>
 <body>
@@ -822,11 +940,12 @@
       <button type="button" id="fs-lg" onclick="setFontScale('lg')">А+</button>
       <button type="button" id="fs-xl" onclick="setFontScale('xl')">А++</button>
     </span>
-    <button type="button" id="modeToggleBtn" class="mode-btn-hdr" onclick="toggleSimpleMode()" title="Перемкнути між Простим режимом для пенсіонерів та Повним режимом">👴 Простий режим</button>
+    <button type="button" class="mode-btn-emerg" onclick="openEmergencyTriage()" title="Екстрений покроковий тріаж за 30 секунд">🚨 Екстрений режим</button>
+    <button type="button" id="modeToggleBtn" class="mode-btn-hdr" onclick="toggleSimpleMode()" title="Перемкнути між Режимом ознайомлення (Простим) та Повним режимом">📖 Простий режим</button>
   </h1>
-  <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 54 форми (ДСТУ 4163:2020) · 12 прихованих важелів</p>
+  <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 68 форм (ДСТУ 4163:2020) · 12 прихованих важелів</p>
   <div id="legalStatusBadge" style="display:inline-block; padding:5px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; margin-top:8px; background:#dcfce7; color:#166534; border:1px solid #86efac;">
-    ✅ Нормативна база України актуальна на <b>2026 рік</b> (ПМ: 3 328 грн · 2 МЗП: 17 294 грн · Ліміт готівки НБУ: 50 000 грн)
+    ✅ Нормативна база України (<b>2026</b>) · ПМ: 3 328 грн · 2 МЗП: 17 294 грн* <span style="font-weight:500;">(*звірте чинну МЗП на дату подачі за Законом про Держбюджет-2026 — для виконавця сума має бути точною до гривні)</span> · Ліміт готівки НБУ: 50 000 грн
   </div>
 </header>
 
@@ -839,32 +958,32 @@
         <div style="font-weight:800; font-size:1.12rem; color:#0f766e;">👴 Простий покроковий режим — оберіть, що сталося:</div>
         <div style="font-size:0.86rem; color:#475569;">Спокійно, без зайвих таблиць. Натисніть одну картку — відкриється зрозумілий крок і готова заява.</div>
       </div>
-      <button type="button" class="btn btn-sm btn-outline" onclick="setUiMode('full')">⚡ Перейти в Повний режим (54 форми)</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="setUiMode('full')">⚡ Перейти в Повний режим (68 форм)</button>
     </div>
 
     <div class="simple-grid">
       <button type="button" class="simple-card sc-amber" onclick="openPrompter('oral_refusal')">
-        <strong>✋ 1. Мені відмовляють усно (План Б)</strong>
+        <strong>✋ 1. Мені відмовляють усно (План Б)</strong><span class="hub-badge">📍 Прямо в кабінеті · 2 хв</span>
         <span>Не приймають заяву, кажуть «немає коштів / воєнний стан / ідіть у суд». 4 спокійні кроки + прямі гарячі лінії.</span>
       </button>
       <button type="button" class="simple-card sc-green" onclick="simpleGoSector('sec-rights')">
-        <strong>🎁 2. Мої права за статусом (Пільги без «7 кіл»)</strong>
+        <strong>🎁 2. Мої права за статусом (Пільги без «7 кіл»)</strong><span class="hub-badge">⏱️ 3 хв · Ветерани / Громада / ПФУ</span>
         <span>Ветеран праці (зубопротезування, лікування), протезування/ДЗР, програми громади, путівки — як отримати без відписок.</span>
       </button>
       <button type="button" class="simple-card sc-teal" onclick="simpleGoSector('sec-life')">
-        <strong>🏥 3. Лікарня, Робота і Школа / Садок</strong>
+        <strong>🏥 3. Лікарня, Робота і Школа / Садок</strong><span class="hub-badge">⏱️ 2 хв · Меддовіреність / Підпис / ПД</span>
         <span>Довіреність у лікарні без нотаріуса, НСЗУ, захист пенсіонера/медика на роботі, підпис із застереженням, захист дитини.</span>
       </button>
       <button type="button" class="simple-card sc-red" onclick="simpleGoBranch('br-exec')">
-        <strong>💳 4. Заблокували пенсійну картку / рахунок</strong>
+        <strong>💳 4. Заблокували пенсійну картку / рахунок</strong><span class="hub-badge">⚡ 2 роб. дні · 17 294 грн (2 МЗП)</span>
         <span>Як за 2 дні розблокувати 17 294 грн (2 МЗП) або зняти арешт із пенсії / соцвиплат (Форма №16).</span>
       </button>
       <button type="button" class="simple-card sc-blue" onclick="simpleGoBranch('br-defense')">
-        <strong>⚖️ 5. Прийшов лист із суду / судовий наказ</strong>
+        <strong>⚖️ 5. Прийшов лист із суду / судовий наказ</strong><span class="hub-badge">⏱️ 15 днів · Дистанційно</span>
         <span>Що робити за 15 днів, як скасувати наказ або подати відзив дистанційно, не виходячи з дому.</span>
       </button>
       <a class="simple-card sc-purple" href="door.html">
-        <strong>💡 6. Світло, газ, вода — погрожують відключити</strong>
+        <strong>💡 6. Світло, газ, вода — погрожують відключити</strong><span class="hub-badge">🚪 Екстрено біля дверей</span>
         <span>Спокійний протокол біля дверей, перевірка бригади, «Стоп-кран» за 2 дні та вимога звірки ЖКГ.</span>
       </a>
     </div>
@@ -895,37 +1014,58 @@
     </div>
   </div>
 
-  <!-- СТАРТОВИЙ ХАБ: ЧІТКЕ РОЗГАЛУЖЕННЯ (ЗНИЖУЄ ПАНІКУ ТА ШУМ) -->
-  <div class="entry-hub">
+  <!-- ЄДИНА МАПА ЖИТТЯ (10 СФЕР ЗАМІСТЬ ЛАБІРИНТУ) -->
+  <div class="entry-hub" id="lifeMapHub">
     <div class="entry-hub-head">
-      <div class="entry-hub-title">🧭 Оберіть вашу ситуацію — відкриється лише потрібний маршрут:</div>
+      <div class="entry-hub-title">🧭 Єдина Мапа Життя — оберіть вашу сферу (1 клік до дій і готової заяви):</div>
       <button type="button" id="hotDeadlineBadge" class="hot-badge" onclick="jumpStickyTab('tab-calc', 'btn-tab-calc', document.getElementById('sb-calc'))"></button>
     </div>
-    <div class="hub-grid">
-      <button type="button" class="hub-card c-court" onclick="enterHub('court')">
-        <strong>⚖️ 1. Судові спори</strong>
-        <span>Позов, судовий наказ (15 дн.), заочне, відзив, апеляція, 44 форми.</span>
+    <div class="life-map-grid">
+      <button type="button" class="hub-card c-court" onclick="goSphere('court')">
+        <strong>⚖️ 1. Суд і Повістки</strong>
+        <span>Перші 15 хв, наказ (15 дн.), заочне, відзив, апеляція.</span>
       </button>
-      <button type="button" class="hub-card c-exec" onclick="enterHub('exec')">
-        <strong>💳 2. Арешт карток і Виконавче ВП</strong>
-        <span>Розблокувати 2 МЗП за 2 дні, АСВП/ЄРБ, скарга на виконавця, поворот коштів.</span>
+      <button type="button" class="hub-card c-exec" onclick="goSphere('exec')">
+        <strong>💳 2. Арешт карток (2 МЗП)</strong>
+        <span>Розблокувати 17 294 грн за 2 дні, АСВП/ЄРБ, поворот коштів.</span>
       </button>
-      <button type="button" class="hub-card c-fin" onclick="enterHub('finance')">
-        <strong>🏦 3. Банки, Житло / Авто, Акредитив</strong>
-        <span>Безпечна купівля (акредитив, ескроу), перевірка реєстрів, закриття IBAN, фінмоніторинг, перехоплювач бланків.</span>
+      <button type="button" class="hub-card c-fin" onclick="goSphere('bank')">
+        <strong>🏦 3. Банки і 500-стор. правила</strong>
+        <span>УБКІ, цесія, Детектор Анкети-заяви, планшет, закриття IBAN.</span>
       </button>
-      <button type="button" class="hub-card c-tck" onclick="enterHub('tck')">
-        <strong>🪖 4. ТЦК, ВЛК, ПДР та Адмінштрафи</strong>
-        <span>Постанови ст. 210 / 210-1 КУпАП, штрафи ПДР (10 дн. КАС), зняття арешту й розшуку.</span>
+      <button type="button" class="hub-card c-door" onclick="goSphere('zkp')">
+        <strong>💡 4. ЖКГ, Світло, Газ, Двері</strong>
+        <span>Співвласники, померлий власник, «Стоп-кран» за 2 дні, <a href="door.html" onclick="event.stopPropagation();" style="color:#991b1b;font-weight:700;">біля дверей →</a></span>
       </button>
-      <a class="hub-card c-door" href="door.html">
-        <strong>🚪 5. Біля дверей / Відключили ЖКП</strong>
-        <span>Екстрений протокол, камера, 5 документів, телефонний марафон, «Стоп-кран» за 2 дні.</span>
-      </a>
+      <button type="button" class="hub-card c-med" onclick="goSphere('med')">
+        <strong>🏥 5. Лікарня та НСЗУ</strong>
+        <span>Довіреність головлікаря, реабілітація вдома, безоплатні ліки.</span>
+      </button>
+      <button type="button" class="hub-card c-work" onclick="goSphere('work')">
+        <strong>💼 6. Робота і Зарплата</strong>
+        <span>Пенсіонери, ветерани, медики, підпис із застереженням (№47–48).</span>
+      </button>
+      <button type="button" class="hub-card c-school" onclick="goSphere('school')">
+        <strong>🏫 7. Школа і Садок</strong>
+        <span>Статут, медліцензія, захист ПД від соцзахисту, екстернат (№49, 65).</span>
+      </button>
+      <button type="button" class="hub-card c-rights" onclick="goSphere('rights')">
+        <strong>🎁 8. Пільги, ПФУ, ЕКОПФО</strong>
+        <span>Ветеран праці, протезування, ПФУ/субсидії, громада, «Подвійний замок».</span>
+      </button>
+      <button type="button" class="hub-card c-life" onclick="goSphere('everyday')">
+        <strong>📜 9. Спадщина, Земля, Побут</strong>
+        <span>Борги спадщини (6 міс.), залиття, пай, товари 14 дн., поліція, ТЦК/ПДР.</span>
+      </button>
+      <button type="button" class="hub-card c-lawyer" onclick="goSphere('lawyer')">
+        <strong>🛡️ 10. Сам собі юрист / План Б</strong>
+        <span>Оферта-Акцепт, оплата під протестом, цифровий захист, моральна шкода.</span>
+      </button>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; padding-top:9px; border-top:1px dashed #cbd5e1;">
-      <button type="button" class="btn btn-sm btn-danger" style="flex:1; min-width:185px;" onclick="openAnalyzerTab()">🔎 Завантажити документ (PDF / Фото) в Аналізатор</button>
-      <button type="button" class="btn btn-sm btn-primary" style="flex:1; min-width:185px;" onclick="jumpStickyTab('tab-calc', 'btn-tab-calc', document.getElementById('sb-calc'))">🧮 Калькулятор строків, судового збору та 3% (ст. 625 ЦК)</button>
+      <button type="button" class="btn btn-sm btn-danger" style="flex:1; min-width:175px;" onclick="openAnalyzerTab()">🔎 Скан документа / Детектор 500-стор. Анкети</button>
+      <button type="button" class="btn btn-sm btn-warn" style="flex:1; min-width:175px;" onclick="openPrompter('oral_refusal')">✋ Мені відмовляють усно (План Б + Гарячі лінії)</button>
+      <button type="button" class="btn btn-sm btn-primary" style="flex:1; min-width:175px;" onclick="jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'))">📄 Усі 68 готових форм (із швидким пошуком)</button>
     </div>
   </div>
 
@@ -941,7 +1081,7 @@
             <select id="complexity-level" onchange="applyStageAndLevel(true)" aria-label="Рівень складності">
               <option value="basic">1. Експрес (базові форми)</option>
               <option value="pro" selected>2. Посилений (контр-удар)</option>
-              <option value="expert">3. Експерт / Реанімація (усі 54)</option>
+              <option value="expert">3. Експерт / Реанімація (усі 68)</option>
             </select>
           </div>
         </div>
@@ -955,7 +1095,7 @@
 
         <!-- НАОЧНИЙ ІНДИКАТОР РЕЗУЛЬТАТУ ФІЛЬТРАЦІЇ (ЩОБ КОРИСТУВАЧ ОДРАЗУ БАЧИВ ЗМІНИ!) -->
         <div id="srLiveStatus" style="margin-top:10px; padding:9px 11px; border-radius:9px; background:#eff6ff; border:1px solid #93c5fd; font-size:0.84rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-          <span id="srLiveText">📋 Показано всі <strong>54 форми</strong> у Конструкторі.</span>
+          <span id="srLiveText">📋 Показано всі <strong>68 форм</strong> у Конструкторі.</span>
           <button type="button" class="btn btn-sm btn-primary" onclick="jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'))">📄 Перейти до відфільтрованих форм →</button>
         </div>
 
@@ -1051,8 +1191,8 @@
       <span class="t-sub">2 МЗП за 2 дні, мораторії на житло, ЦПК vs КАС для виконавця, поворот виконання (0 грн).</span>
     </button>
     <button type="button" id="btn-br-tools" class="triage-btn tools" onclick="openBranch('br-tools', this)">
-      <span class="t-title">🔎 4. АНАЛІЗАТОР, ЗАЯВИ (54), СТРОКИ</span>
-      <span class="t-sub">Сканер PDF/DOCX/Фото з підсвіткою пасток, 54 форми (ЄСІТС/Word), Галузі, Калькулятор строків.</span>
+      <span class="t-title">🔎 4. ГАЛУЗІ, АНАЛІЗАТОР, ЗАЯВИ (68)</span>
+      <span class="t-sub">Сканер PDF/DOCX/Фото з підсвіткою пасток, 68 форм (ЄСІТС/Word), Галузі, Калькулятор строків.</span>
     </button>
   </div>
 
@@ -1060,6 +1200,38 @@
   <!-- ГІЛКА 1: НА ВАС ПОДАЛИ ДО СУДУ (100% ДИСТАНЦІЙНИЙ ЗАХИСТ)            -->
   <!-- =================================================================== -->
   <div id="br-defense" class="branch active">
+
+    <!-- ЗОЛОТЕ ПРАВИЛО ДИСТАНЦІЙНОГО СУДУ -->
+    <div class="golden-remote-banner">
+      <h3>🛡️ Золоте правило суду: Ніколи не ходіть у зал суду без адвоката!</h3>
+      <p>Ваша сила — у залізних письмових документах, а не в усних суперечках із професійними юристами опонента. У стресі легко розгубитися і сказати фразу, яку зафіксують у протоколі як визнання боргу чи отримання документа (що миттєво зламає захист по строках). <b>Увесь процес (від скасування наказу до Верховного Суду) проводьте 100% дистанційно</b> — через «Електронний суд» або Укрпошту: подайте <b>Форму №21</b> (розгляд без участі + заперечення проти заочного) та <b>Відзив (Форма №2)</b>.</p>
+    </div>
+
+    <!-- ЗАХИСТ БАТЬКІВ-ПЕНСІОНЕРІВ ДОРОСЛИМИ ДІТЬМИ (БЕЗ НОТАРІУСА І БЕЗ ПЕРЕКЛАДАННЯ БОРГУ) -->
+    <details class="fold-card" style="border-color:#0f766e;">
+      <summary style="background:#f0fdfa; color:#0f766e;">👨‍👩‍👧 Як дорослим дітям захистити батьків-пенсіонерів у суді (без нотаріуса і БЕЗ перекладання боргу на себе)</summary>
+      <div class="fold-body" style="font-size:0.88rem; line-height:1.5;">
+        <div class="alert warn" style="margin-top:0;">
+          <strong>⚠️ Важливо (позиція КЦС ВС № 318/131/18):</strong> Пенсійний вік чи інвалідність не позбавляють дієздатності, тому діти НЕ стають законними представниками батьків автоматично за свідоцтвом про народження. <b>І ГОЛОВНЕ:</b> якщо ви хочете захистити матір/батька і <b>НЕ перекладати борг на себе</b> — <u>НЕ подавайте заяву про залучення вас як співвідповідача (ст. 51 ЦПК)</u>!
+        </div>
+        <ol style="margin:6px 0 10px 18px; padding:0;">
+          <li style="margin-bottom:6px;"><strong>Шлях 1 — 100% дистанційне «тіньове» ведення (0 грн, без довіреності):</strong> допоможіть матері за 2 хв зробити «Дія.Підпис» на її телефоні та подавайте всі заяви (Відзив №2 + Форма №21 про розгляд без участі) через ЄСІТС або поштою Ф.107 від імені самої матері.</li>
+          <li style="margin-bottom:6px;"><strong>Шлях 2 — Вступ доньки/сина як Третьої особи на стороні відповідача (ст. 53 ЦПК, Форма №33):</strong> якщо спір стосується житла/ЖКГ, де ви є співвласником або зареєстровані. <b>Фінансовий ризик для вас = 0 грн</b> (суд не має права стягнути нічого з третьої особи — ч. 1 ст. 13 ЦПК), але ви отримуєте <b>100% прав сторони</b>: подаєте докази, заявляєте 3-річну давність (діє як заява відповідача!), б’єте по доказах опонента та подаєте апеляцію, поки мати спокійно залишається вдома під захистом Форми №21!</li>
+          <li style="margin-bottom:6px;"><strong>Шлях 3 — Представництво у малозначній справі БЕЗ нотаріуса (ч. 2 ст. 60, ст. 62 ЦПК, ст. 245 ЦК):</strong> 90% спорів (борги до 30 ПМ ≈ 99 840 грн, спори споживачів — до 100 ПМ) є малозначними, адвокат не потрібен. Ризик для представника = 0 грн. Повноваження оформлюються безоплатно:
+            <br>• <i>Письмово (Форма №68):</i> посвідчує сільська/селищна рада (ч. 4 ст. 245 ЦК), головний лікар стаціонару (ч. 3 ст. 245 ЦК), відділ кадрів за місцем роботи або центр БПД (якщо низька пенсія / інвалідність — ч. 2 ст. 62 ЦПК).
+            <br>• <i>Усно по відеоконференції (ч. 6 ст. 62 ЦПК):</i> мати 1 раз підключається з дому (Форма №7) і заявляє в протокол: «Уповноважую доньку [ПІБ] бути моїм представником з усіма правами відповідача».</li>
+          <li><strong>Шлях 4 — Звернення за немічних батьків (ст. 56 ЦПК + ст. 172 СК):</strong> подання заяви на захист батьків, які за станом здоров’я не можуть звернутися самі (з меддовідками).</li>
+        </ol>
+        <div class="alert success" style="margin-bottom:8px;">
+          <strong>🛡️ Фінансовий щит для матері-пенсіонерки:</strong> із пенсії за рішенням суду може утримуватись <b>не більше 20%</b> (ч. 2 ст. 70 ЗУ «Про ВП»), а єдине житло (або частку в ньому) заборонено забирати, якщо борг не перевищує <b>20 МЗП</b> (ч. 9 ст. 48 ЗУ «Про ВП»).
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('tretia_osoba_spivvlasnyk')">📄 №33 Вступ доньки/сина як Третьої особи (0 грн ризику)</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('dovirenist_maloznachna_68')">📄 №68 Безоплатна довіреність (сільрада / лікарня / БПД)</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('rozglyad_bez_uchasti')">🛡️ №21 Заява матері: розгляд без участі</button>
+        </div>
+      </div>
+    </details>
     <!-- ВІЗУАЛЬНИЙ ТАЙМЛАЙН (ШКАЛА ЧАСУ СПРАВИ) -->
     <div class="timeline-bar" aria-label="Шкала часу судової справи">
       <button type="button" class="tl-step active" onclick="scrollTimelineStep(0, this)">
@@ -1073,6 +1245,10 @@
       <button type="button" class="tl-step" onclick="scrollTimelineStep(2, this)">
         <span class="tl-num">КРОК 2 · 15 ДН.</span>
         <span class="tl-name">⚔️ Повний Відзив</span>
+      </button>
+      <button type="button" class="tl-step" onclick="scrollTimelineStep(3, this)">
+        <span class="tl-num">КРОК 3 · за 5 ДН.</span>
+        <span class="tl-name">📹 Онлайн / Протокол</span>
       </button>
       <button type="button" class="tl-step" onclick="scrollTimelineStep(4, this)">
         <span class="tl-num">КРОК 4 · 30 ДН.</span>
@@ -1090,7 +1266,7 @@
       <h2 style="color:var(--danger); margin-bottom:6px;">⚡ Чек-лист: перші 15 хвилин після отримання документа / СМС / арешту</h2>
       <div class="checklist-box">
         <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>1. Збережіть конверт і трекінг Укрпошти</strong> (або скріншот часу доставки в ЄСІТС: документ після <strong>17:00</strong> вважається врученим наступного робочого дня — ч. 8 ст. 128, ч. 6 ст. 272 ЦПК).</span></label>
-        <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>2. Перевірте у 3 реєстрах за ПІБ та/або РНОКПП:</strong> Стан справ (court.gov.ua/fair), АСВП (asvpweb.minjust.gov.ua) та ЄРБ (erb.minjust.gov.ua).</span></label>
+        <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>2. Перевірте у 3 реєстрах за ПІБ та/або РНОКПП:</strong> Стан справ (<a class="inline-ext-link" href="https://court.gov.ua/fair" target="_blank" rel="noopener">court.gov.ua/fair</a>), АСВП (<a class="inline-ext-link" href="https://asvpweb.minjust.gov.ua" target="_blank" rel="noopener">asvpweb.minjust.gov.ua</a>) та ЄРБ (<a class="inline-ext-link" href="https://erb.minjust.gov.ua" target="_blank" rel="noopener">erb.minjust.gov.ua</a>).</span></label>
         <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>3. НЕ платіть «символічні 50–100 грн»</strong> і не підписуйте акти звірки / реструктуризацію — це миттєво обнулить 3-річну позовну давність (ст. 264 ЦК)!</span></label>
         <label class="chk-item"><input type="checkbox" onchange="toggleChk(this)"><span><strong>4. Оберіть формат взаємодії з судом (паперовий або Е-кабінет ЄСІТС — за вашим бажанням!):</strong> для громадян реєстрація в ЄСІТС <b>добровільна</b> (ч. 6 ст. 14 ЦПК). <b>Плюси ЄСІТС:</b> швидкість, економія на пошті, сканування справи за 5 днів (Форма №32). <b>Ризик («хід в один бік»):</b> після реєстрації суд не слатиме паперові листи, і посилатися на неналежне поштове вручення вже не вийде — перевіряйте кабінет кожні 3 дні! Якщо немає КЕП («Дія.Підпис») або вам спокійніше на папері — подавайте все письмово (канцелярія у 2 прим. або пошта Ф.107 + РПО).</span></label>
       </div>
@@ -1296,7 +1472,7 @@
   <!-- =================================================================== -->
   <div id="br-exec" class="branch">
     <div class="alert warn">
-      <strong>🔍 Перевірка арешту:</strong> зайдіть на <strong>asvpweb.minjust.gov.ua</strong> (АСВП) та <strong>erb.minjust.gov.ua</strong> (ЄРБ). Зафіксуйте: № ВП, ідентифікатор доступу, ПІБ виконавця та <strong>назву виконавчого документа</strong> (виконавчий лист / судовий наказ → ЦПК; виконавчий напис нотаріуса / постанова → КАС).
+      <strong>🔍 Перевірка арешту:</strong> зайдіть на <strong><a class="inline-ext-link" href="https://asvpweb.minjust.gov.ua" target="_blank" rel="noopener">asvpweb.minjust.gov.ua</a></strong> (АСВП) та <strong><a class="inline-ext-link" href="https://erb.minjust.gov.ua" target="_blank" rel="noopener">erb.minjust.gov.ua</a></strong> (ЄРБ). Зафіксуйте: № ВП, ідентифікатор доступу, ПІБ виконавця та <strong>назву виконавчого документа</strong> (виконавчий лист / судовий наказ → ЦПК; виконавчий напис нотаріуса / постанова → КАС).
     </div>
 
     <div class="flow-step green">
@@ -1307,7 +1483,7 @@
       <div style="font-size:0.9rem;">
         • <strong>2 МЗП щомісяця у воєнний стан</strong> (пп. 1 п. 10² розд. XIII ЗУ «Про ВП»): постанова виконавця за 2 роб. дні.<br>
         • <strong>Спецрахунки та пенсія</strong> (ст. 48, 52, 59, 73, пп. 3 п. 10² розд. XIII, КСУ № 3-р(ІІ)/2023): соцвиплати, допомога дітям/ВПО, лікування, пенсія/стипендія — зняття арешту за 1 роб. день.<br>
-        • <strong>4 щити захисту житла:</strong> (1) єдине житло не забирають при боргу до <strong>50 МЗП</strong> (ч. 9 ст. 48); (2) для військових — повна заборона (п. 10¹³ розд. XIII); (3) <strong>мораторій на іпотечне житло за споживчими кредитами</strong> на час ВС + 30 днів (п. 5² Прикінцевих положень ЗУ «Про іпотеку» та ЗУ про валютну іпотеку); (4) <strong>часткова власність</strong> — без виділення частки в натурі квартиру не виставляють на торги, співвласники мають переважне право викупу (ст. 362 ЦК).
+        • <strong>4 щити захисту житла:</strong> (1) єдине житло не забирають при боргу до <strong>20 МЗП</strong> (ч. 9 ст. 48 ЗУ «Про ВП» — у 2026 р. понад 172 940 грн); (2) для військових — повна заборона (п. 10¹³ розд. XIII); (3) <strong>мораторій на іпотечне житло за споживчими кредитами</strong> на час ВС + 30 днів (п. 5² Прикінцевих положень ЗУ «Про іпотеку» та ЗУ про валютну іпотеку); (4) <strong>часткова власність</strong> — без виділення частки в натурі квартиру не виставляють на торги, співвласники мають переважне право викупу (ст. 362 ЦК).
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('rahunok_2mzp')">📄 №16 Заява на 2 МЗП / Зняття арешту</button>
@@ -1347,13 +1523,28 @@
       </div>
     </div>
 
+
+    <div class="flow-step purple" style="border-left-color:#dc2626;">
+      <div class="flow-head">
+        <div class="flow-title-wrap"><span class="step-badge red">⚡</span><strong>Автоматизований арешт АСВП: пастка «змішаного рахунку» (пенсія + перекази)</strong></div>
+        <span class="deadline-tag green">⚡ Зняття за 1 роб. день</span>
+      </div>
+      <div style="font-size:0.89rem;">
+        <b>Чому банк заблокував пенсійну чи зарплатну картку за 5 хвилин?</b> Автоматизована система АСВП бачить звичайний поточний рахунок (2620) як «змішаний», якщо туди хоч раз надходили звичайні перекази від родичів або власні поповнення, і блокує весь рахунок.<br>
+        <b>Покроковий вихід (ч. 2 ст. 59 ЗУ «Про ВП»):</b><br>
+        1. Якщо гроші потрібні терміново сьогодні — подайте <b>Форму №16</b> на визначення поточного рахунку на <b>2 МЗП на місяць</b> (виконавець зобов’язаний винести постанову за 2 роб. дні).<br>
+        2. Паралельно візьміть у банку <b>довідку про цільове призначення рахунку</b> (пенсія / соцвиплати / ВПО / зарплата) або відкрийте в іншому банку окремий <b>спеціальний рахунок виключно для соцвиплат/пенсії</b> (без особистих переказів!).<br>
+        3. Надішліть виконавцю довідку з банку + Форму №16 із вимогою зняти арешт зі спецрахунку — виконавець зобов’язаний винести постанову <b>не пізніше наступного робочого дня</b> (ч. 2 ст. 59 ЗУ «Про ВП»).
+      </div>
+    </div>
+
     <div class="flow-step purple">
       <div class="flow-head">
         <div class="flow-title-wrap"><span class="step-badge purple">4</span><strong>Після перемоги в суді / Мирова угода: як закрити «хвости» (ЄРБ, УБКІ, витрати)</strong></div>
         <span class="deadline-tag green">✅ Фінальна зачистка</span>
       </div>
       <div style="font-size:0.9rem;">
-        • <strong>1. Виключення з Єдиного реєстру боржників (ЄРБ):</strong> надішліть виконавцю копію рішення/постанови (з КЕП або Ф.107) — виконавець зобов’язаний закінчити ВП і виключити вас з ЄРБ <strong>у день винесення постанови</strong> (ст. 9, 39, 40 ЗУ «Про ВП»). Перевірте статус на <code>erb.minjust.gov.ua</code>.<br>
+        • <strong>1. Виключення з Єдиного реєстру боржників (ЄРБ):</strong> надішліть виконавцю копію рішення/постанови (з КЕП або Ф.107) — виконавець зобов’язаний закінчити ВП і виключити вас з ЄРБ <strong>у день винесення постанови</strong> (ст. 9, 39, 40 ЗУ «Про ВП»). Перевірте статус на <code><a class="inline-ext-link" href="https://erb.minjust.gov.ua" target="_blank" rel="noopener">erb.minjust.gov.ua</a></code>.<br>
         • <strong>2. Виправлення кредитної історії в УБКІ:</strong> замовте звіт у Дії («Дія.AI» → <em>«Отримати кредитний звіт»</em>). Якщо банк/колектор не оновив статус — подайте в УБКІ заяву про заперечення інформації (ст. 13 ЗУ «Про КІ») із копією рішення суду; бюро зобов’язане виправити запис або внести ваш коментар.<br>
         • <strong>3. Стягнення ваших витрат (пошта, копії, адвокат):</strong> якщо суд забув стягнути з опонента ваші витрати — подайте заяву про <strong>додаткове рішення протягом 10 днів</strong> (ст. 270 ЦПК), додавши чеки Укрпошти Ф.107 та квитанції.<br>
         • <strong>4. Мирова угода (ст. 207 ЦПК):</strong> затверджується ухвалою суду, має силу виконавчого документа і дозволяє зафіксувати списання штрафів/відсотків із поверненням 50% судового збору (ст. 142 ЦПК).
@@ -1370,12 +1561,12 @@
   <!-- =================================================================== -->
   <div id="br-tools" class="branch">
     <div class="sub-nav">
-      <button type="button" id="btn-tab-analyzer" class="sub-btn" onclick="openToolTab('tab-analyzer', this)">🔎 0. Аналізатор (PDF/Фото)</button>
-      <button type="button" id="btn-tab-builder" class="sub-btn active" onclick="openToolTab('tab-builder', this)">📄 1. Заяви (54)</button>
-      <button type="button" id="btn-tab-sectors" class="sub-btn" onclick="openToolTab('tab-sectors', this)">🎯 2. Галузі + 🔍 Рентген</button>
-      <button type="button" id="btn-tab-traps" class="sub-btn" onclick="openToolTab('tab-traps', this)">🛡️ 3. Пастки (12 важелів)</button>
-      <button type="button" id="btn-tab-calc" class="sub-btn" onclick="openToolTab('tab-calc', this)">⏱️ 4. Строки й Трекер</button>
-      <button type="button" id="btn-tab-rules" class="sub-btn" onclick="openToolTab('tab-rules', this)">📋 5. Подача ЄСІТС</button>
+      <button type="button" id="btn-tab-sectors" class="sub-btn active" onclick="openToolTab('tab-sectors', this)">🎯 1. Галузі (10 сфер) + Рентген</button>
+      <button type="button" id="btn-tab-builder" class="sub-btn" onclick="openToolTab('tab-builder', this)">📄 2. Заяви (68) + Пошук</button>
+      <button type="button" id="btn-tab-analyzer" class="sub-btn" onclick="openToolTab('tab-analyzer', this)">🔎 3. Скан PDF / 500-стор. Анкета</button>
+      <button type="button" id="btn-tab-traps" class="sub-btn" onclick="openToolTab('tab-traps', this)">🛡️ 4. Пастки (12 важелів)</button>
+      <button type="button" id="btn-tab-calc" class="sub-btn" onclick="openToolTab('tab-calc', this)">⏱️ 5. Строки й Трекер</button>
+      <button type="button" id="btn-tab-rules" class="sub-btn" onclick="openToolTab('tab-rules', this)">📋 6. Подача ЄСІТС</button>
     </div>
 
    <!-- РОЗВІДКА ОПОНЕНТА ТА ПЕРЕВІРКА РЕЄСТРІВ (UA) -->
@@ -1436,6 +1627,20 @@
         <input type="file" id="azFiles" class="sr-file-input" multiple accept="application/pdf,image/*,.pdf,.docx,.txt,.jpg,.jpeg,.png,.webp">
         <input type="file" id="azFilesPdf" class="sr-file-input" multiple accept="application/pdf,.pdf,.docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
         <input type="file" id="azFilesImg" class="sr-file-input" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.bmp">
+
+        
+        <div class="detector500-box" id="detector500Box">
+          <div style="font-weight:800; color:#9d174d; font-size:0.96rem; margin-bottom:4px;">🔍 Детектор 500-сторінкових договорів (Анкета-заява vs Умови та Правила — ВП ВС № 342/180/17)</div>
+          <div style="font-size:0.84rem; color:#475569; margin-bottom:8px;">
+            Не потрібно читати 500 сторінок правил банку чи страхової! Завантажте нижче <b>1 фото Анкети-заяви</b> або великий <b>PDF правил</b> і натисніть кнопку — сканер за 1 секунду знайде 7 прихованих пасток і видасть готове <b>Застереження перед підписом</b>.
+          </div>
+          <div class="btn-row" style="margin-top:4px;">
+            <button type="button" class="btn btn-sm btn-danger" onclick="runDetector500()">⚡ Перевірити на 7 пасток (500-стор. / Анкета)</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('anketa_500_63')">📄 №63 Заява: непідписані Умови й Правила</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('digital_zasterezh_67')">🛡️ №67 Застереження (планшет / банк / декларація)</button>
+          </div>
+          <div id="detector500Result" style="display:none; margin-top:10px;"></div>
+        </div>
 
         <label class="drop-zone" id="dropZone" for="azFiles">
           <div class="dz-title">📂 Натисніть або перетягніть сюди файли по справі (1 або одразу 5–10 файлів)</div>
@@ -1556,10 +1761,10 @@
     </div>
 
     <!-- 4.1 КОНСТРУКТОР (32 ФОРМИ) -->
-    <div id="tab-builder" class="sub-pane active">
+    <div id="tab-builder" class="sub-pane">
       <div class="card">
-        <h2>📄 Конструктор дистанційних документів (54 форми · Двоколонкова шапка + ДСТУ 4163:2020)</h2>
-        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заповніть реквізити один раз — усі 54 форми автоматично підставлять ваші дані. Для ЄСІТС є окрема кнопка копіювання тексту без шапки.</p>
+        <h2>📄 Конструктор дистанційних документів (68 форм · Двоколонкова шапка + ДСТУ 4163:2020)</h2>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заповніть реквізити один раз — усі 68 форм автоматично підставлять ваші дані. Для ЄСІТС є окрема кнопка копіювання тексту без шапки.</p>
         <details class="fold-card" style="border-color:#93c5fd; margin-bottom:12px;">
           <summary style="background:#eff6ff;">⚖️ Логіка судді: 3 фільтри перемоги на будь-якій стадії</summary>
           <div class="fold-body" style="font-size:0.87rem; line-height:1.5;">
@@ -1596,7 +1801,12 @@
 
         <div class="form-grid">
           <div class="form-group full">
-            <label for="docType">1. Оберіть процесуальний документ (54 готові форми):</label>
+            <label for="docType">1. Оберіть процесуальний документ (68 готових форм):</label>
+            <div class="form-search-wrap">
+              <input type="text" id="formLiveSearch" placeholder="🔎 Швидкий пошук серед 68 форм (напр.: лікарня, школа, арешт, спадщина, планшет, наказ, ПФУ)..." oninput="filterFormsByKeyword()">
+              <span id="formSearchCount" class="form-search-count">Усі 68 форм</span>
+              <button type="button" class="btn btn-sm btn-outline" style="min-height:34px; padding:3px 9px;" onclick="document.getElementById('formLiveSearch').value=''; filterFormsByKeyword();">✕</button>
+            </div>
             <select id="docType" onchange="onDocTypeChange()">
               <optgroup label="🔴 Гілка 1: Захист відповідача / боржника">
                 <option value="cancel_order">1. Заява про скасування судового наказу + поворот виконання (ст. 170, 171 ЦПК)</option>
@@ -1665,6 +1875,24 @@
                 <option value="veteran_pravo_52">52. Заява-вимога Ветерана праці / Пенсіонера (зубопротезування, ДЗР, реабілітація, путівка — «Подвійний замок»)</option>
                 <option value="gromada_programa_53">53. Заява члена територіальної громади про місцеві цільові програми (лікування, путівки, молоді сім’ї) + запит Статуту</option>
                 <option value="skarga_vidpyska_54">54. Скарга «згори» (Мінсоцполітики / ОДА / 1545 / ЗАП) на відписку «немає коштів» або усну відмову (ст. 72, 78 ЗАП, ЄСПЛ «Кечко»)</option>
+              </optgroup>
+              <optgroup label="📜 Гілка 7: Спадщина, ПФУ, Житло, Земля, Чарджбек (№55–№58, №62)">
+                <option value="spadshchyna_borg_55">55. Заява спадкоємця до кредитора / банку / ЖКГ про припинення боргу через 6-міс. строк (ст. 1281, 1282 ЦК)</option>
+                <option value="pfu_stazh_subs_56">56. Заява до ПФУ про оптимізацію заробітку / підтвердження стажу 2 свідками / субсидію за фактичним складом (КМУ № 637, № 848)</option>
+                <option value="zalyttia_akt_57">57. Акт фіксації залиття квартири / пошкодження житла з 2 сусідами + вимога збитків до ЖЕК/ОСББ (Наказ № 76, ст. 1166 ЦК)</option>
+                <option value="bank_chargeback_58">58. Заява до банку про повернення несанкціонованого списання (чарджбек, НБУ № 164) або відмову від кредиту за 14 днів</option>
+                <option value="zemlia_pai_62">62. Повідомлення власника земельного паю про відмову від автоматичного поновлення договору оренди (ст. 126¹ ЗК України)</option>
+              </optgroup>
+              <optgroup label="🛡️ Гілка 8: Сам собі юрист, Цифрова безпека, 500-стор. правила, Моральна шкода (№59–№61, №63–№67)">
+                <option value="oplata_protest_59">59. Заява-протест про вимушену оплату під примусом («Оплата під протестом», ст. 231, 642, 1212 ЦК)</option>
+                <option value="zustrichna_oferta_60">60. Зустрічна оферта / Повідомлення про укладення договору виключно на умовах Протоколу розбіжностей (ст. 646 ЦК)</option>
+                <option value="vidmova_poslugy_61">61. Заява про односторонню відмову від договору надання послуг та повернення невикористаного авансу (ст. 907 ЦК)</option>
+                <option value="anketa_500_63">63. Заява споживача про ненадання 500-сторінкового договору та невизнання непідписаних Умов і Правил (ВП ВС № 342/180/17)</option>
+                <option value="med_paliatyv_64">64. Заява пацієнта / родича про мобільну паліативну допомогу або реабілітацію вдома за пакетом НСЗУ (ст. 38 Основ)</option>
+                <option value="shkola_simeyna_65">65. Заява батьків про переведення дитини на сімейну (домашню) форму навчання або екстернат (ст. 9 ЗУ «Про освіту»)</option>
+                <option value="moralna_shkoda_66">66. Претензія / Вимога про відшкодування моральної шкоди за порушення прав споживача, відключення чи приниження гідності (ст. 23, 1167 ЦК)</option>
+                <option value="digital_zasterezh_67">67. Первинне застереження клієнта / пацієнта (Банк / Планшет / Фото / Декларація з лікарем) — верховенство Конституції (ст. 8, 28, 32, ст. 8 ЄКПЛ)</option>
+                <option value="dovirenist_maloznachna_68">68. Безоплатна довіреність на ведення малозначної справи у суді (для сільради / головлікаря / роботи / центру БПД — ч. 2 ст. 60, ст. 62 ЦПК, ст. 245 ЦК)</option>
               </optgroup>
             </select>
             <div id="docHintBox" class="hint-box"></div>
@@ -1804,9 +2032,33 @@
           </div>
         </div>
 
+
+        <!-- ОБОВ'ЯЗКОВИЙ ЧЕК-ЛИСТ ПЕРЕД ВІДПРАВКОЮ В СУД -->
+        <div class="preflight-box" id="preflightChecklist">
+          <h4>✅ Міні-перевірка ПЕРЕД відправкою в суд (5 речей, через які найчастіше залишають «без руху»):</h4>
+          <label class="preflight-chk"><input type="checkbox"><span><strong>1. Інша сторона в ЄСІТС:</strong> якщо подаю через «Електронний суд» — <b>чи додав(ла) я іншу сторону</b> (позивача / відповідача / третю особу) на етапі «Учасники справи»?</span></label>
+          <label class="preflight-chk"><input type="checkbox"><span><strong>2. Копії учасникам без Е-кабінету:</strong> якщо в опонента немає Е-кабінету (напр., громадянин) — чи надіслано копію поштою з описом <b>Ф.107</b> і прикріплено скан чека?</span></label>
+          <label class="preflight-chk"><input type="checkbox"><span><strong>3. КЕП на кожному додатку:</strong> для ЄСІТС кожен PDF-додаток підписано КЕП (Дія.Підпис); для паперу — засвідчено «Згідно з оригіналом, дата, підпис, Ім’я ПРІЗВИЩЕ».</span></label>
+          <label class="preflight-chk"><input type="checkbox"><span><strong>4. РНОКПП / ЄДРПОУ та строки:</strong> перевірено коди сторін; якщо строк пропущено — додано клопотання про поновлення строку (Форма №9).</span></label>
+          <label class="preflight-chk"><input type="checkbox"><span><strong>5. Дистанційний захист:</strong> додано вимогу про розгляд без особистої участі та заперечення проти заочного рішення (Форма №21), щоб не йти в зал суду без адвоката.</span></label>
+          <details style="margin-top:8px; padding-top:8px; border-top:1px dashed #f59e0b;">
+            <summary style="font-weight:800; font-size:0.84rem; color:#991b1b; cursor:pointer;">🆘 Що робити, якщо суд УЖЕ залишив заяву/апеляцію БЕЗ РУХУ (формулювання «не надано доказів направлення іншому учаснику справи»)</summary>
+            <div style="font-size:0.83rem; line-height:1.48; margin-top:6px; color:#0f172a;">
+              Не панікуйте — у вас є <b>до 10 днів</b> з дня вручення ухвали «без руху» (ст. 185, 357 ЦПК):<br>
+              1. <b>Якщо подавали через ЄСІТС і забули додати іншу сторону:</b> відкрийте <b>Форму №22</b> (Заява про усунення недоліків), у кабінеті ЄСІТС на етапі <em>«Учасники справи»</em> <b>обов’язково додайте іншу сторону</b> за ЄДРПОУ/РНОКПП, прикріпіть копію первинної заяви/апеляції (з КЕП) і подайте.<br>
+              2. <b>Якщо в іншого учасника немає Е-кабінету:</b> надішліть йому копію заяви цінним листом з описом <b>Ф.107</b> на адресу з ЄДР/матеріалів справи, сфотографуйте чек + опис Ф.107, підпишіть КЕП і подайте разом із <b>Формою №22</b>.<br>
+              3. Після усунення недоліків заява вважається поданою <b>первісною датою</b> (ч. 3 ст. 185 ЦПК) — строк НЕ втрачено!
+              <div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('usunennia_nedolikiv')">📄 Відкрити Форму №22 (Усунення недоліків)</button></div>
+            </div>
+          </details>
+        </div>
+
         <div class="export-primary">
           <button type="button" class="btn btn-primary" onclick="copyDoc()">📋 Копіювати повний документ</button>
           <button type="button" class="btn btn-purple" onclick="copyBodyOnly()">✂️ Лише текст (без шапки для ЄСІТС)</button>
+        </div>
+        <div style="margin-top:8px;">
+          <button type="button" class="btn btn-sm btn-outline" style="width:100%; border-color:#6d28d9; color:#6d28d9;" onclick="openEsitsCleanPreview()">👁️ Попередній перегляд для ЄСІТС (чистий текст без таблиць + перевірка 1-го рядка і ліміту символів)</button>
         </div>
         <div class="esits-note">
           💡 <strong>Для «Електронного суду» (ЄСІТС):</strong> кнопка «Лише текст» автоматично ставить першим рядком назву документа (наприклад, <em>ВІДЗИВ НА ПОЗОВНУ ЗАЯВУ</em>) — обов’язково залишайте її в редакторі ЄСІТС, бо система формує шапку автоматично, а назву бере з вашого тексту. Якщо опонент — <strong>громадянин без Е-кабінету</strong>, надішліть копію листом з описом Ф.107 і прикріпіть скан чека та опису з КЕП.
@@ -1851,7 +2103,7 @@
     </div>
 
     <!-- 4.2 ГАЛУЗЕВІ ГІЛКИ + ІНТЕРАКТИВНИЙ РЕНТГЕН ДОКАЗІВ І ДАТ -->
-    <div id="tab-sectors" class="sub-pane">
+    <div id="tab-sectors" class="sub-pane active">
       <div class="card">
         <h2>🎯 Галузевий захист: оберіть вашу конкретну ситуацію</h2>
         <div class="sub-nav" style="margin-bottom:10px;">
@@ -1862,6 +2114,8 @@
           <button type="button" id="btn-sec-tck" class="sub-btn" onclick="openSub('sectorBox','sec-tck',this)">🪖 ТЦК, ВЛК, Військові штрафи</button>
           <button type="button" id="btn-sec-life" class="sub-btn" style="border-color:#0f766e; color:#0f766e;" onclick="openSub('sectorBox','sec-life',this)">🏥 Лікарня, Робота і Школа</button>
           <button type="button" id="btn-sec-rights" class="sub-btn" style="border-color:#16a34a; color:#166534; background:#f0fdf4;" onclick="openSub('sectorBox','sec-rights',this)">🎁 Права за статусом (Ветерани, Громада)</button>
+          <button type="button" id="btn-sec-everyday" class="sub-btn" style="border-color:#2563eb; color:#1e40af;" onclick="openSub('sectorBox','sec-everyday',this)">📜 Спадщина, ПФУ, Земля, Побут</button>
+          <button type="button" id="btn-sec-lawyer" class="sub-btn" style="border-color:#be185d; color:#9d174d; background:#fdf2f8;" onclick="openSub('sectorBox','sec-lawyer',this)">🛡️ Сам собі юрист (Оферта, Цифра, Права)</button>
         </div>
 
         <div id="sectorBox">
@@ -1872,7 +2126,7 @@
               <div style="font-size:0.89rem;">За <strong>ст. 13 ЗУ «Про організацію формування та обігу кредитних історій»</strong> отримайте офіційний PDF-звіт безоплатно 1 раз на рік у 3 кліки:<br>
               1) <strong>у застосунку Дія</strong> — відкрийте чат <strong>Дія.AI</strong> внизу екрана і напишіть <em>«Отримати кредитний звіт»</em> (готовий PDF з’явиться прямо в чаті за 1 хвилину);<br>
               2) <strong>у застосунку вашого банку</strong> (Приват24, Monobank тощо — розділ <em>«Кредитна історія / Кредитний рейтинг»</em>);<br>
-              3) <strong>на сайті ubki.ua</strong> через BankID або Дія.Підпис.<br>
+              3) <strong>на сайті <a class="inline-ext-link" href="https://www.ubki.ua" target="_blank" rel="noopener">ubki.ua</a></strong> через BankID або Дія.Підпис.<br>
               <strong>Лайфхак:</strong> якщо у поточному році вам відмовили у кредиті (навіть у додатку банку), закон дає право отримати звіт безоплатно ще раз протягом <strong>30 днів</strong> з дня відмови. Якщо ліквідований банк (ФГВФО) поставив статус <strong>«Закритий» / 0,00 грн</strong> або зафіксував кінцеву дату договору — завантажуйте цей PDF одразу в Аналізатор!</div>
             </div>
             <div class="flow-step">
@@ -1942,7 +2196,7 @@
               <div style="font-size:0.89rem;">
                 • <strong>Порушення процедури на місці (ст. 268, 271, 279 КУпАП):</strong> не роз'яснив права за ст. 63 Конституції та ст. 268 КУпАП, відмовив перенести розгляд для залучення адвоката → безумовне скасування постанови (стала практика КАС ВС).<br>
                 • <strong>Відсутність доказів (ст. 251 КУпАП):</strong> рапорт поліцейського НЕ є доказом; потрібен безперервний запис бодікамери або сертифікований TruCAM із чинною повіркою й пломбою.<br>
-                • <strong>Автофіксація (ст. 14², 38 КУпАП):</strong> перевірте належного користувача та 3-місячний строк накладення стягнення.
+                • <strong>⚠️ Автофіксація (ст. 14², 38, 279³ КУпАП — важливе застереження!):</strong> постанова виноситься щодо <b>власника авто</b> (ч. 1 ст. 14² КУпАП; базовий строк — 3 міс. з дня вчинення, але при оскарженні є процесуальні нюанси). <b>Увага:</b> аргумент у суді <em>«за кермом був не я»</em> без дотримання процедури — <b>програшна тактика!</b> Перевести штраф на належного користувача можна лише за суворою процедурою <b>ст. 279³ КУпАП</b> (звернення самого водія протягом <b>20 днів</b> із заявою про визнання вини та сплатою штрафу).
               </div>
               <div class="btn-row">
                 <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('pozov_kas')">📄 №13 Адмінпозов на скасування постанови (КАС)</button>
@@ -2027,12 +2281,14 @@
               <div style="font-size:0.89rem;">
                 • <strong>Медична довіреність у стаціонарі (ч. 4 ст. 245 ЦК України):</strong> якщо людина лежить у лікарні, нотаріус НЕ потрібен — довіреність на близьку людину, посвідчена <b>головним або черговим лікарем</b>, прирівнюється до нотаріальної (право знайомитися з історією хвороби, контролювати призначення і ліки за ст. 284–285 ЦК, ст. 39, 43 Основ про охорону здоров’я).<br>
                 • <strong>Інформована згода (Форма № 003-6/о):</strong> за ст. 43 Основ ви маєте право <b>викреслювати зайві пункти</b> (присутність студентів, фото/відео, передачу даних третім особам).<br>
-                • <strong>НСЗУ та «Є Ліки»:</strong> з е-направленням сімейного лікаря МРТ, КТ, УЗД, аналізи та спеціалісти безоплатні в <b>будь-якій лікарні з договором НСЗУ</b> (навіть приватній). Наявність безкоштовних ліків у стаціонарі (Нацперелік, Постанова КМУ № 333) перевіряйте на <code>eliky.in.ua</code> — це миттєво зупиняє «списки в аптеку».
+                • <strong>НСЗУ та «Є Ліки»:</strong> з е-направленням сімейного лікаря МРТ, КТ, УЗД, аналізи та спеціалісти безоплатні в <b>будь-якій лікарні з договором НСЗУ</b> (навіть приватній). Наявність безкоштовних ліків у стаціонарі (Нацперелік, Постанова КМУ № 333) перевіряйте на <code><a class="inline-ext-link" href="https://eliky.in.ua" target="_blank" rel="noopener">eliky.in.ua</a></code> — це миттєво зупиняє «списки в аптеку».
               </div>
               <div class="btn-row">
                 <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('med_dovirenist_45')">📄 №45 Меддовіреність (головлікар)</button>
                 <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('med_vymoga_46')">📄 №46 Вимога меддокументів і ліків НСЗУ</button>
-                <a class="btn btn-sm btn-outline" href="tel:1677">📞 Гаряча лінія НСЗУ: 16-77</a>
+                <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('med_paliatyv_64')">🏡 №64 Реабілітація / Паліатив вдома (НСЗУ)</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('digital_zasterezh_67')">🛡️ №67 Застереження до декларації</button>
+                <a class="btn btn-sm btn-outline" href="tel:1677">📞 НСЗУ: 16-77</a>
               </div>
             </div>
 
@@ -2063,6 +2319,7 @@
               <div class="btn-row">
                 <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('shkola_pd_zahyst_49')">📄 №49 Заява при вступі (Статут + Заборона передачі ПД/медвтручань)</button>
                 <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('shkola_dostup_50')">📄 №50 Вимога доступу батьків до дитини</button>
+                <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('shkola_simeyna_65')">🏡 №65 Сімейна форма / Екстернат (ст. 9 ЗУ «Про освіту»)</button>
               </div>
             </div>
           </div>
@@ -2090,7 +2347,7 @@
               <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge">2</span><strong>🦾 Протезування, слухові апарати, ДЗР та реабілітація (без 7 кіл пекла)</strong></div><span class="deadline-tag blue">⚖️ Постанова КМУ № 321</span></div>
               <div style="font-size:0.89rem;">
                 • <strong>Що надається безоплатно:</strong> протези, ортези, ортопедичне взуття, палиці, милиці, ходунки, крісла колісні, протипролежневі матраци (Постанова КМУ № 321), а також слухові апарати та ендопротези за програмами МОЗ/міських громад.<br>
-                • <strong>Короткий шлях (1 подача замість 7 кабінетів):</strong> подайте заяву одноразово через <b>ЦНАП</b> або онлайн-кабінет <b>Соцпорталу Мінсоцполітики (soc.gov.ua)</b> — висновок МСЕК/ЛКК підтягується до електронного направлення, і ви самі обираєте підприємство-виробника. За <b>ст. 16, 48 ЗАП</b> орган НЕ має права ганяти вас за довідками, які є в держреєстрах!
+                • <strong>Короткий шлях (1 подача замість 7 кабінетів):</strong> подайте заяву одноразово через <b>ЦНАП</b> або онлайн-кабінет <b>Соцпорталу Мінсоцполітики (<a class="inline-ext-link" href="https://soc.gov.ua" target="_blank" rel="noopener">soc.gov.ua</a>)</b> — висновок МСЕК/ЛКК підтягується до електронного направлення, і ви самі обираєте підприємство-виробника. За <b>ст. 16, 48 ЗАП</b> орган НЕ має права ганяти вас за довідками, які є в держреєстрах!
               </div>
               <div class="btn-row">
                 <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('veteran_pravo_52')">📄 №52 Заява на протезування / ДЗР / реабілітацію</button>
@@ -2119,6 +2376,119 @@
               <div class="btn-row">
                 <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('skarga_vidpyska_54')">📄 №54 Скарга «згори» (ЗАП + 1545 + Мінсоцполітики) на відписку</button>
                 <button type="button" class="btn btn-sm btn-warn" onclick="openPrompter('oral_refusal')">✋ Якщо відмовляють усно (План Б)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- СПАДЩИНА, ПФУ, ОРЕНДА/ЗАЛИТТЯ, ЕКОПФО, ЗЕМЛЯ, ПОБУТ, ПОЛІЦІЯ -->
+          <div id="sec-everyday" class="sub-pane">
+            <div class="flow-step red">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge red">1</span><strong>🏛️ Спадщина і Нотаріат: захист від боргів померлого (ст. 1268, 1281, 1282 ЦК)</strong></div><span class="deadline-tag">⏱️ Пастка: 6 міс. / 1 рік</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Фактичне прийняття без візиту (ч. 3 ст. 1268 ЦК):</strong> якщо спадкоємець проживав разом із померлим (спільна реєстрація) — він прийняв спадщину автоматично, навіть після 6 місяців.<br>
+                • <strong>Пастка для банків і ЖКГ (ст. 1281 ЦК):</strong> кредитор зобов’язаний пред’явити вимоги протягом <b>6 місяців</b> з дня, коли дізнався про смерть (максимум <b>1 рік</b> з дня смерті). Пропустив — борг анульовано назавжди!<br>
+                • <strong>Межа відповідальності (ст. 1282 ЦК):</strong> лише в межах вартості успадкованого майна (власною пенсією чи зарплатою спадкоємець не відповідає).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('spadshchyna_borg_55')">📄 №55 Заява спадкоємця про припинення боргу (ст. 1281 ЦК)</button>
+              </div>
+            </div>
+
+            <div class="flow-step green">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge green">2</span><strong>👴 Пенсійний фонд (ПФУ), стаж, субсидії та ЕКОПФО (замість МСЕК)</strong></div><span class="deadline-tag green">📞 ПФУ: 0 800 503 753</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Стаж за показаннями 2 свідків (Порядок КМУ № 637):</strong> якщо підприємство ліквідоване чи архів втрачено — стаж підтверджується в ПФУ заявою + 2 свідками без суду.<br>
+                • <strong>Оптимізація заробітку (ст. 40 ЗУ № 1058-IV):</strong> ПФУ зобов’язаний виключити до 60 міс. найнижчої зарплати + періоди COVID-19 і воєнного стану.<br>
+                • <strong>Субсидія без відсутніх родичів (КМУ № 848):</strong> доходи прописаних осіб, які не проживають (за кордоном, ВПО, служать), виключаються актом обстеження / довідкою.<br>
+                • <strong>ЕКОПФО (замість МСЕК) і догляд (КМУ № 859):</strong> для догляду за літніми батьками (80+ / інв. І–ІІ гр.) не потрібна судова опіка — достатньо висновку ЛКК (Форма 080-4/о) та акта ЦНАП/соцзахисту. Занижену групу оскаржуйте за <b>1 місяць</b> у Центр оцінювання.
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('pfu_stazh_subs_56')">📄 №56 Заява в ПФУ (оптимізація / свідки / субсидія)</button>
+              </div>
+            </div>
+
+            <div class="flow-step">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge">3</span><strong>🏠 Залиття, Оренда, єВідновлення та Земельний пай (ст. 126¹ ЗК)</strong></div><span class="deadline-tag blue">⚖️ Наказ № 76 · КМУ № 381</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Затопили сусіди / протік дах:</strong> не робіть ремонт до фіксації! Якщо ЖЕК/ОСББ не приходить скласти Акт (Наказ № 76) — складіть <b>Акт із 2 сусідами + фото/відео з датою</b>.<br>
+                • <strong>Оренда:</strong> викинути речі чи змінити замки без суду — <b>ст. 356 КК (самоправство)</b>.<br>
+                • <strong>Земельний пай (ст. 126¹ ЗК України):</strong> щоб агрофірма не поновила оренду автоматично, за <b>1 місяць</b> до кінця договору подайте письмову відмову від поновлення (Форма №62).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('zalyttia_akt_57')">📄 №57 Акт залиття (2 сусіди) + вимога збитків</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('zemlia_pai_62')">🏡 №62 Відмова від автопродовження оренди паю</button>
+              </div>
+            </div>
+
+            <div class="flow-step warn">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge warn">4</span><strong>🛒 Побут (14 дн., 1% пені), Шахраї/Чарджбек, Поліція на вулиці (ст. 32–34) та Аліменти</strong></div><span class="deadline-tag warn">🛡️ Щоденний щит</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Шахрайські списання / нав’язаний кредит:</strong> увімкніть безкоштовний <b>FREEZE в УБКІ/Дії</b> (заборона нових кредитів). За списання без 3D-Secure ваша відповідальність — макс. 340 грн (НБУ № 164), решту повертає банк. Від нав’язаного кредиту можна відмовитися за <b>14 днів</b> (ст. 15 ЗУ про споживче кредитування).<br>
+                • <strong>Магазин і ремонт (ЗУ № 1023-XII):</strong> цінник на полиці — це оферта (ст. 15); гарантійний ремонт понад 14 днів = <b>1% пені за кожен день</b> + обмінний фонд (ч. 9 ст. 8).<br>
+                • <strong>Поліція на вулиці (ст. 32, 34 ЗУ «Про Нацполіцію»):</strong> спершу жетон і конкретна підстава з 6-ти; поверхнева перевірка — ви самі показуєте вміст, лізти руками в сумку/кишені без протоколу затримання — незаконний обшук (ст. 162 КК).<br>
+                • <strong>Аліменти за 5 днів:</strong> судовий наказ без явки і з 0 грн збору (ст. 161 ЦПК).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('bank_chargeback_58')">💳 №58 Чарджбек / Відмова від кредиту за 14 днів</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('povernennia_tovaru_14')">🛒 №37 Повернення товару 14 днів</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- САМ СОБІ ЮРИСТ: ОФЕРТА, АКЦЕПТ, ЦИФРОВА БЕЗПЕКА, КОНСТИТУЦІЯ VS НБУ, МІЖНАРОДНЕ ПРАВО -->
+          <div id="sec-lawyer" class="sub-pane">
+            <div class="alert" style="margin-top:0; background:#fdf2f8; border-left-color:#be185d; color:#831843;">
+              <strong>🎯 Головна мета:</strong> 99% проблем починаються в момент, коли людина «просто поставила підпис» (на планшеті, в анкеті банку, у декларації чи заяві) і віддала контроль. Тримайте свої права у власних руках ДО підпису!
+            </div>
+
+            <div class="flow-step purple">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge purple">1</span><strong>⚖️ Оферта, Акцепт, Зустрічна оферта та «Оплата під протестом» (ст. 634–646, 231 ЦК)</strong></div><span class="deadline-tag blue">⚖️ ЦК України</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Мовчання НЕ є згодою (ч. 2 ст. 642 ЦК):</strong> фрази банків/ЖКГ «якщо не заперечили до 1 числа — погодились» юридично нікчемні.<br>
+                • <strong>Зустрічна оферта (ст. 646 ЦК):</strong> змінили хоча б 1 пункт через Протокол розбіжностей або застереження — ви відхилили їхні умови і висунули свої.<br>
+                • <strong>Оплата під протестом (ст. 231, 642, 1212 ЦК):</strong> якщо змушені заплатити під загрозою відключення взимку — впишіть у призначення платежу: <em>«Вимушений платіж під протестом (ст. 231 ЦК) за [місяць]. Борг не визнаю, не є акцептом»</em> і надішліть Форму №59.<br>
+                • <strong>Золотий архів:</strong> завжди 2 ідентичні примірники; зберігайте PDF публічної оферти на день підписання (сайт можуть змінити заднім числом) і PDF-квитанції з банку (термочеки вицвітають за 3 місяці).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('oplata_protest_59')">📄 №59 Оплата під протестом (ст. 231 ЦК)</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('zustrichna_oferta_60')">📄 №60 Зустрічна оферта (ст. 646 ЦК)</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('vidmova_poslugy_61')">📄 №61 Відмова від послуги (ст. 907 ЦК)</button>
+              </div>
+            </div>
+
+            <div class="flow-step red">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge red">2</span><strong>📱 Безпечне цифрове середовище: Підпис на планшеті, Фотографування, Декларація та Ієрархія законів (Конституція vs Постанови НБУ)</strong></div><span class="deadline-tag">🛡️ ст. 8, 19, 28, 32, 68 Конституції</span></div>
+              <div style="font-size:0.89rem;">
+                <strong>Чому в банку ви впираєтесь у «стіну»:</strong> після підписання Анкети банк посилається лише на внутрішні Постанови НБУ і вимагає підпис на планшеті (де ви не бачите тексту!) та постійне фотографування обличчя. Як зламати цю пастку спокійно:<br>
+                1. <strong>Ієрархія права (ст. 8, 19, 68 Конституції України):</strong> Постанова НБУ — це підзаконний акт. Вона <b>НЕ може</b> скасовувати Конституцію (ст. 28 — повага до гідності, ст. 32 — заборона надмірного збору персональних даних) та Цивільний кодекс (ст. 627 — свобода договору, ст. 207 — право на паперовий примірник).<br>
+                2. <strong>Підпис на планшеті = пастка «сліпого підпису»:</strong> ви маєте законне право вимагати <b>паперовий примірник документа ДО підписання</b> (ст. 11, 15 ЗУ № 1023-XII; ВП ВС № 342/180/17). Якщо текст сховано за екраном планшета — пишіть відмову від електронного підпису без вручення паперової копії (Форма №67).<br>
+                3. <strong>Постійне фотографування / біометрія:</strong> для ідентифікації (ЗУ № 361-IX) достатньо паспорта/РНОКПП; повторне фотографування при кожному візиті або передача біометрії третім особам потребує вашої <b>окремої добровільної згоди</b> (ст. 6, 8 ЗУ про ПД, <b>ст. 8 ЄКПЛ</b> — право на повагу до приватного життя).<br>
+                4. <strong>Первинний документ із застереженням (банк / декларація з сімейним лікарем):</strong> перед підписом Анкети банку чи Декларації з лікарем подайте у 2 примірниках <b>Форму №67</b> (застереження про збереження паперової комунікації, заборону передачі даних третім особам і невизнання непідписаних 500-стор. правил).<br>
+                <div class="copy-quote-box">
+                  <strong>✍️ Коротка формула на бланку банку / декларації перед підписом:</strong><br>
+                  <span id="bank500Caveat">«Підписано виключно на умовах, викладених на цьому аркуші. Непідписані "Умови та правила" (500 стор.) та умови на екрані планшета мені на папері не вручалися і мною не узгоджені (ВП ВС № 342/180/17). На односторонню зміну тарифів, страхування, безакцептне списання, надмірну біометрію та передачу даних третім особам НЕ ПОГОДЖУЮСЬ (ст. 32 Конституції, ст. 18 ЗУ № 1023-XII, ст. 8 ЄКПЛ). [Дата, підпис]»</span>
+                  <div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-accent" onclick="fallbackCopy(document.getElementById('bank500Caveat').textContent,'Формулу застереження скопійовано!')">📋 Скопіювати формулу</button></div>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('digital_zasterezh_67')">🛡️ №67 Первинне застереження (Банк / Планшет / Декларація)</button>
+                <button type="button" class="btn btn-sm btn-warn" onclick="openTemplate('anketa_500_63')">📄 №63 Невизнання 500-стор. правил (ВП ВС № 342/180/17)</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openAnalyzerTab()">🔎 Детектор 500-стор. Анкети</button>
+              </div>
+            </div>
+
+            <div class="flow-step green">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge green">3</span><strong>🌍 Де реально працює Міжнародне право (ЄКПЛ / ЄСПЛ) + Моральна шкода (ст. 23, 1167 ЦК)</strong></div><span class="deadline-tag green">⚖️ ст. 9 Конституції · ЗУ № 3477-IV</span></div>
+              <div style="font-size:0.89rem;">
+                За <b>ст. 9 Конституції</b> та <b>ст. 17 ЗУ № 3477-IV</b> практика ЄСПЛ є джерелом права в Україні, але застосовувати її треба <b>точково там, де вона реально б’є в ціль</b>:<br>
+                • <b>Соцзахист / ПФУ / Пільги («немає коштів»):</b> <b>ст. 1 Першого протоколу ЄКПЛ + «Кечко проти України»</b> — відсутність бюджетних коштів не скасовує гарантоване законом право.<br>
+                • <b>Приватність, фотографування, дзвінки, школа/соцзахист:</b> <b>ст. 8 ЄКПЛ</b> (право на повагу до приватного і сімейного життя) + <b>ст. 32 Конституції</b>.<br>
+                • <b>Суд без вашого відома (повістки не на ту адресу):</b> <b>ст. 6 ЄКПЛ</b> (право на справедливий суд і рівність сторін).<br>
+                • <b>Приниження гідності, незаконне відключення чи арешт картки:</b> вимагайте відшкодування <b>моральної шкоди</b> (ст. 28 Конституції, ст. 23, 1167, 1173 ЦК, практика ВП ВС — довідки від психіатра не потрібні!).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('moralna_shkoda_66')">⚖️ №66 Претензія / Вимога про моральну шкоду</button>
+                <button type="button" class="btn btn-sm btn-warn" onclick="openPrompter('oral_refusal')">✋ План Б при усній відмові</button>
               </div>
             </div>
           </div>
@@ -2220,7 +2590,7 @@
 
         <div class="secret-card">
           <h4>2. Списання воєнних штрафів/пені та відсотків після строку договору (п. 18 Прикінцевих положень ЦК, ВП ВС № 444/9519/12)</h4>
-          <div style="font-size:0.87rem;">На час воєнного стану + 30 днів позичальник звільняється від штрафів, пені та підвищених відсотків за прострочення (після 24.02.2022). Після закінчення строку кредитного договору нарахування договірних відсотків припиняється взагалі.</div>
+          <div style="font-size:0.87rem;">На час воєнного стану + 30 днів позичальник звільняється від неустойки (штрафів, пені) за прострочення, що виникли у період ВС (після 24.02.2022). <b>⚠️ Застереження (ЗУ № 3498-IX):</b> це НЕ зупиняє нарахування звичайних процентів за користування кредитом, а для договорів, укладених після змін грудня 2023 р., перевіряйте чинну редакцію п. 18 Прикінцевих положень ЦК. Після закінчення строку кредитного договору нарахування договірних відсотків припиняється взагалі.</div>
         </div>
 
         <div class="secret-card">
@@ -2363,6 +2733,11 @@
           <span>Подаю через «Електронний суд» (ЄСІТС) → <strong>знижка 20%</strong> (коефіцієнт 0,8 — ч. 3 ст. 4 ЗУ «Про судовий збір»)</span>
         </label>
         <div id="feeResultBox" class="calc-result" style="display:block; background:#eff6ff; color:#1e3a8a; border:1px solid #93c5fd;"></div>
+        <div class="alert" style="margin-top:10px; font-size:0.84rem;">
+          <strong>🏦 Куди платити судовий збір (офіційні реквізити):</strong><br>
+          • Перейдіть на офіційний портал судової влади <a class="inline-ext-link" href="https://court.gov.ua/fair/" target="_blank" rel="noopener">court.gov.ua/fair</a> (розділ <em>«Громадянам → Судовий збір»</em>), оберіть свій суд — система сформує точні реквізити та квитанцію.<br>
+          • <b>💡 Лайфхак для ЄСІТС:</b> квитанція підтягується до справи <b>автоматично</b> (і діє знижка 20%), якщо ви сплачуєте судовий збір безпосередньо всередині кабінету <a class="inline-ext-link" href="https://id.court.gov.ua/" target="_blank" rel="noopener">id.court.gov.ua</a>! Якщо платили в іншому банку — обов’язково підпишіть PDF-квитанцію КЕП і прикріпіть додатком.
+        </div>
       </div>
 
       <!-- ПЕРЕВІРКА КОНТРРОЗРАХУНКУ ОПОНЕНТА: 3% РІЧНИХ ТА ІНФЛЯЦІЯ (ст. 625 ЦК) -->
@@ -2434,7 +2809,7 @@
               <tr><th>Етап / Питання</th><th>Як робити правильно (дистанційно)</th><th>Точна норма закону</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Подача в суд онлайн (№1)</strong></td><td>Через <strong>id.court.gov.ua</strong> («Електронний суд») з Дія.Підпис. При вставці через <em>«✂️ Лише текст (без шапки)»</em> обов’язково залишайте першим рядком назву документа (напр. <em>ВІДЗИВ НА ПОЗОВНУ ЗАЯВУ</em>), бо ЄСІТС генерує шапку автоматично, а назву бере з тексту.</td><td>Юрособі/органу система шле копію автоматично за ЄДРПОУ (ст. 43 ЦПК). <strong>Увага:</strong> якщо опонент — <strong>громадянин без Е-кабінету</strong>, надішліть їй копію листом з описом Ф.107 і прикріпіть скан чека та опису з КЕП.</td></tr>
+              <tr><td><strong>Подача в суд онлайн (№1)</strong></td><td>Через <strong><a class="inline-ext-link" href="https://id.court.gov.ua" target="_blank" rel="noopener">id.court.gov.ua</a></strong> («Електронний суд») з Дія.Підпис. При вставці через <em>«✂️ Лише текст (без шапки)»</em> обов’язково залишайте першим рядком назву документа (напр. <em>ВІДЗИВ НА ПОЗОВНУ ЗАЯВУ</em>), бо ЄСІТС генерує шапку автоматично, а назву бере з тексту.</td><td>Юрособі/органу система шле копію автоматично за ЄДРПОУ (ст. 43 ЦПК). <strong>Увага:</strong> якщо опонент — <strong>громадянин без Е-кабінету</strong>, надішліть їй копію листом з описом Ф.107 і прикріпіть скан чека та опису з КЕП.</td></tr>
               <tr><td><strong>Сканування паперової справи судом</strong></td><td>Якщо справа не оцифрована — подайте в ЄСІТС форму №32 про переведення матеріалів в електронний вигляд.</td><td><strong>ч. 8 ст. 14 ЦПК / ч. 8 ст. 18 КАС та п. 119 Положення про ЄСІТС</strong> — суд зобов'язаний відсканувати за <strong>5 днів (безоплатно)</strong>!</td></tr>
               <tr><td><strong>Подача папером (Укрпошта)</strong></td><td>Цінний лист з описом вкладення <strong>Ф.107</strong> + повідомлення про вручення.</td><td>Копію опоненту (навіть якщо в нього є Е-кабінет) надішліть листом з Ф.107 на його адресу з ЄДР і додайте чек + опис до суду!</td></tr>
               <tr><td><strong>День вручення документа</strong></td><td>Пошта — дата вручення; ЄСІТС — день доставки (після <strong>17:00</strong> — наступний робочий день).</td><td>ч. 8 ст. 128, ч. 6 ст. 272 ЦПК. Строк не пропущено при здачі на пошту / в ЄСІТС до <strong>24:00</strong> останнього дня (ст. 124 ЦПК).</td></tr>
@@ -2454,21 +2829,52 @@
           <strong>📱 Як підписати додатки КЕП зі смартфона перед завантаженням в ЄСІТС:</strong>
           <ol style="margin:6px 0 0 18px; padding:0; line-height:1.5;">
             <li>Збережіть кожен додаток (квитанцію, конверт, договір, паспорт) окремим <strong>PDF-файлом</strong> у пам'ять телефону.</li>
-            <li>Відкрийте у мобільному браузері державний сервіс <strong>czo.gov.ua/sign</strong> (ЦЗО Мінцифри) або <strong>id.gov.ua</strong>.</li>
+            <li>Відкрийте у мобільному браузері державний сервіс <strong><a class="inline-ext-link" href="https://czo.gov.ua/sign" target="_blank" rel="noopener">czo.gov.ua/sign</a></strong> (ЦЗО Мінцифри) або <strong>id.gov.ua</strong>.</li>
             <li>Оберіть тип підпису <strong>«Дія.Підпис»</strong>, завантажте PDF-файл, підтвердьте підпис обличчям у застосунку Дія та скачайте підписаний файл (з розширенням <code>.p7s</code> або PDF із міткою підпису).</li>
-            <li>У кабінеті <strong>id.court.gov.ua</strong> прикріплюйте саме підписані файли — без КЕП на додатках опонент зможе виключити їх як недопустимі докази за ч. 3, 6 ст. 95 ЦПК України.</li>
+            <li>У кабінеті <strong><a class="inline-ext-link" href="https://id.court.gov.ua" target="_blank" rel="noopener">id.court.gov.ua</a></strong> прикріплюйте саме підписані файли — без КЕП на додатках опонент зможе виключити їх як недопустимі докази за ч. 3, 6 ст. 95 ЦПК України.</li>
           </ol>
         </div>
-      <div class="alert" style="margin-top:12px; background:#eff6ff; border-color:#2563eb; color:#1e3a8a;">
-        <strong>🔌 Постачальники (ПУП) та оператори мереж (ОСР), у т.ч. у західних областях:</strong><br>
-        • <b>Електроенергія — постачальники універсальних послуг (ПУП, рахунки/оплата):</b> <b>ТОВ «Полтаваенергозбут»</b>, YASNO, Енергозбут, <b>«Львівенергозбут»</b>, <b>«Тернопільелектропостач»</b>, <b>«Волиньелектрозбут»</b>, <b>«Закарпаттяенергозбут»</b>, <b>«Прикарпатенерготрейд»</b>, <b>«Чернівціенергозбут»</b>, <b>«Рівненська обласна ЕК»</b>, <b>«Хмельницькенергозбут»</b>.<br>
-        • <b>Електроенергія — оператори систем розподілу (ОСР, мережі/лічильник/баланс):</b> <b>АТ «Полтаваобленерго»</b>, ДТЕК Мережі, Обленерго, <b>«Львівобленерго»</b>, <b>«Волиньобленерго»</b>, <b>«Закарпаттяобленерго»</b>, <b>«Прикарпаттяобленерго»</b>, <b>«Чернівціобленерго»</b>, <b>«Рівнеобленерго»</b>, <b>«Хмельницькобленерго»</b>.<br>
-        • <b>Газ:</b> постачання — ГК «Нафтогаз України»; розподіл/мережі/лічильники — «Газмережі» / регіональні оператори ГРМ.<br>
-        <strong>📞 Актуальні мобільні та гарячі лінії:</strong><br>
-        • <b>Урядова гаряча лінія (ЖКГ, аварії, комунальні проблеми):</b> <code>1545</code> (цілодобово) або з-за кордону: <code>+38 (044) 284-19-15</code>.<br>
-        • <b>Полтава — Служба оперативного реагування:</b> короткий <code>1580</code>, міські <code>+38 (0532) 56-48-38</code>, <code>+38 (0532) 56-29-71</code>, мобільні/месенджери (Viber/Telegram): <code>+38 (066) 286-58-87</code>, <code>+38 (067) 158-15-80</code>.<br>
-        • <b>НКРЕКП (електроенергія, газ, тепло, водопостачання):</b> гаряча лінія <code>+38 (044) 207-19-31</code>, email: <code>box@nerc.gov.ua</code>.<br>
-        • <b>Держпродспоживслужба (захист прав споживачів, тарифи ЖКП, небажані дзвінки/реклама):</b> звернення через <code>dpss.gov.ua</code> або урядову лінію <code>1545</code>.
+            <div class="region-picker-card" id="regionDirectoryCard">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <strong style="color:#1e3a8a; font-size:0.95rem;">📍 Регіональний довідник контактів (ОСР, ПУП, Служба міста, Апеляційний суд):</strong>
+          <select id="regionSelect" onchange="renderRegionContacts(this.value)" style="width:auto; min-width:220px; min-height:38px; font-weight:700; color:#1e3a8a;">
+            <option value="kyiv">м. Київ та Київська обл.</option>
+            <option value="poltava">м. Полтава та Полтавська обл.</option>
+            <option value="lviv">м. Львів та Львівська обл.</option>
+            <option value="dnipro">м. Дніпро та Дніпропетровська обл.</option>
+            <option value="kharkiv">м. Харків та Харківська обл.</option>
+            <option value="odesa">м. Одеса та Одеська обл.</option>
+            <option value="zaporizhzhia">м. Запоріжжя та Запорізька обл.</option>
+            <option value="vinnytsia">м. Вінниця та Вінницька обл.</option>
+            <option value="cherkasy">м. Черкаси та Черкаська обл.</option>
+            <option value="chernihiv">м. Чернігів та Чернігівська обл.</option>
+            <option value="sumy">м. Суми та Сумська обл.</option>
+            <option value="zhytomyr">м. Житомир та Житомирська обл.</option>
+            <option value="rivne">м. Рівне та Рівненська обл.</option>
+            <option value="lutsk">м. Луцьк та Волинська обл.</option>
+            <option value="ternopil">м. Тернопіль та Тернопільська обл.</option>
+            <option value="ivano_frankivsk">м. Івано-Франківськ та обл.</option>
+            <option value="uzhhorod">м. Ужгород та Закарпатська обл.</option>
+            <option value="chernivtsi">м. Чернівці та Чернівецька обл.</option>
+            <option value="khmelnytskyi">м. Хмельницький та обл.</option>
+            <option value="kropyvnytskyi">м. Кропивницький та Кіровоградська обл.</option>
+            <option value="mykolaiv">м. Миколаїв та Миколаївська обл.</option>
+            <option value="kherson">м. Херсон та Херсонська обл.</option>
+            <option value="kremenchuk">м. Кременчук (Полтавська обл.)</option>
+            <option value="kryvyi_rih">м. Кривий Ріг (Дніпропетровська обл.)</option>
+            <option value="bila_tserkva">м. Біла Церква (Київська обл.)</option>
+          </select>
+        </div>
+        <div id="regionInfoGrid" class="region-info-grid"></div>
+        <div style="margin-top:10px; font-size:0.82rem; color:#1e3a8a; border-top:1px dashed #93c5fd; padding-top:8px;">
+          <strong>📞 Загальноукраїнські гарячі лінії:</strong>
+          Урядова: <a class="inline-ext-link" href="tel:1545">1545</a> ·
+          НСЗУ: <a class="inline-ext-link" href="tel:1677">16-77</a> ·
+          НБУ: <a class="inline-ext-link" href="tel:0800505240">0 800 505 240</a> ·
+          ПФУ: <a class="inline-ext-link" href="tel:0800503753">0 800 503 753</a> ·
+          НКРЕКП: <a class="inline-ext-link" href="tel:+380442071931">(044) 207-19-31</a> (<code>box@nerc.gov.ua</code>) ·
+          ДПСС: <a class="inline-ext-link" href="https://dpss.gov.ua" target="_blank" rel="noopener">dpss.gov.ua</a>
+        </div>
       </div>
       </div>
     </div>
@@ -2486,12 +2892,13 @@
   </div>
 </footer>
 
-<!-- ФІКСОВАНА НИЖНЯ ПАНЕЛЬ (4 КНОПКИ) -->
+<!-- ФІКСОВАНА НИЖНЯ ПАНЕЛЬ (5 КНОПОК: СФЕРИ + СКАН + ЗАЯВИ + СТРОКИ + ПЛАН Б) -->
 <div class="sticky-bar">
-  <button type="button" id="sb-analyzer" class="sticky-btn xray" onclick="jumpStickyTab('tab-analyzer', 'btn-tab-analyzer', this)">🔎 Аналіз</button>
-  <button type="button" id="sb-calc" class="sticky-btn calc" onclick="jumpStickyTab('tab-calc', 'btn-tab-calc', this)">⏱️ Строки</button>
+  <button type="button" id="sb-spheres" class="sticky-btn spheres" onclick="openSpheresModal()">🧭 Сфери</button>
+  <button type="button" id="sb-analyzer" class="sticky-btn xray" onclick="jumpStickyTab('tab-analyzer', 'btn-tab-analyzer', this)">🔎 Скан</button>
   <button type="button" id="sb-builder" class="sticky-btn docs" onclick="jumpStickyTab('tab-builder', 'btn-tab-builder', this)">📄 Заяви</button>
-  <button type="button" id="sb-traps" class="sticky-btn traps" onclick="jumpStickyTab('tab-traps', 'btn-tab-traps', this)">🛡️ Пастки</button>
+  <button type="button" id="sb-calc" class="sticky-btn calc" onclick="jumpStickyTab('tab-calc', 'btn-tab-calc', this)">⏱️ Строки</button>
+  <button type="button" id="sb-planb" class="sticky-btn planb" onclick="openPrompter('oral_refusal')">✋ План Б</button>
 </div>
 
 <!-- МОДАЛЬНЕ ВІКНО -->
@@ -2747,7 +3154,7 @@ function updateDocHint(t) {
 }
 
 const DEFENDANT_1ST_FORMS = ['vidzyv','zaperechennia_sproshen','zaperechennia_vidpovid','vytrebuvannia','rozglyad_bez_uchasti','perevirka_povnovazhen','zupynennia_provadzhennia','adresa_lystuvannia','zaperechennia_tsesiia','vykliuchennia_dokaziv','tretia_osoba_spivvlasnyk'];
-const NON_CONSUMER_FORMS = ['med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pozov_kas','pdr_pozov_40','tck_pozov_44','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi','zayava_214_kpk_43'];
+const NON_CONSUMER_FORMS = ['dovirenist_maloznachna_68','spadshchyna_borg_55','pfu_stazh_subs_56','zalyttia_akt_57','oplata_protest_59','zustrichna_oferta_60','zemlia_pai_62','med_paliatyv_64','shkola_simeyna_65','digital_zasterezh_67','med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pozov_kas','pdr_pozov_40','tck_pozov_44','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi','zayava_214_kpk_43'];
 
 function syncWrittenProcLabel(t) {
   const lbl = document.getElementById('lbl_written_proc');
@@ -3428,7 +3835,7 @@ function buildDocModel() {
     intro = `${role}, ${pibUp} (дата народження: ${dob}; паспорт: ${pass}; РНОКПП: ${rnokpp}; далі — Заявник), звертається із цією заявою у зв’язку з тим, що на виконанні перебувають виконавчі провадження (${vpInfo}) у ${caseNo}, у межах яких накладено арешт на банківські рахунки Заявника.`;
     sections = [
       { h: 'І. Право на видаткові операції у межах 2 МЗП (абз. 10 п. 10² розд. XIII ЗУ «Про ВП»)', p: [
-        `Відповідно до абзацу десятого пункту 10² розділу XIII «Прикінцеві та перехідні положення» Закону України «Про виконавче провадження» тимчасово, на період до припинення або скасування воєнного стану в Україні, громадяни (споживачі), на кошти яких накладено арешт органами ДВС або приватними виконавцями, мають право здійснювати видаткові операції з поточного рахунку на суму в розмірі, що протягом одного календарного місяця не перевищує двох розмірів мінімальної заробітної плати (2 МЗП), а також сплачувати податки і збори без урахування такого арешту.`,
+        `Відповідно до абзацу десятого пункту 10² розділу XIII «Прикінцеві та перехідні положення» Закону України «Про виконавче провадження» тимчасово, на період до припинення або скасування воєнного стану в Україні, громадяни (споживачі), на кошти яких накладено арешт органами ДВС або приватними виконавцями, мають право здійснювати видаткові операції з поточного рахунку на суму в розмірі, що протягом одного календарного місяця не перевищує двох розмірів мінімальної заробітної плати (2 МЗП), встановленої законом про Державний бюджет України на 1 січня поточного календарного року, а також сплачувати податки і збори без урахування такого арешту.`,
         `Згідно з цією імперативною нормою виконавець протягом двох робочих днів з дня отримання заяви зобов’язаний винести постанову про визначення поточного рахунку громадянина (споживача) у банку для здійснення видаткових операцій та невідкладно, не пізніше наступного робочого дня після винесення постанови, надати/надіслати її відповідному банку.`
       ]},
       { h: 'ІІ. Обов’язок винести постанову за КОЖНИМ ВП окремо та надати документи АСВП', p: [
@@ -3490,7 +3897,8 @@ function buildDocModel() {
       ]},
       { h: 'ІІ. Спільна правова позиція захисту всіх співвласників (ст. 25, 257, 267, 360, 541, 613 ЦК України)', p: [
         `3. Попередні поточні оплати іншим співвласником на особовий рахунок померлої особи (ч. 4 ст. 25 ЦК) підтверджують добросовісність споживачів, але не є згодою з необґрунтованим боргом і не створюють солідарної відповідальності (ст. 360, ч. 1 ст. 541 ЦК України).`,
-        `4. Оскільки Позивач на письмові вимоги співвласників про проведення звірки та надання первинних розрахунків обмежувався відписками, наявне прострочення кредитора (ст. 613 ЦК України), що звільняє споживачів від відповідальності та відсотків. Додаткові обставини: ${facts}.`
+        `4. Оскільки Позивач на письмові вимоги співвласників про проведення звірки та надання первинних розрахунків обмежувався відписками, наявне прострочення кредитора (ст. 613 ЦК України), що звільняє споживачів від відповідальності та відсотків. Додаткові обставини: ${facts}.`,
+        `5. ОКРЕМЕ ЗАСТЕРЕЖЕННЯ (ч. 1 ст. 13, ст. 53 ЦПК України): Заявник вступає у справу ВИКЛЮЧНО як третя особа без самостійних вимог на стороні відповідача і категорично заперечує проти залучення його як співвідповідача (ст. 51 ЦПК), оскільки Позивач не пред’являв позовних вимог до Заявника, а суд розглядає справу виключно в межах заявлених вимог (ч. 1 ст. 13 ЦПК).`
       ]}
     ];
     legalBase = 'ст. 25, 257, 267, 356, 360, 541, 613 ЦК України, ст. 43, 53 ЦПК України, ч. 3 ст. 22 ЗУ «Про захист прав споживачів»';
@@ -3821,9 +4229,215 @@ function buildDocModel() {
       `Провести перевірку факту надання формальної відписки / усної відмови БЕЗ пересилання скарги органу, дії якого оскаржуються (ч. 4 ст. 7 ЗУ «Про звернення громадян»).`,
       `Зобов’язати підпорядкований орган скасувати відмову, виконати вимоги закону (включити до програми/реєстру з порядковим номером або забезпечити послугою/виробом) та надати заявнику мотивоване рішення (ст. 72 ЗАП).`
     ];
+  } else if (type === 'spadshchyna_borg_55') {
+    otherLabel = 'Кредитор (Банк / МФО / Колектор / Постачальник ЖКП):';
+    feeLine = 'Подається у 2 примірниках або поштою (Ф.107) · ст. 1281, 1282 ЦК України';
+    title = 'ЗАЯВА СПАДКОЄМЦЯ';
+    subtitle = 'про припинення вимог кредитора у зв’язку зі спливом присічного 6-місячного строку (ст. 1281 ЦК) та обмеження відповідальності вартістю спадщини (ст. 1282 ЦК)';
+    intro = `${pibUp} повідомляє ${otherName}, що особа, за якою обліковуються заявлені вимоги на суму ${amount}, померла ${actDate}.`;
+    sections = [{ h: 'І. Втрата кредитором права вимоги (ст. 1281 ЦК) та межа відповідальності (ст. 1282 ЦК)', p: [
+      `1. Відповідно до ч. 2–4 ст. 1281 ЦК України кредитор спадкодавця зобов’язаний пред’явити свої вимоги до спадкоємців протягом 6 місяців з дня, коли дізнався про смерть, або не пізніше 1 року з дня смерті. Пропуск цього присічного строку позбавляє кредитора права вимоги назавжди.`,
+      `2. За ст. 1282 ЦК України спадкоємець відповідає виключно в межах вартості майна, одержаного у спадщину. Обставини: ${facts}.`
+    ]}];
+    legalBase = 'ч. 4 ст. 25, ст. 1268, 1281, 1282 ЦК України';
+    asks = [
+      `Припинити нарахування та списати вимоги на суму ${amount} у зв’язку з пропуском строку за ст. 1281 ЦК України (та/або смертю боржника).`,
+      `Надати письмове підтвердження припинення вимог на адресу ${addrCorr} / ${contacts}; у разі відмови — мотивовану письмову відповідь із доказами дотримання ст. 1281 ЦК.`
+    ];
+  } else if (type === 'pfu_stazh_subs_56') {
+    otherLabel = 'Головне управління Пенсійного фонду України (ПФУ):';
+    feeLine = 'Безоплатно · Копія для контролю: ПФУ (0 800 503 753) / 1545 · ст. 40 ЗУ № 1058-IV, КМУ № 637, № 848, ЗАП';
+    title = 'ЗАЯВА ДО ПЕНСІЙНОГО ФОНДУ УКРАЇНИ';
+    subtitle = 'про оптимізацію заробітку для пенсії (ст. 40 ЗУ № 1058-IV) / підтвердження стажу показаннями 2 свідків (КМУ № 637) / призначення субсидії без осіб, що не проживають (КМУ № 848)';
+    intro = `${pibUp} (РНОКПП: ${rnokpp}) звертається до ${otherName} із вимогою реалізувати законне право на коректний розрахунок пенсії / стажу / субсидії.`;
+    sections = [{ h: 'І. Правові підстави та обставини звернення', p: [
+      `1. За ст. 40 ЗУ № 1058-IV при обчисленні пенсії виключається до 60 календарних місяців підряд із найнижчим заробітком, а також періоди карантину COVID-19 та воєнного стану. За Порядком КМУ № 637 при ліквідації підприємства чи втраті архівів стаж підтверджується показаннями 2 свідків. За Постановою КМУ № 848 доходи зареєстрованих осіб, які фактично не проживають, не враховуються при призначенні субсидії.`,
+      `2. Конкретні дані (періоди стажу, ПІБ 2 свідків або відомості про непроживаючих осіб): ${facts}.`
+    ]}];
+    legalBase = 'ст. 46 Конституції України, ст. 40 ЗУ № 1058-IV, Постанови КМУ № 637 та № 848, ст. 15, 16, 48, 72 ЗАП № 2073-IX';
+    asks = [
+      `Провести перерахунок пенсії з оптимізацією заробітку / підтвердити стаж за показаннями 2 свідків / призначити субсидію за фактичним складом проживаючих.`,
+      `Надати мотивоване письмове рішення (ст. 72 ЗАП) із детальним розрахунком, не вимагаючи довідок із державних реєстрів (ст. 48 ЗАП).`
+    ];
+  } else if (type === 'zalyttia_akt_57') {
+    otherLabel = 'Керівнику ЖЕК / ОСББ / Управляючої компанії (та/або винній особі):';
+    feeLine = 'Наказ Держжитлокомунгоспу № 76 · ст. 1166 ЦК України · Письмовий доказ за ст. 95 ЦПК';
+    title = 'АКТ ФІКСАЦІЇ ЗАЛИТТЯ / ПОШКОДЖЕННЯ ЖИТЛА ТА ВИМОГА';
+    subtitle = '(складений за участю 2 свідків-сусідів у зв’язку з неявкою представника ЖЕК/ОСББ — Наказ № 76, ст. 1166 ЦК)';
+    intro = `Дата: ${actDate} | Адреса: ${addrCorr}. Власник житла ${pibUp} та двоє свідків-сусідів зафіксували факт залиття / пошкодження житлового приміщення.`;
+    sections = [{ h: 'І. Опис пошкоджень та вимога відшкодування збитків', p: [
+      `1. Зафіксовано причину та обсяг пошкоджень (стеля, стіни, підлога, техніка, орієнтовна сума ${amount}): ${facts}. До Акта додаються фото/відео з датою.`,
+      `2. Свідок 1 (кв. ___): [ПІБ, тел.] ____________ / [Ім’я ПРІЗВИЩЕ] /   |   Свідок 2 (кв. ___): [ПІБ, тел.] ____________ / [Ім’я ПРІЗВИЩЕ] /`
+    ]}];
+    legalBase = 'Наказ Держжитлокомунгоспу № 76, ст. 22, 1166 ЦК України, ст. 95 ЦПК України';
+    asks = [
+      `Протягом 10 днів усунути причину протікання та відшкодувати завдані матеріальні збитки (${amount}) або надати мотивовану письмову відповідь.`
+    ];
+  } else if (type === 'bank_chargeback_58') {
+    otherLabel = 'Банк (Назва, ЄДРПОУ, юридична адреса з ЄДР):';
+    feeLine = 'Копія для контролю: НБУ (0 800 505 240) · Постанова НБУ № 164, ст. 15 ЗУ «Про споживче кредитування»';
+    title = 'ЗАЯВА-ВИМОГА КЛІЄНТА БАНКУ';
+    subtitle = 'про повернення несанкціонованого списання коштів (чарджбек, НБУ № 164) та/або односторонню відмову від кредиту протягом 14 днів (ст. 15 ЗУ про споживче кредитування)';
+    intro = `${actDate} по рахунку/картці ${pibUp} (${vpInfo}) у ${otherName} зафіксовано несанкціоноване списання ${amount} (або укладено нав’язаний кредитний договір ${caseNo}).`;
+    sections = [{ h: 'І. Обов’язок банку повернути неакцептовані кошти / право на 14-денну відмову', p: [
+      `1. За ЗУ «Про платіжні послуги» та Постановою Правління НБУ № 164 при списанні коштів без належного підтвердження клієнта (3D-Secure) банк зобов’язаний повернути списані кошти понад 20 нмдг (340 грн). За ст. 15 ЗУ «Про споживче кредитування» споживач має право без пояснення причин відмовитися від кредитного договору протягом 14 календарних днів без жодних штрафів.`,
+      `2. Обставини, час операції, № витягу з ЄРДР (за наявності): ${facts}.`
+    ]}];
+    legalBase = 'ЗУ «Про платіжні послуги», Постанова Правління НБУ № 164, ст. 15 ЗУ «Про споживче кредитування», ст. 1073 ЦК України';
+    asks = [
+      `Провести службове розслідування, ініціювати процедуру повернення (чарджбек) та повернути списані кошти ${amount} на рахунок ${vpInfo} (та/або зафіксувати відмову від кредитного договору за ст. 15 Закону).`,
+      `У разі відмови — надати мотивовану письмову відповідь для подання скарги до НБУ (0 800 505 240).`
+    ];
+  } else if (type === 'oplata_protest_59') {
+    otherLabel = 'Отримувач платежу (Постачальник ЖКП / Банк / Компанія):';
+    feeLine = 'Подається у день оплати (у 2 прим. або поштою Ф.107) · ст. 231, 264, 642, 1212 ЦК України';
+    title = 'ЗАЯВА-ПРОТЕСТ (ОПЛАТА ПІД ПРИМУСОМ)';
+    subtitle = `про здійснення вимушеного платежу ${amount} від ${actDate} під протестом (без акцепту оферти та без переривання позовної давності — ст. 231, 642 ЦК)`;
+    intro = `${actDate} заявник, ${pibUp}, був(ла) змушений(а) здійснити платіж у розмірі ${amount} на користь ${otherName} (${vpInfo}) виключно під загрозою настання тяжких наслідків (відключення життєзабезпечувальної послуги / блокування рахунків).`;
+    sections = [{ h: 'І. Відсутність акцепту та збереження права на повернення коштів (ст. 231, 264, 642, 1212 ЦК)', p: [
+      `1. Заявник офіційно фіксує: зазначений платіж здійснено під впливом тяжкої обставини (ст. 231 ЦК України), він НЕ є визнанням спірного боргу, НЕ перериває 3-річну позовну давність (ст. 264 ЦК) і НЕ є акцептом публічного договору (ст. 642 ЦК).`,
+      `2. Обставини примусу та реквізити квитанції: ${facts}.`
+    ]}];
+    legalBase = 'ст. 202, 231, 264, 534, 642, 1212 ЦК України';
+    asks = [
+      `Долучити цю Заяву-протест до особового рахунку/справи (${vpInfo}), зарахувати кошти виключно за поточний період та повернути безпідставно утриману спірну суму на підставі ст. 1212 ЦК України.`
+    ];
+  } else if (type === 'zustrichna_oferta_60') {
+    otherLabel = 'Оферент (Банк / Компанія / Роботодавець / Постачальник):';
+    feeLine = 'Зустрічна оферта (ст. 646 ЦК України) · Подається у 2 примірниках або поштою Ф.107';
+    title = 'ПОВІДОМЛЕННЯ ПРО ЗУСТРІЧНУ ОФЕРТУ';
+    subtitle = `про відхилення нав’язаних умов проєкту договору від ${actDate} та пропозицію укласти договір на умовах Протоколу розбіжностей (ст. 642, 646 ЦК)`;
+    intro = `${pibUp} ознайомився(лася) із запропонованою ${otherName} офертою (${caseNo}) та повідомляє про її відхилення в частині неправомірних умов.`;
+    sections = [{ h: 'І. Правові наслідки відповіді на інших умовах (ст. 642, 646 ЦК України)', p: [
+      `1. Згідно зі ст. 646 ЦК України відповідь про згоду укласти договір на інших умовах, ніж було запропоновано, є відмовою від одержаної пропозиції і водночас НОВОЮ ПРОПОЗИЦІЄЮ (зустрічною офертою). Мовчання не є акцептом (ч. 2 ст. 642 ЦК).`,
+      `2. Спірні умови та редакція Заявника: ${facts}.`
+    ]}];
+    legalBase = 'ст. 627, 634, 641, 642, 646 ЦК України, ст. 18 ЗУ № 1023-XII';
+    asks = [
+      `Розглянути цю зустрічну оферту (Протокол розбіжностей) та надати письмову відповідь про її прийняття або обґрунтовану відмову.`
+    ];
+  } else if (type === 'vidmova_poslugy_61') {
+    otherLabel = 'Виконавець послуги (Компанія / Клініка / Курси / Сервіс):';
+    feeLine = 'Одностороння відмова замовника (ст. 907 ЦК, ст. 10 ЗУ № 1023-XII)';
+    title = 'ЗАЯВА ПРО ОДНОСТОРОННЮ ВІДМОВУ ВІД ДОГОВОРУ ПОСЛУГ';
+    subtitle = `та повернення невикористаного авансу ${amount} (${caseNo}, ст. 907 ЦК України)`;
+    intro = `${pibUp} повідомляє ${otherName} про односторонню відмову від договору надання послуг (${caseNo}) від ${actDate}.`;
+    sections = [{ h: 'І. Безумовне право замовника відмовитися від договору послуг (ст. 907 ЦК)', p: [
+      `1. За ст. 907 ЦК України замовник має право в односторонньому порядку відмовитися від договору про надання послуг у будь-який момент, відшкодувавши виконавцеві лише документально підтверджені фактичні витрати до моменту відмови. Будь-які штрафи за відмову є нікчемними (ст. 18 ЗУ № 1023-XII). Обставини: ${facts}.`
+    ]}];
+    legalBase = 'ст. 651, 907, 1212 ЦК України, ст. 10, 18 ЗУ «Про захист прав споживачів»';
+    asks = [
+      `Припинити дію договору (${caseNo}) з дати отримання цієї заяви та протягом 7 календарних днів повернути невикористаний аванс (${amount}) на IBAN: ${vpInfo}.`
+    ];
+  } else if (type === 'zemlia_pai_62') {
+    otherLabel = 'Орендар земельної ділянки (Агрофірма / ФГ / ТОВ):';
+    feeLine = 'Подається не пізніше ніж за 1 місяць до закінчення договору (поштою Ф.107 + РПО) · ст. 126¹ ЗК України';
+    title = 'ПОВІДОМЛЕННЯ ВЛАСНИКА ЗЕМЕЛЬНОЇ ДІЛЯНКИ (ПАЮ)';
+    subtitle = `про відмову від автоматичного поновлення договору оренди землі (${caseNo}, ст. 126¹ ЗК України)`;
+    intro = `${pibUp} є власником земельної ділянки (паю), переданої в оренду ${otherName} за договором (${caseNo}) від ${actDate}.`;
+    sections = [{ h: 'І. Волевиявлення про припинення договору оренди та недопущення автопродовження', p: [
+      `1. На підставі ст. 126¹ Земельного кодексу України та ст. 31, 33 ЗУ «Про оренду землі» власник офіційно повідомляє про свою категоричну відмову від поновлення (автоматичного продовження) договору оренди після закінчення його строку. Кадастровий номер та деталі: ${facts}.`
+    ]}];
+    legalBase = 'ст. 126¹ Земельного кодексу України, ст. 31, 33, 34 ЗУ «Про оренду землі»';
+    asks = [
+      `Припинити користування земельною ділянкою після закінчення строку договору, провести повний розрахунок з орендної плати та повернути ділянку за актом приймання-передачі.`
+    ];
+  } else if (type === 'anketa_500_63') {
+    otherLabel = 'Банк / Фінансова установа / Страхова компанія:';
+    feeLine = 'Велика Палата Верховного Суду № 342/180/17 · ст. 11 ЗУ «Про споживче кредитування»';
+    title = 'ЗАЯВА СПОЖИВАЧА';
+    subtitle = 'про ненадання повного тексту договору приєднання (500-сторінкових «Умов та правил») і Паспорта кредиту та невизнання непідписаних тарифів і відсотків (ВП ВС № 342/180/17)';
+    intro = `${pibUp} звертається до ${otherName} щодо договору/Анкети-заяви (${caseNo}) від ${actDate}.`;
+    sections = [{ h: 'І. Правова позиція Великої Палати ВС № 342/180/17 та ст. 11 ЗУ про споживче кредитування', p: [
+      `1. Згідно з постановою Великої Палати Верховного Суду від 03.07.2019 у справі № 342/180/17, «Умови та правила надання банківських послуг», розміщені на сайті банку без власноручного або електронного підпису клієнта на тексті самих правил і тарифів, НЕ є складовою договору і не дають банку права стягувати відсотки, комісії чи штрафи, передбачені в них.`,
+      `2. Крім того, заявнику не було вручено належно підписаний Паспорт споживчого кредиту (ст. 11 ЗУ «Про споживче кредитування»). Обставини: ${facts}.`
+    ]}];
+    legalBase = 'ВП ВС від 03.07.2019 № 342/180/17, ст. 11, 18 ЗУ «Про споживче кредитування», ст. 18 ЗУ № 1023-XII, ст. 634, 638 ЦК України';
+    asks = [
+      `Надати належно завірену копію підписаного заявником Паспорта кредиту та тексту тарифів/правил із підписом заявника (а за їх відсутності — здійснити перерахунок заборгованості, виключивши неузгоджені відсотки, комісії та штрафи).`
+    ];
+  } else if (type === 'med_paliatyv_64') {
+    otherLabel = 'Керівник ЦПМСД (сімейний лікар) / Кластерної лікарні:';
+    feeLine = 'Безоплатно за пакетом НСЗУ (тел. 16-77) · ст. 49 Конституції, ст. 38 Основ про охорону здоров’я';
+    title = 'ЗАЯВА ПРО ПРИЗНАЧЕННЯ МОБІЛЬНОЇ ПАЛІАТИВНОЇ ДОПОМОГИ / РЕАБІЛІТАЦІЇ ВДОМА';
+    subtitle = '(безоплатно за Програмою медичних гарантій НСЗУ — виїзд мультидисциплінарної бригади додому)';
+    intro = `${pibUp} (пацієнт або законний представник/родич) звертається до ${otherName} щодо забезпечення маломобільного пацієнта безоплатною допомогою вдома.`;
+    sections = [{ h: 'І. Право на безоплатний пакет НСЗУ «Мобільна паліативна медична допомога» / реабілітацію', p: [
+      `1. За Програмою медичних гарантій НСЗУ маломобільні пацієнти (після інсульту, інфаркту, перелому, тяжких хронічних станів) мають право на безоплатні виїзди мобільної бригади додому (лікар, медсестра, фізичний терапевт, аналізи, перев’язки, знеболення) за е-направленням сімейного лікаря.`,
+      `2. Стан пацієнта, адреса проживання та потрібна допомога: ${facts}.`
+    ]}];
+    legalBase = 'ст. 49 Конституції України, ст. 38, 39 Основ законодавства України про охорону здоров’я, Програма медичних гарантій НСЗУ';
+    asks = [
+      `Сформувати електронне направлення та забезпечити виїзд мобільної паліативної / реабілітаційної бригади за адресою ${addrCorr} безоплатно за пакетом НСЗУ.`,
+      `У разі відмови — надати мотивовану письмову відповідь для негайного звернення на гарячу лінію НСЗУ (16-77).`
+    ];
+  } else if (type === 'shkola_simeyna_65') {
+    otherLabel = 'Директору закладу загальної середньої освіти:';
+    feeLine = 'Безумовне право батьків (без комісій і дозволів) · ст. 9, 55 ЗУ «Про освіту», Наказ МОН № 955';
+    title = 'ЗАЯВА БАТЬКІВ';
+    subtitle = 'про переведення дитини на індивідуальну форму здобуття освіти — сімейну (домашню) форму або екстернат (ст. 9 ЗУ «Про освіту», Наказ МОН № 955)';
+    intro = `${pibUp}, як законний представник учня/учениці, повідомляє ${otherName} про рішення батьків змінити форму здобуття освіти дитиною.`;
+    sections = [{ h: 'І. Безумовне право батьків на вибір форми навчання (ст. 9, 55 ЗУ «Про освіту»)', p: [
+      `1. Відповідно до ст. 9 та ч. 2 ст. 55 ЗУ «Про освіту» і Положення про індивідуальну форму здобуття освіти (Наказ МОН № 955) переведення на сімейну (домашню) форму або екстернат здійснюється виключно за заявою батьків, без будь-яких додаткових дозволів чи комісій. Дитина зберігає право на безоплатні підручники, консультації та підсумкове оцінювання.`,
+      `2. ПІБ дитини, клас, обрана форма (сімейна / екстернат) та дата переходу: ${facts}.`
+    ]}];
+    legalBase = 'ст. 53 Конституції України, ст. 9, 55 ЗУ «Про освіту», Наказ МОН України № 955';
+    asks = [
+      `Видати наказ про переведення дитини на сімейну (домашню) форму навчання (або екстернат), забезпечити безоплатними підручниками та надати графік підсумкового оцінювання.`,
+      `У разі відмови — надати мотивовану письмову відповідь (для звернення до Департаменту освіти та Освітнього омбудсмена).`
+    ];
+  } else if (type === 'moralna_shkoda_66') {
+    otherLabel = 'Порушник (Юрособа / Банк / Постачальник ЖКП / Орган влади):';
+    feeLine = 'ст. 28 Конституції України, ст. 23, 1167, 1173 ЦК України, ст. 8 ЄКПЛ (практика ВП ВС)';
+    title = 'ПРЕТЕНЗІЯ (ВИМОГА) ПРО ВІДШКОДУВАННЯ МОРАЛЬНОЇ ШКОДИ';
+    subtitle = `завданої протиправними діями / приниженням гідності / порушенням прав споживача на суму ${amount}`;
+    intro = `${actDate} внаслідок протиправних дій/бездіяльності ${otherName} (${caseNo}) порушено права та принижено гідність ${pibUp}.`;
+    sections = [{ h: 'І. Правові підстави відшкодування моральної шкоди (ст. 28 Конституції, ст. 23, 1167 ЦК, ВП ВС)', p: [
+      `1. Згідно зі ст. 28 Конституції України, ст. 23, 297, 1167, 1173 ЦК України, ст. 8 ЄКПЛ та усталеною практикою Великої Палати ВС моральна шкода підлягає відшкодуванню за сам факт протиправного порушення прав споживача (незаконне відключення ресурсу, безпідставний арешт пенсійної картки, хамство посадової особи, тривале ігнорування законних вимог), що спричинило душевні страждання та порушення звичайного укладу життя.`,
+      `2. Фактичні обставини, докази (акт, рішення суду, аудіо/відео) та обґрунтування суми ${amount}: ${facts}.`
+    ]}];
+    legalBase = 'ст. 3, 28, 56 Конституції України, ст. 8 ЄКПЛ, ст. 23, 297, 1167, 1173 ЦК України, ст. 22 ЗУ № 1023-XII';
+    asks = [
+      `У досудовому порядку протягом 14 календарних днів виплатити компенсацію моральної шкоди у розмірі ${amount} на рахунок IBAN: ${vpInfo} та принести письмові вибачення.`,
+      `У разі відмови — надати мотивовану письмову відповідь; заявник залишає за собою право стягнути моральну шкоду через суд (0 грн збору для споживача).`
+    ];
+  } else if (type === 'digital_zasterezh_67') {
+    otherLabel = 'Банк / Медзаклад (Декларація) / ЦНАП / Юридична особа:';
+    feeLine = 'Первинне застереження ДО підпису (у 2 прим.) · ст. 8, 19, 28, 32, 68 Конституції, ст. 8 ЄКПЛ, ЗУ про ПД';
+    title = 'ПЕРВИННЕ ЗАСТЕРЕЖЕННЯ КЛІЄНТА / ПАЦІЄНТА';
+    subtitle = 'про збереження конституційних прав, паперової альтернативи при відмові від «сліпого підпису» на планшеті, заборону надмірної фотофіксації/біометрії та передачі даних третім особам';
+    intro = `${pibUp}, вступаючи у правовідносини з ${otherName} (оформлення банківського рахунку/картки, декларації з лікарем або іншого первинного документа), фіксує межі свого волевиявлення та зберігає всі конституційні права.`;
+    sections = [
+      { h: 'І. Верховенство Конституції над підзаконними актами (ст. 8, 19, 28, 32, 68 Конституції України, ст. 8 ЄКПЛ)', p: [
+        `1. За ст. 8 Конституції України її норми є нормами прямої дії. Внутрішні правила установи та підзаконні постанови (у т.ч. НБУ чи відомчі накази) НЕ можуть звужувати зміст конституційних прав людини (ст. 22, 28, 32 Конституції) та свободу договору (ст. 627 ЦК).`,
+        `2. Заявник НЕ надає згоди на «сліпий підпис» на екрані планшета без попереднього вручення повного паперового примірника документа, на повторну/надмірну фотофіксацію чи збір біометричних даних понад мінімум ідентифікації за паспортом, а також КАТЕГОРИЧНО ЗАБОРОНЯЄ передачу персональних даних третім особам (ст. 6, 8, 14 ЗУ про ПД, ст. 8 ЄКПЛ). У РАЗІ УКЛАДЕННЯ ДЕКЛАРАЦІЇ З СІМЕЙНИМ ЛІКАРЕМ: Заявник надає згоду на обробку даних ВИКЛЮЧНО в електронній системі охорони здоров’я (ЕСОЗ / НСЗУ) в обсязі, необхідному для надання медичної допомоги, із категоричною забороною передачі будь-яким іншим третім особам.`
+      ]},
+      { h: 'ІІ. Невизнання непідписаних правил (ВП ВС № 342/180/17) та конкретні умови', p: [
+        `3. Будь-які 500-сторінкові «Умови та правила» на сайті без власноручного підпису заявника не є узгодженими. Додаткові умови (банк / декларація з лікарем / конкретне відділення): ${facts}.`
+      ]}
+    ];
+    legalBase = 'ст. 8, 19, 22, 28, 32, 68 Конституції України, ст. 8 ЄКПЛ, ст. 6, 207, 627, 634 ЦК України, ст. 6, 8, 14 ЗУ «Про захист персональних даних», ВП ВС № 342/180/17';
+    asks = [
+      `Долучити це Первинне застереження як невід’ємну частину клієнтської/медичної справи з проставленням відмітки про прийняття на другому примірнику заявника.`,
+      `Надати повний паперовий примірник документа для ознайомлення ДО підписання та забезпечити обслуговування без примусового збору надмірної біометрії й передачі даних третім особам.`,
+      `У разі відмови — надати мотивовану письмову відмову із посиланням на норми закону (ст. 7, 15 ЗУ «Про звернення громадян»).`
+    ];
+  } else if (type === 'dovirenist_maloznachna_68') {
+    otherLabel = 'Уповноважений представник (Донька / Син / Родич — ПІБ, РНОКПП, адреса):';
+    feeLine = 'Безоплатно · Без нотаріуса (сільська/селищна рада, головний лікар, місце роботи або центр БПД — ч. 2 ст. 60, ч. 2 ст. 62 ЦПК, ст. 245 ЦК)';
+    title = 'ДОВІРЕНІСТЬ НА ПРЕДСТАВНИЦТВО У МАЛОЗНАЧНІЙ СПРАВІ';
+    subtitle = `(у порядку ч. 2 ст. 60, ч. 2 ст. 62 ЦПК України та ч. 3–4 ст. 245 ЦК України — для захисту батьків без нотаріуса і без поділу боргу)`;
+    intro = `${pibUp} (дата народження: ${dob}; паспорт: ${pass}; РНОКПП: ${rnokpp}; адреса: ${addrCorr}), діючи добровільно, цією довіреністю уповноважує ${otherName} (${otherMeta}) представляти інтереси Довірителя у всіх судах України (першої, апеляційної та касаційної інстанцій) у малозначній справі ${caseNo} (та/або трудових і споживчих спорах).`;
+    sections = [{ h: 'І. Повноваження представника (ст. 60, 62, 64 ЦПК України) та порядок посвідчення без нотаріуса', p: [
+      `1. Представник має право вчиняти від імені Довірителя всі процесуальні дії: подавати відзив, заяви, клопотання, витребовувати докази, заявляти про застосування позовної давності, подавати апеляційні та касаційні скарги, отримувати копії рішень і знайомитися з матеріалами справи (зокрема через Електронний суд ЄСІТС). Додатково: ${facts}.`,
+      `2. Довіреність видана строком на 3 (три) роки. УВАГА: представник не несе фінансової відповідальності за зобов’язаннями Довірителя.`,
+      `3. ПОСВІДЧУВАЛЬНИЙ НАПИС (ч. 3–4 ст. 245 ЦК, ч. 2 ст. 62 ЦПК): «Цю довіреність посвідчено мною, [посада: посадовою особою сільської/селищної ради / головним лікарем стаціонару / керівником за місцем роботи / посадовою особою центру БПД], [ПІБ]. Особу Довірителя встановлено, підпис вчинено в моїй присутності. Дата, підпис, печатка».`
+    ]}];
+    legalBase = 'ст. 19, ч. 2 ст. 60, ч. 2, 6 ст. 62, ст. 64 ЦПК України, ч. 3–4 ст. 245 ЦК України';
+    asks = [`Посвідчити цю довіреність у встановленому законом порядку для подання до суду у справі ${caseNo} (або, за неможливості письмового посвідчення — зафіксувати усну заяву Довірителя про повноваження представника у протоколі судового засідання по відеоконференції за ч. 6 ст. 62 ЦПК).`];
   }
 
-  const isExecOrOrg = ['rahunok_2mzp','med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pererahunok_zkp','vymoga_spivvlasnykiv_zkp','skarga_zap','zapyt_pub_info','vidklykannia_pd','povernennia_tovaru_14','vidmova_posluga_19','povernennia_avansu','zakryttia_iban_41','akt_vidmovy_42','zayava_214_kpk_43'].includes(type);
+  const isExecOrOrg = ['rahunok_2mzp','dovirenist_maloznachna_68','spadshchyna_borg_55','pfu_stazh_subs_56','zalyttia_akt_57','bank_chargeback_58','oplata_protest_59','zustrichna_oferta_60','vidmova_poslugy_61','zemlia_pai_62','anketa_500_63','med_paliatyv_64','shkola_simeyna_65','moralna_shkoda_66','digital_zasterezh_67','med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pererahunok_zkp','vymoga_spivvlasnykiv_zkp','skarga_zap','zapyt_pub_info','vidklykannia_pd','povernennia_tovaru_14','vidmova_posluga_19','povernennia_avansu','zakryttia_iban_41','akt_vidmovy_42','zayava_214_kpk_43'].includes(type);
   const askHeading = isExecOrOrg
     ? `${role.split(' ')[0].toUpperCase()} (СПОЖИВАЧ) ВИМАГАЄ:`
     : `${role.split(' ')[0].toUpperCase()} ЗАЯВЛЯЄ ВИМОГУ:`;
@@ -4010,7 +4624,7 @@ function openPrompter(mode) {
   } else if (mode === 'property') {
     title.textContent = '🛡️ Недоторканне майно та мораторії (Додаток до ЗУ «Про ВП»)';
     body.innerHTML = `<ul style="margin:0 0 0 18px; padding:0; font-size:0.9rem; line-height:1.5;">
-      <li><strong>Єдине житло + земля:</strong> заборонено до <strong>50 МЗП</strong> (ч. 9 ст. 48); військовим — повна заборона (п. 10¹³ розд. XIII); іпотечне житло за споживчими кредитами — мораторій на час ВС + 30 дн. (п. 5² ЗУ «Про іпотеку»).</li>
+      <li><strong>Єдине житло + земля:</strong> заборонено до <strong>20 МЗП</strong> (ч. 9 ст. 48 ЗУ «Про ВП»); військовим — повна заборона (п. 10¹³ розд. XIII); іпотечне житло за споживчими кредитами — мораторій на час ВС + 30 дн. (п. 5² ЗУ «Про іпотеку»).</li>
       <li><strong>Часткова власність:</strong> без виділення частки в натурі квартиру не виставляють на торги, співвласники мають переважне право викупу (ст. 362 ЦК).</li>
       <li><strong>Одяг, взуття, посуд, постіль, усі дитячі речі, ліки, окуляри.</strong></li>
       <li><strong>Меблі:</strong> по 1 ліжку й стільцю на кожного, 1 стіл, 1 шафа на сім’ю.</li>
@@ -4947,11 +5561,11 @@ function applyStageAndLevel(notifyUser) {
     enforcement: '3. Арешт / Виконавець',
     revive: '4. Реанімація справи'
   };
-  const levelNames = { basic: 'Експрес (базові)', pro: 'Посилений (контр-удар)', expert: 'Експерт (усі 54)' };
+  const levelNames = { basic: 'Експрес (базові)', pro: 'Посилений (контр-удар)', expert: 'Експерт (усі 68)' };
 
   const stageForms = {
     all: null,
-    pretrial: ['12', '14', '23', '28', '30', '34', '36', '37', '38', '39', '41', '42', '43', '45', '46', '47', '48', '49', '50', '51', '52', '53', '54'],
+    pretrial: ['12', '14', '23', '28', '30', '34', '36', '37', '38', '39', '41', '42', '43', '45', '46', '47', '48', '49', '50', '51', '52', '53', '54', '55', '56', '57', '58', '59', '60', '61', '62', '63', '64', '65', '66', '67', '68'],
     court: ['1', '2', '3', '4', '5', '6', '7', '8', '21', '22', '24', '25', '26', '27', '29', '30', '31', '32', '33', '40', '44'],
     enforcement: ['15', '16', '17', '18', '19', '20', '32'],
     revive: ['1', '6', '9', '10', '11', '17', '19', '20', '22', '29', '32']
@@ -6659,7 +7273,7 @@ window.setFontScale = function(mode) {
 window.enterHub = function(kind) {
   if (kind === 'court') {
     openBranch('br-defense', document.getElementById('btn-br-defense'));
-    showToast('Відкрито: Судові спори (покроковий захист + 44 форми)');
+    showToast('Відкрито: Судові спори (покроковий захист + 68 форм)');
   } else if (kind === 'exec') {
     openBranch('br-exec', document.getElementById('btn-br-exec'));
     showToast('Відкрито: Арешт карток, 2 МЗП за 2 дні, АСВП та закриття хвостів');
@@ -7238,22 +7852,26 @@ window.setDocPreviewMode = function(mode) {
 </script>
 
 
-<!-- СТАРТОВЕ ВІКНО ВИБОРУ РЕЖИМУ (ПЕНСІОНЕР / ПОВНИЙ) -->
+<!-- СТАРТОВЕ ВІКНО ВИБОРУ 3 РЕЖИМІВ (ЕКСТРЕНИЙ / ОЗНАЙОМЛЕННЯ / ПОВНИЙ) -->
 <div id="modePickerModal" class="modal-backdrop">
-  <div class="modal-card" style="max-width:600px;">
+  <div class="modal-card" style="max-width:680px;">
     <div class="modal-head">
-      <h3>👋 Оберіть зручний режим «Судового Щита»</h3>
+      <h3>👋 Оберіть режим «Судового Щита» під вашу ситуацію</h3>
       <button type="button" class="modal-close" onclick="chooseInitialMode('full')" aria-label="Закрити">✕</button>
     </div>
-    <p style="margin:0 0 10px; font-size:0.9rem; color:#334155;">Ви завжди зможете перемкнути режим однією кнопкою у верхній частині сторінки.</p>
+    <p style="margin:0 0 10px; font-size:0.89rem; color:#334155;">Ви завжди зможете перемкнути режим однією кнопкою у верхній частині сторінки.</p>
     <div class="mode-picker-grid">
+      <button type="button" class="mode-pick-card mp-emerg" onclick="chooseInitialMode('emergency')">
+        <strong style="font-size:1.03rem; color:#b91c1c;">🚨 1. ЕКСТРЕНИЙ РЕЖИМ (Тріаж за 30 сек)</strong>
+        <span style="font-size:0.84rem; color:#334155;">Горить ситуація прямо зараз (двері, поліція, арешт картки, тиснуть підписати, лист із суду). 3–4 простих питання → одна чітка інструкція і фраза вголос.</span>
+      </button>
       <button type="button" class="mode-pick-card mp-simple" onclick="chooseInitialMode('simple')">
-        <strong style="font-size:1.05rem; color:#0f766e;">👴 Простий режим (для пенсіонерів / смартфона)</strong>
-        <span style="font-size:0.86rem; color:#334155;">Великий шрифт, приховані складні таблиці. Лише 6 зрозумілих кнопок: Відмова (План Б), Права ветерана/пенсіонера, Лікарня/Робота/Школа, Арешт картки, Суд, ЖКГ.</span>
+        <strong style="font-size:1.03rem; color:#0f766e;">📖 2. Простий / Ознайомлення (Пенсіонер, Смартфон)</strong>
+        <span style="font-size:0.84rem; color:#334155;">Великий шрифт, без перевантаження. 6 зрозумілих кнопок: План Б при відмові, Права ветерана/громади, Лікарня/Робота/Школа, Картка, Суд, ЖКГ.</span>
       </button>
       <button type="button" class="mode-pick-card mp-full" onclick="chooseInitialMode('full')">
-        <strong style="font-size:1.05rem; color:#1e3a8a;">⚡ Повний режим (Експерт)</strong>
-        <span style="font-size:0.86rem; color:#334155;">Усі 54 готові форми, Аналізатор PDF/Фото OCR, Рентген доказів, калькулятор строків, судового збору та 12 прихованих важелів.</span>
+        <strong style="font-size:1.03rem; color:#1e3a8a;">⚡ 3. Повний режим (Експерт — 68 форм)</strong>
+        <span style="font-size:0.84rem; color:#334155;">Усі 68 готових форм, Детектор 500-стор. договорів, Аналізатор PDF/Фото OCR, Рентген доказів, Калькулятори строків і збору.</span>
       </button>
     </div>
   </div>
@@ -7273,7 +7891,7 @@ window.setDocPreviewMode = function(mode) {
     }
     try { localStorage.setItem(UI_MODE_KEY, isSimple ? 'simple' : 'full'); } catch(e) {}
     if (!silent && typeof showToast === 'function') {
-      showToast(isSimple ? 'Увімкнено Простий режим (великий шрифт і 6 кроків)' : 'Увімкнено Повний режим (54 форми)');
+      showToast(isSimple ? 'Увімкнено Простий режим (великий шрифт і 6 кроків)' : 'Увімкнено Повний режим (68 форм)');
     }
   };
 
@@ -7285,7 +7903,12 @@ window.setDocPreviewMode = function(mode) {
   window.chooseInitialMode = function(mode) {
     const m = document.getElementById('modePickerModal');
     if (m) m.classList.remove('open');
-    window.setUiMode(mode);
+    if (mode === 'emergency') {
+      window.setUiMode('simple', true);
+      if (typeof window.openEmergencyTriage === 'function') window.openEmergencyTriage();
+    } else {
+      window.setUiMode(mode);
+    }
   };
 
   window.simpleGoSector = function(secId) {
@@ -7317,6 +7940,330 @@ window.setDocPreviewMode = function(mode) {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initModePicker);
   else initModePicker();
+})();
+</script>
+
+<script>
+/* === V3: ЄДИНА НАВІГАЦІЯ 10 СФЕР + ПОШУК 67 ФОРМ + ДЕТЕКТОР 500-СТОР. ДОГОВОРІВ === */
+window.goSphere = function(key) {
+  closePrompter();
+  if (key === 'court') {
+    openBranch('br-defense', document.getElementById('btn-br-defense'), false);
+    showToast('Відкрито: Судові спори (покроковий захист)');
+    return;
+  }
+  if (key === 'exec') {
+    openBranch('br-exec', document.getElementById('btn-br-exec'), false);
+    showToast('Відкрито: Арешт карток і Виконавче ВП (2 МЗП за 2 дні)');
+    return;
+  }
+  const mapSec = {
+    bank: { sec: 'sec-bank', idx: 0, msg: 'Відкрито: Банки, УБКІ, цесія та 500-стор. правила' },
+    zkp: { sec: 'sec-zkp', idx: 1, msg: 'Відкрито: ЖКГ, Світло, Газ, Померлий власник' },
+    pdr: { sec: 'sec-pdr', idx: 2, msg: 'Відкрито: Штрафи ПДР і адмінпостанови' },
+    mortgage: { sec: 'sec-mortgage', idx: 3, msg: 'Відкрито: Іпотека та застава' },
+    tck: { sec: 'sec-tck', btnId: 'btn-sec-tck', msg: 'Відкрито: ТЦК та ВЛК' },
+    med: { sec: 'sec-life', btnId: 'btn-sec-life', msg: 'Відкрито: Лікарня та НСЗУ' },
+    work: { sec: 'sec-life', btnId: 'btn-sec-life', msg: 'Відкрито: Робота і Зарплата (Трудовий щит)' },
+    school: { sec: 'sec-life', btnId: 'btn-sec-life', msg: 'Відкрито: Школа і Садок' },
+    rights: { sec: 'sec-rights', btnId: 'btn-sec-rights', msg: 'Відкрито: Права за статусом (Ветерани, Протезування, Громада)' },
+    everyday: { sec: 'sec-everyday', btnId: 'btn-sec-everyday', msg: 'Відкрито: Спадщина, ПФУ, Земля, Залиття, Побут' },
+    lawyer: { sec: 'sec-lawyer', btnId: 'btn-sec-lawyer', msg: 'Відкрито: Сам собі юрист (Оферта, Цифрова безпека, Конституція)' }
+  };
+  const cfg = mapSec[key];
+  if (!cfg) return;
+  openBranch('br-tools', document.getElementById('btn-br-tools'), true);
+  openToolTab('tab-sectors', document.getElementById('btn-tab-sectors'));
+  const navBtns = document.querySelectorAll('#tab-sectors .sub-nav .sub-btn');
+  const targetBtn = cfg.btnId ? document.getElementById(cfg.btnId) : navBtns[cfg.idx];
+  openSub('sectorBox', cfg.sec, targetBtn);
+  setTimeout(() => {
+    const pane = document.getElementById(cfg.sec);
+    if (pane) pane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+  if (typeof showToast === 'function') showToast(cfg.msg);
+};
+
+window.openSpheresModal = function() {
+  const modal = document.getElementById('prompterModal');
+  const title = document.getElementById('modalTitle');
+  const body = document.getElementById('modalBody');
+  if (!modal || !title || !body) return;
+  title.textContent = '🧭 Швидка Мапа: 10 життєвих сфер';
+  body.innerHTML = `
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:8px;">
+      <button type="button" class="btn btn-sm btn-danger" onclick="goSphere('court')">⚖️ 1. Суд і Повістки</button>
+      <button type="button" class="btn btn-sm btn-warn" onclick="goSphere('exec')">💳 2. Арешт карток (2 МЗП)</button>
+      <button type="button" class="btn btn-sm btn-accent" onclick="goSphere('bank')">🏦 3. Банки і 500-стор.</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="goSphere('zkp')">💡 4. ЖКГ, Світло, Газ</button>
+      <button type="button" class="btn btn-sm btn-accent" onclick="goSphere('med')">🏥 5. Лікарня та НСЗУ</button>
+      <button type="button" class="btn btn-sm btn-warn" onclick="goSphere('work')">💼 6. Робота і Зарплата</button>
+      <button type="button" class="btn btn-sm btn-purple" onclick="goSphere('school')">🏫 7. Школа і Садок</button>
+      <button type="button" class="btn btn-sm btn-primary" onclick="goSphere('rights')">🎁 8. Пільги та Громада</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="goSphere('everyday')">📜 9. Спадщина, ПФУ, Земля</button>
+      <button type="button" class="btn btn-sm btn-danger" onclick="goSphere('lawyer')">🛡️ 10. Сам собі юрист / Цифра</button>
+    </div>
+    <div class="btn-row" style="margin-top:10px; border-top:1px dashed #cbd5e1; padding-top:10px;">
+      <a class="btn btn-sm btn-danger" style="flex:1;" href="door.html">🚪 Екстрено: Біля дверей</a>
+      <button type="button" class="btn btn-sm btn-outline" style="flex:1;" onclick="closePrompter(); window.scrollTo({top:0,behavior:'smooth'});">⬆️ На самий початок</button>
+    </div>`;
+  modal.classList.add('open');
+};
+
+window.filterFormsByKeyword = function() {
+  const inp = document.getElementById('formLiveSearch');
+  const sel = document.getElementById('docType');
+  const cnt = document.getElementById('formSearchCount');
+  if (!inp || !sel) return;
+  const q = inp.value.trim().toLowerCase();
+  let visible = 0, firstMatch = null;
+  Array.from(sel.options).forEach(opt => {
+    const match = !q || opt.textContent.toLowerCase().includes(q) || opt.value.toLowerCase().includes(q);
+    opt.hidden = !match;
+    opt.disabled = !match;
+    if (match) { visible++; if (!firstMatch) firstMatch = opt; }
+  });
+  Array.from(sel.querySelectorAll('optgroup')).forEach(og => {
+    const anyVis = Array.from(og.children).some(o => !o.hidden);
+    og.hidden = !anyVis;
+  });
+  if (q && firstMatch && sel.selectedOptions[0] && sel.selectedOptions[0].hidden) {
+    sel.value = firstMatch.value;
+    if (typeof onDocTypeChange === 'function') onDocTypeChange();
+  }
+  if (cnt) cnt.textContent = q ? `Знайдено: ${visible}` : `Усі ${visible} форм`;
+};
+
+window.runDetector500 = function() {
+  const txt = (document.getElementById('azText')?.value || '').trim();
+  const box = document.getElementById('detector500Result');
+  if (!box) return;
+  if (!txt) {
+    box.style.display = 'block';
+    box.innerHTML = '<div class="alert warn" style="margin:0;">Спочатку завантажте 1 фото Анкети-заяви чи PDF-файл договору або вставте текст у поле нижче — і натисніть кнопку ще раз.</div>';
+    return;
+  }
+  const rules = [
+    { name: '1. Відсилка на непідписані 500-стор. правила (ВП ВС № 342/180/17)', re: /(умови\s+та\s+правила|публічн\w+\s+оферт|розміщен\w+\s+на\s+(?:офіційному\s+)?сайт|тарифи\s+на\s+сайті)/i, advice: 'Без вашого підпису на тексті самих правил банк НЕ має права стягувати відсотки чи штрафи з них!' },
+    { name: '2. Фіктивне ознайомлення / отримання примірника', re: /(підтверджую,?\s+що\s+ознайомлен|отримав\s+(?:свій\s+)?примірник|претензій\s+не\s+маю)/i, advice: 'Не підписуйте це, доки фізично не тримаєте свій паперовий примірник у руках.' },
+    { name: '3. Право на односторонню зміну тарифів / ставки (ст. 18 ЗУ № 1023-XII)', re: /(односторонн\w+\s+порядку\s+змінюв|змінювати\s+тариф|змінювати\s+(?:відсоткову|процентну)\s+ставк)/i, advice: 'Пряма несправедлива умова — нікчемна за ст. 18 ЗУ «Про захист прав споживачів».' },
+    { name: '4. Нав’язані послуги, страховки та безакцептне списання', re: /(страхуванн|смс-інформуванн|договірн\w+\s+списанн|безакцептн\w+\s+списанн)/i, advice: 'Закресліть ці пункти або подайте відмову за ст. 19 ЗУ № 1023-XII (Форма №38).' },
+    { name: '5. Третейський суд або чужа підсудність (ч. 5 ст. 28 ЦПК)', re: /(третейськ\w+\s+суд|за\s+місцезнаходженням\s+банку|договірн\w+\s+підсудн)/i, advice: 'Для споживачів третейські застереження заборонені законом!' },
+    { name: '6. Передача персональних даних колекторам / третім особам (ст. 32 Конституції, ст. 8 ЄКПЛ)', re: /(передач\w+\s+персональних\s+даних\s+третім\s+особам|факторингов|колекторськ|бюро\s+кредитних)/i, advice: 'Забороніть передачу даних третім особам застереженням (Форма №67 або №36).' },
+    { name: '7. Відсутність Паспорта споживчого кредиту (ст. 11 ЗУ про споживче кредитування)', re: /(кредитн\w+\s+ліміт|споживч\w+\s+кредит|річна\s+процентна)/i, advice: 'Вимагайте окремий підписаний Паспорт кредиту в табличній формі ДО підпису!' }
+  ];
+  const hits = [];
+  rules.forEach(r => {
+    const m = txt.match(r.re);
+    if (m) {
+      const idx = m.index;
+      const snippet = txt.slice(Math.max(0, idx - 60), Math.min(txt.length, idx + 120)).replace(/\s+/g, ' ');
+      hits.push({ name: r.name, advice: r.advice, snippet });
+    }
+  });
+  box.style.display = 'block';
+  if (!hits.length) {
+    box.innerHTML = '<div class="alert success" style="margin:0;">✅ Типових 7 пасток 500-сторінкового договору в тексті не знайдено. Для повної перевірки строків і дат натисніть «🔎 Проаналізувати документи» нижче.</div>';
+  } else {
+    box.innerHTML = `<div style="font-weight:800; color:#991b1b; margin-bottom:6px;">🚨 Знайдено пасток у документі: ${hits.length} із 7!</div>` +
+      hits.map(h => `<div class="d500-hit"><strong style="color:#9d174d;">${esc(h.name)}</strong><br><span style="color:#475569; font-style:italic;">«...${esc(h.snippet)}...»</span><br>🛡️ <b>Як захиститись:</b> ${esc(h.advice)}</div>`).join('') +
+      `<div class="btn-row" style="margin-top:8px;">
+        <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('digital_zasterezh_67')">🛡️ Сформувати Первинне застереження (№67)</button>
+        <button type="button" class="btn btn-sm btn-warn" onclick="openTemplate('anketa_500_63')">📄 Сформувати Заяву ВП ВС № 342/180/17 (№63)</button>
+      </div>`;
+  }
+};
+</script>
+
+<script>
+/* === V4: ЕКСТРЕНИЙ ТРІАЖ (5 ГІЛОК × 3 КРОКИ) + РЕГІОНАЛЬНИЙ ДОВІДНИК (25 МІСТ) + ЄСІТС ПЕРЕГЛЯД === */
+(function() {
+  const REGION_DB = {
+    kyiv: { city: 'м. Київ та обл.', service: 'Контактний центр КМДА: 1551 / (044) 205-73-37', osr: 'ПрАТ «ДТЕК Київські електромережі» / ДТЕК Київські регіон. мережі', pup: 'ТОВ «Київські енергетичні послуги» (YASNO)', water: 'ПрАТ «АК «Київводоканал» · КП «Київтеплоенерго»', appeal: 'Київський апеляційний суд (вул. Солом’янська, 2-А, м. Київ)' },
+    poltava: { city: 'м. Полтава та обл.', service: 'Служба оперативного реагування: 1580 / (066) 286-58-87 / (067) 158-15-80', osr: 'АТ «Полтаваобленерго»', pup: 'ТОВ «Полтаваенергозбут»', water: 'КП ПОР «Полтававодоканал» · ПОКВПТГ «Полтаватеплоенерго»', appeal: 'Полтавський апеляційний суд (вул. Соборності, 18, м. Полтава)' },
+    lviv: { city: 'м. Львів та обл.', service: 'Гаряча лінія міста Львова: 1580 / (032) 297-59-11', osr: 'ПрАТ «Львівобленерго»', pup: 'ТОВ «Львівенергозбут»', water: 'ЛМКП «Львівводоканал» · ЛМКП «Львівтеплоенерго»', appeal: 'Львівський апеляційний суд (пл. Соборна, 7, м. Львів)' },
+    dnipro: { city: 'м. Дніпро та обл.', service: 'Єдина гаряча лінія міськради: (056) 732-12-12 / (095) 732-12-12', osr: 'АТ «ДТЕК Дніпровські електромережі»', pup: 'ТОВ «Дніпровські енергетичні послуги» (YASNO)', water: 'КП «Дніпроводоканал» · КП «Теплоенерго»', appeal: 'Дніпровський апеляційний суд (вул. Харківська, 13, м. Дніпро)' },
+    kharkiv: { city: 'м. Харків та обл.', service: 'Міська диспетчерська служба: 1562 / (057) 760-70-62', osr: 'АТ «Харківобленерго»', pup: 'ПрАТ «Харківенергозбут»', water: 'КП «Харківводоканал» · КП «Харківські теплові мережі»', appeal: 'Харківський апеляційний суд (пл. Героїв Небесної Сотні, 36)' },
+    odesa: { city: 'м. Одеса та обл.', service: 'Єдиний центр звернень м. Одеси: 1535 / (048) 705-55-55', osr: 'АТ «ДТЕК Одеські електромережі»', pup: 'ТОВ «Одеська обласна енергопостачальна компанія» (ООЕК)', water: 'Філія «Інфоксводоканал» · КП «Теплопостачання м. Одеси»', appeal: 'Одеський апеляційний суд (вул. Івана та Юрія Лип, 24-А)' },
+    zaporizhzhia: { city: 'м. Запоріжжя та обл.', service: 'Міський контакт-центр: 1580 / (061) 787-15-80', osr: 'ПАТ «Запоріжжяобленерго»', pup: 'ТОВ «Запоріжжяелектропостачання»', water: 'КП «Водоканал» · Концерн «Міські теплові мережі»', appeal: 'Запорізький апеляційний суд (просп. Соборний, 162)' },
+    vinnytsia: { city: 'м. Вінниця та обл.', service: 'Цілодобова варта: 1560 / (0432) 59-50-39', osr: 'АТ «Вінницяобленерго»', pup: 'ТОВ «Енера Вінниця»', water: 'КП «Вінницяоблводоканал» · КП «Вінницяміськтеплоенерго»', appeal: 'Вінницький апеляційний суд (вул. Соборна, 6)' },
+    cherkasy: { city: 'м. Черкаси та обл.', service: 'Оперативна служба міськради: 1505 / (0472) 36-01-48', osr: 'ПАТ «Черкасиобленерго»', pup: 'ТОВ «Черкасиенергозбут»', water: 'КП «Черкасиводоканал» · КПТМ «Черкаситеплокомуненерго»', appeal: 'Черкаський апеляційний суд (вул. Верхня Горова, 29)' },
+    chernihiv: { city: 'м. Чернігів та обл.', service: 'Міський кол-центр: 0 800 50 93 50 / 1545', osr: 'АТ «Чернігівобленерго»', pup: 'ТОВ «Енера Чернігів»', water: 'КП «Чернігівводоканал» · КП «Теплокомуненерго»', appeal: 'Чернігівський апеляційний суд (вул. Гетьмана Полуботка, 2)' },
+    sumy: { city: 'м. Суми та обл.', service: 'Служба «15-80» м. Суми: 1580 / (0542) 70-05-95', osr: 'АТ «Сумиобленерго»', pup: 'ТОВ «Енера Суми»', water: 'КП «Міськводоканал» · ТОВ «Сумитеплоенерго»', appeal: 'Сумський апеляційний суд (вул. Герасима Кондратьєва, 28)' },
+    zhytomyr: { city: 'м. Житомир та обл.', service: 'Міський інформаційний центр: 1580 / (0412) 48-10-81', osr: 'АТ «Житомиробленерго»', pup: 'ТОВ «Житомирська обласна ЕК» (ЖОЕК)', water: 'КП «Житомирводоканал» · КП «Житомиртеплокомуненерго»', appeal: 'Житомирський апеляційний суд (вул. Святослава Ріхтера, 24)' },
+    rivne: { city: 'м. Рівне та обл.', service: 'Служба «1553» м. Рівне / Урядова 1545', osr: 'ПрАТ «Рівнеобленерго»', pup: 'ТОВ «Рівненська обласна ЕК» (РОЕК)', water: 'РОВКП ВКГ «Рівнеоблводоканал» · ТОВ «Рівнетеплоенерго»', appeal: 'Рівненський апеляційний суд (вул. Драгоманова, 9)' },
+    lutsk: { city: 'м. Луцьк та Волинська обл.', service: 'Група оперативного реагування: 1580 / (0332) 77-79-00', osr: 'ПрАТ «Волиньобленерго»', pup: 'ТОВ «Волиньелектрозбут»', water: 'КП «Луцькводоканал» · ДКП «Луцьктепло»', appeal: 'Волинський апеляційний суд (вул. Червоного Хреста, 10)' },
+    ternopil: { city: 'м. Тернопіль та обл.', service: 'Довідкова служба: 1580 / (067) 447-27-41', osr: 'ВАТ «Тернопільобленерго»', pup: 'ТОВ «Тернопільелектропостач»', water: 'КП «Тернопільводоканал» · КП «Тернопільміськтеплокомуненерго»', appeal: 'Тернопільський апеляційний суд (вул. Князя Острозького, 14-А)' },
+    ivano_frankivsk: { city: 'м. Івано-Франківськ та обл.', service: 'Служба оперативного реагування: 1580 / (050) 010-15-80', osr: 'АТ «Прикарпаттяобленерго»', pup: 'ТОВ «Прикарпатенерготрейд»', water: 'КП «Івано-Франківськводоекотехпром» · ДМП «ІФТКЕ»', appeal: 'Івано-Франківський апеляційний суд (вул. Богдана Хмельницького, 54)' },
+    uzhhorod: { city: 'м. Ужгород та Закарпатська обл.', service: 'Ужгородська міськрада: (0312) 42-80-29 / 1545', osr: 'ПрАТ «Закарпаттяобленерго»', pup: 'ТОВ «Закарпаттяенергозбут»', water: 'КП «Водоканал м. Ужгорода»', appeal: 'Закарпатський апеляційний суд (вул. Довженка, 7)' },
+    chernivtsi: { city: 'м. Чернівці та обл.', service: 'Міський контакт-центр: 1580 / (050) 222-15-80', osr: 'АТ «Чернівціобленерго»', pup: 'ТОВ «Чернівціенергозбут»', water: 'КП «Чернівціводоканал» · МКП «Чернівцітеплокомуненерго»', appeal: 'Чернівецький апеляційний суд (Центральна площа, 9)' },
+    khmelnytskyi: { city: 'м. Хмельницький та обл.', service: 'Оперативна служба: 1580 / (0382) 76-44-04', osr: 'АТ «Хмельницькобленерго»', pup: 'ТОВ «Хмельницькенергозбут»', water: 'МКП «Хмельницькводоканал» · МКП «Хмельницьктеплокомуненерго»', appeal: 'Хмельницький апеляційний суд (майдан Незалежності, 1)' },
+    kropyvnytskyi: { city: 'м. Кропивницький та Кіровоградська обл.', service: 'Гаряча лінія міського голови: 0 800 21 77 21 / 1545', osr: 'ПрАТ «Кіровоградобленерго»', pup: 'ТОВ «Кіровоградська обласна ЕК»', water: 'ОКВП «Дніпро-Кіровоград» · КП «Теплоенергетик»', appeal: 'Кропивницький апеляційний суд (вул. Велика Перспективна, 40)' },
+    mykolaiv: { city: 'м. Миколаїв та обл.', service: 'Контакт-центр міськради: 1588 / (0512) 75-15-88', osr: 'АТ «Миколаївобленерго»', pup: 'ТОВ «Миколаївська електропостачальна компанія»', water: 'МКП «Миколаївводоканал» · ОКП «Миколаївоблтеплоенерго»', appeal: 'Миколаївський апеляційний суд (вул. Садова, 2-А)' },
+    kherson: { city: 'м. Херсон та обл.', service: 'Контакт-центр Херсонщини: 0 800 33 09 51 / 1545', osr: 'АТ «Херсонобленерго»', pup: 'ТОВ «Херсонська обласна ЕК»', water: 'МКП «ВУВКГ м. Херсона»', appeal: 'Херсонський апеляційний суд (підсудність уточнюйте на court.gov.ua)' },
+    kremenchuk: { city: 'м. Кременчук (Полтавська обл.)', service: 'Служба допомоги мера: 1563 / (0536) 74-39-89', osr: 'АТ «Полтаваобленерго»', pup: 'ТОВ «Полтаваенергозбут»', water: 'КП «Кременчукводоканал» · КП «Теплоенерго»', appeal: 'Полтавський апеляційний суд (вул. Соборності, 18, м. Полтава)' },
+    kryvyi_rih: { city: 'м. Кривий Ріг (Дніпропетровська обл.)', service: 'Контакт-центр 1520: 1520 / (056) 499-15-20', osr: 'АТ «ДТЕК Дніпровські електромережі»', pup: 'ТОВ «Дніпровські енергетичні послуги» (YASNO)', water: 'КП «Кривбасводоканал» · КПТМ «Криворіжтепломережа»', appeal: 'Дніпровський апеляційний суд (вул. Харківська, 13, м. Дніпро)' },
+    bila_tserkva: { city: 'м. Біла Церква (Київська обл.)', service: 'Контакт-центр БМР: (0456) 39-14-14 / 1545', osr: 'ПрАТ «ДТЕК Київські регіональні електромережі»', pup: 'ТОВ «Київська обласна ЕК» (КОЕК)', water: 'ТОВ «Білоцерківвода» · КП «Білоцерківтепломережа»', appeal: 'Київський апеляційний суд (вул. Солом’янська, 2-А, м. Київ)' }
+  };
+
+  window.renderRegionContacts = function(key) {
+    const r = REGION_DB[key] || REGION_DB.kyiv;
+    const grid = document.getElementById('regionInfoGrid');
+    if (!grid) return;
+    try { localStorage.setItem('sud_shchyt_region_v4', key); } catch(e) {}
+    grid.innerHTML = `
+      <div class="region-info-item"><strong>📞 Служба міста (${r.city}):</strong><br>${r.service}</div>
+      <div class="region-info-item"><strong>⚡ Мережі / лічильник (ОСР):</strong><br>${r.osr}</div>
+      <div class="region-info-item"><strong>💡 Рахунки за світло (ПУП):</strong><br>${r.pup}</div>
+      <div class="region-info-item"><strong>💧 Вода і тепло / Газ:</strong><br>${r.water}<br><i>Газ: ГК «Нафтогаз» / «Газмережі»</i></div>
+      <div class="region-info-item" style="grid-column:1/-1;"><strong>🏛️ Апеляційний суд регіону:</strong> ${r.appeal}</div>
+    `;
+  };
+
+  /* === ПОПЕРЕДНІЙ ПЕРЕГЛЯД ДЛЯ ЄСІТС (ЧИСТИЙ ТЕКСТ) === */
+  window.openEsitsCleanPreview = function() {
+    const txt = (typeof getBodyOnlyText === 'function') ? getBodyOnlyText() : '';
+    const firstLine = (txt.split('
+')[0] || '').trim();
+    const modal = document.getElementById('prompterModal');
+    const title = document.getElementById('modalTitle');
+    const body = document.getElementById('modalBody');
+    if (!modal || !title || !body) return;
+    title.textContent = '👁️ Попередній перегляд для ЄСІТС (чистий текст)';
+    body.innerHTML = `
+      <div class="alert success" style="margin-top:0; font-size:0.84rem;">
+        ✅ <b>1-й рядок (назва для ЄСІТС):</b> <code>${esc(firstLine)}</code><br>
+        📏 <b>Довжина тексту:</b> ${txt.length.toLocaleString('uk-UA')} символів (таблиці та зайві відступи прибрано — редактор ЄСІТС не зламає верстку).
+      </div>
+      <div class="esits-clean-pre">${esc(txt)}</div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button type="button" class="btn btn-sm btn-purple" style="flex:1;" onclick="copyBodyOnly(); closePrompter();">✂️ Скопіювати цей чистий текст для ЄСІТС</button>
+      </div>`;
+    modal.classList.add('open');
+  };
+
+  /* === ЕКСТРЕНИЙ ТРІАЖ-МАЙСТЕР (5 КРИТИЧНИХ СИТУАЦІЙ × 3 КРОКИ) === */
+  let ET_STATE = { branch: '', ans1: '', ans2: '' };
+
+  function renderET(htmlContent) {
+    const modal = document.getElementById('prompterModal');
+    const title = document.getElementById('modalTitle');
+    const body = document.getElementById('modalBody');
+    if (!modal || !title || !body) return;
+    title.textContent = '🚨 Екстрений режим — 1 питання за раз (без паніки)';
+    body.innerHTML = htmlContent;
+    modal.classList.add('open');
+  }
+
+  window.openEmergencyTriage = function() {
+    ET_STATE = { branch: '', ans1: '', ans2: '' };
+    renderET(`
+      <div class="triage-step-box">
+        <div class="triage-q">Крок 1 з 3: Що відбувається прямо зараз?</div>
+        <div class="triage-opts">
+          <button type="button" class="triage-opt-btn red" onclick="etStep2('door')">🚪 1. Хтось біля дверей / погрожують відключити світло, газ, воду</button>
+          <button type="button" class="triage-opt-btn warn" onclick="etStep2('card')">💳 2. Заблокували картку / списали гроші з рахунку</button>
+          <button type="button" class="triage-opt-btn" onclick="etStep2('sign')">✍️ 3. Тиснуть підписати папір, планшет або заяву (банк / робота / лікарня)</button>
+          <button type="button" class="triage-opt-btn" onclick="etStep2('road')">🚔 4. Зупинили на дорозі або вручають постанову (Поліція / ТЦК)</button>
+          <button type="button" class="triage-opt-btn red" onclick="etStep2('court')">📩 5. Прийшов лист із суду / СМС / Судовий наказ</button>
+        </div>
+      </div>
+    `);
+  };
+
+  window.etStep2 = function(br) {
+    ET_STATE.branch = br;
+    const qs = {
+      door: { q: 'Крок 2 з 3: Чи вручали вам письмове попередження під підпис за 10 роб. днів (або 30 дн. ЖКП)?', opts: [['no','❌ Ні, попереджень під підпис не було (лише СМС / папірець у дверях)'],['yes','✅ Так, попередження було']] },
+      card: { q: 'Крок 2 з 3: Яка саме картка заблокована?', opts: [['spec','👴 Пенсійна / соціальна / ВПО (або змішаний рахунок з пенсією)'],['reg','💳 Звичайна зарплатна чи особиста картка']] },
+      sign: { q: 'Крок 2 з 3: Де саме на вас тиснуть підписати документ?', opts: [['bank','🏦 У банку або магазині (дають Анкету / планшет)'],['work','💼 На роботі (змушують підписати заяву / погрожують «комісією»)'],['med','🏥 У лікарні / держустанові / школі']] },
+      road: { q: 'Крок 2 з 3: Хто зупинив і що вимагають?', opts: [['pdr','🚗 Поліція — складають постанову про штраф ПДР / перевіряють речі'],['tck','🪖 ТЦК та СП — вручають постанову про штраф (ст. 210 / 210-1 КУпАП)']] },
+      court: { q: 'Крок 2 з 3: Який саме документ ви отримали?', opts: [['order','📜 Судовий наказ (прийшов без засідання суду)'],['lawsuit','📩 Повістка / Позовна заява (суд ще йде)'],['done','🔴 Рішення вже винесли без мене (заочне або дізнався з реєстру)']] }
+    };
+    const c = qs[br];
+    renderET(`
+      <div class="triage-step-box">
+        <div class="triage-q">${c.q}</div>
+        <div class="triage-opts">
+          ${c.opts.map(o => `<button type="button" class="triage-opt-btn" onclick="etStep3('${o[0]}')">${o[1]}</button>`).join('')}
+        </div>
+        <div style="margin-top:10px;"><button type="button" class="btn btn-sm btn-outline" onclick="openEmergencyTriage()">← Назад</button></div>
+      </div>
+    `);
+  };
+
+  window.etStep3 = function(ans1) {
+    ET_STATE.ans1 = ans1;
+    const br = ET_STATE.branch;
+    let script = '', action = '', btnHtml = '';
+
+    if (br === 'door') {
+      script = '«Я не відчиняю двері і веду відеофіксацію (ст. 307 ЦК). Належного попередження під підпис за 10 робочих днів не вручено, нарахування є спірними (п. 7.11 ПРРЕЕ). При спробі втручання в мережі я негайно викликаю поліцію 102 за ст. 162 та ст. 356 КК України (самоправство)!»';
+      action = '1) Знімайте на відео, вимагайте 5 документів через двері; 2) За потреби дзвоніть 102; 3) Подайте дистанційно «Стоп-кран» у суд за 2 дні (0 грн збору — Форма №12).';
+      btnHtml = `<a class="btn btn-sm btn-danger" href="tel:102">🚔 102</a> <a class="btn btn-sm btn-warn" href="door.html">🚪 Протокол біля дверей</a> <button type="button" class="btn btn-sm btn-primary" onclick="closePrompter(); openTemplate('pozov_tsvk')">📄 №12 «Стоп-кран» (2 дні)</button>`;
+    } else if (br === 'card') {
+      script = (ans1 === 'spec')
+        ? 'Надішліть виконавцю Форму №16 + довідку банку про цільове призначення рахунку (пенсія/соцвиплати). Якщо рахунок «змішаний» — паралельно вимагайте розблокувати 2 МЗП на місяць (2 роб. дні) та відкрийте окремий спецрахунок для виплат (ч. 2 ст. 59 ЗУ «Про ВП»).'
+        : 'Перевірте № ВП на asvpweb.minjust.gov.ua та подайте виконавцю Форму №16 — виконавець зобов’язаний за 2 робочі дні визначити рахунок для видатків у межах 2 МЗП щомісяця (абз. 10 п. 10² розд. XIII ЗУ «Про ВП»).';
+      action = 'Не платіть «пробні» суми! Спочатку розблокуйте 2 МЗП (Форма №16), а потім скасовуйте основу стягнення (наказ / заочне / виконавчий напис).';
+      btnHtml = `<button type="button" class="btn btn-sm btn-accent" onclick="closePrompter(); openTemplate('rahunok_2mzp')">💳 №16 Розблокувати 2 МЗП / спецрахунок</button> <button type="button" class="btn btn-sm btn-outline" onclick="closePrompter(); openBranch('br-exec', document.getElementById('btn-br-exec'))">⚖️ Весь розділ Арешт/АСВП</button>`;
+    } else if (br === 'sign') {
+      if (ans1 === 'bank') {
+        script = '«Я не ставлю сліпий підпис на планшеті без паперового примірника (ст. 8, 32 Конституції, ВП ВС № 342/180/17). Надайте мені повний паперовий текст або письмову відмову з посиланням на закон». Перед підписом допишіть від руки: «Непідписані Умови та правила (500 стор.) мені не вручалися і мною не узгоджені».';
+        action = 'Сфотографуйте Анкету-заяву (1 аркуш) і проженіть через Детектор 500-стор. договорів або подайте Первинне застереження (Форма №67).';
+        btnHtml = `<button type="button" class="btn btn-sm btn-danger" onclick="closePrompter(); openTemplate('digital_zasterezh_67')">🛡️ №67 Застереження (банк/планшет)</button> <button type="button" class="btn btn-sm btn-warn" onclick="closePrompter(); openAnalyzerTab()">🔎 Детектор 500-стор. Анкети</button>`;
+      } else if (ans1 === 'work') {
+        script = 'Допишіть від руки ПЕРЕД підписом і сфотографуйте: «Ознайомлений(а). Підпис ставиться виключно за умови збереження поточної зарплати, окладу, доплат за категорію/стаж та всіх істотних умов праці. У разі будь-якого погіршення цей підпис вважати моєю НЕЗГОДОЮ (ст. 9, 32 КЗпП)».';
+        action = 'Не пишіть заяву «за власним бажанням» під тиском! Подайте Форму №47 у 2 примірниках під штамп.';
+        btnHtml = `<button type="button" class="btn btn-sm btn-warn" onclick="closePrompter(); openTemplate('robota_zahyst_47')">📄 №47 Заява про збереження умов праці</button>`;
+      } else {
+        script = '«Я дію в межах закону. Якщо ви відмовляєте у прийнятті заяви або вимагаєте підпис без пояснень — надайте вашу вимогу/відмову письмово (ст. 7, 15 ЗУ «Про звернення громадян»)».';
+        action = 'Зробіть 1 фото таблички кабінету і прямо звідти подзвоніть на гарячу лінію (1545 / НСЗУ 16-77).';
+        btnHtml = `<button type="button" class="btn btn-sm btn-warn" onclick="openPrompter('oral_refusal')">📞 План Б + Гарячі лінії</button> <button type="button" class="btn btn-sm btn-primary" onclick="closePrompter(); openTemplate('vidmova_pysm_51')">📄 №51 Вимога письмової відмови</button>`;
+      }
+    } else if (br === 'road') {
+      script = (ans1 === 'pdr')
+        ? '«Прошу назвати посаду, ПІБ, показати жетон та назвати законну підставу зупинки (ст. 32, 35 ЗУ «Про Нацполіцію»). Порушення не визнаю, заявляю клопотання про перенесення розгляду справи для залучення адвоката (ст. 268 КУпАП). Документи оглядайте без проникнення руками в салон/речі (ст. 34)».'
+        : '«Прошу роз’яснити права за ст. 63 Конституції та ст. 268 КУпАП, надати копію постанови та докази належного оповіщення. З порушенням не згоден, вимагаю відкласти розгляд для правової допомоги».';
+      action = 'Зберігайте спокій, записуйте на відео, отримайте копію постанови — у вас є ровно 10 календарних днів на дистанційне оскарження в суд (ст. 286 КАС)!';
+      btnHtml = (ans1 === 'pdr')
+        ? `<button type="button" class="btn btn-sm btn-primary" onclick="closePrompter(); openTemplate('pdr_pozov_40')">📄 №40 Позов на постанову ПДР (10 дн.)</button>`
+        : `<button type="button" class="btn btn-sm btn-purple" onclick="closePrompter(); openTemplate('tck_pozov_44')">📄 №44 Позов на постанову ТЦК (10 дн.)</button>`;
+    } else if (br === 'court') {
+      script = '🛡️ ЗОЛОТЕ ПРАВИЛО: НЕ ходіть у зал суду без адвоката! У стресі легко сказати зайве в протокол. Увесь процес проводиться 100% дистанційно — через «Електронний суд» або Укрпошту (Ф.107).';
+      if (ans1 === 'order') {
+        action = 'У вас є 15 календарних днів з дня отримання наказу. Доводити відсутність боргу НЕ потрібно — подайте дистанційно Форму №1 (Скасування судового наказу)!';
+        btnHtml = `<button type="button" class="btn btn-sm btn-danger" onclick="closePrompter(); openTemplate('cancel_order')">📄 №1 Скасувати наказ (15 дн.)</button>`;
+      } else if (ans1 === 'lawsuit') {
+        action = '1) Подайте Форму №21 (розгляд без участі + блок заочного рішення); 2) За 15 днів подайте Повний Відзив (Форма №2). Якщо це позов до матері-пенсіонерки — донька може вступити за Формою №33 (0 грн ризику!).';
+        btnHtml = `<button type="button" class="btn btn-sm btn-primary" onclick="closePrompter(); openTemplate('rozglyad_bez_uchasti')">🛡️ №21 Розгляд без участі</button> <button type="button" class="btn btn-sm btn-danger" onclick="closePrompter(); openTemplate('vidzyv')">📄 №2 Повний Відзив</button>`;
+      } else {
+        action = 'Строк (20 дн. на заочне / 30 дн. на апеляцію) іде з дня ФАКТИЧНОГО отримання повного рішення! Замовте скан справи (Форма №32) та подайте Форму №6 або №10 (+ зупинення стягнення за ч. 4 ст. 359 ЦПК).';
+        btnHtml = `<button type="button" class="btn btn-sm btn-warn" onclick="closePrompter(); openTemplate('zaochne')">📄 №6 Перегляд заочного</button> <button type="button" class="btn btn-sm btn-danger" onclick="closePrompter(); openTemplate('apeliatsiia')">📄 №10 Апеляція + зупинення</button>`;
+      }
+    }
+
+    renderET(`
+      <div class="triage-step-box">
+        <div style="font-weight:800; color:#0f766e; font-size:0.95rem;">✅ Крок 3 з 3 — Ваша готова інструкція прямо зараз:</div>
+        <div class="triage-final-script">🗣️ ${script}</div>
+        <div style="font-size:0.88rem; color:#0f172a; margin-bottom:10px;"><strong>⚡ Що зробити далі:</strong> ${action}</div>
+        <div class="btn-row">${btnHtml}</div>
+        <div style="margin-top:12px; border-top:1px dashed #cbd5e1; padding-top:8px;">
+          <button type="button" class="btn btn-sm btn-outline" onclick="openEmergencyTriage()">↩️ Обрати іншу екстрену ситуацію</button>
+        </div>
+      </div>
+    `);
+  };
+
+  function bootV4() {
+    let reg = 'kyiv';
+    try { reg = localStorage.getItem('sud_shchyt_region_v4') || 'kyiv'; } catch(e) {}
+    const sel = document.getElementById('regionSelect');
+    if (sel) { sel.value = reg; renderRegionContacts(reg); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootV4);
+  else bootV4();
 })();
 </script>
 </body>
