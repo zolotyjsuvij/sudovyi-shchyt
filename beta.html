@@ -5149,183 +5149,100 @@ var regList = [
   }
 })();
  </script>
-<!-- === МОДУЛЬ 1: ІНТЕРАКТИВНА ПОСТ-ІНСТРУКЦІЯ (ДСТУ, КОПІЇ, ВРУЧЕННЯ) === -->
-<div id="uaPostActionCard" class="card" style="margin: 16px auto; max-width: 820px; border: 2px solid #2563eb; border-radius: 14px; padding: 16px; background: #ffffff; color: #1e293b; box-shadow: 0 4px 14px rgba(0,0,0,0.06);">
-  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-    <h3 style="margin:0; font-size:1.1rem; color:#1e3a8a;">📌 Крок після генерації: як правильно підписати, завірити та вручити документ</h3>
-    <span style="font-size:0.75rem; background:#dbeafe; color:#1e40af; padding:3px 8px; border-radius:6px; font-weight:600;">ДСТУ 4163:2020 • ЗУ №393/96</span>
-  </div>
+<!-- === ЄДИНИЙ КОМПАКТНИЙ БЛОК ДОДАТКОВИХ ІНСТРУМЕНТІВ (ЗГОРНУТИЙ) === -->
+<div style="max-width:820px; margin:12px auto 95px auto; padding:0 10px; display:flex; flex-direction:column; gap:10px; font-family:inherit;">
 
-  <p style="font-size:0.9rem; margin:0 0 12px 0; color:#475569;">
-    Юрособа зобов'язана прийняти ваш документ, якщо дотримано обов'язкових реквізитів та зафіксовано факт подачі. Оберіть ваш спосіб передачі:
-  </p>
-
-  <!-- Кнопки вибору способу подачі -->
-  <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
-    <button type="button" class="ua-post-tab" data-tab="dstu" style="flex:1 1 140px; padding:8px 10px; border-radius:8px; border:1px solid #2563eb; background:#2563eb; color:#fff; font-weight:600; cursor:pointer; font-size:0.85rem;">✍️ Підпис за ДСТУ</button>
-    <button type="button" class="ua-post-tab" data-tab="hand" style="flex:1 1 140px; padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.85rem;">🏢 Особисто під штамп</button>
-    <button type="button" class="ua-post-tab" data-tab="post" style="flex:1 1 140px; padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.85rem;">📮 Укрпошта (Ф.107)</button>
-    <button type="button" class="ua-post-tab" data-tab="kep" style="flex:1 1 140px; padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.85rem;">📱 Електронно / Дія.Підпис</button>
-  </div>
-
-  <!-- Контент вкладок -->
-  <div id="uaPostTabContent" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; font-size:0.9rem; line-height:1.5;">
-    <div class="ua-post-pane" data-pane="dstu">
-      <strong>1. Розв'язання колізії ПІБ та підпису (п. 5.22, 5.26 ДСТУ 4163:2020):</strong>
-      <ul style="margin:6px 0 0 18px; padding:0;">
-        <li>У своєму документі вказуйте дані у форматі <b>Власне ім'я ПРІЗВИЩЕ</b> (наприклад: <i>Олена КОВАЛЕНКО</i>) — це прямий стандарт ДСТУ для підписанта.</li>
-        <li>Друк: завжди у <b>2 примірниках</b> (один для установи, другий — ваш з відміткою про отримання).</li>
-        <li>Дата та підпис ставляться власноруч синьою кульковою ручкою перед подачею.</li>
-      </ul>
-    </div>
-    <div class="ua-post-pane" data-pane="hand" style="display:none;">
-      <strong>2. Подача в канцелярію / відділення особисто:</strong>
-      <ul style="margin:6px 0 0 18px; padding:0;">
-        <li>Передайте 2 примірники. На вашому примірнику працівник зобов'язаний поставити: <b>штамп вхідної кореспонденції, дату, вхідний номер, посаду, підпис та прізвище</b> (ст. 7 ЗУ «Про звернення громадян»).</li>
-        <li><b>Якщо відмовляються приймати («у нас свій бланк»):</b> увімкніть диктофон/відео, зафіксуйте ПІБ та посаду працівника, і в той же день відправте документ цінним листом через Укрпошту (вкладка «Укрпошта»).</li>
-      </ul>
-    </div>
-    <div class="ua-post-pane" data-pane="post" style="display:none;">
-      <strong>3. Залізобетонний доказ через Укрпошту:</strong>
-      <ul style="margin:6px 0 0 18px; padding:0;">
-        <li>Відправляйте <b>лише цінним листом з описом вкладення (Форма 107) та рекомендованим повідомленням про вручення</b>.</li>
-        <li>У 2 бланках Опису Ф.107 напишіть точну назву документа (наприклад: <i>«Вимога про надання інформації та перерахунок від 12.12.2026 на 2 арк.»</i>).</li>
-        <li>Оператор пошти ставить штамп на вашому Описі та видає фіскальний чек із трек-номером — це юридичний доказ вручення у суді навіть якщо адресат не забере лист.</li>
-      </ul>
-    </div>
-    <div class="ua-post-pane" data-pane="kep" style="display:none;">
-      <strong>4. Подача електронною поштою (ст. 5 ЗУ «Про звернення громадян»):</strong>
-      <ul style="margin:6px 0 0 18px; padding:0;">
-        <li>Збережіть ваш документ у форматі <b>PDF</b>.</li>
-        <li>Підпишіть PDF-файл через <b>Дія.Підпис</b> або КЕП (сервіс <i>czo.gov.ua</i> або <i>id.gov.ua</i>) — завантажте файл із підписом (<code>.p7s</code> або PDF з накладеним КЕП).</li>
-        <li>Надішліть на офіційний email юрособи (з ЄДРПОУ або офіційного сайту). У темі листа вкажіть: <i>«Офіційне звернення / вимога (підписано КЕП)»</i>.</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Генератор захисного цільового напису на копіях -->
-  <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #cbd5e1;">
-    <div style="font-weight:600; font-size:0.9rem; margin-bottom:6px; color:#0f172a;">🛡️ Захисний напис на копіях паспорта / ІПН / квитанцій (щоб не використали в інших цілях):</div>
-    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-      <input type="text" id="uaCopyRecipient" placeholder="Кому надається (напр.: АТ «ПриватБанк»)" style="flex:1 1 200px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.85rem;">
-      <input type="text" id="uaCopyPurpose" placeholder="Мета (напр.: виключно для розгляду вимоги від 12.12.2026)" style="flex:1 1 220px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.85rem;">
-      <button type="button" id="uaGenCopyStamp" style="padding:8px 14px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.85rem;">Сформувати напис</button>
-    </div>
-    <div id="uaCopyStampResult" style="display:none; margin-top:8px; padding:10px; background:#ecfdf5; border:1px solid #6ee7b7; border-radius:8px; font-size:0.85rem; color:#065f46; font-family:monospace;"></div>
-  </div>
-</div>
-
-<script>
-(function() {
-  const tabs = document.querySelectorAll('.ua-post-tab');
-  const panes = document.querySelectorAll('.ua-post-pane');
-  tabs.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-tab');
-      tabs.forEach(t => {
-        t.style.background = '#f8fafc';
-        t.style.color = '#1e293b';
-        t.style.borderColor = '#cbd5e1';
-      });
-      btn.style.background = '#2563eb';
-      btn.style.color = '#fff';
-      btn.style.borderColor = '#2563eb';
-      panes.forEach(p => {
-        p.style.display = p.getAttribute('data-pane') === target ? 'block' : 'none';
-      });
-    });
-  });
-
-  const genBtn = document.getElementById('uaGenCopyStamp');
-  if (genBtn) {
-    genBtn.addEventListener('click', () => {
-      const rec = (document.getElementById('uaCopyRecipient').value || '[Назва установи]').trim();
-      const pur = (document.getElementById('uaCopyPurpose').value || 'виключно для розгляду поданого звернення').trim();
-      const today = new Date().toLocaleDateString('uk-UA');
-      const resBox = document.getElementById('uaCopyStampResult');
-      resBox.textContent = `ЗГІДНО З ОРИГІНАЛОМ. Надано виключно для ${rec} з метою: ${pur}. Поширення, копіювання та передача третім особам ЗАБОРОНЕНІ (ст. 32 Конституції України, ЗУ «Про захист персональних даних»). Дата: ${today}. Підпис: ________ / Власне ім'я ПРІЗВИЩЕ /`;
-      resBox.style.display = 'block';
-    });
-  }
-})();
-</script>
-<!-- === КОМПАКТНІ ЗГОРНУТІ МОДУЛІ САМОЗАХИСТУ (РОЗКРИВАЮТЬСЯ ПО КЛІКУ) === -->
-<div style="max-width:820px; margin:14px auto 95px auto; padding:0 8px; display:flex; flex-direction:column; gap:10px;">
-
-  <!-- 1. ПЕРЕХОПЛЮВАЧ БЛАНКІВ + ФОТО/КАМЕРА OCR -->
-  <details style="border:2px solid #7c3aed; border-radius:12px; background:#fff; padding:12px; color:#1e293b;">
-    <summary style="font-weight:700; font-size:0.98rem; color:#5b21b6; cursor:pointer;">
-      🔄 Перехоплювач бланків («Ми вашу форму не приймаємо») + Фото ▾
+  <!-- 1. ПЕРЕХОПЛЮВАЧ БЛАНКІВ + ФОТО -->
+  <details class="card" style="margin:0; padding:12px 14px; border:1px solid #cbd5e1; border-left:4px solid #7c3aed; border-radius:12px; background:#fff;">
+    <summary style="font-weight:700; font-size:0.95rem; color:#1e293b; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+      <span>🔄 Перехоплювач чужих бланків + Фото</span>
+      <span style="font-size:0.75rem; color:#6d28d9; background:#f3e8ff; padding:2px 8px; border-radius:6px;">ДСТУ 4163:2020</span>
     </summary>
-    <div style="margin-top:10px;">
-      <p style="font-size:0.86rem; margin:0 0 8px 0; color:#475569;">
-        Сфотографуйте нав'язаний бланк банку/ЖЕКу або вставте текст — система виріже кабальні приписки та сформує <b>Дзеркальну Вимогу</b> за ДСТУ 4163:2020.
+    <div style="margin-top:12px; border-top:1px solid #f1f5f9; padding-top:10px;">
+      <p style="font-size:0.85rem; margin:0 0 10px 0; color:#475569; line-height:1.45;">
+        Якщо установа каже <i>«ми вашу форму не приймаємо»</i> — сфотографуйте їхній бланк або вставте текст. Система виріже кабальні приписки та сформує <b>Дзеркальну Вимогу</b> (ст. 5, 7 ЗУ №393/96).
       </p>
-      <label style="display:block; text-align:center; padding:10px; background:#f3e8ff; border:1px dashed #7c3aed; border-radius:8px; color:#5b21b6; font-weight:600; font-size:0.88rem; cursor:pointer; margin-bottom:8px;">
+      <label style="display:block; text-align:center; padding:9px; background:#f8fafc; border:1px dashed #94a3b8; border-radius:8px; color:#334155; font-weight:600; font-size:0.86rem; cursor:pointer; margin-bottom:8px;">
         📷 Сфотографувати / вибрати фото бланка
         <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="window.scanUaBlankPhoto(this)">
       </label>
       <div id="uaBlankOcrStatus" style="display:none; font-size:0.82rem; color:#6d28d9; margin-bottom:8px; font-weight:600;"></div>
-      <input type="text" id="uaIntOrg" placeholder="Назва юрособи та ЄДРПОУ (напр.: ТОВ «...», 12345678)" style="width:100%; box-sizing:border-box; padding:9px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:8px; font-size:0.88rem;">
-      <textarea id="uaIntText" rows="3" placeholder="Тут з'явиться текст з фото або впишіть суть вимоги..." style="width:100%; box-sizing:border-box; padding:9px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:8px; font-size:0.88rem;"></textarea>
-      <button type="button" onclick="window.runUaInt()" style="width:100%; padding:10px; background:#7c3aed; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.9rem;">⚡ Сформувати Дзеркальну Вимогу</button>
-      <textarea id="uaIntResult" rows="8" style="display:none; width:100%; box-sizing:border-box; margin-top:10px; padding:10px; border:1px solid #c4b5fd; border-radius:8px; font-size:0.82rem; background:#faf5ff;"></textarea>
+      <input type="text" id="uaIntOrg" placeholder="Назва юрособи та ЄДРПОУ (напр.: ТОВ «...», 12345678)" style="width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:8px; font-size:0.88rem;">
+      <textarea id="uaIntText" rows="3" placeholder="Текст з фото бланка або суть вашої вимоги..." style="width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:8px; font-size:0.88rem; font-family:inherit;"></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" onclick="window.runUaInt()" style="flex:1 1 180px; padding:10px; background:#1e3a8a; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.88rem;">⚡ Сформувати Дзеркальну Вимогу</button>
+        <button type="button" id="uaIntCopyBtn" onclick="window.copyUaField('uaIntResult')" style="display:none; flex:1 1 120px; padding:10px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.88rem;">📋 Скопіювати</button>
+      </div>
+      <textarea id="uaIntResult" rows="8" style="display:none; width:100%; box-sizing:border-box; margin-top:10px; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.82rem; background:#f8fafc; color:#0f172a; line-height:1.4;"></textarea>
     </div>
   </details>
 
-  <!-- 2. ПОСТ-ІНСТРУКЦІЯ: ЯК ПІДПИСАТИ ТА ВРУЧИТИ (ДСТУ, ПОШТА, КЕП) -->
-  <details style="border:2px solid #2563eb; border-radius:12px; background:#fff; padding:12px; color:#1e293b;">
-    <summary style="font-weight:700; font-size:0.98rem; color:#1e3a8a; cursor:pointer;">
-      📌 Інструкція після створення: підпис ДСТУ, копії, Укрпошта, КЕП ▾
+  <!-- 2. ІНСТРУКЦІЯ ПІСЛЯ СТВОРЕННЯ ДОКУМЕНТА -->
+  <details class="card" style="margin:0; padding:12px 14px; border:1px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:12px; background:#fff;">
+    <summary style="font-weight:700; font-size:0.95rem; color:#1e293b; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+      <span>📌 Що робити після створення: підпис, копії, вручення</span>
+      <span style="font-size:0.75rem; color:#1d4ed8; background:#dbeafe; padding:2px 8px; border-radius:6px;">Гайд</span>
     </summary>
-    <div style="margin-top:10px; font-size:0.88rem; line-height:1.5;">
-      <p style="margin:0 0 6px 0;"><b>1. Підпис за ДСТУ 4163:2020:</b> у шапці пишіть повне ПІБ, а біля підпису — <b>Власне ім'я ПРІЗВИЩЕ</b> (наприклад: <i>Олена КОВАЛЕНКО</i>). Друкуйте у <b>2 примірниках</b>.</p>
-      <p style="margin:0 0 6px 0;"><b>2. Особисто під штамп:</b> на вашому примірнику вимагайте вхідний №, дату, посаду та підпис (ст. 7 ЗУ №393/96). Якщо відмовляють — фіксуйте на відео та йдіть на пошту.</p>
-      <p style="margin:0 0 6px 0;"><b>3. Укрпошта:</b> лише <b>цінний лист з описом вкладення (Форма 107)</b> + повідомлення про вручення. Чек та опис зі штампом пошти — залізний доказ для суду.</p>
-      <p style="margin:0 0 10px 0;"><b>4. Електронно (ст. 5 ЗУ №393/96):</b> збережіть у PDF, накладіть <b>Дія.Підпис</b> на <i>id.gov.ua</i> та надішліть на офіційний e-mail установи.</p>
-      <div style="padding-top:8px; border-top:1px dashed #cbd5e1;">
-        <b>🛡️ Захисний напис на копіях паспорта / квитанцій:</b>
-        <input type="text" id="uaCopyRecipient" placeholder="Кому надається (напр.: АТ «ПриватБанк»)" style="width:100%; box-sizing:border-box; padding:8px; border:1px solid #cbd5e1; border-radius:8px; margin:6px 0;">
-        <button type="button" onclick="window.genUaCopyNote()" style="width:100%; padding:8px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer;">Сформувати захисний напис</button>
-        <div id="uaCopyStampResult" style="display:none; margin-top:8px; padding:8px; background:#ecfdf5; border:1px solid #6ee7b7; border-radius:8px; font-size:0.82rem; color:#065f46;"></div>
+    <div style="margin-top:12px; border-top:1px solid #f1f5f9; padding-top:10px; font-size:0.86rem; line-height:1.5; color:#334155;">
+      <div style="margin-bottom:8px;"><b>1. Підпис за ДСТУ 4163:2020:</b> у шапці пишіть повне ПІБ, а біля підпису — <b>Власне ім'я ПРІЗВИЩЕ</b> (напр.: <i>Олена КОВАЛЕНКО</i>). Друкуйте у <b>2 примірниках</b>.</div>
+      <div style="margin-bottom:8px;"><b>2. Особисто під штамп:</b> вимагайте на вашому примірнику вхідний №, дату, посаду та підпис (ст. 7 ЗУ №393/96). Якщо відмовляють — фіксуйте на відео та йдіть на пошту.</div>
+      <div style="margin-bottom:8px;"><b>3. Укрпошта:</b> лише <b>цінний лист з описом вкладення (Форма 107)</b> + повідомлення про вручення. Опис зі штампом та чек — залізний доказ для суду.</div>
+      <div style="margin-bottom:10px;"><b>4. Електронно (ст. 5 ЗУ №393/96):</b> збережіть у PDF, накладіть <b>Дія.Підпис</b> на <i>id.gov.ua</i> та надішліть на офіційний e-mail установи.</div>
+      <div style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+        <div style="font-weight:600; margin-bottom:6px; color:#0f172a;">🛡️ Захисний напис на копіях паспорта / квитанцій:</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <input type="text" id="uaCopyRecipient" placeholder="Кому надається (напр.: АТ «ПриватБанк»)" style="flex:1 1 180px; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.85rem;">
+          <button type="button" onclick="window.genUaCopyNote()" style="padding:8px 12px; background:#1e3a8a; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.85rem;">Сформувати</button>
+        </div>
+        <div id="uaCopyStampResult" style="display:none; margin-top:8px; padding:8px; background:#fff; border:1px solid #cbd5e1; border-radius:8px; font-size:0.82rem; color:#0f172a;"></div>
       </div>
     </div>
   </details>
 
-  <!-- 3. ПОБУТОВИЙ САМОЗАХИСТ (ЖКГ, БАНКИ, СТРАХОВКИ, ПЕРЕВІРКА МАЙНА) -->
-  <details style="border:2px solid #0f766e; border-radius:12px; background:#fff; padding:12px; color:#1e293b;">
-    <summary style="font-weight:700; font-size:0.98rem; color:#115e59; cursor:pointer;">
-      🛡️ Побутовий самозахист: ЖКГ, Фінмоніторинг, Страховки, Реєстри ▾
+  <!-- 3. ПОБУТОВИЙ САМОЗАХИСТ -->
+  <details class="card" style="margin:0; padding:12px 14px; border:1px solid #cbd5e1; border-left:4px solid #0f766e; border-radius:12px; background:#fff;">
+    <summary style="font-weight:700; font-size:0.95rem; color:#1e293b; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+      <span>🛡️ Побутовий самозахист: ЖКГ, Банки, Страховки, Майно</span>
+      <span style="font-size:0.75rem; color:#0f766e; background:#ccfbf1; padding:2px 8px; border-radius:6px;">4 шаблони</span>
     </summary>
-    <div style="margin-top:10px;">
-      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-        <button type="button" onclick="window.openUaShieldCase('jkh')" style="flex:1 1 140px; padding:8px; border-radius:8px; border:1px solid #0f766e; background:#f0fdfa; color:#115e59; font-weight:600; cursor:pointer; font-size:0.84rem;">🏠 ЖКГ: Акт з 2 сусідами</button>
-        <button type="button" onclick="window.openUaShieldCase('bank')" style="flex:1 1 140px; padding:8px; border-radius:8px; border:1px solid #0f766e; background:#f0fdfa; color:#115e59; font-weight:600; cursor:pointer; font-size:0.84rem;">🏦 Фінмоніторинг банку</button>
-        <button type="button" onclick="window.openUaShieldCase('shop')" style="flex:1 1 140px; padding:8px; border-radius:8px; border:1px solid #0f766e; background:#f0fdfa; color:#115e59; font-weight:600; cursor:pointer; font-size:0.84rem;">🛒 Нав'язана страховка</button>
-        <button type="button" onclick="window.openUaShieldCase('buy')" style="flex:1 1 140px; padding:8px; border-radius:8px; border:1px solid #0f766e; background:#f0fdfa; color:#115e59; font-weight:600; cursor:pointer; font-size:0.84rem;">🔍 Перевірка авто/житла</button>
+    <div style="margin-top:12px; border-top:1px solid #f1f5f9; padding-top:10px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
+        <button type="button" onclick="window.openUaShieldCase('jkh')" style="padding:8px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.82rem; text-align:left;">🏠 ЖКГ: Акт (2 сусіди)</button>
+        <button type="button" onclick="window.openUaShieldCase('bank')" style="padding:8px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.82rem; text-align:left;">🏦 Фінмоніторинг банку</button>
+        <button type="button" onclick="window.openUaShieldCase('shop')" style="padding:8px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.82rem; text-align:left;">🛒 Нав'язана страховка</button>
+        <button type="button" onclick="window.openUaShieldCase('buy')" style="padding:8px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.82rem; text-align:left;">🔍 Перевірка авто/житла</button>
       </div>
-      <div id="uaShieldGuideBox" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px; font-size:0.85rem; line-height:1.45; margin-bottom:8px;"></div>
-      <textarea id="uaShieldDocBox" rows="8" style="display:none; width:100%; box-sizing:border-box; padding:8px; border:1px solid #5eead4; border-radius:8px; font-size:0.8rem; background:#f0fdfa;"></textarea>
+      <div id="uaShieldGuideBox" style="display:none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px; font-size:0.84rem; line-height:1.45; margin-bottom:8px; color:#334155;"></div>
+      <textarea id="uaShieldDocBox" rows="7" style="display:none; width:100%; box-sizing:border-box; padding:9px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.82rem; background:#f8fafc; color:#0f172a; line-height:1.4;"></textarea>
+      <button type="button" id="uaShieldCopyBtn" onclick="window.copyUaField('uaShieldDocBox')" style="display:none; width:100%; margin-top:8px; padding:9px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.86rem;">📋 Скопіювати шаблон</button>
     </div>
   </details>
 
 </div>
 
 <script>
+window.copyUaField = function(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.select();
+  document.execCommand('copy');
+  alert('Скопійовано! Також текст автоматично передано у Конструктор заяв.');
+};
+
 window.scanUaBlankPhoto = function(input) {
-  if (!input.files || !input.files[0]) return;
+  if (!input.files || !input.files) return;
   var st = document.getElementById('uaBlankOcrStatus');
   st.style.display = 'block';
   st.textContent = '⏳ Розпізнаємо текст з фото бланка (5-10 сек)...';
   if (typeof Tesseract !== 'undefined') {
-    Tesseract.recognize(input.files[0], 'ukr+rus').then(function(res) {
+    Tesseract.recognize(input.files, 'ukr+rus').then(function(res) {
       document.getElementById('uaIntText').value = res.data.text;
-      st.textContent = '✅ Текст з фото розпізнано! Натисніть фіолетову кнопку нижче.';
+      st.textContent = '✅ Текст з фото розпізнано! Натисніть кнопку «Сформувати Дзеркальну Вимогу».';
     }).catch(function() {
-      st.textContent = '⚠️ Не вдалося розпізнати фото. Спробуйте чіткіший знімок або впишіть текст вручну.';
+      st.textContent = '⚠️ Не вдалося розпізнати фото. Спробуйте чіткіший знімок або впишіть суть вручну.';
     });
   } else {
-    st.textContent = '⚠️ Модуль фото ще завантажується, спробуйте через 3 секунди.';
+    st.textContent = '⚠️ Модуль розпізнавання фото ще завантажується, спробуйте через 3 секунди.';
   }
 };
 
@@ -5339,52 +5256,6 @@ window.runUaInt = function() {
     'Заявник: [Прізвище Ім\'я По батькові повністю], РНОКПП: [10 цифр]\n' +
     'Адреса: [Індекс, місто, вулиця, буд., кв.], Тел.: [Телефон]\n\n' +
     'ЗАЯВА-ВИМОГА (ст. 1, 19, 20 ЦК України, ст. 5, 7 ЗУ «Про звернення громадян»)\n\n' +
-    'Керуючись принципом юридичної рівності сторін, заявляю вимогу щодо:\n' +
-    (clean || '[Вкажіть суть дії: закриття рахунку, перерахунок, розірвання договору, повернення коштів]') + '\n\n' +
-    'ПРАВОВІ ЗАСТЕРЕЖЕННЯ:\n' +
-    '1. Документ містить усі обов\'язкові реквізити (ч. 7 ст. 5 ЗУ «Про звернення громадян», ДСТУ 4163:2020). Відмова у прийнятті через «внутрішні бланки» є незаконною (ст. 7, 19 ЗУ №393/96).\n' +
-    '2. Я НЕ надаю згоди на зміну умов договору, приєднання до оферт та передачу даних третім особам (ст. 8, 15 ЗУ №2297-VI).\n\n' +
-    'ВИМАГАЮ:\n' +
-    '1. Прийняти та зареєструвати вимогу з відміткою на моєму примірнику (вхідний №, дата, підпис).\n' +
-    '2. Виконати зазначену дію та надати письмову відповідь у строк закону.\n\n' +
-    'Дата: ' + d + '   Підпис: ________ / Власне ім\'я ПРІЗВИЩЕ / (ДСТУ 4163:2020)';
-  var out = document.getElementById('uaIntResult');
-  out.value = doc;
-  out.style.display = 'block';
-  var b = document.getElementById('docCustomText') || document.getElementById('docText');
-  if (b) { b.value = doc; b.dispatchEvent(new Event('input')); }
-};
-
-window.genUaCopyNote = function() {
-  var rec = document.getElementById('uaCopyRecipient').value || '[Назва установи]';
-  var d = new Date().toLocaleDateString('uk-UA');
-  var box = document.getElementById('uaCopyStampResult');
-  box.textContent = 'ЗГІДНО З ОРИГІНАЛОМ. Надано виключно для ' + rec + ' для розгляду звернення від ' + d + '. Поширення та передача третім особам ЗАБОРОНЕНІ (ст. 32 Конституції України). Дата: ' + d + '. Підпис: ________ / Власне ім\'я ПРІЗВИЩЕ /';
-  box.style.display = 'block';
-};
-
-window.openUaShieldCase = function(type) {
-  var g = document.getElementById('uaShieldGuideBox');
-  var b = document.getElementById('uaShieldDocBox');
-  var d = new Date().toLocaleDateString('uk-UA');
-  if (type === 'jkh') {
-    g.innerHTML = '<b>ЖКГ (ст. 27 ЗУ «Про ЖКП»):</b> Заявка на гарячу лінію + Акт-претензія з <b>2 сусідами</b> + цінний лист Ф.107.';
-    b.value = 'АКТ-ПРЕТЕНЗІЯ (ст. 27 ЗУ «Про ЖКП»)\nДата: ' + d + '\nВиконавець: [Назва, ЄДРПОУ]. Заявка № [Номер].\nВимагаю перерахунок.\nПідписи 2 сусідів:\n1. ________ / Ім\'я ПРІЗВИЩЕ /\n2. ________ / Ім\'я ПРІЗВИЩЕ /';
-  } else if (type === 'bank') {
-    g.innerHTML = '<b>Фінмоніторинг (ст. 1075 ЦК):</b> Банк зобов\'язаний переказати залишок коштів на ваш рахунок в іншому банку.';
-    b.value = 'ВИМОГА (ст. 1074, 1075 ЦК)\nВимагаю зняти обмеження з IBAN [UA...] або переказати залишок на IBAN [UA...] за 3 дні.\nДата: ' + d + ' Підпис: ________ / Ім\'я ПРІЗВИЩЕ /';
-  } else if (type === 'shop') {
-    g.innerHTML = '<b>Нав\'язана страховка (ст. 19 ЗУ №1023-XII):</b> Повернення 100% коштів за невикористаний сертифікат/страховку.';
-    b.value = 'ЗАЯВА-ВИМОГА (ст. 19 ЗУ №1023-XII)\nВідмовляюсь від нав\'язаної послуги за чеком № [Номер]. Вимагаю повернути [Сума] грн на IBAN [UA...] за 7 днів.\nДата: ' + d + ' Підпис: ________ / Ім\'я ПРІЗВИЩЕ /';
-  } else if (type === 'buy') {
-    g.innerHTML = '<b>Перевірка майна:</b> 1. Витяг ДРРП у Дії. 2. ЄРБ (erb.minjust.gov.ua). 3. ЄДРСР. 4. VIN-код у Дії.';
-    b.value = 'ЗАСТЕРЕЖЕННЯ ПРОДАВЦЯ\nГарантую відсутність арештів, іпотек та боргів у ЄРБ.\nДата: ' + d + ' Підпис: ________ / Ім\'я ПРІЗВИЩЕ /';
-  }
-  g.style.display = 'block';
-  b.style.display = 'block';
-  var t = document.getElementById('docCustomText') || document.getElementById('docText');
-  if (t) { t.value = b.value; t.dispatchEvent(new Event('input')); }
-};
 </script>
 </body>
 </html>
