@@ -467,10 +467,11 @@
   }
 
   @media print {
+    @page { size: A4; margin: 18mm 12mm 18mm 22mm; }
     .sticky-bar, .modal-backdrop { display: none !important; }
     body * { visibility: hidden; }
     #printArea, #printArea * { visibility: visible; }
-    #printArea { position: absolute; left: 0; top: 0; width: 100%; border: none; box-shadow: none; padding: 0; margin: 0; }
+    #printArea { position: absolute; left: 0; top: 0; width: 100% !important; max-width: 100% !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; font-size: 12pt !important; white-space: pre-wrap !important; }
   }
 </style>
 </head>
@@ -950,10 +951,20 @@
           <button type="button" class="btn btn-outline" onclick="sendEmail()">📧 Email</button>
         </div>
 
-        <div style="margin-top:12px; padding:8px 12px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:8px; font-size:0.84rem; font-weight:700; color:#1e3a8a;">
-          👁️ Попередній перегляд документа (оновлюється автоматично під час заповнення):
+        <div style="margin-top:10px; padding:9px 11px; border-radius:8px; background:#f0fdfa; border:1.5px solid #5eead4; font-size:0.82rem; color:#115e59; line-height:1.45;">
+          <strong>🛡️ 3 способи оформити документ (Вільна форма + 2 примірники — ст. 5, 7 ЗУ «Про звернення громадян»):</strong><br>
+          1) У критичній ситуації — <b>перепишіть шаблон від руки на аркуші паперу</b> (2 прим.);<br>
+          2) Якщо є час — роздрукуйте і надішліть цінним листом з описом <b>Ф.107</b> (впишіть номер <b>РПО</b> всередину листа до заклеювання конверта);<br>
+          3) Або завантажте PDF/.DOC, підпишіть КЕП (Дія.Підпис) і надішліть електронно.
         </div>
-        <div id="printArea" class="doc-preview"></div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding:8px 12px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:8px; font-size:0.84rem; font-weight:700; color:#1e3a8a;">
+          <span>👁️ Попередній перегляд (оновлюється автоматично):</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="doorPrevFit" class="btn btn-primary" style="min-height:34px; padding:4px 10px; font-size:0.78rem;" onclick="setDoorPreviewMode('fit')">📱 Зручно на екрані</button>
+            <button type="button" id="doorPrevA4" class="btn btn-outline" style="min-height:34px; padding:4px 10px; font-size:0.78rem;" onclick="setDoorPreviewMode('a4')">📄 Як на папері А4</button>
+          </div>
+        </div>
+        <div id="printArea" class="doc-preview" style="font-size:11pt; line-height:1.42; overflow-wrap:break-word; word-break:break-word;"></div>
       </div>
     </div>
   </div>
@@ -1863,6 +1874,29 @@ function updateAuthCheck(cb) {
 
 function closePrompter() {
   document.getElementById('prompterModal').classList.remove('open');
+}
+
+
+function setDoorPreviewMode(mode) {
+  const pa = document.getElementById('printArea');
+  const bFit = document.getElementById('doorPrevFit');
+  const bA4 = document.getElementById('doorPrevA4');
+  if (!pa) return;
+  if (mode === 'a4') {
+    pa.style.fontSize = '12pt';
+    pa.style.padding = '22px 20px';
+    pa.style.maxWidth = '794px';
+    pa.style.margin = '12px auto 0';
+    if (bA4) bA4.className = 'btn btn-primary';
+    if (bFit) bFit.className = 'btn btn-outline';
+  } else {
+    pa.style.fontSize = '10.5pt';
+    pa.style.padding = '14px 12px';
+    pa.style.maxWidth = '100%';
+    pa.style.margin = '10px 0 0';
+    if (bFit) bFit.className = 'btn btn-primary';
+    if (bA4) bA4.className = 'btn btn-outline';
+  }
 }
 
 loadFromLocal();
