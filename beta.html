@@ -5257,6 +5257,76 @@ window.runUaInt = function() {
     'Адреса: [Індекс, місто, вулиця, буд., кв.], Тел.: [Телефон]\n\n' +
     'ЗАЯВА-ВИМОГА (ст. 1, 19, 20 ЦК України, ст. 5, 7 ЗУ «Про звернення громадян»)\n\n' +
 </script>
+<script>
+(function() {
+  var fileInp = document.querySelector('input[onchange*="scanUaBlankPhoto"]');
+  if (fileInp) {
+    fileInp.removeAttribute('capture');
+    fileInp.setAttribute('accept', 'image/*');
+  }
+
+  window.scanUaBlankPhoto = function(input) {
+    if (!input.files || !input.files[0]) return;
+    var st = document.getElementById('uaBlankOcrStatus');
+    st.style.display = 'block';
+    st.textContent = '⏳ Розпізнаємо текст з фото бланка (5-10 сек)...';
+    if (typeof Tesseract !== 'undefined') {
+      Tesseract.recognize(input.files[0], 'ukr+rus').then(function(res) {
+        document.getElementById('uaIntText').value = res.data.text;
+        st.textContent = '✅ Текст з фото розпізнано! Натисніть «Сформувати Дзеркальну Вимогу».';
+      }).catch(function() {
+        st.textContent = '⚠️ Не вдалося розпізнати фото. Спробуйте чіткіший знімок або впишіть текст вручну.';
+      });
+    } else {
+      st.textContent = '⚠️ Модуль фото ще завантажується, зачекайте 3 секунди.';
+    }
+  };
+
+  var extraTools = document.querySelector('details summary')?.closest('div[style*="max-width:820px"]');
+  var footerMarkers = Array.from(document.querySelectorAll('div, p, footer')).filter(function(el) {
+    return el.textContent && el.textContent.indexOf('Правове застереження:') !== -1 && el.textContent.length < 700;
+  });
+  if (extraTools && footerMarkers.length > 0) {
+    var footerBlock = footerMarkers[0].parentElement;
+    if (footerBlock && footerBlock.parentElement) {
+      extraTools.style.margin = '14px auto';
+      footerBlock.parentElement.insertBefore(extraTools, footerBlock);
+    }
+  }
+
+  var titlesToCollapse = [
+    'Розвідка опонента та перевірка реєстрів',
+    'Активний калькулятор процесуальних строків',
+    'Повний гайд 100% дистанційної подачі'
+  ];
+
+  titlesToCollapse.forEach(function(titleText) {
+    var headings = Array.from(document.querySelectorAll('h2, h3, div')).filter(function(el) {
+      return el.children.length === 0 && el.textContent && el.textContent.indexOf(titleText) !== -1;
+    });
+    if (headings.length > 0) {
+      var card = headings[0].closest('.card') || headings[0].parentElement;
+      if (card && !card.dataset.collapsedReady) {
+        card.dataset.collapsedReady = '1';
+        var det = document.createElement('details');
+        det.className = 'card';
+        det.style.cssText = 'margin:10px auto; padding:12px 14px; border:1px solid #cbd5e1; border-radius:12px; background:#fff;';
+        var sum = document.createElement('summary');
+        sum.style.cssText = 'font-weight:700; font-size:0.96rem; color:#1e3a8a; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center;';
+        sum.innerHTML = '<span>' + headings[0].textContent.trim() + '</span><span style="font-size:0.78rem; color:#64748b; font-weight:500;">Розгорнути ▾</span>';
+        headings[0].style.display = 'none';
+        card.parentNode.insertBefore(det, card);
+        det.appendChild(sum);
+        det.appendChild(card);
+        card.style.boxShadow = 'none';
+        card.style.border = 'none';
+        card.style.padding = '10px 0 0 0';
+        card.style.margin = '0';
+      }
+    }
+  });
+})();
+</script>
 </body>
 </html>
 
