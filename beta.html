@@ -5249,33 +5249,104 @@ var regList = [
   }
 })();
 </script>
-<!-- МОДУЛЬ 2: ПЕРЕХОПЛЮВАЧ БЛАНКІВ -->
-<div id="uaBlankInterceptorCard" class="card" style="margin:16px auto 90px auto;max-width:820px;border:2px solid #7c3aed;border-radius:14px;padding:16px;background:#fff;color:#1e293b;">
-  <h3 style="margin:0 0 8px 0;font-size:1.05rem;color:#5b21b6;">🔄 Перехоплювач бланків («Ми вашу форму не приймаємо»)</h3>
-  <p style="font-size:0.88rem;margin:0 0 10px 0;color:#475569;">Вставте текст із бланка банку, ЖЕКу чи магазину — система сформує <b>Дзеркальну Вимогу</b> за ДСТУ 4163:2020, яку юрособа зобов'язана прийняти.</p>
-  <input type="text" id="uaIntOrg" placeholder="Назва юрособи та ЄДРПОУ (напр.: ТОВ «...», 12345678)" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;">
-  <textarea id="uaIntText" rows="3" placeholder="Вставте текст із чужого бланка або опишіть суть звернення..." style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;"></textarea>
-  <button type="button" onclick="window.runUaInt()" style="width:100%;padding:10px;background:#7c3aed;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;">⚡ Сформувати Дзеркальну Вимогу</button>
-  <textarea id="uaIntResult" rows="8" style="display:none;width:100%;box-sizing:border-box;margin-top:10px;padding:10px;border:1px solid #c4b5fd;border-radius:8px;font-size:0.82rem;background:#faf5ff;"></textarea>
+<!-- === КОМПАКТНІ ЗГОРНУТІ МОДУЛІ САМОЗАХИСТУ (РОЗКРИВАЮТЬСЯ ПО КЛІКУ) === -->
+<div style="max-width:820px; margin:14px auto 95px auto; padding:0 8px; display:flex; flex-direction:column; gap:10px;">
+
+  <!-- 1. ПЕРЕХОПЛЮВАЧ БЛАНКІВ + ФОТО/КАМЕРА OCR -->
+  <details style="border:2px solid #7c3aed; border-radius:12px; background:#fff; padding:12px; color:#1e293b;">
+    <summary style="font-weight:700; font-size:0.98rem; color:#5b21b6; cursor:pointer;">
+      🔄 Перехоплювач бланків («Ми вашу форму не приймаємо») + Фото ▾
+    </summary>
+    <div style="margin-top:10px;">
+      <p style="font-size:0.86rem; margin:0 0 8px 0; color:#475569;">
+        Сфотографуйте нав'язаний бланк банку/ЖЕКу або вставте текст — система виріже кабальні приписки та сформує <b>Дзеркальну Вимогу</b> за ДСТУ 4163:2020.
+      </p>
+      <label style="display:block; text-align:center; padding:10px; background:#f3e8ff; border:1px dashed #7c3aed; border-radius:8px; color:#5b21b6; font-weight:600; font-size:0.88rem; cursor:pointer; margin-bottom:8px;">
+        📷 Сфотографувати / вибрати фото бланка
+        <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="window.scanUaBlankPhoto(this)">
+      </label>
+      <div id="uaBlankOcrStatus" style="display:none; font-size:0.82rem; color:#6d28d9; margin-bottom:8px; font-weight:600;"></div>
+      <input type="text" id="uaIntOrg" placeholder="Назва юрособи та ЄДРПОУ (напр.: ТОВ «...», 12345678)" style="width:100%; box-sizing:border-box; padding:9px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:8px; font-size:0.88rem;">
+      <textarea id="uaIntText" rows="3" placeholder="Тут з'явиться текст з фото або впишіть суть вимоги..." style="width:100%; box-sizing:border-box; padding:9px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:8px; font-size:0.88rem;"></textarea>
+      <button type="button" onclick="window.runUaInt()" style="width:100%; padding:10px; background:#7c3aed; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.9rem;">⚡ Сформувати Дзеркальну Вимогу</button>
+      <textarea id="uaIntResult" rows="8" style="display:none; width:100%; box-sizing:border-box; margin-top:10px; padding:10px; border:1px solid #c4b5fd; border-radius:8px; font-size:0.82rem; background:#faf5ff;"></textarea>
+    </div>
+  </details>
+
+  <!-- 2. ПОСТ-ІНСТРУКЦІЯ: ЯК ПІДПИСАТИ ТА ВРУЧИТИ (ДСТУ, ПОШТА, КЕП) -->
+  <details style="border:2px solid #2563eb; border-radius:12px; background:#fff; padding:12px; color:#1e293b;">
+    <summary style="font-weight:700; font-size:0.98rem; color:#1e3a8a; cursor:pointer;">
+      📌 Інструкція після створення: підпис ДСТУ, копії, Укрпошта, КЕП ▾
+    </summary>
+    <div style="margin-top:10px; font-size:0.88rem; line-height:1.5;">
+      <p style="margin:0 0 6px 0;"><b>1. Підпис за ДСТУ 4163:2020:</b> у шапці пишіть повне ПІБ, а біля підпису — <b>Власне ім'я ПРІЗВИЩЕ</b> (наприклад: <i>Олена КОВАЛЕНКО</i>). Друкуйте у <b>2 примірниках</b>.</p>
+      <p style="margin:0 0 6px 0;"><b>2. Особисто під штамп:</b> на вашому примірнику вимагайте вхідний №, дату, посаду та підпис (ст. 7 ЗУ №393/96). Якщо відмовляють — фіксуйте на відео та йдіть на пошту.</p>
+      <p style="margin:0 0 6px 0;"><b>3. Укрпошта:</b> лише <b>цінний лист з описом вкладення (Форма 107)</b> + повідомлення про вручення. Чек та опис зі штампом пошти — залізний доказ для суду.</p>
+      <p style="margin:0 0 10px 0;"><b>4. Електронно (ст. 5 ЗУ №393/96):</b> збережіть у PDF, накладіть <b>Дія.Підпис</b> на <i>id.gov.ua</i> та надішліть на офіційний e-mail установи.</p>
+      <div style="padding-top:8px; border-top:1px dashed #cbd5e1;">
+        <b>🛡️ Захисний напис на копіях паспорта / квитанцій:</b>
+        <input type="text" id="uaCopyRecipient" placeholder="Кому надається (напр.: АТ «ПриватБанк»)" style="width:100%; box-sizing:border-box; padding:8px; border:1px solid #cbd5e1; border-radius:8px; margin:6px 0;">
+        <button type="button" onclick="window.genUaCopyNote()" style="width:100%; padding:8px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer;">Сформувати захисний напис</button>
+        <div id="uaCopyStampResult" style="display:none; margin-top:8px; padding:8px; background:#ecfdf5; border:1px solid #6ee7b7; border-radius:8px; font-size:0.82rem; color:#065f46;"></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 3. ПОБУТОВИЙ САМОЗАХИСТ (ЖКГ, БАНКИ, СТРАХОВКИ, ПЕРЕВІРКА МАЙНА) -->
+  <details style="border:2px solid #0f766e; border-radius:12px; background:#fff; padding:12px; color:#1e293b;">
+    <summary style="font-weight:700; font-size:0.98rem; color:#115e59; cursor:pointer;">
+      🛡️ Побутовий самозахист: ЖКГ, Фінмоніторинг, Страховки, Реєстри ▾
+    </summary>
+    <div style="margin-top:10px;">
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+        <button type="button" onclick="window.openUaShieldCase('jkh')" style="flex:1 1 140px; padding:8px; border-radius:8px; border:1px solid #0f766e; background:#f0fdfa; color:#115e59; font-weight:600; cursor:pointer; font-size:0.84rem;">🏠 ЖКГ: Акт з 2 сусідами</button>
+        <button type="button" onclick="window.openUaShieldCase('bank')" style="flex:1 1 140px; padding:8px; border-radius:8px; border:1px solid #0f766e; background:#f0fdfa; color:#115e59; font-weight:600; cursor:pointer; font-size:0.84rem;">🏦 Фінмоніторинг банку</button>
+        <button type="button" onclick="window.openUaShieldCase('shop')" style="flex:1 1 140px; padding:8px; border-radius:8px; border:1px solid #0f766e; background:#f0fdfa; color:#115e59; font-weight:600; cursor:pointer; font-size:0.84rem;">🛒 Нав'язана страховка</button>
+        <button type="button" onclick="window.openUaShieldCase('buy')" style="flex:1 1 140px; padding:8px; border-radius:8px; border:1px solid #0f766e; background:#f0fdfa; color:#115e59; font-weight:600; cursor:pointer; font-size:0.84rem;">🔍 Перевірка авто/житла</button>
+      </div>
+      <div id="uaShieldGuideBox" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px; font-size:0.85rem; line-height:1.45; margin-bottom:8px;"></div>
+      <textarea id="uaShieldDocBox" rows="8" style="display:none; width:100%; box-sizing:border-box; padding:8px; border:1px solid #5eead4; border-radius:8px; font-size:0.8rem; background:#f0fdfa;"></textarea>
+    </div>
+  </details>
+
 </div>
+
 <script>
+window.scanUaBlankPhoto = function(input) {
+  if (!input.files || !input.files[0]) return;
+  var st = document.getElementById('uaBlankOcrStatus');
+  st.style.display = 'block';
+  st.textContent = '⏳ Розпізнаємо текст з фото бланка (5-10 сек)...';
+  if (typeof Tesseract !== 'undefined') {
+    Tesseract.recognize(input.files[0], 'ukr+rus').then(function(res) {
+      document.getElementById('uaIntText').value = res.data.text;
+      st.textContent = '✅ Текст з фото розпізнано! Натисніть фіолетову кнопку нижче.';
+    }).catch(function() {
+      st.textContent = '⚠️ Не вдалося розпізнати фото. Спробуйте чіткіший знімок або впишіть текст вручну.';
+    });
+  } else {
+    st.textContent = '⚠️ Модуль фото ще завантажується, спробуйте через 3 секунди.';
+  }
+};
+
 window.runUaInt = function() {
   var raw = document.getElementById('uaIntText').value;
-  var org = document.getElementById('uaIntOrg').value;
-  if (!org) org = '[Назва юрособи, ЄДРПОУ, адреса з ЄДР]';
+  var org = document.getElementById('uaIntOrg').value || '[Повна назва юрособи, ЄДРПОУ, адреса з ЄДР]';
   var d = new Date().toLocaleDateString('uk-UA');
+  var clean = raw.replace(/прошу\s+/gi, '').replace(/підписанням[\s\S]*/gi, '').replace(/надаю\s+згоду[\s\S]*/gi, '').trim();
   var doc = 'Вих. № ВХ-' + d.replace(/\./g, '') + '/01 від ' + d + '\n\n' +
     'Кому: ' + org + '\n' +
-    'Заявник: [ПІБ повністю], РНОКПП: [10 цифр]\n' +
-    'Адреса: [Індекс, місто, вулиця, буд., кв.], Тел.: [Тел]\n\n' +
-    'ЗАЯВА-ВИМОГА (ст. 1, 19, 20 ЦК, ст. 5, 7 ЗУ №393/96)\n\n' +
-    'Заявляю вимогу щодо:\n' + (raw || '[Суть дії]') + '\n\n' +
-    'ЗАСТЕРЕЖЕННЯ:\n' +
-    '1. Відмова у прийнятті через внутрішні бланки є незаконною (ст. 7, 19 ЗУ «Про звернення громадян»).\n' +
-    '2. НЕ надаю згоди на зміну умов договору та передачу даних третім особам (ст. 8, 15 ЗУ №2297-VI).\n\n' +
+    'Заявник: [Прізвище Ім\'я По батькові повністю], РНОКПП: [10 цифр]\n' +
+    'Адреса: [Індекс, місто, вулиця, буд., кв.], Тел.: [Телефон]\n\n' +
+    'ЗАЯВА-ВИМОГА (ст. 1, 19, 20 ЦК України, ст. 5, 7 ЗУ «Про звернення громадян»)\n\n' +
+    'Керуючись принципом юридичної рівності сторін, заявляю вимогу щодо:\n' +
+    (clean || '[Вкажіть суть дії: закриття рахунку, перерахунок, розірвання договору, повернення коштів]') + '\n\n' +
+    'ПРАВОВІ ЗАСТЕРЕЖЕННЯ:\n' +
+    '1. Документ містить усі обов\'язкові реквізити (ч. 7 ст. 5 ЗУ «Про звернення громадян», ДСТУ 4163:2020). Відмова у прийнятті через «внутрішні бланки» є незаконною (ст. 7, 19 ЗУ №393/96).\n' +
+    '2. Я НЕ надаю згоди на зміну умов договору, приєднання до оферт та передачу даних третім особам (ст. 8, 15 ЗУ №2297-VI).\n\n' +
     'ВИМАГАЮ:\n' +
-    '1. Прийняти та зареєструвати вимогу з відміткою на моєму примірнику.\n' +
-    '2. Виконати дію та надати письмову відповідь у строк закону.\n\n' +
+    '1. Прийняти та зареєструвати вимогу з відміткою на моєму примірнику (вхідний №, дата, підпис).\n' +
+    '2. Виконати зазначену дію та надати письмову відповідь у строк закону.\n\n' +
     'Дата: ' + d + '   Підпис: ________ / Власне ім\'я ПРІЗВИЩЕ / (ДСТУ 4163:2020)';
   var out = document.getElementById('uaIntResult');
   out.value = doc;
@@ -5283,56 +5354,20 @@ window.runUaInt = function() {
   var b = document.getElementById('docCustomText') || document.getElementById('docText');
   if (b) { b.value = doc; b.dispatchEvent(new Event('input')); }
 };
-</script>
-<!-- === МОДУЛЬ 3: 4 АЛГОРИТМИ ПОБУТОВОГО САМОЗАХИСТУ + ШАБЛОНИ === -->
-<div id="uaEverydayShieldCard" class="card" style="margin:16px auto 110px auto;max-width:820px;border:2px solid #0f766e;border-radius:14px;padding:16px;background:#fff;color:#1e293b;">
-  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-    <h3 style="margin:0;font-size:1.05rem;color:#115e59;">🛡️ Побутовий самозахист: 4 приховані алгоритми + заяви</h3>
-    <span style="font-size:0.75rem;background:#ccfbf1;color:#115e59;padding:3px 8px;border-radius:6px;font-weight:600;">ЖКГ • Банки • Товари • Реєстри</span>
-  </div>
-  <p style="font-size:0.88rem;margin:0 0 10px 0;color:#475569;">Натисніть на вашу ситуацію — отримаєте покроковий алгоритм дій та готовий документ для заповнення:</p>
 
-  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
-    <button type="button" onclick="window.openUaShieldCase('jkh')" style="flex:1 1 150px;padding:9px;border-radius:8px;border:1px solid #0f766e;background:#f0fdfa;color:#115e59;font-weight:600;cursor:pointer;font-size:0.85rem;">🏠 ЖКГ: Акт-претензія</button>
-    <button type="button" onclick="window.openUaShieldCase('bank')" style="flex:1 1 150px;padding:9px;border-radius:8px;border:1px solid #0f766e;background:#f0fdfa;color:#115e59;font-weight:600;cursor:pointer;font-size:0.85rem;">🏦 Фінмоніторинг банку</button>
-    <button type="button" onclick="window.openUaShieldCase('shop')" style="flex:1 1 150px;padding:9px;border-radius:8px;border:1px solid #0f766e;background:#f0fdfa;color:#115e59;font-weight:600;cursor:pointer;font-size:0.85rem;">🛒 Нав'язана страховка</button>
-    <button type="button" onclick="window.openUaShieldCase('buy')" style="flex:1 1 150px;padding:9px;border-radius:8px;border:1px solid #0f766e;background:#f0fdfa;color:#115e59;font-weight:600;cursor:pointer;font-size:0.85rem;">🔍 Перевірка авто/квартири</button>
-  </div>
-
-  <div id="uaShieldGuideBox" style="display:none;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-size:0.88rem;line-height:1.5;margin-bottom:10px;"></div>
-  <textarea id="uaShieldDocBox" rows="9" style="display:none;width:100%;box-sizing:border-box;padding:10px;border:1px solid #5eead4;border-radius:8px;font-size:0.82rem;background:#f0fdfa;color:#0f172a;"></textarea>
-</div>
-
-<script>
-window.openUaShieldCase = function(type) {
-  var guide = document.getElementById('uaShieldGuideBox');
-  var docBox = document.getElementById('uaShieldDocBox');
+window.genUaCopyNote = function() {
+  var rec = document.getElementById('uaCopyRecipient').value || '[Назва установи]';
   var d = new Date().toLocaleDateString('uk-UA');
-  var html = '';
-  var tpl = '';
-
-  if (type === 'jkh') {
-    html = '<b>Алгоритм ЖКГ (ст. 27 ЗУ «Про житлово-комунальні послуги»):</b><br>1. Зафіксуйте заявку на гарячій лінії постачальника (запишіть номер і час звернення).<br>2. Якщо представник не прибув у строк або відмовився підписати акт — підпишіть <b>Акт-претензію самі та залучіть підписи не менше 2 споживачів (сусідів)</b>.<br>3. Надішліть Акт цінним листом з описом Ф.107 — через 5 робочих днів без відповіді акт вважається визнаним, а постачальник зобов\'язаний зробити перерахунок.';
-    tpl = 'АКТ-ПРЕТЕНЗІЯ\nпро ненадання / надання не в повному обсязі або неналежної якості комунальних послуг\n(складено відповідно до ст. 27 Закону України «Про житлово-комунальні послуги»)\n\nМісто: [Назва міста]                                          Дата: ' + d + '\n\nСпоживач: [Прізвище Ім\'я По батькові], адреса: [Місто, вулиця, буд., кв.], особовий рахунок № [Номер].\nВиконавець послуги: [Назва керуючої компанії / водоканалу / тепломережі, ЄДРПОУ].\n\nЦим Актом зафіксовано факт порушення надання послуги з [вказати: централізованого опалення / гарячого водопостачання / утримання будинку], а саме: [описати: температура в кімнаті +14°C замість +18°C / відсутність води з __.__.2026].\nЗаявку споживача зафіксовано ' + d + ' о __:__ за № [Номер заявки]. Представник виконавця на виклик не з\'явився (або відмовився від підпису).\n\nВИМАГАЮ: провести перерахунок розміру плати за весь період неналежного надання послуги.\n\nСпоживач: ____________ / Власне ім\'я ПРІЗВИЩЕ /\nПідписи 2 споживачів (сусідів) згідно з ч. 5 ст. 27 ЗУ «Про ЖКП»:\n1. ____________ / Власне ім\'я ПРІЗВИЩЕ /, кв. ___\n2. ____________ / Власне ім\'я ПРІЗВИЩЕ /, кв. ___';
-  } else if (type === 'bank') {
-    html = '<b>Алгоритм при блокуванні картки банком (ст. 1075 ЦК України, ст. 15 ЗУ № 361-IX):</b><br>1. Надішліть письмову вимогу надати перелік документів, необхідних для підтвердження походження коштів, та розблокувати рахунок.<br>2. Якщо банк розриває ділові відносини в односторонньому порядку — <b>він НЕ має права утримувати ваші гроші</b> і зобов\'язаний переказати залишок на ваш рахунок в іншому банку за вашою заявою (ч. 2 ст. 1075 ЦК).';
-    tpl = 'Кому: [Назва банку, ЄДРПОУ, юридична адреса]\nВід: [Прізвище Ім\'я По батькові], РНОКПП: [10 цифр], Тел.: [Телефон]\n\nВИМОГА\nпро зняття обмежень із рахунку / перерахування залишку власних коштів\n(ст. 1066, 1074, 1075 Цивільного кодексу України)\n\nПовідомляю про безпідставне обмеження видаткових операцій за моїм поточним рахунком IBAN [UA...].\nЗгідно зі ст. 1074 ЦК України обмеження прав клієнта щодо розпоряджання грошовими коштами на рахунку не допускається, крім випадків, прямо встановлених законом.\n\nВИМАГАЮ у 3-денний строк:\n1. Відновити повноцінне обслуговування мого рахунку IBAN [UA...] або надати письмове обґрунтування підстав обмеження.\n2. У разі прийняття банком рішення про відмову від підтримання ділових відносин — на підставі ч. 2 ст. 1075 ЦК України негайно перерахувати весь залишок власних грошових коштів на мій рахунок в іншому банку: IBAN [UA... в іншому банку], отримувач: [ПІБ, РНОКПП].\n\nДата: ' + d + '          Підпис: ____________ / Власне ім\'я ПРІЗВИЩЕ / (ДСТУ 4163:2020)';
-  } else if (type === 'shop') {
-    html = '<b>Алгоритм повернення нав\'язаних страховок, сертифікатів та дод. послуг (ст. 10, 18, 19 ЗУ «Про захист прав споживачів»):</b><br>1. Заборонено обумовлювати придбання одного товару/кредиту обов\'язковим придбанням іншого товару чи послуги (ч. 2 ст. 19 ЗУ № 1023-XII).<br>2. Якщо послугою ви ще не скористалися (сертифікат налаштування, дод. гарантія, страховка) — подайте письмову заяву про відмову та повернення 100% сплачених коштів.';
-    tpl = 'Кому: [Назва продавця / страхової компанії / банку, ЄДРПОУ]\nВід: [Прізвище Ім\'я По батькові], РНОКПП: [10 цифр], Адреса: [Адреса]\n\nЗАЯВА-ВИМОГА\nпро відмову від нав\'язаної додаткової послуги та повернення коштів\n(ст. 10, 18, 19 ЗУ «Про захист прав споживачів»)\n\n' + d + ' при придбанні товару / оформленні договору № [Номер] мені було включено до оплати додаткову послугу [назва сертифіката / страховки / пакету] вартістю [Сума] грн (фіскальний чек / квитанція № [Номер]).\nПослуга фактично не надавалась, фактом її використання я не користувався. Згідно з ч. 2 ст. 19 ЗУ «Про захист прав споживачів» нав\'язування додаткових послуг є нечесною підприємницькою практикою.\n\nВИМАГАЮ:\n1. Розірвати договір надання зазначеної додаткової послуги з дати подання цієї заяви.\n2. Повернути сплачені мною кошти у розмірі [Сума] грн на мій банківський рахунок IBAN [UA...] у 7-денний строк.\n\nДата: ' + d + '          Підпис: ____________ / Власне ім\'я ПРІЗВИЩЕ / (ДСТУ 4163:2020)';
-  } else if (type === 'buy') {
-    html = '<b>Чек-лист перевірки нерухомості / авто за 15 хвилин (щоб не втратити гроші):</b><br>• <b>Крок 1 (ДРРП через Дію):</b> замовляйте витяг на об\'єкт самі за 40 грн прямо перед угодою — перевірте іпотеки, арешти, заборони та підставу власності (спадщина чи свіже дарування — зона ризику).<br>• <b>Крок 2 (ЄРБ + АСВП):</b> перевірте продавця за ПІБ та РНОКПП у Єдиному реєстрі боржників — якщо продавець там є, угоду можуть визнати фіктивною як укладену на шкоду кредиторам.<br>• <b>Крок 3 (ЄДРСР):</b> перевірте номер кадастру/адресу/ПІБ продавця у судовому реєстрі на наявність спорів про поділ майна подружжя.<br>• <b>Крок 4 (Авто):</b> перевірка за VIN-кодом у Кабінеті водія / Дії + окрема згода другого з подружжя при купівлі дорогого авто.';
-    tpl = 'РОЗПИСКА / ЗАСТЕРЕЖЕННЯ ДО ДОГОВОРУ КУПІВЛІ-ПРОДАЖУ\n\nПродавець [Прізвище Ім\'я По батькові, РНОКПП] гарантує, що на момент укладення договору відчужуване майно не перебуває під арештом, у заставі (іпотеці), податковій заставі, не є предметом судового спору, прав третіх осіб або неповнолітніх дітей, а сам Продавець не має невиконаних грошових зобов\'язань у Єдиному реєстрі боржників.\nУ разі виявлення прихованих обтяжень або визнання правочину недійсним з вини Продавця, останній зобов\'язується повернути Покупцю 100% отриманої суми протягом 3 банківських днів та відшкодувати всі збитки.\n\nДата: ' + d + '          Підпис Продавця: ____________ / Власне ім\'я ПРІЗВИЩЕ /';
-  }
-
-  guide.innerHTML = html;
-  guide.style.display = 'block';
-  docBox.value = tpl;
-  docBox.style.display = 'block';
-
-  var b = document.getElementById('docCustomText') || document.getElementById('docText');
-  if (b) { b.value = tpl; b.dispatchEvent(new Event('input')); }
+  var box = document.getElementById('uaCopyStampResult');
+  box.textContent = 'ЗГІДНО З ОРИГІНАЛОМ. Надано виключно для ' + rec + ' для розгляду звернення від ' + d + '. Поширення та передача третім особам ЗАБОРОНЕНІ (ст. 32 Конституції України). Дата: ' + d + '. Підпис: ________ / Власне ім\'я ПРІЗВИЩЕ /';
+  box.style.display = 'block';
 };
-</script>
+
+window.openUaShieldCase = function(type) {
+  var g = document.getElementById('uaShieldGuideBox');
+  var b = document.getElementById('uaShieldDocBox');
+  var d = new Date().toLocaleDateString('uk-UA');
+  if (type === 'jkh') {
+    </script>
 </body>
 </html>
