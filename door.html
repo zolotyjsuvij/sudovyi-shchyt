@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Спокійний Захист — Юридичний Щит (v13)</title>
+<title>Спокійний Захист — Юридичний Щит (v14)</title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -480,7 +480,7 @@
 <header>
   <h1>🛡️ СПОКІЙНИЙ ЗАХИСТ: Юридичний Щит</h1>
   <p>Оберіть вашу поточну ситуацію — навігатор покаже лише потрібні дії та документи (ДСТУ 4163:2020).</p>
-  <p style="margin:6px auto 0;"><a href="index.html" style="color:#bfdbfe; font-weight:700; text-decoration:underline;">⚖️ Повний навігатор «Судовий Щит» (68 форм, Екстрений режим, Аналізатор, Строки)</a></p>
+  <p style="margin:6px auto 0;"><a id="courtShieldLink" href="index.html" style="color:#bfdbfe; font-weight:700; text-decoration:underline;">⚖️ Повний навігатор «Судовий Щит» (70 форм, Екстрений режим, Аналізатор, Строки)</a></p>
 </header>
 
 <div class="container">
@@ -577,7 +577,7 @@
       <ul style="margin:6px 0 0 18px; padding:0; font-size:0.92rem;">
         <li><strong>Службове посвідчення</strong> кожного візитера (посада — саме бригада, не контролер).</li>
         <li><strong>Наряд-завдання</strong> на вашу адресу з печаткою та підписом керівника.</li>
-        <li><strong>Доказ письмового попередження під підпис</strong> (за 10 роб. днів світло / 10 днів газ / 30 днів ЖКП; СМС і папірець у дверях — не попередження).</li>
+        <li><strong>Доказ письмового попередження під підпис</strong> (10 роб. днів — світло за п. 7.5 ПРРЕЕ / 3 доби — газ за п. 17 розд. III Постанови НКРЕКП № 2496 / 30 днів — вода, тепло, інші ЖКП за ч. 4 ст. 26 ЗУ «Про ЖКП»; СМС і папірець у дверях — не попередження).</li>
         <li><strong>Посвідчення з електро-/газобезпеки</strong> (допуск до небезпечних робіт).</li>
         <li><strong>Акт розмежування балансової належності</strong> (підтвердження права робіт на цій ділянці без зачіпання сусідів).</li>
       </ul>
@@ -644,7 +644,12 @@
       <div class="btn-row">
         <button type="button" class="btn btn-primary" onclick="copyTracker()">📋 Скопіювати весь журнал дзвінків</button>
         <button type="button" class="btn btn-accent" onclick="openDocTemplate('nkrekp_corner', 'details')">📸 Сформувати електронну скаргу в НКРЕКП / ДПСС</button>
-        <button type="button" class="btn btn-outline" onclick="clearTracker()">🗑️ Очистить журнал</button>
+        <button type="button" class="btn btn-outline" onclick="clearTracker()">🗑️ Очистити журнал</button>
+      </div>
+      <div class="btn-row" style="margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1;">
+        <button type="button" class="btn btn-danger" onclick="transferCallsToCourt('pozov_tsvk')">⚖️ Перенести журнал у «Судовий Щит» → №12 (Позов + Стоп-кран)</button>
+        <button type="button" class="btn btn-primary" onclick="transferCallsToCourt('vymoga_spivvlasnykiv_zkp')">🛡️ Перенести журнал у «Судовий Щит» → №34 (Досудова вимога)</button>
+        <button type="button" class="btn btn-outline" onclick="exportCallLogJson()">💾 Зберегти журнал у Профіль справи (.json)</button>
       </div>
     </div>
   </div>
@@ -804,7 +809,7 @@
             <tbody>
               <tr><td><strong>Правовласник (договір на споживача)</strong></td><td>Так, «ПІД ПРОТЕСТОМ»</td><td>Z-прочерк, формула протесту, фото до передачі.</td><td>Ст. 202, 642 ЦК України, ЗУ «Про ЖКП»</td></tr>
               <tr><td><strong>Правовласник (рахунок на іншого)</strong></td><td>Так, «ПІД ПРОТЕСТОМ»</td><td>Вказати в акті, що ви правовласник (ДРРП), а рахунок не переоформлено; чужі борги не визнавати.</td><td>Ст. 319, 520 ЦК України, ст. 13, 14 ЗУ «Про ЖКП», ст. 15 ЗУ «Про ЗПС»</td></tr>
-              <tr><td><strong>Зареєстрований (не правовласник)</strong></td><td>Ні (або лише як передавач)</td><td>Заявити на відео про відсутність повноважень правовласника.</td><td>Ст. 405 ЦК України (не сторона договору)</td></tr>
+              <tr><td><strong>Зареєстрований член сім’ї (не правовласник)</strong></td><td>Так, «ПІД ПРОТЕСТОМ» (як споживач / член сім’ї)</td><td>Зафіксувати в Акті статус «Член сім’ї власника / споживач, не є власником житла», борг і повноваження не визнавати — щоб контролери не склали односторонній акт із 2 свідками.</td><td>Ст. 1, 7 ЗУ «Про ЖКП», ст. 405 ЦК України (індивідуальний споживач, але не власник житла)</td></tr>
               <tr><td><strong>Орендар / гість</strong></td><td>Категорично НІ</td><td>Не давати паспорт, не ставити підпис, викликати правовласника.</td><td>Ст. 237, 319 ЦК України (відсутність довіреності)</td></tr>
             </tbody>
           </table>
@@ -1277,6 +1282,7 @@ function saveTracker(idx, key, val) {
   if (!saved[idx]) saved[idx] = { dt: '', op: '', num: '' };
   saved[idx][key] = val;
   try { localStorage.setItem('sz_tracker_ua_v48', JSON.stringify(saved)); } catch(e) {}
+  syncSharedCallLog();
 }
 
 function renderCityUI() {
@@ -1530,7 +1536,10 @@ function copyTracker() {
 }
 
 function clearTracker() {
-  try { localStorage.removeItem('sz_tracker_ua_v48'); } catch(e) {}
+  try {
+    localStorage.removeItem('sz_tracker_ua_v48');
+    localStorage.removeItem('sz_shared_call_log_v1');
+  } catch(e) {}
   renderCityUI();
   showToast('Журнал дзвінків очищено.');
 }
@@ -1645,10 +1654,10 @@ const rolePresets = {
     script: '«ПІД ПРОТЕСТОМ. Споживач є законним правовласником (частковим правовласником) житла (витяг ДРРП), але постачальник безпідставно приховує інформацію по рахунку, посилаючись на попереднього абонента. Споживач борг, порушення та повноваження не визнає (ст. 319, 520 ЦК України, ст. 13 ЗУ «Про ЖКП»). Належного попередження споживачеві не вручено. [Дата, Час, Підпис]»'
   },
   registered: {
-    cls: 'alert',
-    advice: '<strong>Чи підписувати Акт? НІ (або лише як передавач).</strong> За ст. 405 ЦК України зареєстрована особа, яка не є правовласником, не є стороною договору. Заявіть на відео про відсутність повноважень правовласника.',
-    label: '🎥 Фраза на камеру для зареєстрованої особи (не правовласника):',
-    script: '«Зареєстрована особа не є правовласником цього житла і не має довіреності чи повноважень підписувати акти або визнавати борги (ст. 405 ЦК України). Усі документи та вимоги підлягають направленню письмово законному правовласнику».'
+    cls: 'alert warn',
+    advice: '<strong>Чи підписувати Акт? ТАК, виключно «ПІД ПРОТЕСТОМ» із зазначенням статусу.</strong> За ст. 1, 7 ЗУ «Про ЖКП» зареєстрований член сім’ї (ст. 405 ЦК України) є індивідуальним споживачем і має право зафіксувати заперечення в Акті, щоб контролери не склали односторонній акт із 2 свідками за вашою спиною. Обов’язково вкажіть: «Член сім’ї власника / споживач, не є власником житла».',
+    label: '✍️ Формула захисного підпису в Акті для зареєстрованого члена сім’ї (не власника):',
+    script: '«ПІД ПРОТЕСТОМ. Член сім’ї власника / споживач (ст. 1, 7 ЗУ «Про ЖКП», ст. 405 ЦК України), не є власником житла. Порушення, борг та повноваження бригади не визнаю. Належного попередження не вручено. Усі вимоги та документи підлягають направленню письмово власнику житла. [Дата, Час, Підпис]»'
   },
   tenant: {
     cls: 'alert danger',
@@ -1996,7 +2005,7 @@ function openPrompter(mode) {
         <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>2. Довіреність або наказ керівника</strong> (якщо не директор з ЄДР — без довіреності за ст. 237, 246 ЦК повноважень немає).</span></label>
         <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>3. Наряд-завдання</strong> саме на цю адресу з номером, датою, печаткою та підписом керівника.</span></label>
         <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>4. Посвідчення з електро-/газобезпеки</strong> (чинний допуск до робіт підвищеної небезпеки).</span></label>
-        <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>5. Доказ попередження під підпис</strong> (10 роб. днів світло / 10 днів газ / 30 днів ЖКП) та <strong>Акт балансової належності</strong>.</span></label>
+        <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>5. Доказ попередження під підпис</strong> (10 роб. днів — світло / 3 доби — газ / 30 днів — вода, тепло, ЖКП) та <strong>Акт балансової належності</strong>.</span></label>
       </div>
       <div id="authCheckStatus" class="modal-check-status">Перевірено: 0 з 5 — якщо хоча б одного немає, відключення незаконне!</div>
     `;
@@ -2046,10 +2055,121 @@ function setDoorPreviewMode(mode) {
   }
 }
 
+const CALL_LOG_NAMES = [
+  '1. Поліція (102)', '2. Урядова гаряча лінія (1545)', '3. Міська рада / Контакт-центр',
+  '4. НКРЕКП', '5. Держпродспоживслужба', '6. Омбудсмен', '7. Аварійна диспетчерська / ЖЕО', '8. ДСНС (101)'
+];
+
+function buildFormattedCallLog() {
+  const saved = getTrackerData();
+  const { data } = getCurrentCityData();
+  const lines = [];
+  CALL_LOG_NAMES.forEach((n, idx) => {
+    const r = saved[idx] || {};
+    if ((r.dt && r.dt.trim()) || (r.op && r.op.trim()) || (r.num && r.num.trim())) {
+      lines.push(`${n}: час ${r.dt || '-'}, оператор ${r.op || '-'}, № реєстрації ${r.num || '-'}`);
+    }
+  });
+  if (!lines.length) return '';
+  return `Фіксація порушення в журналі звернень (${data.label}, телефонний марафон):\n` + lines.join('\n');
+}
+
+function syncSharedCallLog() {
+  const txt = buildFormattedCallLog();
+  try {
+    if (txt) localStorage.setItem('sz_shared_call_log_v1', txt);
+    else localStorage.removeItem('sz_shared_call_log_v1');
+  } catch(e) {}
+}
+
+function getCourtShieldBaseUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search || '');
+    if (params.get('from') === 'beta') {
+      sessionStorage.setItem('sz_court_target', 'beta.html');
+      return 'beta.html';
+    }
+    if ((document.referrer || '').toLowerCase().includes('beta.html')) {
+      sessionStorage.setItem('sz_court_target', 'beta.html');
+      return 'beta.html';
+    }
+    const saved = sessionStorage.getItem('sz_court_target');
+    if (saved) return saved;
+  } catch(e) {}
+  return 'index.html';
+}
+
+function syncCourtShieldLink() {
+  const link = document.getElementById('courtShieldLink');
+  if (link) link.href = getCourtShieldBaseUrl();
+}
+
+function syncRegionToCourtShield() {
+  const key = document.getElementById('citySelect')?.value || 'kyiv';
+  const regionMap = {
+    irpin: 'kyiv', bucha: 'kyiv',
+    lubny: 'poltava', myrhorod: 'poltava',
+    bobrynets: 'kropyvnytskyi',
+    drohobych: 'lviv',
+    mukachevo: 'uzhhorod',
+    kolomyia: 'ivano_frankivsk'
+  };
+  const mapped = regionMap[key] || key;
+  if (mapped !== 'custom') {
+    try { localStorage.setItem('sud_shchyt_region_v4', mapped); } catch(e) {}
+  }
+}
+
+function transferCallsToCourt(tplKey) {
+  syncSharedCallLog();
+  syncRegionToCourtShield();
+  const txt = buildFormattedCallLog();
+  if (!txt) {
+    showToast('Журнал дзвінків поки порожній — впишіть хоча б один дзвінок або перейдемо до форми без нього.');
+  }
+  const base = getCourtShieldBaseUrl();
+  const url = `${base}?import_calls=1&tpl=${encodeURIComponent(tplKey || 'pozov_tsvk')}`;
+  window.location.href = url;
+}
+
+function exportCallLogJson() {
+  const txt = buildFormattedCallLog();
+  if (!txt) {
+    showToast('Журнал дзвінків порожній — спочатку заповніть хоча б одне поле (час, ПІБ оператора або № реєстрації).');
+    return;
+  }
+  const { key, data } = getCurrentCityData();
+  const payload = {
+    app: 'Spokiynyy_Zahyst_CallLog',
+    version: 'v14',
+    exportedAt: new Date().toISOString(),
+    cityKey: key,
+    cityLabel: data.label,
+    entries: getTrackerData(),
+    formattedText: txt
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Zhurnal_Dzvinkiv_${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  showToast('Журнал дзвінків (.json) збережено — його можна завантажити в Профіль справи «Судового Щита»!');
+}
+
+const _origOnCityChange = onCityChange;
+onCityChange = function() {
+  _origOnCityChange();
+  syncRegionToCourtShield();
+  syncSharedCallLog();
+};
+
 loadFromLocal();
 renderCityUI();
 generateDoc();
 initResponsiveTables();
+syncCourtShieldLink();
+syncRegionToCourtShield();
+syncSharedCallLog();
 </script>
 </body>
 </html>

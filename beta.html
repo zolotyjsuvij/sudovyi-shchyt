@@ -584,9 +584,10 @@
 
   /* МОДАЛЬНЕ ВІКНО */
   .modal-backdrop {
-    position: fixed; inset: 0; z-index: 2000;
+    position: fixed; inset: 0; z-index: 10050;
     background: rgba(15, 23, 42, 0.78);
-    display: none; align-items: flex-end; justify-content: center; padding: 12px;
+    display: none; align-items: center; justify-content: center;
+    padding: 12px 12px calc(16px + env(safe-area-inset-bottom));
   }
   .modal-backdrop.open { display: flex; }
   .modal-card {
@@ -607,7 +608,7 @@
   .toast {
     position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
     background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
-    font-size: 0.85rem; font-weight: 600; z-index: 9999; display: none;
+    font-size: 0.85rem; font-weight: 600; z-index: 10150; display: none;
     box-shadow: 0 4px 14px rgba(0,0,0,0.28); text-align: center; max-width: 92vw;
   }
 
@@ -758,7 +759,10 @@
   body.simple-mode .entry-hub,
   body.simple-mode #smartRouterDetails,
   body.simple-mode #startGuideDetails,
-  body.simple-mode .triage-grid { display: none !important; }
+  body.simple-mode .triage-grid,
+  body.simple-mode .timeline-bar,
+  body.simple-mode #legalStatusBadge,
+  body.simple-mode header p { display: none !important; }
 
   .simple-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 11px; margin-top: 12px;
@@ -943,7 +947,7 @@
     <button type="button" class="mode-btn-emerg" onclick="openEmergencyTriage()" title="Екстрений покроковий тріаж за 30 секунд">🚨 Екстрений режим</button>
     <button type="button" id="modeToggleBtn" class="mode-btn-hdr" onclick="toggleSimpleMode()" title="Перемкнути між Режимом ознайомлення (Простим) та Повним режимом">📖 Простий режим</button>
   </h1>
-  <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 68 форм (ДСТУ 4163:2020) · 12 прихованих важелів</p>
+  <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 70 форм (ДСТУ 4163:2020) · 12 прихованих важелів</p>
   <div id="legalStatusBadge" style="display:inline-block; padding:5px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; margin-top:8px; background:#dcfce7; color:#166534; border:1px solid #86efac;">
     ✅ Нормативна база України (<b>2026</b>) · ПМ: 3 328 грн · 2 МЗП: 17 294 грн* <span style="font-weight:500;">(*звірте чинну МЗП на дату подачі за Законом про Держбюджет-2026 — для виконавця сума має бути точною до гривні)</span> · Ліміт готівки НБУ: 50 000 грн
   </div>
@@ -958,7 +962,7 @@
         <div style="font-weight:800; font-size:1.12rem; color:#0f766e;">👴 Простий покроковий режим — оберіть, що сталося:</div>
         <div style="font-size:0.86rem; color:#475569;">Спокійно, без зайвих таблиць. Натисніть одну картку — відкриється зрозумілий крок і готова заява.</div>
       </div>
-      <button type="button" class="btn btn-sm btn-outline" onclick="setUiMode('full')">⚡ Перейти в Повний режим (68 форм)</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="setUiMode('full')">⚡ Перейти в Повний режим (70 форм)</button>
     </div>
 
     <div class="simple-grid">
@@ -982,7 +986,7 @@
         <strong>⚖️ 5. Прийшов лист із суду / судовий наказ</strong><span class="hub-badge">⏱️ 15 днів · Дистанційно</span>
         <span>Що робити за 15 днів, як скасувати наказ або подати відзив дистанційно, не виходячи з дому.</span>
       </button>
-      <a class="simple-card sc-purple" href="door.html">
+      <a class="simple-card sc-purple" href="door.html" onclick="goDoorModule(event, this)">
         <strong>💡 6. Світло, газ, вода — погрожують відключити</strong><span class="hub-badge">🚪 Екстрено біля дверей</span>
         <span>Спокійний протокол біля дверей, перевірка бригади, «Стоп-кран» за 2 дні та вимога звірки ЖКГ.</span>
       </a>
@@ -997,7 +1001,7 @@
         <button type="button" class="btn btn-sm btn-warn" onclick="openPrompter('oral_refusal')">✋ Відмовляють усно? (План Б)</button>
         <button type="button" class="btn btn-sm btn-accent" onclick="openPanicWizard()">🧭 Майстер 1-2-3</button>
         <button type="button" class="btn btn-sm btn-outline" onclick="openPrompter('antipattern')">🚫 Чого НЕ робити</button>
-        <a class="btn btn-sm btn-warn" href="door.html">🚪 Біля дверей / Відключили</a>
+        <a class="btn btn-sm btn-warn" href="door.html" onclick="goDoorModule(event, this)">🚪 Біля дверей / Відключили</a>
         <button type="button" class="btn btn-sm btn-danger" onclick="openAnalyzerTab()">🔎 Аналізатор PDF / Фото</button>
         <button type="button" class="btn btn-sm btn-purple" onclick="openBranch('br-tools', document.getElementById('btn-br-tools')); openToolTab('tab-sectors', document.getElementById('btn-tab-sectors'))">🎯 Галузі + Рентген</button>
         <button type="button" class="btn btn-sm btn-outline" id="regToggleBtn" onclick="toggleRegStrip()">🌐 Реєстри</button>
@@ -1035,7 +1039,7 @@
       </button>
       <button type="button" class="hub-card c-door" onclick="goSphere('zkp')">
         <strong>💡 4. ЖКГ, Світло, Газ, Двері</strong>
-        <span>Співвласники, померлий власник, «Стоп-кран» за 2 дні, <a href="door.html" onclick="event.stopPropagation();" style="color:#991b1b;font-weight:700;">біля дверей →</a></span>
+        <span>Співвласники, померлий власник, «Стоп-кран» за 2 дні, <a href="door.html" onclick="goDoorModule(event, this)" onclick="event.stopPropagation();" style="color:#991b1b;font-weight:700;">біля дверей →</a></span>
       </button>
       <button type="button" class="hub-card c-med" onclick="goSphere('med')">
         <strong>🏥 5. Лікарня та НСЗУ</strong>
@@ -1065,7 +1069,7 @@
     <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; padding-top:9px; border-top:1px dashed #cbd5e1;">
       <button type="button" class="btn btn-sm btn-danger" style="flex:1; min-width:175px;" onclick="openAnalyzerTab()">🔎 Скан документа / Детектор 500-стор. Анкети</button>
       <button type="button" class="btn btn-sm btn-warn" style="flex:1; min-width:175px;" onclick="openPrompter('oral_refusal')">✋ Мені відмовляють усно (План Б + Гарячі лінії)</button>
-      <button type="button" class="btn btn-sm btn-primary" style="flex:1; min-width:175px;" onclick="jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'))">📄 Усі 68 готових форм (із швидким пошуком)</button>
+      <button type="button" class="btn btn-sm btn-primary" style="flex:1; min-width:175px;" onclick="jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'))">📄 Усі 70 готових форм (із швидким пошуком)</button>
     </div>
   </div>
 
@@ -1081,7 +1085,7 @@
             <select id="complexity-level" onchange="applyStageAndLevel(true)" aria-label="Рівень складності">
               <option value="basic">1. Експрес (базові форми)</option>
               <option value="pro" selected>2. Посилений (контр-удар)</option>
-              <option value="expert">3. Експерт / Реанімація (усі 68)</option>
+              <option value="expert">3. Експерт / Реанімація (усі 70)</option>
             </select>
           </div>
         </div>
@@ -1095,7 +1099,7 @@
 
         <!-- НАОЧНИЙ ІНДИКАТОР РЕЗУЛЬТАТУ ФІЛЬТРАЦІЇ (ЩОБ КОРИСТУВАЧ ОДРАЗУ БАЧИВ ЗМІНИ!) -->
         <div id="srLiveStatus" style="margin-top:10px; padding:9px 11px; border-radius:9px; background:#eff6ff; border:1px solid #93c5fd; font-size:0.84rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-          <span id="srLiveText">📋 Показано всі <strong>68 форм</strong> у Конструкторі.</span>
+          <span id="srLiveText">📋 Показано всі <strong>70 форм</strong> у Конструкторі.</span>
           <button type="button" class="btn btn-sm btn-primary" onclick="jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'))">📄 Перейти до відфільтрованих форм →</button>
         </div>
 
@@ -1191,8 +1195,8 @@
       <span class="t-sub">2 МЗП за 2 дні, мораторії на житло, ЦПК vs КАС для виконавця, поворот виконання (0 грн).</span>
     </button>
     <button type="button" id="btn-br-tools" class="triage-btn tools" onclick="openBranch('br-tools', this)">
-      <span class="t-title">🔎 4. ГАЛУЗІ, АНАЛІЗАТОР, ЗАЯВИ (68)</span>
-      <span class="t-sub">Сканер PDF/DOCX/Фото з підсвіткою пасток, 68 форм (ЄСІТС/Word), Галузі, Калькулятор строків.</span>
+      <span class="t-title">🔎 4. ГАЛУЗІ, АНАЛІЗАТОР, ЗАЯВИ (70)</span>
+      <span class="t-sub">Сканер PDF/DOCX/Фото з підсвіткою пасток, 70 форм (ЄСІТС/Word), Галузі, Калькулятор строків.</span>
     </button>
   </div>
 
@@ -1562,7 +1566,7 @@
   <div id="br-tools" class="branch">
     <div class="sub-nav">
       <button type="button" id="btn-tab-sectors" class="sub-btn active" onclick="openToolTab('tab-sectors', this)">🎯 1. Галузі (10 сфер) + Рентген</button>
-      <button type="button" id="btn-tab-builder" class="sub-btn" onclick="openToolTab('tab-builder', this)">📄 2. Заяви (68) + Пошук</button>
+      <button type="button" id="btn-tab-builder" class="sub-btn" onclick="openToolTab('tab-builder', this)">📄 2. Заяви (70) + Пошук</button>
       <button type="button" id="btn-tab-analyzer" class="sub-btn" onclick="openToolTab('tab-analyzer', this)">🔎 3. Скан PDF / 500-стор. Анкета</button>
       <button type="button" id="btn-tab-traps" class="sub-btn" onclick="openToolTab('tab-traps', this)">🛡️ 4. Пастки (12 важелів)</button>
       <button type="button" id="btn-tab-calc" class="sub-btn" onclick="openToolTab('tab-calc', this)">⏱️ 5. Строки й Трекер</button>
@@ -1763,8 +1767,8 @@
     <!-- 4.1 КОНСТРУКТОР (32 ФОРМИ) -->
     <div id="tab-builder" class="sub-pane">
       <div class="card">
-        <h2>📄 Конструктор дистанційних документів (68 форм · Двоколонкова шапка + ДСТУ 4163:2020)</h2>
-        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заповніть реквізити один раз — усі 68 форм автоматично підставлять ваші дані. Для ЄСІТС є окрема кнопка копіювання тексту без шапки.</p>
+        <h2>📄 Конструктор дистанційних документів (70 форм · Двоколонкова шапка + ДСТУ 4163:2020)</h2>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заповніть реквізити один раз — усі 70 форм автоматично підставлять ваші дані. Для ЄСІТС є окрема кнопка копіювання тексту без шапки.</p>
         <details class="fold-card" style="border-color:#93c5fd; margin-bottom:12px;">
           <summary style="background:#eff6ff;">⚖️ Логіка судді: 3 фільтри перемоги на будь-якій стадії</summary>
           <div class="fold-body" style="font-size:0.87rem; line-height:1.5;">
@@ -1801,10 +1805,10 @@
 
         <div class="form-grid">
           <div class="form-group full">
-            <label for="docType">1. Оберіть процесуальний документ (68 готових форм):</label>
+            <label for="docType">1. Оберіть процесуальний документ (70 готових форм):</label>
             <div class="form-search-wrap">
-              <input type="text" id="formLiveSearch" placeholder="🔎 Швидкий пошук серед 68 форм (напр.: лікарня, школа, арешт, спадщина, планшет, наказ, ПФУ)..." oninput="filterFormsByKeyword()">
-              <span id="formSearchCount" class="form-search-count">Усі 68 форм</span>
+              <input type="text" id="formLiveSearch" placeholder="🔎 Швидкий пошук серед 70 форм (напр.: лікарня, школа, арешт, спадщина, планшет, наказ, ПФУ)..." oninput="filterFormsByKeyword()">
+              <span id="formSearchCount" class="form-search-count">Усі 70 форм</span>
               <button type="button" class="btn btn-sm btn-outline" style="min-height:34px; padding:3px 9px;" onclick="document.getElementById('formLiveSearch').value=''; filterFormsByKeyword();">✕</button>
             </div>
             <select id="docType" onchange="onDocTypeChange()">
@@ -1879,6 +1883,8 @@
               <optgroup label="📜 Гілка 7: Спадщина, ПФУ, Житло, Земля, Чарджбек (№55–№58, №62)">
                 <option value="spadshchyna_borg_55">55. Заява спадкоємця до кредитора / банку / ЖКГ про припинення боргу через 6-міс. строк (ст. 1281, 1282 ЦК)</option>
                 <option value="pfu_stazh_subs_56">56. Заява до ПФУ про оптимізацію заробітку / підтвердження стажу 2 свідками / субсидію за фактичним складом (КМУ № 637, № 848)</option>
+                <option value="pfu_audit_pererakhunok_69">69. Заява-вимога до ПФУ про аудит пенсійної справи (ІКЗ, Кс, оптимізація за ст. 40), перерахунок працюючому пенсіонеру або у зв’язку зі звільненням (ч. 4 ст. 42 ЗУ № 1058-IV, ЗАП)</option>
+                <option value="pfu_indeksatsiia_1500_70">70. Досудова вимога до ПФУ про повну індексацію пенсії за 2023–2026 рр. без обмеження «стелі» 1 500 грн (ч. 2 ст. 42 ЗУ № 1058-IV — перед адмінпозовом)</option>
                 <option value="zalyttia_akt_57">57. Акт фіксації залиття квартири / пошкодження житла з 2 сусідами + вимога збитків до ЖЕК/ОСББ (Наказ № 76, ст. 1166 ЦК)</option>
                 <option value="bank_chargeback_58">58. Заява до банку про повернення несанкціонованого списання (чарджбек, НБУ № 164) або відмову від кредиту за 14 днів</option>
                 <option value="zemlia_pai_62">62. Повідомлення власника земельного паю про відмову від автоматичного поновлення договору оренди (ст. 126¹ ЗК України)</option>
@@ -1900,7 +1906,7 @@
 
           <div class="form-group">
             <label for="f_role">Ваш процесуальний статус:</label>
-            <select id="f_role" onchange="generateDoc()">
+            <select id="f_role" onchange="onRoleChange()">
               <option value="Відповідач (Споживач)">Відповідач (Споживач)</option>
               <option value="Апелянт (Відповідач, Споживач)">Апелянт (Відповідач, Споживач)</option>
               <option value="Заявник (Споживач)">Заявник (Споживач)</option>
@@ -2196,7 +2202,7 @@
               <div style="font-size:0.89rem;">
                 • <strong>Порушення процедури на місці (ст. 268, 271, 279 КУпАП):</strong> не роз'яснив права за ст. 63 Конституції та ст. 268 КУпАП, відмовив перенести розгляд для залучення адвоката → безумовне скасування постанови (стала практика КАС ВС).<br>
                 • <strong>Відсутність доказів (ст. 251 КУпАП):</strong> рапорт поліцейського НЕ є доказом; потрібен безперервний запис бодікамери або сертифікований TruCAM із чинною повіркою й пломбою.<br>
-                • <strong>⚠️ Автофіксація (ст. 14², 38, 279³ КУпАП — важливе застереження!):</strong> постанова виноситься щодо <b>власника авто</b> (ч. 1 ст. 14² КУпАП; базовий строк — 3 міс. з дня вчинення, але при оскарженні є процесуальні нюанси). <b>Увага:</b> аргумент у суді <em>«за кермом був не я»</em> без дотримання процедури — <b>програшна тактика!</b> Перевести штраф на належного користувача можна лише за суворою процедурою <b>ст. 279³ КУпАП</b> (звернення самого водія протягом <b>20 днів</b> із заявою про визнання вини та сплатою штрафу).
+                • <strong>⚠️ Автофіксація (ст. 14², 38, 279³ КУпАП):</strong> постанова виноситься щодо <b>власника авто</b> (ч. 1 ст. 14² КУпАП; базовий строк — 3 міс. з дня вчинення, але при оскарженні є процесуальні нюанси). <b>Увага:</b> аргумент у суді <em>«за кермом був не я»</em> без дотримання процедури — <b>програшна тактика!</b> Перевести штраф на належного користувача можна лише за суворою процедурою <b>ст. 279³ КУпАП</b> (звернення самого водія протягом <b>20 днів</b> із заявою про визнання вини та сплатою штрафу).
               </div>
               <div class="btn-row">
                 <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('pozov_kas')">📄 №13 Адмінпозов на скасування постанови (КАС)</button>
@@ -2395,15 +2401,40 @@
             </div>
 
             <div class="flow-step green">
-              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge green">2</span><strong>👴 Пенсійний фонд (ПФУ), стаж, субсидії та ЕКОПФО (замість МСЕК)</strong></div><span class="deadline-tag green">📞 ПФУ: 0 800 503 753</span></div>
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge green">2</span><strong>👴 Пенсійний фонд (ПФУ): аудит пенсії (40–50+ р. стажу), індексація, стаж, субсидії та ЕКОПФО</strong></div><span class="deadline-tag green">📞 ПФУ: 0 800 503 753</span></div>
               <div style="font-size:0.89rem;">
                 • <strong>Стаж за показаннями 2 свідків (Порядок КМУ № 637):</strong> якщо підприємство ліквідоване чи архів втрачено — стаж підтверджується в ПФУ заявою + 2 свідками без суду.<br>
-                • <strong>Оптимізація заробітку (ст. 40 ЗУ № 1058-IV):</strong> ПФУ зобов’язаний виключити до 60 міс. найнижчої зарплати + періоди COVID-19 і воєнного стану.<br>
+                • <strong>Оптимізація заробітку (ст. 40 ЗУ № 1058-IV):</strong> ПФУ зобов’язаний виключити до 10% стажу (до 60 міс.) найнижчої зарплати + періоди COVID-19 і воєнного стану (якщо вони знижують коефіцієнт), а за заявою — врахувати вигідні 60 міс. підряд до 01.07.2000 р.<br>
                 • <strong>Субсидія без відсутніх родичів (КМУ № 848):</strong> доходи прописаних осіб, які не проживають (за кордоном, ВПО, служать), виключаються актом обстеження / довідкою.<br>
                 • <strong>ЕКОПФО (замість МСЕК) і догляд (КМУ № 859):</strong> для догляду за літніми батьками (80+ / інв. І–ІІ гр.) не потрібна судова опіка — достатньо висновку ЛКК (Форма 080-4/о) та акта ЦНАП/соцзахисту. Занижену групу оскаржуйте за <b>1 місяць</b> у Центр оцінювання.
               </div>
+
+              <details class="fold-card" style="margin-top:10px; border-color:#10b981;">
+                <summary style="background:#ecfdf5; color:#065f46;">🔎 Аудит пенсії при великому стажі (40–50+ р.) та для працюючих пенсіонерів: 3 пастки ПФУ + 4 кроки</summary>
+                <div class="fold-body" style="font-size:0.86rem; line-height:1.5;">
+                  <div class="alert warn" style="margin-top:0;">
+                    <strong>⚠️ 3 приховані пастки ПФУ (чому пенсія не росте попри 10–15 років роботи):</strong><br>
+                    1. <b>«Заморожений» ПМ на понаднормовий стаж (ст. 28, 42 ЗУ № 1058-IV):</b> за кожен рік понад 35 р. (чоловіки) / 30 р. (жінки) доплата = 1% пенсії, але не більше 1% ПМ (у 2026 р. ПМ для непрацездатних = <b>2 595 грн → 25,95 грн/рік</b>). Доки пенсіонер працює, ПФУ тримає доплату замороженою на рівні старого ПМ року виходу на пенсію (10–14 грн/рік) і блокує мінімальну гарантію для 65+.<br>
+                    2. <b>Викинута довідка до 01.07.2000 р. та старий показник середньої ЗП:</b> при автоперерахунку кожні 24 міс. (ч. 4 ст. 42) програма ПФУ часто відкидає вигідні 60 міс. до 01.07.2000 р. і рахує лише після 2000 р. (де були нижчі коефіцієнти), а нову зарплату множить на стару базу року призначення (з індексаціями у 2026 р. — 9 992,40 грн), а не на нову 3-річну середню.<br>
+                    3. <b>Незаконна «стеля індексації» 1 500 грн (2023–2026 рр.):</b> постанови КМУ (№ 168, № 185, № 209 тощо) обмежують щорічну індексацію старих пенсій сумою 1 500 грн/рік, що суперечить ч. 2 ст. 42 ЗУ № 1058-IV (успішно оскаржується в адмінсудах за практикою ВС).
+                  </div>
+                  <strong>✅ Покроковий алгоритм взаємодії з ПФУ (дистанційно):</strong>
+                  <ol style="margin:6px 0 8px 18px; padding:0;">
+                    <li><strong>Крок 1 — «Рентген пенсійної справи» (Форма №69):</strong> вимагайте в ПФУ витяг із розпорядження про поточний розмір пенсії, протокол розрахунку (<b>К<sub>с</sub></b>, <b>ІКЗ</b>, <b>З<sub>с</sub></b>, кількість понаднормових років, виключені місяці за ст. 40) та довідки ОК-5 / ОК-7.</li>
+                    <li><strong>Крок 2 — Перерахунок без очікування 1 квітня (ч. 4 ст. 42):</strong> якщо 24 міс. стажу після останнього перерахунку вже минули — подавайте заяву одразу (подача <b>до 15 числа включно</b> → перерахунок з 1 числа поточного місяця; <b>після 15 числа</b> → з 1 числа наступного). Вимагайте порівняльного розрахунку з довідкою до 01.07.2000 р., оптимізацією 10% та виключенням невигідних місяців воєнного стану (ст. 40) і перевірки пільгового/подвійного стажу (ст. 60 ЗУ «Про пенсійне забезпечення»).</li>
+                    <li><strong>Крок 3 — Звільнення для «розмороження» ПМ:</strong> вигідніше звільнятися <b>наприкінці місяця</b> (30–31 числа, щоб місяць увійшов у стаж) і одразу подати в ПФУ заяву про перерахунок у зв’язку зі звільненням — це розморозить доплату за весь понаднормовий стаж за ПМ 2026 р. (2 595 грн) і гарантії 65+.</li>
+                    <li><strong>Крок 4 — Зняття обмеження індексації 1 500 грн:</strong> подайте досудову вимогу (<b>Форма №70</b>) → після письмової відмови ПФУ подайте адмінпозов до окружного адмінсуду (<b>Форма №13</b>, строк — 6 місяців з отримання відмови).</li>
+                  </ol>
+                  <div style="padding:8px 10px; border-radius:8px; background:#eff6ff; border:1px solid #93c5fd; font-size:0.83rem; color:#1e3a8a;">
+                    <strong>💻 Онлайн-подача без черг:</strong> зайдіть на <a class="inline-ext-link" href="https://portal.pfu.gov.ua" target="_blank" rel="noopener">portal.pfu.gov.ua</a> з <b>Дія.Підпис</b> → розділ <em>«Щодо пенсійного забезпечення → Заява на перерахунок пенсії»</em> або <em>«Комунікації з ПФУ → Звернення»</em> (прикріпіть підписану заяву та скан копій).
+                  </div>
+                </div>
+              </details>
+
               <div class="btn-row">
-                <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('pfu_stazh_subs_56')">📄 №56 Заява в ПФУ (оптимізація / свідки / субсидія)</button>
+                <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('pfu_audit_pererakhunok_69')">🔎 №69 Аудит пенсійної справи + перерахунок (ст. 40, 42, ЗАП)</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('pfu_indeksatsiia_1500_70')">⚖️ №70 Вимога: повна індексація без стелі 1 500 грн</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('pfu_stazh_subs_56')">📄 №56 ПФУ: стаж 2 свідками / субсидія</button>
               </div>
             </div>
 
@@ -3137,10 +3168,17 @@ function updateDocHint(t) {
     hb.innerHTML = '⚰️ <strong>Важливо:</strong> Додайте копію свідоцтва про смерть. Померла людина не може бути стороною в суді (ч. 4 ст. 25 ЦК, п. 7 ч. 1 ст. 255 ЦПК) — провадження підлягає обов’язковому закриттю.';
     hb.classList.add('show');
   } else if (t === 'tretia_osoba_spivvlasnyk') {
-    hb.innerHTML = '🏠 <strong>Спільний захист без розділення рахунку (ст. 53 ЦПК):</strong> Подайте до закінчення підготовчого провадження (або до початку 1-го засідання у спрощеному). Додайте витяг з ДРРП про вашу частку права власності та копії вашого листування з постачальником.';
+    hb.innerHTML = '🏠 <strong>Спільний захист без перекладання боргу (ст. 53, ч. 1 ст. 13 ЦПК):</strong> Подайте до закінчення підготовчого провадження (або до 1-го засідання у спрощеному). Додайте витяг з ДРРП та копії листування.<div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-accent" onclick="applyAutoFormula(\'33\')">⚡ Вставити захисну формулу проти перекладання боргу (№33)</button></div>';
     hb.classList.add('show');
-  } else if (t === 'vymoga_spivvlasnykiv_zkp') {
-    hb.innerHTML = '🛡️ <strong>Антитиск + ст. 613 ЦК:</strong> Надсилайте з КЕП на офіційний email підприємства або цінним листом з описом Ф.107. Фіксує прострочення кредитора (звільнення від відсотків/санкцій), блокує відключення та забороняє телефонні дзвінки.';
+  } else if (t === 'dovirenist_maloznachna_68') {
+    hb.innerHTML = '👨‍👩‍👧 <strong>Представництво у малозначній справі без нотаріуса (ч. 2 ст. 60, ст. 62 ЦПК, ст. 245 ЦК):</strong> Фінансовий ризик для представника = 0 грн.<div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-primary" onclick="applyAutoFormula(\'68\')">⚡ Вставити захисну формулу представника (№68)</button></div>';
+    hb.classList.add('show');
+  } else if (t === 'vymoga_spivvlasnykiv_zkp' || t === 'pozov_tsvk') {
+    const hasLog = !!getSharedCallLogText();
+    const logBtn = hasLog ? '<div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-accent" onclick="insertSharedCallLog(true)">📞 Вставити журнал дзвінків зі «Спокійного Захисту»</button></div>' : '';
+    hb.innerHTML = (t === 'vymoga_spivvlasnykiv_zkp'
+      ? '🛡️ <strong>Антитиск + ст. 613 ЦК:</strong> Надсилайте з КЕП на офіційний email підприємства або цінним листом з описом Ф.107. Фіксує прострочення кредитора (звільнення від відсотків/санкцій), блокує відключення та забороняє телефонні дзвінки.'
+      : '🛑 <strong>Позов споживача (0 грн) + «Стоп-кран» за 2 дні (ст. 149–153 ЦПК):</strong> Обов’язково додайте копію попередження про відключення та журнал дзвінків на 102 / 1545 / диспетчерську.') + logBtn;
     hb.classList.add('show');
   } else if (t === 'apeliatsiia') {
     hb.innerHTML = '👥 <strong>Подача в ЄСІТС:</strong> не забудьте на етапі «Учасники» додати іншу сторону (позивача), інакше суд залишить скаргу без руху! Якщо вже подали і забули додати учасника — одразу подайте <strong>Форму №22</strong> із доданим учасником та проханням надіслати апеляцію другій стороні.';
@@ -3154,7 +3192,7 @@ function updateDocHint(t) {
 }
 
 const DEFENDANT_1ST_FORMS = ['vidzyv','zaperechennia_sproshen','zaperechennia_vidpovid','vytrebuvannia','rozglyad_bez_uchasti','perevirka_povnovazhen','zupynennia_provadzhennia','adresa_lystuvannia','zaperechennia_tsesiia','vykliuchennia_dokaziv','tretia_osoba_spivvlasnyk'];
-const NON_CONSUMER_FORMS = ['dovirenist_maloznachna_68','spadshchyna_borg_55','pfu_stazh_subs_56','zalyttia_akt_57','oplata_protest_59','zustrichna_oferta_60','zemlia_pai_62','med_paliatyv_64','shkola_simeyna_65','digital_zasterezh_67','med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pozov_kas','pdr_pozov_40','tck_pozov_44','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi','zayava_214_kpk_43'];
+const NON_CONSUMER_FORMS = ['dovirenist_maloznachna_68','pfu_audit_pererakhunok_69','pfu_indeksatsiia_1500_70','spadshchyna_borg_55','pfu_stazh_subs_56','zalyttia_akt_57','oplata_protest_59','zustrichna_oferta_60','zemlia_pai_62','med_paliatyv_64','shkola_simeyna_65','digital_zasterezh_67','med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pozov_kas','pdr_pozov_40','tck_pozov_44','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi','zayava_214_kpk_43'];
 
 function syncWrittenProcLabel(t) {
   const lbl = document.getElementById('lbl_written_proc');
@@ -4435,9 +4473,46 @@ function buildDocModel() {
     ]}];
     legalBase = 'ст. 19, ч. 2 ст. 60, ч. 2, 6 ст. 62, ст. 64 ЦПК України, ч. 3–4 ст. 245 ЦК України';
     asks = [`Посвідчити цю довіреність у встановленому законом порядку для подання до суду у справі ${caseNo} (або, за неможливості письмового посвідчення — зафіксувати усну заяву Довірителя про повноваження представника у протоколі судового засідання по відеоконференції за ч. 6 ст. 62 ЦПК).`];
+  } else if (type === 'pfu_audit_pererakhunok_69') {
+    otherLabel = 'Головне управління Пенсійного фонду України (ПФУ):';
+    feeLine = 'Безоплатно · Онлайн через portal.pfu.gov.ua (Дія.Підпис) або поштою Ф.107 · ст. 28, 40, 42 ЗУ № 1058-IV, ст. 15, 16, 48, 72 ЗАП';
+    title = 'ЗАЯВА-ВИМОГА ДО ПЕНСІЙНОГО ФОНДУ УКРАЇНИ';
+    subtitle = 'про аудит пенсійної справи (надання формули розрахунку ІКЗ, Кс, оптимізації за ст. 40) та індивідуальний перерахунок пенсії (ч. 4 ст. 42 ЗУ № 1058-IV / у зв’язку зі звільненням)';
+    intro = `${pibUp} (РНОКПП: ${rnokpp}; адреса: ${addrCorr}; контакти: ${contacts}), перебуваючи на обліку в ${otherName} як одержувач пенсії, звертається з вимогою провести повний аудит пенсійної справи та перерахунок пенсії за найбільш вигідним варіантом.`;
+    sections = [
+      { h: 'І. Вимога надати «Рентген пенсійної справи» (ст. 15, 16, 48, 72 ЗАП № 2073-IX)', p: [
+        `1. З метою перевірки правильності обчислення пенсії прошу безоплатно надати: (а) витяг із розпорядження про поточний розмір пенсії із зазначенням коефіцієнта страхового стажу (Кс), індивідуального коефіцієнта заробітку (ІКЗ), застосованого показника середньої зарплати (Зс) та кількості років понаднормового стажу; (б) протокол розрахунку заробітку та оптимізації періодів (які саме місяці виключено за ст. 40 ЗУ № 1058-IV); (в) актуальні довідки ОК-5 та ОК-7.`
+      ]},
+      { h: 'ІІ. Перерахунок за найбільш вигідним варіантом (ст. 28, 40, ч. 4 ст. 42 ЗУ № 1058-IV)', p: [
+        `2. Прошу здійснити порівняльний розрахунок та перерахунок пенсії: (а) із зарахуванням усього набутого страхового стажу (зокрема за 24+ місяці після попереднього перерахунку або по дату звільнення з роботи); (б) із перевіркою доцільності врахування довідки про заробіток за 60 календарних місяців підряд до 01.07.2000 р. (якщо вона є в справі або додається); (в) із застосуванням оптимізації до 10% найнижчих місяців заробітку та виключенням невигідних місяців періодів COVID-19 і воєнного стану (ст. 40 ЗУ № 1058-IV); (г) у разі звільнення з роботи — перерахувати доплату за понаднормовий стаж за актуальним прожитковим мінімумом 2026 року (2 595 грн) та мінімальні гарантії (ст. 28, ч. 3 ст. 42 Закону).`,
+        `3. Конкретні обставини (загальний стаж, дата останнього перерахунку, наявність довідки до 01.07.2000 р., пільговий стаж за ст. 60 або дата звільнення): ${facts}.`
+      ]}
+    ];
+    legalBase = 'ст. 46 Конституції України, ст. 27, 28, 40, ч. 3–4 ст. 42 ЗУ «Про загальнообов’язкове державне пенсійне страхування» № 1058-IV, ст. 15, 16, 48, 72 ЗУ «Про адміністративну процедуру» № 2073-IX';
+    asks = [
+      `Надати на електронну пошту (${contacts}) та/або адресу (${addrCorr}) витяг із розпорядження, повний протокол розрахунку пенсії (Кс, ІКЗ, Зс, оптимізація за ст. 40) та форми ОК-5 / ОК-7.`,
+      `Провести перерахунок пенсії за найбільш вигідним для заявника варіантом (стаж + зарплата або лише стаж; із врахуванням довідки до 01.07.2000 р., оптимізації 10% та періодів воєнного стану; а при звільненні — із розмороженням доплати за понаднормовий стаж за ПМ 2 595 грн).`,
+      `Ухвалити мотивоване письмове адміністративне рішення з математичним порівнянням варіантів (ст. 72 ЗАП), не вимагаючи довідок із державних реєстрів (ст. 48 ЗАП).`
+    ];
+  } else if (type === 'pfu_indeksatsiia_1500_70') {
+    otherLabel = 'Головне управління Пенсійного фонду України (ПФУ):';
+    feeLine = 'Досудова вимога перед адмінпозовом (Форма №13) · ч. 2 ст. 42 ЗУ № 1058-IV, ст. 72 ЗАП, практика ВС';
+    title = 'ЗАЯВА-ВИМОГА ПРО ПОВНУ ІНДЕКСАЦІЮ ПЕНСІЇ';
+    subtitle = 'без застосування протиправного обмеження максимального розміру підвищення («стелі» 1 500 грн) за 2023–2026 роки (ч. 2 ст. 42 ЗУ № 1058-IV)';
+    intro = `${pibUp} (РНОКПП: ${rnokpp}; адреса: ${addrCorr}; контакти: ${contacts}), перебуваючи на обліку в ${otherName} як одержувач пенсії, звертається із досудовою вимогою усунути протиправне заниження щорічної індексації пенсії.`;
+    sections = [{ h: 'І. Незаконність обмеження індексації стелею 1 500 грн (ч. 2 ст. 42 ЗУ № 1058-IV, практика ВС)', p: [
+      `1. Відповідно до ч. 2 ст. 42 Закону України «Про загальнообов’язкове державне пенсійне страхування» № 1058-IV щорічна індексація пенсій проводиться шляхом збільшення показника середньої заробітної плати (доходу) в Україні, з якої сплачено страхові внески, на відповідний коефіцієнт збільшення без жодних граничних грошових обмежень.`,
+      `2. Підзаконні постанови КМУ (зокрема № 168 від 24.02.2023, № 185 від 23.02.2024, № 209 від 25.02.2025 та постанова про індексацію 2026 р.) у частині обмеження максимального розміру підвищення сумою 1 500 грн суперечать Закону № 1058-IV (вищий за юридичною силою акт — ст. 8 Конституції України, ч. 3 ст. 7 КАС України), що підтверджується сталою практикою адміністративних судів і Верховного Суду.`,
+      `3. Додаткові дані (рік призначення пенсії, періоди обмеженої індексації): ${facts}.`
+    ]}];
+    legalBase = 'ст. 8, 19, 46 Конституції України, ч. 2 ст. 42 ЗУ № 1058-IV, ст. 15, 72 ЗУ «Про адміністративну процедуру» № 2073-IX';
+    asks = [
+      `Здійснити перерахунок та виплату пенсії ${pibUp} з 01.03.2023, 01.03.2024, 01.03.2025 та 01.03.2026 із застосуванням повного коефіцієнта індексації без обмеження максимального розміру підвищення (1 500 грн), з урахуванням раніше виплачених сум.`,
+      `Надати мотивоване письмове рішення (ст. 72 ЗАП) на ${contacts} та ${addrCorr} — у разі відмови це рішення буде оскаржено до окружного адміністративного суду (ст. 122, 160 КАС України).`
+    ];
   }
 
-  const isExecOrOrg = ['rahunok_2mzp','dovirenist_maloznachna_68','spadshchyna_borg_55','pfu_stazh_subs_56','zalyttia_akt_57','bank_chargeback_58','oplata_protest_59','zustrichna_oferta_60','vidmova_poslugy_61','zemlia_pai_62','anketa_500_63','med_paliatyv_64','shkola_simeyna_65','moralna_shkoda_66','digital_zasterezh_67','med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pererahunok_zkp','vymoga_spivvlasnykiv_zkp','skarga_zap','zapyt_pub_info','vidklykannia_pd','povernennia_tovaru_14','vidmova_posluga_19','povernennia_avansu','zakryttia_iban_41','akt_vidmovy_42','zayava_214_kpk_43'].includes(type);
+  const isExecOrOrg = ['rahunok_2mzp','dovirenist_maloznachna_68','pfu_audit_pererakhunok_69','pfu_indeksatsiia_1500_70','spadshchyna_borg_55','pfu_stazh_subs_56','zalyttia_akt_57','bank_chargeback_58','oplata_protest_59','zustrichna_oferta_60','vidmova_poslugy_61','zemlia_pai_62','anketa_500_63','med_paliatyv_64','shkola_simeyna_65','moralna_shkoda_66','digital_zasterezh_67','med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pererahunok_zkp','vymoga_spivvlasnykiv_zkp','skarga_zap','zapyt_pub_info','vidklykannia_pd','povernennia_tovaru_14','vidmova_posluga_19','povernennia_avansu','zakryttia_iban_41','akt_vidmovy_42','zayava_214_kpk_43'].includes(type);
   const askHeading = isExecOrOrg
     ? `${role.split(' ')[0].toUpperCase()} (СПОЖИВАЧ) ВИМАГАЄ:`
     : `${role.split(' ')[0].toUpperCase()} ЗАЯВЛЯЄ ВИМОГУ:`;
@@ -4578,6 +4653,133 @@ div.Section1 { page: Section1; font-family: "Times New Roman", serif; font-size:
 .doc-sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; font-size: 12pt; }
 .doc-sign-table td:last-child { text-align: right; }
 </style></head><body><div class="Section1">${inner}</div>
+
+<script>
+/* === V5: СИНЕРГІЯ ЗІ «СПОКІЙНИМ ЗАХИСТОМ» + АВТОПІДСТАНОВКА ФОРМ №33 ТА №68 === */
+(function() {
+  const FORMULA_33 = 'Заявник вступає у справу виключно як третя особа без самостійних вимог на стороні відповідача (ст. 53 ЦПК України) для захисту своїх прав як співвласника житла та не є співвідповідачем за позовними вимогами (ч. 1 ст. 13 ЦПК України).';
+  const FORMULA_68 = 'Справа є малозначною (ст. 19, ч. 2 ст. 60 ЦПК України), що дозволяє представництво без адвоката і без нотаріуса (ст. 62 ЦПК, ч. 3–4 ст. 245 ЦК України). Представник діє виключно в інтересах Довірителя та не несе фінансової відповідальності за зобов’язаннями Довірителя (фінансовий ризик = 0 грн).';
+
+  window.goDoorModule = function(ev, el) {
+    if (ev) ev.preventDefault();
+    const isBeta = (window.location.pathname || '').toLowerCase().includes('beta.html');
+    window.location.href = isBeta ? 'door.html?from=beta' : 'door.html';
+  };
+
+  window.applyAutoFormula = function(kind, silent) {
+    const el = document.getElementById('f_facts');
+    if (!el) return;
+    const formula = (kind === '68') ? FORMULA_68 : FORMULA_33;
+    const cur = (el.value || '').trim();
+    if (cur.includes(formula)) {
+      if (!silent) showToast('Захисна формула вже додана в «Ключові обставини».');
+      return;
+    }
+    if (!cur || cur === FORMULA_33 || cur === FORMULA_68) {
+      el.value = formula;
+    } else if (!silent) {
+      el.value = formula + '\n\n' + cur;
+    } else {
+      return;
+    }
+    if (typeof generateDoc === 'function') generateDoc();
+    if (!silent) showToast(`Захисну формулу для Форми №${kind} вставлено!`);
+  };
+
+  window.onRoleChange = function() {
+    const r = (document.getElementById('f_role')?.value || '');
+    if (r.startsWith('Третя особа на стороні відповідача')) {
+      window.applyAutoFormula('33', true);
+    }
+    if (typeof generateDoc === 'function') generateDoc();
+  };
+
+  const origOnDocTypeChange = window.onDocTypeChange;
+  if (typeof origOnDocTypeChange === 'function') {
+    window.onDocTypeChange = function() {
+      origOnDocTypeChange();
+      const t = document.getElementById('docType')?.value;
+      if (t === 'tretia_osoba_spivvlasnyk') window.applyAutoFormula('33', true);
+      else if (t === 'dovirenist_maloznachna_68') window.applyAutoFormula('68', true);
+    };
+  }
+
+  window.getSharedCallLogText = function() {
+    try {
+      const direct = localStorage.getItem('sz_shared_call_log_v1');
+      if (direct && direct.trim()) return direct.trim();
+      const raw = localStorage.getItem('sz_tracker_ua_v48');
+      if (!raw) return '';
+      const saved = JSON.parse(raw);
+      const names = ['1. Поліція (102)','2. Урядова (1545)','3. Міська рада','4. НКРЕКП','5. Держпродспоживслужба','6. Омбудсмен','7. Аварійна/ЖЕО','8. ДСНС (101)'];
+      const lines = [];
+      names.forEach((n, idx) => {
+        const r = saved[idx] || {};
+        if (r.dt || r.op || r.num) lines.push(`${n}: час ${r.dt || '-'}, оператор ${r.op || '-'}, № реєстрації ${r.num || '-'}`);
+      });
+      if (!lines.length) return '';
+      return 'Фіксація порушення в журналі звернень (телефонний марафон):\n' + lines.join('\n');
+    } catch(e) { return ''; }
+  };
+
+  window.insertSharedCallLog = function(notify) {
+    const logTxt = window.getSharedCallLogText();
+    if (!logTxt) {
+      if (notify) showToast('Журнал дзвінків порожній.');
+      return false;
+    }
+    const el = document.getElementById('f_facts');
+    if (!el) return false;
+    const cur = (el.value || '').trim();
+    if (!cur.includes(logTxt)) {
+      el.value = cur ? (cur + '\n\n' + logTxt) : logTxt;
+      if (typeof generateDoc === 'function') generateDoc();
+    }
+    if (notify) showToast('Журнал дзвінків зі «Спокійного Захисту» вставлено в текст заяви!');
+    return true;
+  };
+
+  // Extend importBackupJson to support call log JSON from door.html
+  const origImport = window.importBackupJson;
+  if (typeof origImport === 'function') {
+    window.importBackupJson = function(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.app === 'Spokiynyy_Zahyst_CallLog' && parsed.formattedText) {
+            try { localStorage.setItem('sz_shared_call_log_v1', parsed.formattedText); } catch(err) {}
+            const dt = document.getElementById('docType');
+            if (dt && !['pozov_tsvk', 'vymoga_spivvlasnykiv_zkp'].includes(dt.value)) {
+              openTemplate('pozov_tsvk');
+            }
+            window.insertSharedCallLog(true);
+            document.getElementById('jsonImportInput').value = '';
+            return;
+          }
+        } catch(err) {}
+        origImport(file);
+      };
+      reader.readAsText(file, 'utf-8');
+    };
+  }
+
+  function bootV5Synergy() {
+    const params = new URLSearchParams(window.location.search || '');
+    if (params.get('import_calls') === '1') {
+      const tpl = params.get('tpl') || 'pozov_tsvk';
+      if (typeof openTemplate === 'function') openTemplate(tpl);
+      setTimeout(() => {
+        window.insertSharedCallLog(true);
+      }, 150);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootV5Synergy);
+  else bootV5Synergy();
+})();
+</script>
+
 </body></html>`;
   const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudovyi_Shchyt_${document.getElementById('docType').value}.doc`;
@@ -5561,11 +5763,11 @@ function applyStageAndLevel(notifyUser) {
     enforcement: '3. Арешт / Виконавець',
     revive: '4. Реанімація справи'
   };
-  const levelNames = { basic: 'Експрес (базові)', pro: 'Посилений (контр-удар)', expert: 'Експерт (усі 68)' };
+  const levelNames = { basic: 'Експрес (базові)', pro: 'Посилений (контр-удар)', expert: 'Експерт (усі 70)' };
 
   const stageForms = {
     all: null,
-    pretrial: ['12', '14', '23', '28', '30', '34', '36', '37', '38', '39', '41', '42', '43', '45', '46', '47', '48', '49', '50', '51', '52', '53', '54', '55', '56', '57', '58', '59', '60', '61', '62', '63', '64', '65', '66', '67', '68'],
+    pretrial: ['12', '14', '23', '28', '30', '34', '36', '37', '38', '39', '41', '42', '43', '45', '46', '47', '48', '49', '50', '51', '52', '53', '54', '55', '56', '57', '58', '59', '60', '61', '62', '63', '64', '65', '66', '67', '68', '69', '70'],
     court: ['1', '2', '3', '4', '5', '6', '7', '8', '21', '22', '24', '25', '26', '27', '29', '30', '31', '32', '33', '40', '44'],
     enforcement: ['15', '16', '17', '18', '19', '20', '32'],
     revive: ['1', '6', '9', '10', '11', '17', '19', '20', '22', '29', '32']
@@ -7273,7 +7475,7 @@ window.setFontScale = function(mode) {
 window.enterHub = function(kind) {
   if (kind === 'court') {
     openBranch('br-defense', document.getElementById('btn-br-defense'));
-    showToast('Відкрито: Судові спори (покроковий захист + 68 форм)');
+    showToast('Відкрито: Судові спори (покроковий захист + 70 форм)');
   } else if (kind === 'exec') {
     openBranch('br-exec', document.getElementById('btn-br-exec'));
     showToast('Відкрито: Арешт карток, 2 МЗП за 2 дні, АСВП та закриття хвостів');
@@ -7853,7 +8055,7 @@ window.setDocPreviewMode = function(mode) {
 
 
 <!-- СТАРТОВЕ ВІКНО ВИБОРУ 3 РЕЖИМІВ (ЕКСТРЕНИЙ / ОЗНАЙОМЛЕННЯ / ПОВНИЙ) -->
-<div id="modePickerModal" class="modal-backdrop">
+<div id="modePickerModal" class="modal-backdrop" onclick="if(event.target===this) chooseInitialMode('full')">
   <div class="modal-card" style="max-width:680px;">
     <div class="modal-head">
       <h3>👋 Оберіть режим «Судового Щита» під вашу ситуацію</h3>
@@ -7870,8 +8072,8 @@ window.setDocPreviewMode = function(mode) {
         <span style="font-size:0.84rem; color:#334155;">Великий шрифт, без перевантаження. 6 зрозумілих кнопок: План Б при відмові, Права ветерана/громади, Лікарня/Робота/Школа, Картка, Суд, ЖКГ.</span>
       </button>
       <button type="button" class="mode-pick-card mp-full" onclick="chooseInitialMode('full')">
-        <strong style="font-size:1.03rem; color:#1e3a8a;">⚡ 3. Повний режим (Експерт — 68 форм)</strong>
-        <span style="font-size:0.84rem; color:#334155;">Усі 68 готових форм, Детектор 500-стор. договорів, Аналізатор PDF/Фото OCR, Рентген доказів, Калькулятори строків і збору.</span>
+        <strong style="font-size:1.03rem; color:#1e3a8a;">⚡ 3. Повний режим (Експерт — 70 форм)</strong>
+        <span style="font-size:0.84rem; color:#334155;">Усі 70 готових форм, Детектор 500-стор. договорів, Аналізатор PDF/Фото OCR, Рентген доказів, Калькулятори строків і збору.</span>
       </button>
     </div>
   </div>
@@ -7891,7 +8093,7 @@ window.setDocPreviewMode = function(mode) {
     }
     try { localStorage.setItem(UI_MODE_KEY, isSimple ? 'simple' : 'full'); } catch(e) {}
     if (!silent && typeof showToast === 'function') {
-      showToast(isSimple ? 'Увімкнено Простий режим (великий шрифт і 6 кроків)' : 'Увімкнено Повний режим (68 форм)');
+      showToast(isSimple ? 'Увімкнено Простий режим (великий шрифт і 6 кроків)' : 'Увімкнено Повний режим (70 форм)');
     }
   };
 
@@ -7900,9 +8102,12 @@ window.setDocPreviewMode = function(mode) {
     window.setUiMode(isSimple ? 'full' : 'simple');
   };
 
+  const SESSION_PICKED_KEY = 'sud_shchyt_mode_picked_session_v1';
+
   window.chooseInitialMode = function(mode) {
     const m = document.getElementById('modePickerModal');
     if (m) m.classList.remove('open');
+    try { sessionStorage.setItem(SESSION_PICKED_KEY, '1'); } catch(e) {}
     if (mode === 'emergency') {
       window.setUiMode('simple', true);
       if (typeof window.openEmergencyTriage === 'function') window.openEmergencyTriage();
@@ -7928,11 +8133,18 @@ window.setDocPreviewMode = function(mode) {
   };
 
   function initModePicker() {
-    let saved = null;
+    let saved = null, pickedThisSession = false;
     try { saved = localStorage.getItem(UI_MODE_KEY); } catch(e) {}
+    try { pickedThisSession = sessionStorage.getItem(SESSION_PICKED_KEY) === '1'; } catch(e) {}
     if (saved === 'simple' || saved === 'full') {
       window.setUiMode(saved, true);
-    } else {
+    }
+    const params = new URLSearchParams(window.location.search || '');
+    if (params.get('import_calls') === '1') {
+      try { sessionStorage.setItem(SESSION_PICKED_KEY, '1'); } catch(e) {}
+      return;
+    }
+    if (!pickedThisSession) {
       const m = document.getElementById('modePickerModal');
       if (m) m.classList.add('open');
     }
@@ -7944,7 +8156,7 @@ window.setDocPreviewMode = function(mode) {
 </script>
 
 <script>
-/* === V3: ЄДИНА НАВІГАЦІЯ 10 СФЕР + ПОШУК 67 ФОРМ + ДЕТЕКТОР 500-СТОР. ДОГОВОРІВ === */
+/* === V3: ЄДИНА НАВІГАЦІЯ 10 СФЕР + ПОШУК 70 ФОРМ + ДЕТЕКТОР 500-СТОР. ДОГОВОРІВ === */
 window.goSphere = function(key) {
   closePrompter();
   if (key === 'court') {
@@ -8004,7 +8216,7 @@ window.openSpheresModal = function() {
       <button type="button" class="btn btn-sm btn-danger" onclick="goSphere('lawyer')">🛡️ 10. Сам собі юрист / Цифра</button>
     </div>
     <div class="btn-row" style="margin-top:10px; border-top:1px dashed #cbd5e1; padding-top:10px;">
-      <a class="btn btn-sm btn-danger" style="flex:1;" href="door.html">🚪 Екстрено: Біля дверей</a>
+      <a class="btn btn-sm btn-danger" style="flex:1;" href="door.html" onclick="goDoorModule(event, this)">🚪 Екстрено: Біля дверей</a>
       <button type="button" class="btn btn-sm btn-outline" style="flex:1;" onclick="closePrompter(); window.scrollTo({top:0,behavior:'smooth'});">⬆️ На самий початок</button>
     </div>`;
   modal.classList.add('open');
@@ -8123,8 +8335,7 @@ window.runDetector500 = function() {
   /* === ПОПЕРЕДНІЙ ПЕРЕГЛЯД ДЛЯ ЄСІТС (ЧИСТИЙ ТЕКСТ) === */
   window.openEsitsCleanPreview = function() {
     const txt = (typeof getBodyOnlyText === 'function') ? getBodyOnlyText() : '';
-    const firstLine = (txt.split('
-')[0] || '').trim();
+    const firstLine = (txt.split('\n')[0] || '').trim();
     const modal = document.getElementById('prompterModal');
     const title = document.getElementById('modalTitle');
     const body = document.getElementById('modalBody');
@@ -8174,7 +8385,7 @@ window.runDetector500 = function() {
   window.etStep2 = function(br) {
     ET_STATE.branch = br;
     const qs = {
-      door: { q: 'Крок 2 з 3: Чи вручали вам письмове попередження під підпис за 10 роб. днів (або 30 дн. ЖКП)?', opts: [['no','❌ Ні, попереджень під підпис не було (лише СМС / папірець у дверях)'],['yes','✅ Так, попередження було']] },
+      door: { q: 'Крок 2 з 3: Чи вручали вам письмове попередження під підпис (10 роб. днів світло / 3 доби газ / 30 днів вода, тепло, ЖКП)?', opts: [['no','❌ Ні, попереджень під підпис не було (лише СМС / папірець у дверях)'],['yes','✅ Так, попередження було']] },
       card: { q: 'Крок 2 з 3: Яка саме картка заблокована?', opts: [['spec','👴 Пенсійна / соціальна / ВПО (або змішаний рахунок з пенсією)'],['reg','💳 Звичайна зарплатна чи особиста картка']] },
       sign: { q: 'Крок 2 з 3: Де саме на вас тиснуть підписати документ?', opts: [['bank','🏦 У банку або магазині (дають Анкету / планшет)'],['work','💼 На роботі (змушують підписати заяву / погрожують «комісією»)'],['med','🏥 У лікарні / держустанові / школі']] },
       road: { q: 'Крок 2 з 3: Хто зупинив і що вимагають?', opts: [['pdr','🚗 Поліція — складають постанову про штраф ПДР / перевіряють речі'],['tck','🪖 ТЦК та СП — вручають постанову про штраф (ст. 210 / 210-1 КУпАП)']] },
@@ -8198,9 +8409,9 @@ window.runDetector500 = function() {
     let script = '', action = '', btnHtml = '';
 
     if (br === 'door') {
-      script = '«Я не відчиняю двері і веду відеофіксацію (ст. 307 ЦК). Належного попередження під підпис за 10 робочих днів не вручено, нарахування є спірними (п. 7.11 ПРРЕЕ). При спробі втручання в мережі я негайно викликаю поліцію 102 за ст. 162 та ст. 356 КК України (самоправство)!»';
+      script = '«Я не відчиняю двері і веду відеофіксацію (ст. 307 ЦК). Належного попередження під підпис (10 роб. днів світло / 3 доби газ / 30 днів ЖКП) не вручено, нарахування є спірними (п. 7.11 ПРРЕЕ). При спробі втручання в мережі я негайно викликаю поліцію 102 за ст. 162 та ст. 356 КК України (самоправство)!»';
       action = '1) Знімайте на відео, вимагайте 5 документів через двері; 2) За потреби дзвоніть 102; 3) Подайте дистанційно «Стоп-кран» у суд за 2 дні (0 грн збору — Форма №12).';
-      btnHtml = `<a class="btn btn-sm btn-danger" href="tel:102">🚔 102</a> <a class="btn btn-sm btn-warn" href="door.html">🚪 Протокол біля дверей</a> <button type="button" class="btn btn-sm btn-primary" onclick="closePrompter(); openTemplate('pozov_tsvk')">📄 №12 «Стоп-кран» (2 дні)</button>`;
+      btnHtml = `<a class="btn btn-sm btn-danger" href="tel:102">🚔 102</a> <a class="btn btn-sm btn-warn" href="door.html" onclick="goDoorModule(event, this)">🚪 Протокол біля дверей</a> <button type="button" class="btn btn-sm btn-primary" onclick="closePrompter(); openTemplate('pozov_tsvk')">📄 №12 «Стоп-кран» (2 дні)</button>`;
     } else if (br === 'card') {
       script = (ans1 === 'spec')
         ? 'Надішліть виконавцю Форму №16 + довідку банку про цільове призначення рахунку (пенсія/соцвиплати). Якщо рахунок «змішаний» — паралельно вимагайте розблокувати 2 МЗП на місяць (2 роб. дні) та відкрийте окремий спецрахунок для виплат (ч. 2 ст. 59 ЗУ «Про ВП»).'
