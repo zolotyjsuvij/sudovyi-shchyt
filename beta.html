@@ -637,13 +637,104 @@
     .doc-header-table tr { display: table-row !important; }
     .doc-header-table td { display: table-cell !important; width: 50% !important; }
   }
+
+  /* РЕЖИМ ВЕЛИКОГО ШРИФТУ (А- / А+) */
+  html.font-lg { font-size: 118%; }
+  html.font-xl { font-size: 132%; }
+  .font-switcher {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(255,255,255,0.14); padding: 3px 6px; border-radius: 8px;
+    margin-left: 8px; vertical-align: middle;
+  }
+  .font-switcher button {
+    background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 6px; padding: 3px 8px; font-weight: 800; font-size: 0.78rem;
+    cursor: pointer; font-family: inherit;
+  }
+  .font-switcher button.active { background: #fff; color: #1e3a8a; }
+
+  /* СТАРТОВИЙ ХАБ (5 ДВЕРЕЙ) */
+  .entry-hub {
+    background: #fff; border: 2px solid #93c5fd; border-radius: 14px;
+    padding: 14px; margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(30,58,138,0.08);
+  }
+  .entry-hub-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
+  }
+  .entry-hub-title { font-weight: 800; font-size: 1rem; color: #0f172a; }
+  .hub-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 9px;
+  }
+  .hub-card {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    padding: 11px 12px; text-align: left; cursor: pointer; font-family: inherit;
+    transition: all 0.16s; display: flex; flex-direction: column; gap: 4px;
+    text-decoration: none; color: inherit;
+  }
+  .hub-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15,23,42,0.09); }
+  .hub-card strong { font-size: 0.9rem; line-height: 1.25; }
+  .hub-card span { font-size: 0.77rem; color: var(--muted); line-height: 1.32; }
+  .hub-card.c-court { border-color: #93c5fd; background: #eff6ff; }
+  .hub-card.c-court strong { color: #1e3a8a; }
+  .hub-card.c-exec { border-color: #fcd34d; background: #fffbeb; }
+  .hub-card.c-exec strong { color: #92400e; }
+  .hub-card.c-fin { border-color: #5eead4; background: #f0fdfa; }
+  .hub-card.c-fin strong { color: #115e59; }
+  .hub-card.c-tck { border-color: #c4b5fd; background: #f5f3ff; }
+  .hub-card.c-tck strong { color: #5b21b6; }
+  .hub-card.c-door { border-color: #fca5a5; background: #fef2f2; }
+  .hub-card.c-door strong { color: #991b1b; }
+
+  /* ВІЗУАЛЬНИЙ ТАЙМЛАЙН СПРАВИ */
+  .timeline-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch;
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    padding: 10px; margin-bottom: 14px;
+  }
+  .tl-step {
+    flex: 1 1 130px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 9px;
+    padding: 7px 9px; cursor: pointer; text-align: left; font-family: inherit;
+    transition: 0.15s; display: flex; flex-direction: column; gap: 2px;
+  }
+  .tl-step:hover { border-color: var(--primary); background: #eff6ff; }
+  .tl-step.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+  .tl-step .tl-num { font-size: 0.72rem; font-weight: 800; opacity: 0.85; }
+  .tl-step .tl-name { font-size: 0.8rem; font-weight: 700; line-height: 1.2; }
+
+  /* ПІДКАЗКИ (?) БІЛЯ ПОЛІВ ТА ПІДСУДНІСТЬ */
+  .q-help {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 19px; height: 19px; border-radius: 50%; border: 1px solid #93c5fd;
+    background: #eff6ff; color: #1e3a8a; font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; margin-left: 5px; vertical-align: middle; padding: 0;
+  }
+  .q-help:hover { background: #1e3a8a; color: #fff; }
+  .juris-box {
+    margin-top: 5px; padding: 7px 9px; border-radius: 7px;
+    background: #f0fdfa; border: 1px solid #5eead4; color: #115e59;
+    font-size: 0.79rem; line-height: 1.38;
+  }
+
+  /* БЛАНК Ф.107 */
+  .f107-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.86rem; }
+  .f107-tbl th, .f107-tbl td { border: 1px solid #0f172a; padding: 6px 8px; }
+  .f107-tbl th { background: #f1f5f9; text-align: center; }
+
 </style>
 </head>
 <body>
 
 <header>
-  <h1>⚖️ СУДОВИЙ ЩИТ — Щоденний та екстрений самозахист</h1>
-  <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 43 форми (ДСТУ 4163:2020) · 12 прихованих важелів</p>
+  <h1>⚖️ СУДОВИЙ ЩИТ — Щоденний та екстрений самозахист
+    <span class="font-switcher" title="Розмір шрифту (для зручного читання)">
+      <button type="button" id="fs-md" class="active" onclick="setFontScale('md')">А</button>
+      <button type="button" id="fs-lg" onclick="setFontScale('lg')">А+</button>
+      <button type="button" id="fs-xl" onclick="setFontScale('xl')">А++</button>
+    </span>
+  </h1>
+  <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 44 форми (ДСТУ 4163:2020) · 12 прихованих важелів</p>
   <div id="legalStatusBadge" style="display:inline-block; padding:5px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; margin-top:8px; background:#dcfce7; color:#166534; border:1px solid #86efac;">
     ✅ Нормативна база України актуальна на <b>2026 рік</b> (ПМ: 3 328 грн · 2 МЗП: 17 294 грн · Ліміт готівки НБУ: 50 000 грн)
   </div>
@@ -675,128 +766,146 @@
     </div>
   </div>
 
-  <!-- ЕКСПРЕС-ФІЛЬТР: ЩО СТАЛОСЯ ПРЯМО ЗАРАЗ? (ДЛЯ КРИТИЧНИХ СИТУАЦІЙ) -->
-  <div class="sos-strip">
-    <div class="sos-head">
-      <div class="sos-title">🚨 Експрес-старт: яка у вас ситуація прямо зараз?</div>
+  <!-- СТАРТОВИЙ ХАБ: ЧІТКЕ РОЗГАЛУЖЕННЯ (ЗНИЖУЄ ПАНІКУ ТА ШУМ) -->
+  <div class="entry-hub">
+    <div class="entry-hub-head">
+      <div class="entry-hub-title">🧭 Оберіть вашу ситуацію — відкриється лише потрібний маршрут:</div>
       <button type="button" id="hotDeadlineBadge" class="hot-badge" onclick="jumpStickyTab('tab-calc', 'btn-tab-calc', document.getElementById('sb-calc'))"></button>
     </div>
-    <div class="sos-grid">
-      <button type="button" class="sos-btn" onclick="quickScenario('arrest')">
-        <strong>💳 Арештували картку</strong>
-        <span>Розблокувати 2 МЗП за 2 дні · Скарга (10 дн.)</span>
+    <div class="hub-grid">
+      <button type="button" class="hub-card c-court" onclick="enterHub('court')">
+        <strong>⚖️ 1. Судові спори</strong>
+        <span>Позов, судовий наказ (15 дн.), заочне, відзив, апеляція, 44 форми.</span>
       </button>
-      <button type="button" class="sos-btn" onclick="quickScenario('lawsuit')">
-        <strong>📩 Прийшов позов / наказ</strong>
-        <span>Перші 15 хв · Наказ (15 дн.) · Відзив + блок заочного</span>
+      <button type="button" class="hub-card c-exec" onclick="enterHub('exec')">
+        <strong>💳 2. Арешт карток і Виконавче ВП</strong>
+        <span>Розблокувати 2 МЗП за 2 дні, АСВП/ЄРБ, скарга на виконавця, поворот коштів.</span>
       </button>
-      <button type="button" class="sos-btn" onclick="quickScenario('cutoff')">
-        <strong>⚡ Погрожують відключити</strong>
-        <span>«Стоп-кран» за 2 дні (0 грн) · Вимога співвласників</span>
+      <button type="button" class="hub-card c-fin" onclick="enterHub('finance')">
+        <strong>🏦 3. Банки, Житло / Авто, Акредитив</strong>
+        <span>Безпечна купівля (акредитив, ескроу), перевірка реєстрів, закриття IBAN, фінмоніторинг, перехоплювач бланків.</span>
       </button>
-      <button type="button" class="sos-btn" onclick="quickScenario('fine')">
-        <strong>🚗 Штраф ПДР / постанова</strong>
-        <span>Адмінпозов (10 дн.) · Тягар доказування на владі</span>
+      <button type="button" class="hub-card c-tck" onclick="enterHub('tck')">
+        <strong>🪖 4. ТЦК, ВЛК, ПДР та Адмінштрафи</strong>
+        <span>Постанови ст. 210 / 210-1 КУпАП, штрафи ПДР (10 дн. КАС), зняття арешту й розшуку.</span>
       </button>
+      <a class="hub-card c-door" href="door.html">
+        <strong>🚪 5. Біля дверей / Відключили ЖКП</strong>
+        <span>Екстрений протокол, камера, 5 документів, телефонний марафон, «Стоп-кран» за 2 дні.</span>
+      </a>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; padding-top:9px; border-top:1px dashed #cbd5e1;">
+      <button type="button" class="btn btn-sm btn-danger" style="flex:1; min-width:185px;" onclick="openAnalyzerTab()">🔎 Завантажити документ (PDF / Фото) в Аналізатор</button>
+      <button type="button" class="btn btn-sm btn-primary" style="flex:1; min-width:185px;" onclick="jumpStickyTab('tab-calc', 'btn-tab-calc', document.getElementById('sb-calc'))">🧮 Калькулятор строків, судового збору та 3% (ст. 625 ЦК)</button>
     </div>
   </div>
 
-  <!-- РОЗУМНИЙ МАРШРУТИЗАТОР (4 СТАДІЇ + 3 РІВНІ СКЛАДНОСТІ + ПРОТОКОЛ РЕАНІМАЦІЇ) -->
-  <div id="smart-router" class="smart-router">
-    <div class="sr-head">
-      <div class="sr-title">🧭 Маршрутизатор за стадією (приховує зайві форми):</div>
-      <div class="sr-level-wrap">
-        <span>Рівень:</span>
-        <select id="complexity-level" onchange="applyStageAndLevel()" aria-label="Рівень складності">
-          <option value="basic">1. Експрес (базовий)</option>
-          <option value="pro" selected>2. Посилений (контр-удар)</option>
-          <option value="expert">3. Експерт / Реанімація (усі 43)</option>
-        </select>
+  <!-- РОЗШИРЕНІ ФІЛЬТРИ (ЗГОРНУТІ ЗА ЗАМОВЧУВАННЯМ, ЩОБ НЕ ПЕРЕВАНТАЖУВАТИ ПЕРШИЙ ЕКРАН) -->
+  <details class="fold-card" id="smartRouterDetails">
+    <summary>🧭 Фільтр форм за стадією + Протокол «Реанімація справи» (навіть через 1–5 років)</summary>
+    <div class="fold-body" style="padding:12px;">
+      <div id="smart-router" class="smart-router" style="margin-bottom:0; border:none; box-shadow:none; padding:0;">
+        <div class="sr-head">
+          <div class="sr-title">Фільтр Конструктора за стадією справи:</div>
+          <div class="sr-level-wrap">
+            <span>Рівень:</span>
+            <select id="complexity-level" onchange="applyStageAndLevel(true)" aria-label="Рівень складності">
+              <option value="basic">1. Експрес (базові форми)</option>
+              <option value="pro" selected>2. Посилений (контр-удар)</option>
+              <option value="expert">3. Експерт / Реанімація (усі 44)</option>
+            </select>
+          </div>
+        </div>
+        <div class="sr-stages">
+          <button type="button" class="stage-btn active" data-stage="all" onclick="setStage('all')">📋 Усі розділи</button>
+          <button type="button" class="stage-btn" data-stage="pretrial" onclick="setStage('pretrial')">🟢 1. Досудова (тиск, ЖКГ, Банки)</button>
+          <button type="button" class="stage-btn" data-stage="court" onclick="setStage('court')">🟡 2. Йде суд (наказ, позов, відзив)</button>
+          <button type="button" class="stage-btn" data-stage="enforcement" onclick="setStage('enforcement')">🟠 3. Арешт / Виконавець</button>
+          <button type="button" class="stage-btn revive-btn" data-stage="revive" onclick="setStage('revive')">🔴 4. «Вже пізно» (Реанімація)</button>
+        </div>
+
+        <!-- НАОЧНИЙ ІНДИКАТОР РЕЗУЛЬТАТУ ФІЛЬТРАЦІЇ (ЩОБ КОРИСТУВАЧ ОДРАЗУ БАЧИВ ЗМІНИ!) -->
+        <div id="srLiveStatus" style="margin-top:10px; padding:9px 11px; border-radius:9px; background:#eff6ff; border:1px solid #93c5fd; font-size:0.84rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <span id="srLiveText">📋 Показано всі <strong>44 форми</strong> у Конструкторі.</span>
+          <button type="button" class="btn btn-sm btn-primary" onclick="jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'))">📄 Перейти до відфільтрованих форм →</button>
+        </div>
+
+        <div id="revive-banner" class="revive-box">
+          <strong style="color:#991b1b; font-size:0.93rem;">🆘 Протокол «Реанімація справи» — 5 точок зламу (навіть через 1–5 років після суду):</strong>
+          <ul style="margin:6px 0 8px 18px; padding:0;">
+            <li><strong>1. Неналежне повідомлення (Апеляція через роки):</strong> замовте скан справи (<strong>№32</strong>) і звірте адресу на конверті суду з ЄДДР (витяг з Дії). Якщо не збігається або не слали повне рішення — строк не сплив! Подавайте <strong>№10</strong> (+ автоматичне зупинення стягнення за ч. 4 ст. 359 ЦПК).</li>
+            <li><strong>2. Наказ або заочне рішення без вас:</strong> строк (15 дн. наказ / 20 дн. заочне) іде з дня <em>фактичного отримання</em>. Подавайте <strong>№1</strong> або <strong>№6</strong> + <strong>№20</strong> (поворот списаних грошей, 0 грн).</li>
+            <li><strong>3. Виконавчий напис нотаріуса (не суд!):</strong> перевірте АСВП — на ненотаріальних кредитах заборонено у воєнний стан (<strong>№17</strong> + скарга за ст. 287 КАС <strong>№19</strong>).</li>
+            <li><strong>4. Борг погашено / минуло 3 роки / померлий відповідач:</strong> подавайте <strong>№17</strong> (не підлягає виконанню) або <strong>№29</strong> (закриття провадження).</li>
+            <li><strong>5. Нововиявлені / виключні обставини (ст. 423 ЦПК):</strong> перегляд навіть після Верховного Суду за 30 днів з виявлення нових фактів.</li>
+          </ul>
+          <div class="btn-row" style="margin-top:6px;">
+            <button type="button" class="btn btn-sm btn-primary" onclick="jumpToForm('32')">📂 №32 Скан справи (5 дн.)</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="jumpToForm('10')">📄 №10 Апеляція + зупинення</button>
+            <button type="button" class="btn btn-sm btn-warn" onclick="jumpToForm('6')">📄 №6 Перегляд заочного</button>
+            <button type="button" class="btn btn-sm btn-purple" onclick="jumpToForm('17')">🛑 №17 Зупинити ВП</button>
+            <button type="button" class="btn btn-sm btn-accent" onclick="jumpToForm('20')">💸 №20 Поворот коштів</button>
+          </div>
+        </div>
+
+        <div id="auto-detector-box" class="detector-box">
+          <div style="font-weight:800; color:#065f46; margin-bottom:4px; font-size:0.93rem;" id="detector-title"></div>
+          <div style="font-size:0.86rem; color:#064e3b; margin-bottom:8px;" id="detector-desc"></div>
+          <div id="detector-actions" class="btn-row" style="margin-top:4px;"></div>
+        </div>
       </div>
     </div>
-    <div class="sr-stages">
-      <button type="button" class="stage-btn active" data-stage="all" onclick="setStage('all')">📋 Усі розділи</button>
-      <button type="button" class="stage-btn" data-stage="pretrial" onclick="setStage('pretrial')">🟢 1. Досудова (тиск, ЖКГ, БКІ)</button>
-      <button type="button" class="stage-btn" data-stage="court" onclick="setStage('court')">🟡 2. Йде суд (наказ, позов, відзив)</button>
-      <button type="button" class="stage-btn" data-stage="enforcement" onclick="setStage('enforcement')">🟠 3. Арешт / Виконавець</button>
-      <button type="button" class="stage-btn revive-btn" data-stage="revive" onclick="setStage('revive')">🔴 4. «Вже пізно» (Реанімація)</button>
-    </div>
+  </details>
 
-    <div id="revive-banner" class="revive-box">
-      <strong style="color:#991b1b; font-size:0.93rem;">🆘 Протокол «Реанімація справи» — 5 точок зламу (навіть через 1–5 років після суду):</strong>
-      <ul style="margin:6px 0 8px 18px; padding:0;">
-        <li><strong>1. Неналежне повідомлення (Апеляція через роки):</strong> замовте скан справи (<strong>№32</strong>) і звірте адресу на конверті суду з ЄДДР (витяг з Дії). Якщо не збігається або не слали повне рішення — строк не сплив! Подавайте <strong>№10</strong> (+ автоматичне зупинення стягнення за ч. 4 ст. 359 ЦПК).</li>
-        <li><strong>2. Наказ або заочне рішення без вас:</strong> строк (15 дн. наказ / 20 дн. заочне) іде з дня <em>фактичного отримання</em>. Подавайте <strong>№1</strong> або <strong>№6</strong> + <strong>№20</strong> (поворот списаних грошей, 0 грн).</li>
-        <li><strong>3. Виконавчий напис нотаріуса (не суд!):</strong> перевірте АСВП — на ненотаріальних кредитах заборонено у воєнний стан (<strong>№17</strong> + скарга за ст. 287 КАС <strong>№19</strong>).</li>
-        <li><strong>4. Борг погашено / минуло 3 роки / померлий відповідач:</strong> подавайте <strong>№17</strong> (не підлягає виконанню) або <strong>№29</strong> (закриття провадження).</li>
-        <li><strong>5. Нововиявлені / виключні обставини (ст. 423 ЦПК):</strong> перегляд навіть після Верховного Суду за 30 днів з виявлення нових фактів.</li>
-      </ul>
-      <div class="btn-row" style="margin-top:6px;">
-        <button type="button" class="btn btn-sm btn-primary" onclick="jumpToForm('32')">📂 №32 Скан справи (5 дн.)</button>
-        <button type="button" class="btn btn-sm btn-danger" onclick="jumpToForm('10')">📄 №10 Апеляція + зупинення</button>
-        <button type="button" class="btn btn-sm btn-warn" onclick="jumpToForm('6')">📄 №6 Перегляд заочного</button>
-        <button type="button" class="btn btn-sm btn-purple" onclick="jumpToForm('17')">🛑 №17 Зупинити ВП</button>
-        <button type="button" class="btn btn-sm btn-accent" onclick="jumpToForm('20')">💸 №20 Поворот коштів</button>
+  <details class="fold-card" id="startGuideDetails">
+    <summary>🧩 Пошук маршруту за словами ситуації («Не знаю, з чого почати»)</summary>
+    <div class="fold-body" style="padding:12px;">
+      <div id="startGuideBox">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+          <div style="font-weight:700; font-size:0.88rem; color:#0f766e;">Введіть слова ситуації або оберіть готову підказку:</div>
+          <button type="button" class="btn btn-sm btn-outline" onclick="downloadQuickAlgorithmTxt()">💾 Зберегти алгоритм (.txt)</button>
+        </div>
+        <div class="lookup-row" style="margin-top:4px; display:flex; flex-wrap:wrap; gap:8px;">
+          <input type="text" id="sgKeywordInput" placeholder="Напр.: не отримав повістку, арешт картки, акредитив, ТЦК, апеляція, зняли гроші..." oninput="runStartGuideSearch()" onkeydown="if(event.key==='Enter'){event.preventDefault();runStartGuideSearch();}" style="flex:1; min-width:210px;">
+          <button type="button" class="btn btn-sm btn-accent" onclick="runStartGuideSearch()">🧭 Підказати маршрут</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="clearStartGuide()">✕</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;">
+          <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('не отримав повідомлення немає повістки')">📭 Не отримав повідомлення</button>
+          <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('арешт картки зняли гроші виконавець')">💳 Арешт картки / зняли гроші</button>
+          <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('отримав лист судовий наказ')">📩 Отримав лист / судовий наказ</button>
+          <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('програли суд апеляція')">📉 Програли суд / апеляція</button>
+          <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('подав позов що далі')">🚀 Подав позов — що далі</button>
+          <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('претензія до мене або від мене')">🤝 Претензії</button>
+        </div>
+        <div class="form-grid" style="margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1;">
+          <div class="form-group">
+            <label for="sgRoleQuiz">Хто ініціатор / що сталося:</label>
+            <select id="sgRoleQuiz" onchange="runStartGuideSearch()">
+              <option value="">-- Оберіть ситуацію --</option>
+              <option value="claim_to_me">Претензія / позов / наказ ДО МЕНЕ</option>
+              <option value="claim_from_me">Я подаю позов / скаргу / запит ВІД СЕБЕ</option>
+              <option value="letter_recv">Отримав лист / повістку / ухвалу</option>
+              <option value="letter_sent">Відправив документ / скаргу — чекаю реакції</option>
+              <option value="lost_court">Програли суд / сплив строк / заочне</option>
+              <option value="money_taken">Арешт картки / списали гроші / ВП</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sgDetailQuiz">Уточнення:</label>
+            <select id="sgDetailQuiz" onchange="runStartGuideSearch()">
+              <option value="">-- Будь-яке уточнення --</option>
+              <option value="no_notice">Не отримував повідомлення / повістку</option>
+              <option value="cutoff">Погрожують відключити / вже відключили</option>
+              <option value="debt_old">Борг старий / лічильник / цесія / адвокат</option>
+              <option value="appeal_stop">Потрібна апеляція або зупинити стягнення</option>
+            </select>
+          </div>
+        </div>
+        <div id="sgResultBox" style="display:none; margin-top:10px; padding:11px 13px; border-radius:10px; background:#f0fdfa; border:1.5px solid #0f766e; color:#0f172a; font-size:0.86rem; line-height:1.5;"></div>
       </div>
     </div>
-
-    <div id="auto-detector-box" class="detector-box">
-      <div style="font-weight:800; color:#065f46; margin-bottom:4px; font-size:0.93rem;" id="detector-title"></div>
-      <div style="font-size:0.86rem; color:#064e3b; margin-bottom:8px;" id="detector-desc"></div>
-      <div id="detector-actions" class="btn-row" style="margin-top:4px;"></div>
-    </div>
-  </div>
-
-
-  <!-- НАВІГАТОР «З ЧОГО ПОЧАТИ?» (ПОШУК ЗА СЛОВАМИ + ЕКСПРЕС-ОПИТУВАЛЬНИК) -->
-  <div id="startGuideBox" style="background:#ffffff; border:1.5px solid #5eead4; border-radius:12px; padding:12px 14px; margin-bottom:14px; box-shadow:0 2px 10px rgba(15,118,110,0.07);">
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-      <div style="font-weight:800; font-size:0.92rem; color:#0f766e;">🧩 Не знаєте, з чого почати? Введіть слова ситуації або оберіть підказку:</div>
-      <button type="button" class="btn btn-sm btn-outline" onclick="downloadQuickAlgorithmTxt()">💾 Зберегти алгоритм (.txt)</button>
-    </div>
-
-    <div class="lookup-row" style="margin-top:4px; display:flex; flex-wrap:wrap; gap:8px;">
-      <input type="text" id="sgKeywordInput" placeholder="Напр.: не отримав повістку, арешт картки, зняли гроші, апеляція, програли суд, подав позов..." oninput="runStartGuideSearch()" onkeydown="if(event.key==='Enter'){event.preventDefault();runStartGuideSearch();}" style="flex:1; min-width:210px;">
-      <button type="button" class="btn btn-sm btn-accent" onclick="runStartGuideSearch()">🧭 Підказати маршрут</button>
-      <button type="button" class="btn btn-sm btn-outline" onclick="clearStartGuide()">✕</button>
-    </div>
-
-    <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;">
-      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('не отримав повідомлення немає повістки')">📭 Не отримав повідомлення / немає повістки</button>
-      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('арешт картки зняли гроші виконавець')">💳 Арешт картки / зняли гроші</button>
-      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('отримав лист судовий наказ')">📩 Отримав лист / судовий наказ</button>
-      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('програли суд апеляція')">📉 Програли суд / апеляція</button>
-      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('подав позов що далі')">🚀 Подав позов — що далі</button>
-      <button type="button" class="btn btn-sm btn-outline" style="min-height:32px; padding:4px 9px; font-size:0.77rem; background:#f0fdfa; border-color:#5eead4; color:#115e59;" onclick="fillGuideKeyword('претензія до мене або від мене')">🤝 Претензії до вас або від вас</button>
-    </div>
-
-    <div class="form-grid" style="margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1;">
-      <div class="form-group">
-        <label for="sgRoleQuiz">Хто ініціатор / що сталося:</label>
-        <select id="sgRoleQuiz" onchange="runStartGuideSearch()">
-          <option value="">-- Оберіть ситуацію --</option>
-          <option value="claim_to_me">Претензія / позов / наказ ДО МЕНЕ</option>
-          <option value="claim_from_me">Я подаю позов / скаргу / запит ВІД СЕБЕ</option>
-          <option value="letter_recv">Отримав лист / повістку / ухвалу</option>
-          <option value="letter_sent">Відправив документ / скаргу — чекаю реакції</option>
-          <option value="lost_court">Програли суд / сплив строк / заочне</option>
-          <option value="money_taken">Арешт картки / списали гроші / ВП</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="sgDetailQuiz">Уточнення:</label>
-        <select id="sgDetailQuiz" onchange="runStartGuideSearch()">
-          <option value="">-- Будь-яке уточнення --</option>
-          <option value="no_notice">Не отримував повідомлення / повістку</option>
-          <option value="cutoff">Погрожують відключити / вже відключили</option>
-          <option value="debt_old">Борг старий / лічильник / цесія / адвокат</option>
-          <option value="appeal_stop">Потрібна апеляція або зупинити стягнення</option>
-        </select>
-      </div>
-    </div>
-
-    <div id="sgResultBox" style="display:none; margin-top:10px; padding:11px 13px; border-radius:10px; background:#f0fdfa; border:1.5px solid #0f766e; color:#0f172a; font-size:0.86rem; line-height:1.5;"></div>
-  </div>
+  </details>
 
   <!-- ГОЛОВНИЙ ТРІАЖ (4 ГІЛКИ) -->
   <div class="triage-grid">
@@ -813,7 +922,7 @@
       <span class="t-sub">2 МЗП за 2 дні, мораторії на житло, ЦПК vs КАС для виконавця, поворот виконання (0 грн).</span>
     </button>
     <button type="button" id="btn-br-tools" class="triage-btn tools" onclick="openBranch('br-tools', this)">
-      <span class="t-title">🔎 4. АНАЛІЗАТОР, ЗАЯВИ (43), СТРОКИ</span>
+      <span class="t-title">🔎 4. АНАЛІЗАТОР, ЗАЯВИ (44), СТРОКИ</span>
       <span class="t-sub">Сканер PDF/DOCX/Фото з підсвіткою пасток, 35 форм (ЄСІТС/Word), Галузі, Калькулятор строків.</span>
     </button>
   </div>
@@ -822,6 +931,30 @@
   <!-- ГІЛКА 1: НА ВАС ПОДАЛИ ДО СУДУ (100% ДИСТАНЦІЙНИЙ ЗАХИСТ)            -->
   <!-- =================================================================== -->
   <div id="br-defense" class="branch active">
+    <!-- ВІЗУАЛЬНИЙ ТАЙМЛАЙН (ШКАЛА ЧАСУ СПРАВИ) -->
+    <div class="timeline-bar" aria-label="Шкала часу судової справи">
+      <button type="button" class="tl-step active" onclick="scrollTimelineStep(0, this)">
+        <span class="tl-num">КРОК 0 · 15–20 ДН.</span>
+        <span class="tl-name">📩 Наказ / Заочне</span>
+      </button>
+      <button type="button" class="tl-step" onclick="scrollTimelineStep(1, this)">
+        <span class="tl-num">КРОК 1 · 5 ДН.</span>
+        <span class="tl-name">🛡️ Блок заочного</span>
+      </button>
+      <button type="button" class="tl-step" onclick="scrollTimelineStep(2, this)">
+        <span class="tl-num">КРОК 2 · 15 ДН.</span>
+        <span class="tl-name">⚔️ Повний Відзив</span>
+      </button>
+      <button type="button" class="tl-step" onclick="scrollTimelineStep(4, this)">
+        <span class="tl-num">КРОК 4 · 30 ДН.</span>
+        <span class="tl-name">🏛️ Апеляція + Стоп ВП</span>
+      </button>
+      <button type="button" class="tl-step" onclick="openBranch('br-exec', document.getElementById('btn-br-exec'))">
+        <span class="tl-num">ФІНАЛ · 0 ГРН</span>
+        <span class="tl-name">💳 Виконавча / Хвости</span>
+      </button>
+    </div>
+
 
     <!-- ЧЕК-ЛИСТ ПЕРШІ 15 ХВИЛИН -->
     <div class="card" style="border-color:#fca5a5;">
@@ -1084,6 +1217,23 @@
         <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('povorot')">📄 №20 Поворот виконання (0 грн, 1 рік)</button>
       </div>
     </div>
+
+    <div class="flow-step purple">
+      <div class="flow-head">
+        <div class="flow-title-wrap"><span class="step-badge purple">4</span><strong>Після перемоги в суді / Мирова угода: як закрити «хвости» (ЄРБ, УБКІ, витрати)</strong></div>
+        <span class="deadline-tag green">✅ Фінальна зачистка</span>
+      </div>
+      <div style="font-size:0.9rem;">
+        • <strong>1. Виключення з Єдиного реєстру боржників (ЄРБ):</strong> надішліть виконавцю копію рішення/постанови (з КЕП або Ф.107) — виконавець зобов’язаний закінчити ВП і виключити вас з ЄРБ <strong>у день винесення постанови</strong> (ст. 9, 39, 40 ЗУ «Про ВП»). Перевірте статус на <code>erb.minjust.gov.ua</code>.<br>
+        • <strong>2. Виправлення кредитної історії в УБКІ:</strong> замовте звіт у Дії («Дія.AI» → <em>«Отримати кредитний звіт»</em>). Якщо банк/колектор не оновив статус — подайте в УБКІ заяву про заперечення інформації (ст. 13 ЗУ «Про КІ») із копією рішення суду; бюро зобов’язане виправити запис або внести ваш коментар.<br>
+        • <strong>3. Стягнення ваших витрат (пошта, копії, адвокат):</strong> якщо суд забув стягнути з опонента ваші витрати — подайте заяву про <strong>додаткове рішення протягом 10 днів</strong> (ст. 270 ЦПК), додавши чеки Укрпошти Ф.107 та квитанції.<br>
+        • <strong>4. Мирова угода (ст. 207 ЦПК):</strong> затверджується ухвалою суду, має силу виконавчого документа і дозволяє зафіксувати списання штрафів/відсотків із поверненням 50% судового збору (ст. 142 ЦПК).
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('povorot')">💸 №20 Поворот списаних коштів (0 грн)</button>
+        <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('zakryttia_iban_41')">🏦 №41 Довідка про 0,00 грн боргу</button>
+      </div>
+    </div>
   </div>
 
   <!-- =================================================================== -->
@@ -1092,7 +1242,7 @@
   <div id="br-tools" class="branch">
     <div class="sub-nav">
       <button type="button" id="btn-tab-analyzer" class="sub-btn" onclick="openToolTab('tab-analyzer', this)">🔎 0. Аналізатор (PDF/Фото)</button>
-      <button type="button" id="btn-tab-builder" class="sub-btn active" onclick="openToolTab('tab-builder', this)">📄 1. Заяви (43)</button>
+      <button type="button" id="btn-tab-builder" class="sub-btn active" onclick="openToolTab('tab-builder', this)">📄 1. Заяви (44)</button>
       <button type="button" id="btn-tab-sectors" class="sub-btn" onclick="openToolTab('tab-sectors', this)">🎯 2. Галузі + 🔍 Рентген</button>
       <button type="button" id="btn-tab-traps" class="sub-btn" onclick="openToolTab('tab-traps', this)">🛡️ 3. Пастки (12 важелів)</button>
       <button type="button" id="btn-tab-calc" class="sub-btn" onclick="openToolTab('tab-calc', this)">⏱️ 4. Строки й Трекер</button>
@@ -1279,8 +1429,8 @@
     <!-- 4.1 КОНСТРУКТОР (32 ФОРМИ) -->
     <div id="tab-builder" class="sub-pane active">
       <div class="card">
-        <h2>📄 Конструктор дистанційних документів (43 форми · Двоколонкова шапка + ДСТУ 4163:2020)</h2>
-        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заповніть реквізити один раз — усі 43 форми автоматично підставлять ваші дані. Для ЄСІТС є окрема кнопка копіювання тексту без шапки.</p>
+        <h2>📄 Конструктор дистанційних документів (44 форми · Двоколонкова шапка + ДСТУ 4163:2020)</h2>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заповніть реквізити один раз — усі 44 форми автоматично підставлять ваші дані. Для ЄСІТС є окрема кнопка копіювання тексту без шапки.</p>
         <details class="fold-card" style="border-color:#93c5fd; margin-bottom:12px;">
           <summary style="background:#eff6ff;">⚖️ Логіка судді: 3 фільтри перемоги на будь-якій стадії</summary>
           <div class="fold-body" style="font-size:0.87rem; line-height:1.5;">
@@ -1317,7 +1467,7 @@
 
         <div class="form-grid">
           <div class="form-group full">
-            <label for="docType">1. Оберіть процесуальний документ (43 готові форми):</label>
+            <label for="docType">1. Оберіть процесуальний документ (44 готові форми):</label>
             <select id="docType" onchange="onDocTypeChange()">
               <optgroup label="🔴 Гілка 1: Захист відповідача / боржника">
                 <option value="cancel_order">1. Заява про скасування судового наказу + поворот виконання (ст. 170, 171 ЦПК)</option>
@@ -1371,6 +1521,7 @@
                 <option value="zakryttia_iban_41">41. Вимога про розірвання договору банку, закриття рахунку IBAN та видачу довідки про 0,00 грн боргу (ст. 1075 ЦК, НБУ № 162)</option>
                 <option value="akt_vidmovy_42">42. Власний Акт фіксації відмови прийняти документ або порушення прав (за участю 2 свідків — ст. 95 ЦПК)</option>
                 <option value="zayava_214_kpk_43">43. Заява про вчинення кримінального правопорушення в порядку ст. 214 КПК України (внесення в ЄРДР за 24 год)</option>
+                <option value="tck_pozov_44">44. Адміністративний позов про скасування постанови ТЦК та СП — ст. 210, 210-1 КУпАП (10 днів, ст. 286 КАС)</option>
               </optgroup>
             </select>
             <div id="docHintBox" class="hint-box"></div>
@@ -1398,7 +1549,7 @@
             <input type="text" id="f_dob" placeholder="21.03.1982" oninput="generateDoc()">
           </div>
           <div class="form-group">
-            <label for="f_rnokpp">РНОКПП (ІПН) / УНЗР:</label>
+            <label for="f_rnokpp">РНОКПП (ІПН) / УНЗР: <button type="button" class="q-help" onclick="showFieldTip('rnokpp')" title="Де знайти?">?</button></label>
             <input type="text" id="f_rnokpp" placeholder="3003008736 | УНЗР 19820321-03111" oninput="generateDoc()">
           </div>
           <div class="form-group">
@@ -1430,8 +1581,9 @@
           <strong style="color:var(--primary); display:block; margin-bottom:8px;">🏛️ Суд / Орган та Інша сторона (права колонка шапки):</strong>
           <div class="form-grid">
             <div class="form-group">
-              <label for="f_court">Куди подається (Назва суду / Органу / Виконавця):</label>
+              <label for="f_court">Куди подається (Назва суду / Органу / Виконавця): <button type="button" class="q-help" onclick="showFieldTip('court')" title="Який суд обрати?">?</button></label>
               <input type="text" id="f_court" placeholder="Святошинського районного суду м. Києва" oninput="generateDoc()">
+              <div id="jurisHintBox" class="juris-box"></div>
             </div>
             <div class="form-group">
               <label for="f_court_addr">Адреса, ЄДРПОУ та email суду/органу:</label>
@@ -1446,7 +1598,7 @@
               <input type="text" id="f_other_meta" placeholder="Код ЄДРПОУ ..., вул. ..., м. ..., Електронний кабінет ЄСІТС: наявний" oninput="generateDoc()">
             </div>
             <div class="form-group">
-              <label for="f_case_no">№ справи / № провадження / Суддя:</label>
+              <label for="f_case_no">№ справи / № провадження / Суддя: <button type="button" class="q-help" onclick="showFieldTip('case_no')" title="Де знайти?">?</button></label>
               <input type="text" id="f_case_no" placeholder="Справа № 759/1234/26 | Провадження № ... | суддя ..." oninput="generateDoc()">
             </div>
             <div class="form-group">
@@ -1467,7 +1619,7 @@
               <input type="text" id="f_amount" placeholder="45 052,08 грн" oninput="generateDoc()">
             </div>
             <div class="form-group">
-              <label for="f_vp_info">№ ВП, Ідентифікатор доступу та IBAN рахунку:</label>
+              <label for="f_vp_info">№ ВП, Ідентифікатор доступу та IBAN рахунку: <button type="button" class="q-help" onclick="showFieldTip('vp_info')" title="Де знайти?">?</button></label>
               <input type="text" id="f_vp_info" placeholder="ВП № ..., ідентифікатор ..., IBAN UA..." oninput="generateDoc()">
             </div>
             <div class="form-group full">
@@ -1516,8 +1668,14 @@
         <div class="esits-note">
           💡 <strong>Для «Електронного суду» (ЄСІТС):</strong> кнопка «Лише текст» автоматично ставить першим рядком назву документа (наприклад, <em>ВІДЗИВ НА ПОЗОВНУ ЗАЯВУ</em>) — обов’язково залишайте її в редакторі ЄСІТС, бо система формує шапку автоматично, а назву бере з вашого тексту. Якщо опонент — <strong>фізична особа без Е-кабінету</strong>, надішліть копію листом з описом Ф.107 і прикріпіть скан чека та опису з КЕП.
         </div>
+        <div style="margin-top:10px; padding:10px 12px; border-radius:9px; background:#f0fdfa; border:1.5px solid #5eead4; font-size:0.82rem; color:#115e59; line-height:1.45;">
+          <strong>🛡️ Пам’ятка для подання (чому Вільна форма + 2 примірники — ваше законне право):</strong><br>
+          • <b>Вільна форма обов’язкова до прийняття:</b> за <b>ст. 5, 7 ЗУ «Про звернення громадян»</b> та <b>ст. 20 ЦК України</b> установа (банк, ЖЕК, магазин, держорган) <b>НЕ має права відмовити</b> у прийнятті вашої заяви, якщо там є ПІБ, адреса, суть, підпис і дата. Внутрішній бланк установи не вищий за Закон!<br>
+          • <b>Завжди 2 автентичні примірники:</b> Примірник №1 віддаєте установі, а Примірник №2 із штампом (вхідний №, дата, посада, ПІБ, підпис) або з <b>чеком + описом Ф.107</b> — це ваш єдиний залізний доказ у суді (ст. 95 ЦПК України).
+        </div>
         <div class="export-secondary">
           <button type="button" class="btn btn-accent" onclick="window.print()">🖨️ Друк / PDF</button>
+          <button type="button" class="btn btn-warn" onclick="openF107Modal()">✉️ Опис Ф.107 (Укрпошта)</button>
           <button type="button" class="btn btn-outline" onclick="downloadDocWord()">📄 .DOC (Word)</button>
           <button type="button" class="btn btn-outline" onclick="downloadTxt()">📝 .TXT</button>
           <button type="button" class="btn btn-outline" onclick="sendEmail()">📧 Email</button>
@@ -1536,6 +1694,7 @@
           <button type="button" class="sub-btn" onclick="openSub('sectorBox','sec-zkp',this)">🏠 ЖКГ, Світло, Газ, Померлий</button>
           <button type="button" class="sub-btn" onclick="openSub('sectorBox','sec-pdr',this)">🚗 Штрафи ПДР і Адмінпостанови</button>
           <button type="button" class="sub-btn" onclick="openSub('sectorBox','sec-mortgage',this)">🏠 Іпотека та Застава (житло / авто)</button>
+          <button type="button" id="btn-sec-tck" class="sub-btn" onclick="openSub('sectorBox','sec-tck',this)">🪖 ТЦК, ВЛК, Військові штрафи</button>
         </div>
 
         <div id="sectorBox">
@@ -1661,6 +1820,35 @@
               <div class="btn-row">
                 <button type="button" class="btn btn-sm btn-warn" onclick="openTemplate('skarga_vykonavets')">⚖️ №19 Скарга на оцінку / виконавця (10 дн.)</button>
                 <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('apeliatsiia')">📄 №10 Апеляція + зупинення ВП</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ТЦК, ВЛК ТА ВІЙСЬКОВІ ШТРАФИ -->
+          <div id="sec-tck" class="sub-pane">
+            <div class="flow-step purple">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge purple">1</span><strong>Оскарження постанови ТЦК (ст. 210, 210-1 КУпАП) — 4 залізні підстави</strong></div><span class="deadline-tag" onclick="jumpToCalc('kas_10d')">⏱️ Строк: 10 днів (ст. 286 КАС)</span></div>
+              <div style="font-size:0.89rem;">
+                1. <strong>Сплив строків (ч. 7 ст. 38 КУпАП):</strong> штраф накладається лише протягом <strong>3 місяців</strong> з дня виявлення, але не пізніше <strong>1 року</strong> з дня вчинення.<br>
+                2. <strong>Примітка до ст. 210 КУпАП:</strong> відповідальність НЕ настає за неповідомлення даних, які ТЦК міг сам отримати з державних реєстрів (демографічний, ДПС, ДРАЦС, МВС).<br>
+                3. <strong>Неналежне оповіщення та розгляд без вас (ст. 268, 278 КУпАП):</strong> ТЦК зобов’язаний довести належне вручення повістки/виклику на розгляд справи; розгляд без повідомлення — безумовна підстава для скасування.<br>
+                4. <strong>Подвійне стягнення / помилка у «Резерв+»:</strong> після скасування постанови судом надішліть рішення виконавцю (закриття ВП і зняття арешту) та в ТЦК (зняття позначки про порушення).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('tck_pozov_44')">📄 №44 Адмінпозов на постанову ТЦК (10 днів)</button>
+                <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('rahunok_2mzp')">💳 №16 Розблокувати 2 МЗП (2 дні)</button>
+                <button type="button" class="btn btn-sm btn-warn" onclick="openTemplate('skarga_vykonavets')">⚖️ №19 Скарга на виконавця (ст. 287 КАС)</button>
+              </div>
+            </div>
+            <div class="flow-step warn">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge warn">2</span><strong>Оскарження висновку ВЛК (досудово у ВЛК вищого рівня або до адмінсуду)</strong></div><span class="deadline-tag blue">⚖️ Наказ МОУ № 402 · КАС</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Досудово (1 місяць):</strong> скарга до обласної / регіональної ВЛК або ЦВЛК із медичними виписками та вимогою контрольного огляду.<br>
+                • <strong>Через адмінсуд (6 місяців або 3 місяці після ЦВЛК — ст. 122 КАС):</strong> суд перевіряє саме <em>процедуру</em> огляду (неповний склад лікарів, ігнорування аналізів/виписок, відсутність обстежень за Наказом МОУ № 402).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('pozov_kas')">📄 №13 Адмінпозов на рішення ВЛК (КАС)</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('zapyt_pub_info')">📄 №23 Запит копій медсправи / постанови (5 роб. дн.)</button>
               </div>
             </div>
           </div>
@@ -1865,6 +2053,7 @@
           <div id="calcResult" class="calc-result"></div>
           <div class="btn-row">
             <button type="button" class="btn btn-sm btn-primary" onclick="addCalcToTracker()">➕ Додати в Трекер строків</button>
+            <button type="button" class="btn btn-sm btn-accent" onclick="exportCurrentCalcIcs()">📅 Додати в Календар телефону (.ics)</button>
           </div>
         </div>
 
@@ -1873,6 +2062,62 @@
         <div class="btn-row">
           <button type="button" class="btn btn-sm btn-outline" onclick="clearTracker()">🗑️ Очистити трекер</button>
         </div>
+      </div>
+
+      <!-- КАЛЬКУЛЯТОР СУДОВОГО ЗБОРУ (2026, ПМ = 3 328 грн) -->
+      <div class="card" style="border-color:#93c5fd;">
+        <h2>💰 Калькулятор судового збору (2026 р. · ПМ = <span id="feePmDisplay">3 328</span> грн)</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="feeType">Тип заяви / позову:</label>
+            <select id="feeType" onchange="calcCourtFee()">
+              <option value="consumer">Споживач (Банк, МФО, ЖКГ, товар — ч. 3 ст. 22 ЗУ № 1023-XII)</option>
+              <option value="civil_prop">Цивільний майновий позов фізособи (1%, мін. 0,4 ПМ, макс. 5 ПМ)</option>
+              <option value="civil_nonprop">Цивільний немайновий позов (поділ, спадщина, захист честі — 0,4 ПМ)</option>
+              <option value="order_cancel">Заява про скасування судового наказу (0,05 ПМ)</option>
+              <option value="zaochne_rev">Заява про перегляд заочного рішення (0,2 ПМ)</option>
+              <option value="kas_pdr_tck">Адмінпозов на постанову ПДР / ТЦК (ст. 286 КАС — 0,2 ПМ)</option>
+              <option value="kas_nonprop">Адмінпозов немайновий до органу влади / ВЛК (0,4 ПМ)</option>
+              <option value="exec_cpk">Скарга на виконавця за ЦПК (ст. 447) / Поворот виконання (ст. 444)</option>
+              <option value="appeal_civil">Апеляційна скарга на рішення (150% ставки 1-ї інстанції)</option>
+              <option value="cassation_civil">Касаційна скарга до ВС (200% ставки 1-ї інстанції)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="feeAmount">Ціна позову / сума спору (грн, для майнових):</label>
+            <input type="number" id="feeAmount" placeholder="Напр.: 50000" min="0" step="100" oninput="calcCourtFee()">
+          </div>
+        </div>
+        <label class="check-row" style="margin-top:8px;">
+          <input type="checkbox" id="feeEsitsDiscount" onchange="calcCourtFee()">
+          <span>Подаю через «Електронний суд» (ЄСІТС) → <strong>знижка 20%</strong> (коефіцієнт 0,8 — ч. 3 ст. 4 ЗУ «Про судовий збір»)</span>
+        </label>
+        <div id="feeResultBox" class="calc-result" style="display:block; background:#eff6ff; color:#1e3a8a; border:1px solid #93c5fd;"></div>
+      </div>
+
+      <!-- ПЕРЕВІРКА КОНТРРОЗРАХУНКУ ОПОНЕНТА: 3% РІЧНИХ ТА ІНФЛЯЦІЯ (ст. 625 ЦК) -->
+      <div class="card" style="border-color:#c4b5fd;">
+        <h2 style="color:var(--purple);">🧮 Перевірка розрахунку опонента: 3% річних та інфляція (ст. 625 ЦК)</h2>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Банки та ЖКГ часто завищують 3% річних або нараховують їх за період понад 3 роки. Перевірте їхні цифри за 10 секунд:</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="c625Sum">Основний борг (тіло, грн):</label>
+            <input type="number" id="c625Sum" placeholder="Напр.: 25000" min="0" step="0.01" oninput="calcArt625()">
+          </div>
+          <div class="form-group">
+            <label for="c625From">Дата початку прострочення:</label>
+            <input type="date" id="c625From" oninput="calcArt625()">
+          </div>
+          <div class="form-group">
+            <label for="c625To">Дата закінчення розрахунку:</label>
+            <input type="date" id="c625To" oninput="calcArt625()">
+          </div>
+          <div class="form-group">
+            <label for="c625Infl">Орієнтовний кумулятивний індекс інфляції (%, за бажанням):</label>
+            <input type="number" id="c625Infl" placeholder="Напр.: 12.5" min="0" step="0.1" oninput="calcArt625()">
+          </div>
+        </div>
+        <div id="c625ResultBox" class="calc-result" style="display:none;"></div>
       </div>
 
       <details class="fold-card">
@@ -2166,7 +2411,7 @@ function renderTracker() {
     const badge = diff < 0 ? `🔴 Пропущено ${Math.abs(diff)} дн.` : (diff === 0 ? '⚠️ СЬОГОДНІ!' : `⏱️ Залишилось ${diff} дн.`);
     const div = document.createElement('div');
     div.className = 'tracker-item ' + cls;
-    div.innerHTML = `<div><div style="font-weight:700; font-size:0.89rem;">${esc(item.label)}</div><div style="font-size:0.81rem; color:var(--muted);">Гранична дата: <strong>${end.toLocaleDateString('uk-UA')}</strong> · ${badge}</div></div><div style="display:flex; gap:6px;"><button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('${item.tpl}')">📄 Заява</button><button type="button" class="btn btn-sm btn-outline" onclick="removeTrackerItem(${item.id})">✕</button></div>`;
+    div.innerHTML = `<div><div style="font-weight:700; font-size:0.89rem;">${esc(item.label)}</div><div style="font-size:0.81rem; color:var(--muted);">Гранична дата: <strong>${end.toLocaleDateString('uk-UA')}</strong> · ${badge}</div></div><div style="display:flex; gap:6px;"><button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('${item.tpl}')">📄 Заява</button><button type="button" class="btn btn-sm btn-accent" onclick="exportDeadlineIcs(${JSON.stringify(item.label)}, '${item.endIso}')" title="Зберегти нагадування в телефон за 3 дні та за 1 день">📅 .ics</button><button type="button" class="btn btn-sm btn-outline" onclick="removeTrackerItem(${item.id})">✕</button></div>`;
     box.appendChild(div);
   });
   updateHotDeadlineBadge();
@@ -2214,7 +2459,7 @@ function updateDocHint(t) {
 }
 
 const DEFENDANT_1ST_FORMS = ['vidzyv','zaperechennia_sproshen','zaperechennia_vidpovid','vytrebuvannia','rozglyad_bez_uchasti','perevirka_povnovazhen','zupynennia_provadzhennia','adresa_lystuvannia','zaperechennia_tsesiia','vykliuchennia_dokaziv','tretia_osoba_spivvlasnyk'];
-const NON_CONSUMER_FORMS = ['pozov_kas','pdr_pozov_40','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi','zayava_214_kpk_43'];
+const NON_CONSUMER_FORMS = ['pozov_kas','pdr_pozov_40','tck_pozov_44','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi','zayava_214_kpk_43'];
 
 function syncWrittenProcLabel(t) {
   const lbl = document.getElementById('lbl_written_proc');
@@ -2246,6 +2491,7 @@ function onDocTypeChange() {
   }
   syncWrittenProcLabel(t);
   updateDocHint(t);
+  if (typeof updateJurisHint === "function") updateJurisHint(t);
   generateDoc();
 }
 
@@ -3105,6 +3351,27 @@ function buildDocModel() {
       `Невідкладно, не пізніше 24 годин з моменту отримання цієї заяви, внести відомості про кримінальне правопорушення до ЄРДР та розпочати досудове розслідування.`,
       `Надати ${pibUp} пам’ятку про процесуальні права потерпілого та витяг з ЄРДР.`
     ];
+  } else if (type === 'tck_pozov_44') {
+    otherLabel = 'Відповідач (ТЦК та СП, ЄДРПОУ, адреса):';
+    feeLine = 'Адмінпозов за ст. 286 КАС України · Строк: 10 днів · Судовий збір: 0,2 ПМ (або клопотання про звільнення за ст. 5, 8 ЗУ про СЗ)';
+    title = 'АДМІНІСТРАТИВНИЙ ПОЗОВ';
+    subtitle = `про визнання протиправною та скасування постанови ТЦК та СП про притягнення до адміністративної відповідальності за ст. 210 / 210-1 КУпАП (${caseNo}, від ${actDate})`;
+    intro = `Оскаржуваною постановою ${otherName} від ${actDate} (${caseNo}, отримано ${recvDate}) ${pibUp} притягнуто до адміністративної відповідальності за ст. 210 / 210-1 КУпАП у вигляді штрафу ${amount}.`;
+    sections = [
+      { h: 'І. Порушення строків накладення стягнення (ст. 38 КУпАП) та відсутність належного оповіщення', p: [
+        `1. Відповідно до ч. 7 ст. 38 КУпАП адміністративне стягнення за ст. 210, 210-1 КУпАП в особливий період може бути накладено протягом 3 місяців з дня виявлення, але не пізніше 1 року з дня вчинення. Порушення цих строків виключає відповідальність.`,
+        `2. Відповідач не надав належних доказів належного оповіщення (повістка, поштовий трекінг із відміткою вручення/відмови) та не перевірив наявність даних у державних реєстрах (примітка до ст. 210 КУпАП: положення не застосовуються, якщо держатель реєстру має можливість отримати персональні дані шляхом електронної взаємодії).`
+      ]},
+      { h: 'ІІ. Порушення процедури розгляду справи (ст. 251, 268, 278, 279 КУпАП) та тягар доказування (ч. 2 ст. 77 КАС)', p: [
+        `3. Справу розглянуто без належного повідомлення про дату, час і місце розгляду (позбавлено права на захист та адвоката за ст. 268 КУпАП). Інші обставини: ${facts}. Обов’язок довести правомірність постанови покладено на Відповідача (ч. 2 ст. 77 КАС України).`
+      ]}
+    ];
+    legalBase = 'ст. 38, 210, 210-1, 247, 251, 268, 278–280 КУпАП, ч. 2 ст. 77, ст. 160, 286 КАС України';
+    asks = [
+      `Визнати протиправною та скасувати постанову ${otherName} від ${actDate} (${caseNo}) про накладення штрафу ${amount} та закрити провадження у справі.`,
+      `Стягнути судові витрати за рахунок бюджетних асигнувань Відповідача (ст. 139 КАС України).`
+    ];
+    if (writtenAsk) asks.push(writtenAsk);
   }
 
   const isExecOrOrg = ['rahunok_2mzp','pererahunok_zkp','vymoga_spivvlasnykiv_zkp','skarga_zap','zapyt_pub_info','vidklykannia_pd','povernennia_tovaru_14','vidmova_posluga_19','povernennia_avansu','zakryttia_iban_41','akt_vidmovy_42','zayava_214_kpk_43'].includes(type);
@@ -3247,7 +3514,8 @@ div.Section1 { page: Section1; font-family: "Times New Roman", serif; font-size:
 .doc-list li { text-align: justify; margin-bottom: 4pt; }
 .doc-sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; font-size: 12pt; }
 .doc-sign-table td:last-child { text-align: right; }
-</style></head><body><div class="Section1">${inner}</div></body></html>`;
+</style></head><body><div class="Section1">${inner}</div>
+</body></html>`;
   const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudovyi_Shchyt_${document.getElementById('docType').value}.doc`;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
@@ -4088,6 +4356,7 @@ function runAnalyzer() {
 
   document.getElementById('azHighlighted').innerHTML = hl;
   detectDocumentScenario(raw);
+  if (typeof window.autoMatchPrecedents === 'function') window.autoMatchPrecedents(raw);
   document.getElementById('azOutput').classList.add('show');
   document.getElementById('azOutput').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -4188,36 +4457,44 @@ function setStage(stage) {
   });
   const reviveBanner = document.getElementById('revive-banner');
   if (reviveBanner) reviveBanner.classList.toggle('show', stage === 'revive');
-  applyStageAndLevel();
-  if (stage === 'pretrial') showToast('Стадія 1 (Досудова): у Конструкторі залишено лише досудові форми.');
-  else if (stage === 'court') showToast('Стадія 2 (Суд): у Конструкторі залишено форми судового захисту.');
-  else if (stage === 'enforcement') showToast('Стадія 3 (Арешт/ВП): у Конструкторі залишено форми для виконавця.');
-  else if (stage === 'revive') showToast('Стадія 4 (Реанімація): відкрито протокол 5 точок зламу!');
+  applyStageAndLevel(true);
 }
 
-function applyStageAndLevel() {
+function applyStageAndLevel(notifyUser) {
   const levelEl = document.getElementById('complexity-level');
   const level = levelEl ? levelEl.value : 'pro';
   const docSelect = document.getElementById('docType');
   if (!docSelect) return;
 
+  const stageNames = {
+    all: 'Усі розділи',
+    pretrial: '1. Досудова (ЖКГ, Банки, Споживач)',
+    court: '2. Йде суд (Наказ, Позов, Відзив)',
+    enforcement: '3. Арешт / Виконавець',
+    revive: '4. Реанімація справи'
+  };
+  const levelNames = { basic: 'Експрес (базові)', pro: 'Посилений (контр-удар)', expert: 'Експерт (усі 44)' };
+
   const stageForms = {
     all: null,
     pretrial: ['12', '14', '23', '28', '30', '34', '36', '37', '38', '39', '41', '42', '43'],
-    court: ['1', '2', '3', '4', '5', '6', '7', '8', '21', '22', '24', '25', '26', '27', '29', '30', '31', '32', '33', '40'],
+    court: ['1', '2', '3', '4', '5', '6', '7', '8', '21', '22', '24', '25', '26', '27', '29', '30', '31', '32', '33', '40', '44'],
     enforcement: ['15', '16', '17', '18', '19', '20', '32'],
     revive: ['1', '6', '9', '10', '11', '17', '19', '20', '22', '29', '32']
   };
-  const basicForms = ['1', '2', '6', '10', '12', '13', '16', '17', '20', '21', '32', '34', '36', '37', '38', '40', '41', '42'];
+  const basicForms = ['1', '2', '6', '10', '12', '13', '16', '17', '20', '21', '32', '34', '36', '37', '38', '40', '41', '42', '44'];
   const allowedByStage = stageForms[currentStage];
 
+  let visibleCount = 0;
   Array.from(docSelect.options).forEach(opt => {
     const m = opt.text.match(/^(\d+)\./);
     const formNum = m ? m[1] : opt.value;
     const passStage = !allowedByStage || allowedByStage.includes(formNum);
     const passLevel = (level !== 'basic') || basicForms.includes(formNum);
-    opt.hidden = !(passStage && passLevel);
-    opt.disabled = !(passStage && passLevel);
+    const show = passStage && passLevel;
+    opt.hidden = !show;
+    opt.disabled = !show;
+    if (show) visibleCount++;
   });
 
   const selOpt = docSelect.selectedOptions && docSelect.selectedOptions[0];
@@ -4227,6 +4504,14 @@ function applyStageAndLevel() {
       docSelect.value = firstVisible.value;
       onDocTypeChange();
     }
+  }
+
+  const liveTxt = document.getElementById('srLiveText');
+  if (liveTxt) {
+    liveTxt.innerHTML = `✅ Відфільтровано у Конструкторі: <strong>${visibleCount} із ${docSelect.options.length} форм</strong> (Стадія: <b>${stageNames[currentStage] || currentStage}</b> · Рівень: <b>${levelNames[level] || level}</b>).`;
+  }
+  if (notifyUser && typeof showToast === 'function') {
+    showToast(`Фільтр оновлено: ${visibleCount} форм у Конструкторі (${levelNames[level]})`);
   }
 }
 
@@ -5278,6 +5563,61 @@ var regList = [
  </script>
 <!-- === ЄДИНИЙ КОМПАКТНИЙ БЛОК ДОДАТКОВИХ ІНСТРУМЕНТІВ (ЗГОРНУТИЙ, ПОВНИЙ ПАКЕТ 2026) === -->
 <div id="uaExtraToolsWrap" style="max-width:1060px; margin:14px auto 96px auto; padding:0 12px; display:flex; flex-direction:column; gap:10px; font-family:inherit;">
+  <!-- 0. БАЗА СУДОВОЇ ПРАКТИКИ (ПРЕЦЕДЕНТНИЙ ЗАХИСТ + АВТОПІДБІР ПІД СКАН) -->
+  <details class="card" id="practiceDbBlock" style="margin:0; padding:12px 14px; border:1.5px solid #f59e0b; border-left:5px solid #d97706; border-radius:12px; background:#fff;">
+    <summary style="font-weight:800; font-size:0.96rem; color:#92400e; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+      <span>📚 База судової практики (Прецедентний захист ВС) + Автопідбір під скан</span>
+      <span id="practiceCountBadge" style="font-size:0.74rem; color:#92400e; background:#fef3c7; padding:2px 8px; border-radius:6px;">🥇 Пріоритет ВС</span>
+    </summary>
+    <div style="margin-top:12px; border-top:1px solid #fde68a; padding-top:10px;">
+      <p style="font-size:0.84rem; margin:0 0 10px 0; color:#475569; line-height:1.45;">
+        <b>Ієрархія сили (ч. 4 ст. 263 ЦПК):</b> 🥇 <b>Верховний Суд</b> (обов’язково для врахування судами) → 🥈 <b>Апеляція</b> (сильний орієнтир) → 🥉 <b>1-ша інстанція</b> (банк аргументів). Натисніть <b>«➕ Вставити в заяву»</b>, щоб одним дотиком додати готову позицію в Конструктор.
+      </p>
+
+      <!-- ШВИДКИЙ ВИБІР СТАДІЇ + ПЕРЕХІД НА СКАН -->
+      <div style="background:#fffbeb; border:1px dashed #f59e0b; border-radius:10px; padding:10px; margin-bottom:10px;">
+        <div style="font-weight:700; font-size:0.84rem; color:#92400e; margin-bottom:6px;">🔎 Не знаєте, який прецедент обрати? Оберіть документ у руках або проскануйте його:</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" class="btn btn-sm btn-danger" onclick="openAnalyzerTab()">📷 Просканувати позов / ухвалу (автопідбір прецедентів)</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="filterPractice('bank', this)">🏦 Банки / МФО / Цесія</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="filterPractice('zkp', this)">🏠 ЖКГ / Співвласники</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="filterPractice('exec', this)">💳 Виконавці / Арешт</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="filterPractice('tck', this)">🪖 ТЦК / ПДР</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="filterPractice('procedure', this)">⚖️ Процедура / Строки</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="filterPractice('all', this)">📋 Усі</button>
+        </div>
+      </div>
+
+      <!-- АВТОМАТИЧНО ПІДІБРАНІ ПІД СКАН ПРЕЦЕДЕНТИ -->
+      <div id="practiceAutoMatchedBox" style="display:none; background:#f0fdf4; border:1.5px solid #16a34a; border-radius:10px; padding:10px; margin-bottom:10px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+          <strong style="color:#166534; font-size:0.88rem;" id="practiceAutoMatchedTitle">⚡ Знайдено прецедентів під ваш документ:</strong>
+          <button type="button" class="btn btn-sm btn-accent" onclick="insertAllMatchedPrecedents()">⚡ Вставити ВСІ знайдені у Заяву</button>
+        </div>
+        <div id="practiceAutoMatchedList"></div>
+      </div>
+
+      <!-- СПИСОК КАРТОК ПРАКТИКИ -->
+      <div id="practiceListContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </details>
+
+  <!-- 0.5. ІПОТЕКА ТА ЗАКЛАДНА + БЕЗПЕЧНІ ПОБУТОВІ УГОДИ + 4 СЕКРЕТНІ ПОДУШКИ БЕЗПЕКИ -->
+  <details class="card" id="safeDealsAndMortgageBlock" style="margin:0; padding:12px 14px; border:1.5px solid #5eead4; border-left:5px solid #0d9488; border-radius:12px; background:#fff;">
+    <summary style="font-weight:800; font-size:0.96rem; color:#115e59; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+      <span>🏠 Іпотека й Закладна · Побутові угоди (Приєднання, Порука, Довіреність, Оренда) · 4 Подушки безпеки</span>
+      <span style="font-size:0.74rem; color:#0f766e; background:#ccfbf1; padding:2px 8px; border-radius:6px;">Захист на 200%</span>
+    </summary>
+    <div style="margin-top:12px; border-top:1px solid #f1f5f9; padding-top:10px;">
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+        <button type="button" class="sd-tab-btn" data-sd="zakladna" onclick="window.showSafeDealTab('zakladna', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #0d9488; background:#0d9488; color:#fff; font-weight:600; font-size:0.8rem; cursor:pointer;">📜 Іпотека та Закладна</button>
+        <button type="button" class="sd-tab-btn" data-sd="contracts" onclick="window.showSafeDealTab('contracts', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #0d9488; background:#fff; color:#115e59; font-weight:600; font-size:0.8rem; cursor:pointer;">📑 Приєднання, Порука, Довіреність, Оренда</button>
+        <button type="button" class="sd-tab-btn" data-sd="cushions" onclick="window.showSafeDealTab('cushions', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #0d9488; background:#fff; color:#115e59; font-weight:600; font-size:0.8rem; cursor:pointer;">🛡️ 4 секретні подушки безпеки</button>
+      </div>
+      <div id="safeDealTabContent" style="background:#f8fafc; border:1px solid #99f6e4; border-radius:10px; padding:12px; font-size:0.86rem; line-height:1.52;"></div>
+    </div>
+  </details>
+
 
   <!-- 1. РЕНТГЕН ДО ПІДПИСУ (БАНК, ЖКГ, ДОРОГА, МАГАЗИН, НЕРУХОМІСТЬ, АВТО) -->
   <details class="card" id="preSignXrayBlock" style="margin:0; padding:12px 14px; border:1.5px solid #93c5fd; border-left:5px solid #2563eb; border-radius:12px; background:#fff;">
@@ -5821,5 +6161,584 @@ window.openUaShieldCase = function(type) {
   else boot();
 })();
 </script>
+
+<script>
+/* === 1. РЕЖИМ ВЕЛИКОГО ШРИФТУ (А / А+ / А++) === */
+window.setFontScale = function(mode) {
+  document.documentElement.classList.remove('font-lg', 'font-xl');
+  if (mode === 'lg') document.documentElement.classList.add('font-lg');
+  if (mode === 'xl') document.documentElement.classList.add('font-xl');
+  ['md', 'lg', 'xl'].forEach(k => {
+    const b = document.getElementById('fs-' + k);
+    if (b) b.classList.toggle('active', k === mode);
+  });
+  try { localStorage.setItem('sud_shchyt_font_scale', mode); } catch(e) {}
+};
+(function initFontScale() {
+  try {
+    const saved = localStorage.getItem('sud_shchyt_font_scale');
+    if (saved && ['md','lg','xl'].includes(saved)) window.setFontScale(saved);
+  } catch(e) {}
+})();
+
+/* === 2. СТАРТОВИЙ ХАБ (5 ДВЕРЕЙ) === */
+window.enterHub = function(kind) {
+  if (kind === 'court') {
+    openBranch('br-defense', document.getElementById('btn-br-defense'));
+    showToast('Відкрито: Судові спори (покроковий захист + 44 форми)');
+  } else if (kind === 'exec') {
+    openBranch('br-exec', document.getElementById('btn-br-exec'));
+    showToast('Відкрито: Арешт карток, 2 МЗП за 2 дні, АСВП та закриття хвостів');
+  } else if (kind === 'finance') {
+    const pre = document.getElementById('preSignXrayBlock');
+    const mir = document.getElementById('mirrorBureaucracyBlock');
+    const blk = document.getElementById('blankInterceptorBlock');
+    if (pre) pre.open = true;
+    if (mir) mir.open = true;
+    if (blk) blk.open = false;
+    const sd = document.getElementById('safeDealsAndMortgageBlock'); if (sd) sd.open = true;
+    const target = sd || mir || pre;
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    showToast('Відкрито: Банки (IBAN), Акредитив, Ескроу, Перевірка житла/авто та Рентген ДО підпису!');
+  } else if (kind === 'tck') {
+    openBranch('br-tools', document.getElementById('btn-br-tools'), true);
+    openToolTab('tab-sectors', document.getElementById('btn-tab-sectors'));
+    const tckBtn = document.getElementById('btn-sec-tck');
+    if (tckBtn) openSub('sectorBox', 'sec-tck', tckBtn);
+    setTimeout(() => {
+      const pane = document.getElementById('sec-tck');
+      if (pane) pane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+    showToast('Відкрито: ТЦК, ВЛК та військові штрафи (Форма №44 — 10 днів)');
+  }
+};
+
+/* === 3. ВІЗУАЛЬНИЙ ТАЙМЛАЙН СПРАВИ === */
+window.scrollTimelineStep = function(stepIdx, btn) {
+  document.querySelectorAll('.tl-step').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const steps = document.querySelectorAll('#br-defense .flow-step');
+  if (steps[stepIdx]) {
+    steps[stepIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+};
+
+/* === 4. ПІДКАЗКИ (?) БІЛЯ ЮРИДИЧНИХ ПОЛІВ === */
+window.showFieldTip = function(key) {
+  const tips = {
+    rnokpp: 'РНОКПП (ІПН) — ваш 10-значний податковий номер (на картці платника податків або в Дії). УНЗР — 13-значний номер на ID-картці або закордонному паспорті (необов’язково, якщо паспорт-книжечка).',
+    court: 'Підказка підсудності автоматично показана в зеленій рамці прямо під цим полем! Точну адресу й email суду знайдіть на court.gov.ua.',
+    case_no: 'Номер судової справи має формат «759/1234/26» (дивіться вгорі повістки, ухвали чи рішення суду). Не плутайте з номером ВП виконавця!',
+    vp_info: 'Номер ВП (8 цифр, напр. «ВП № 74561234») та Ідентифікатор доступу вказано у правому верхньому куті постанови виконавця. IBAN картки (UA + 27 цифр) скопіюйте в додатку банку.'
+  };
+  if (typeof openPrompter === 'function') {
+    const modal = document.getElementById('prompterModal');
+    const title = document.getElementById('modalTitle');
+    const body = document.getElementById('modalBody');
+    if (modal && title && body) {
+      title.textContent = '💡 Де це знайти в документі?';
+      body.innerHTML = `<p style="font-size:0.92rem; line-height:1.55; margin:0;">${tips[key] || ''}</p>`;
+      modal.classList.add('open');
+      return;
+    }
+  }
+  alert(tips[key] || '');
+};
+
+/* === 5. АВТОМАТИЧНА ПІДКАЗКА ПІДСУДНОСТІ === */
+window.updateJurisHint = function(t) {
+  const box = document.getElementById('jurisHintBox');
+  if (!box) return;
+  const map = {
+    pozov_tsvk: '🧭 Підсудність (ч. 5 ст. 28 ЦПК): для споживача діє право вибору — подавайте до місцевого (районного/міського) суду за ВАШОЮ пропискою або за місцем знаходження відповідача.',
+    apeliatsiia: '🧭 Підсудність (ст. 355 ЦПК): подається НАПРЯМУ до Апеляційного суду вашої області (або Київського апеляційного суду), а не в районний суд.',
+    kasatsiia: '🧭 Підсудність (ст. 391 ЦПК): подається напряму до Верховного Суду (Касаційний цивільний / адміністративний суд, м. Київ).',
+    pozov_kas: '🧭 Підсудність (ст. 25 КАС): на вибір позивача — Окружний адміністративний суд за вашим місцем проживання або за місцем знаходження органу влади.',
+    pdr_pozov_40: '🧭 Підсудність (ст. 286 КАС): місцевий (районний/міський) суд як адміністративний суд за вашим місцем проживання або за місцем вчинення/розгляду.',
+    tck_pozov_44: '🧭 Підсудність (ст. 286 КАС): місцевий (районний/міський) суд як адміністративний суд за вашим місцем проживання або за місцезнаходженням ТЦК та СП.',
+    skarga_vykonavets: '🧭 Підсудність (ВП ВС): якщо ВП відкрито за судовим рішенням/наказом → суд, який розглянув справу 1-ї інстанції (ЦПК ст. 447). Якщо за написом нотаріуса, постановою ТЦК чи ПДР → Окружний адмінсуд (КАС ст. 287)!',
+    rahunok_2mzp: '🧭 Куди подавати: безпосередньо державному або приватному виконавцю, який наклав арешт (дивіться ПІБ та email у постанові або в АСВП).',
+    zakryttia_iban_41: '🧭 Куди подавати: до відділення банку (під штамп на 2-му примірнику) або на офіційну юридичну адресу банку з ЄДР (цінний лист Ф.107 / email з Дія.Підпис).',
+    zayava_214_kpk_43: '🧭 Куди подавати: до районного управління поліції (або прокуратури) за місцем вчинення правопорушення.'
+  };
+  const defRule = '🧭 Підсудність: подавайте до того самого суду, у провадженні якого перебуває справа (або до юридичної особи на її адресу з ЄДР — для досудових вимог).';
+  box.textContent = map[t] || defRule;
+};
+
+/* === 6. КАЛЬКУЛЯТОР СУДОВОГО ЗБОРУ (2026) + ПЕРЕВІРКА ст. 625 ЦК === */
+window.calcCourtFee = function() {
+  const pm = (window.SUD_SHCHYT_CFG && window.SUD_SHCHYT_CFG.pmAbleBodied) ? Number(window.SUD_SHCHYT_CFG.pmAbleBodied) : 3328;
+  const pmEl = document.getElementById('feePmDisplay');
+  if (pmEl) pmEl.textContent = pm.toLocaleString('uk-UA');
+
+  const type = document.getElementById('feeType')?.value || 'consumer';
+  const amt = parseFloat(document.getElementById('feeAmount')?.value || '0') || 0;
+  const esits = !!document.getElementById('feeEsitsDiscount')?.checked;
+  const box = document.getElementById('feeResultBox');
+  if (!box) return;
+
+  let base = 0, note = '';
+  if (type === 'consumer') {
+    base = 0; note = 'Споживачі звільнені від судового збору в усіх інстанціях (ч. 3 ст. 22 ЗУ № 1023-XII + ВП ВС № 761/24881/16-ц).';
+  } else if (type === 'exec_cpk') {
+    base = 0; note = 'Скарга на виконавця за ЦПК (ст. 447) та заява про поворот виконання (ст. 444) судовим збором не оплачуються.';
+  } else if (type === 'civil_prop') {
+    base = Math.max(0.4 * pm, Math.min(5 * pm, amt * 0.01));
+    note = '1% ціни позову, але не менше 0,4 ПМ (' + (0.4 * pm).toFixed(2) + ' грн) і не більше 5 ПМ (' + (5 * pm).toFixed(2) + ' грн).';
+  } else if (type === 'civil_nonprop' || type === 'kas_nonprop') {
+    base = 0.4 * pm; note = '0,4 прожиткового мінімуму для працездатних осіб.';
+  } else if (type === 'order_cancel') {
+    base = 0.05 * pm; note = '0,05 ПМ (для споживачів ЖКП — 0 грн).';
+  } else if (type === 'zaochne_rev' || type === 'kas_pdr_tck') {
+    base = 0.2 * pm; note = '0,2 прожиткового мінімуму (пільговики за ст. 5 ЗУ про СЗ — 0 грн).';
+  } else if (type === 'appeal_civil') {
+    const firstInst = amt > 0 ? Math.max(0.4 * pm, Math.min(5 * pm, amt * 0.01)) : (0.4 * pm);
+    base = firstInst * 1.5; note = '150% ставки, що підлягала сплаті у 1-й інстанції (споживачі — 0 грн!).';
+  } else if (type === 'cassation_civil') {
+    const firstInst = amt > 0 ? Math.max(0.4 * pm, Math.min(5 * pm, amt * 0.01)) : (0.4 * pm);
+    base = firstInst * 2.0; note = '200% ставки, що підлягала сплаті у 1-й інстанції (споживачі — 0 грн!).';
+  }
+
+  const finalFee = (esits && base > 0) ? base * 0.8 : base;
+  box.innerHTML = `<b>Судовий збір до сплати: ${finalFee.toFixed(2)} грн</b>${(esits && base > 0) ? ` <em>(із 20% знижкою ЄСІТС замість ${base.toFixed(2)} грн)</em>` : ''}<br><span style="font-size:0.83rem;">${note}</span>`;
+};
+
+window.calcArt625 = function() {
+  const sum = parseFloat(document.getElementById('c625Sum')?.value || '0') || 0;
+  const from = document.getElementById('c625From')?.value;
+  const to = document.getElementById('c625To')?.value;
+  const infl = parseFloat(document.getElementById('c625Infl')?.value || '0') || 0;
+  const box = document.getElementById('c625ResultBox');
+  if (!box) return;
+  if (!sum || !from || !to) { box.style.display = 'none'; return; }
+
+  const d1 = new Date(from + 'T00:00:00');
+  const d2 = new Date(to + 'T00:00:00');
+  const days = Math.round((d2 - d1) / 86400000);
+  box.style.display = 'block';
+  if (days <= 0) {
+    box.style.background = '#fef2f2'; box.style.color = '#991b1b';
+    box.innerHTML = '⚠️ Дата закінчення має бути пізнішою за дату початку.';
+    return;
+  }
+  const rate3 = sum * 0.03 * (days / 365);
+  const inflSum = infl > 0 ? (sum * (infl / 100)) : 0;
+  const over3Years = days > 1096;
+  box.style.background = over3Years ? '#fef2f2' : '#f0fdf4';
+  box.style.color = over3Years ? '#991b1b' : '#166534';
+  box.innerHTML = `
+    <b>Період: ${days} дн.</b> (${(days / 365.25).toFixed(2)} р.)<br>
+    • <b>3% річних (ст. 625 ЦК):</b> ${rate3.toFixed(2)} грн<br>
+    ${infl > 0 ? `• <b>Інфляційні втрати (${infl}%):</b> ${inflSum.toFixed(2)} грн<br>• <b>Разом за ст. 625 ЦК:</b> ${(rate3 + inflSum).toFixed(2)} грн<br>` : ''}
+    ${over3Years ? '🚨 <b>УВАГА! Період перевищує 3 роки!</b> Обов’язково заявіть про застосування позовної давності (ст. 257, 267 ЦК) — усі нарахування за ст. 625 ЦК поза межами останніх 3 років підлягають відхиленню!' : '✅ Період у межах 3-річної позовної давності. Звірте суму з розрахунком опонента.'}
+  `;
+};
+
+/* === 7. ЕКСПОРТ ДЕДЛАЙНУ В КАЛЕНДАР ТЕЛЕФОНУ (.ICS) === */
+window.exportDeadlineIcs = function(title, endIso) {
+  if (!endIso) { showToast('Спочатку оберіть дату!'); return; }
+  const dt = endIso.replace(/-/g, '');
+  const nextDay = new Date(endIso + 'T00:00:00');
+  nextDay.setDate(nextDay.getDate() + 1);
+  const dtEnd = nextDay.toISOString().slice(0, 10).replace(/-/g, '');
+  const uid = 'sud-shchyt-' + Date.now() + '@zolotyjsuvij.github.io';
+  const cleanTitle = String(title || 'Дедлайн по справі').replace(/[\r\n,;]/g, ' ');
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Sudovyi Shchyt UA//Deadline Tracker//UK',
+    'BEGIN:VEVENT',
+    'UID:' + uid,
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
+    'DTSTART;VALUE=DATE:' + dt,
+    'DTEND;VALUE=DATE:' + dtEnd,
+    'SUMMARY:⚖️ ДЕДЛАЙН: ' + cleanTitle,
+    'DESCRIPTION:Останній день подання документа (до 24:00 через ЄСІТС або Укрпоштою з описом Ф.107). Згенеровано у Судовому Щиті.',
+    'BEGIN:VALARM',
+    'TRIGGER:-P3D',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:За 3 дні до дедлайну: ' + cleanTitle,
+    'END:VALARM',
+    'BEGIN:VALARM',
+    'TRIGGER:-P1D',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:ЗАВТРА останній день: ' + cleanTitle,
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Deadline_${endIso}.ics`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  showToast('Файл календаря (.ics) завантажено! Відкрийте його, щоб додати нагадування за 3 дні та за 1 день.');
+};
+
+window.exportCurrentCalcIcs = function() {
+  const key = document.getElementById('calcAction')?.value;
+  const dateStr = document.getElementById('calcDate')?.value;
+  if (!dateStr) { showToast('Спочатку оберіть дату події / вручення!'); return; }
+  const res = computeDeadline(key, dateStr);
+  if (!res) return;
+  window.exportDeadlineIcs(res.rule.label, res.end.toISOString().slice(0, 10));
+};
+
+/* === 8. ГЕНЕРАТОР ОПИСУ ВКЛАДЕННЯ УКРПОШТИ (ФОРМА 107) === */
+window.openF107Modal = function() {
+  const modal = document.getElementById('prompterModal');
+  const title = document.getElementById('modalTitle');
+  const body = document.getElementById('modalBody');
+  if (!modal || !title || !body) return;
+
+  const m = buildDocModel();
+  const mainDocTitle = `${m.title} (${m.caseNo})`;
+  const rows = [{ name: mainDocTitle, qty: 2, val: '1,00' }];
+  (m.attLines || []).forEach(line => {
+    rows.push({ name: line, qty: 1, val: '1,00' });
+  });
+
+  title.textContent = '✉️ Бланк Опису вкладення Укрпошти (Форма 107)';
+  body.innerHTML = `
+    <div style="font-size:0.84rem; color:#334155; margin-bottom:10px;">
+      Дані автоматично підтягнуто з вашої заяви. За потреби підправте адресата або кількість аркушів — потім натисніть <b>«Друк (2 примірники)»</b> або <b>«Завантажити .DOC (Word)»</b>.
+    </div>
+    <div class="form-grid" style="margin-bottom:10px;">
+      <div class="form-group">
+        <label>Кому (На ім’я / Адресат):</label>
+        <input type="text" id="f107To" value="${esc(m.court)}">
+      </div>
+      <div class="form-group">
+        <label>Куди (Поштова адреса, індекс):</label>
+        <input type="text" id="f107Addr" value="${esc(m.courtAddr)}">
+      </div>
+      <div class="form-group">
+        <label>Відправник (ДСТУ: Ім’я ПРІЗВИЩЕ):</label>
+        <input type="text" id="f107Sender" value="${esc(m.signName)}">
+      </div>
+      <div class="form-group">
+        <label>Вид відправлення:</label>
+        <input type="text" id="f107Kind" value="Цінний лист із повідомленням про вручення">
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="f107-tbl" id="f107EditTbl">
+        <thead>
+          <tr><th style="width:42px;">№ з/п</th><th>Найменування вкладення</th><th style="width:85px;">Аркушів</th><th style="width:95px;">Цінність (грн)</th></tr>
+        </thead>
+        <tbody>
+          ${rows.map((r, i) => `
+            <tr>
+              <td style="text-align:center;">${i + 1}</td>
+              <td><input type="text" class="f107-name" value="${esc(r.name)}" style="min-height:32px; padding:4px 6px; font-size:0.82rem;"></td>
+              <td><input type="number" class="f107-qty" value="${r.qty}" min="1" oninput="rebuildF107Totals()" style="min-height:32px; padding:4px 6px; font-size:0.82rem; text-align:center;"></td>
+              <td><input type="text" class="f107-val" value="${r.val}" oninput="rebuildF107Totals()" style="min-height:32px; padding:4px 6px; font-size:0.82rem; text-align:center;"></td>
+            </tr>`).join('')}
+        </tbody>
+        <tfoot>
+          <tr style="font-weight:700; background:#f8fafc;">
+            <td colspan="2" style="text-align:right;">Всього:</td>
+            <td id="f107TotalQty" style="text-align:center;">0</td>
+            <td id="f107TotalVal" style="text-align:center;">0,00</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="btn-row" style="margin-top:10px;">
+      <button type="button" class="btn btn-sm btn-primary" onclick="printF107()">🖨️ Друкувати Ф.107 (2 примірники)</button>
+      <button type="button" class="btn btn-sm btn-accent" onclick="downloadF107Word()">📄 Завантажити Ф.107 (.DOC Word)</button>
+    </div>
+  `;
+  modal.classList.add('open');
+  rebuildF107Totals();
+};
+
+window.rebuildF107Totals = function() {
+  let qty = 0, val = 0;
+  document.querySelectorAll('#f107EditTbl tbody tr').forEach(tr => {
+    const q = parseInt(tr.querySelector('.f107-qty')?.value || '0', 10) || 0;
+    const v = parseFloat(String(tr.querySelector('.f107-val')?.value || '0').replace(',', '.')) || 0;
+    qty += q;
+    val += v;
+  });
+  const qEl = document.getElementById('f107TotalQty');
+  const vEl = document.getElementById('f107TotalVal');
+  if (qEl) qEl.textContent = String(qty);
+  if (vEl) vEl.textContent = val.toFixed(2).replace('.', ',');
+};
+
+function buildF107PrintableHtml(twoCopies) {
+  const to = esc(document.getElementById('f107To')?.value || '');
+  const addr = esc(document.getElementById('f107Addr')?.value || '');
+  const sender = esc(document.getElementById('f107Sender')?.value || '');
+  const kind = esc(document.getElementById('f107Kind')?.value || 'Цінний лист');
+  let qtySum = 0, valSum = 0, rowsHtml = '';
+  document.querySelectorAll('#f107EditTbl tbody tr').forEach((tr, idx) => {
+    const nm = esc(tr.querySelector('.f107-name')?.value || '');
+    const q = parseInt(tr.querySelector('.f107-qty')?.value || '0', 10) || 0;
+    const vRaw = String(tr.querySelector('.f107-val')?.value || '0');
+    const vNum = parseFloat(vRaw.replace(',', '.')) || 0;
+    qtySum += q; valSum += vNum;
+    rowsHtml += `<tr><td style="text-align:center;">${idx + 1}</td><td>${nm}</td><td style="text-align:center;">${q}</td><td style="text-align:center;">${esc(vRaw)}</td></tr>`;
+  });
+  const valFmt = valSum.toFixed(2).replace('.', ',');
+  const oneCopy = `
+    <div style="border:1px dashed #64748b; padding:12px 16px; margin-bottom:14px; font-family:'Times New Roman', serif; font-size:11pt; color:#000; page-break-inside:avoid;">
+      <div style="text-align:right; font-weight:bold; font-size:10pt;">Ф.107</div>
+      <div style="text-align:center; font-weight:bold; font-size:12pt; letter-spacing:0.5px;">УКРПОШТА</div>
+      <div style="text-align:center; font-size:8.5pt; border-bottom:1px solid #000; padding-bottom:2px; margin-bottom:6px;">(найменування об’єкта поштового зв’язку)</div>
+      <div style="text-align:center; font-weight:bold; font-size:12pt;">ОПИС</div>
+      <div style="margin:4px 0;">вкладення до <u>&nbsp;${kind}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u><br><span style="font-size:8.5pt;">(найменування поштового відправлення, номер*)</span></div>
+      <div style="margin:4px 0;"><strong>На ім’я:</strong> <u>${to}</u><br><span style="font-size:8.5pt;">(найменування адресата)</span></div>
+      <div style="margin:4px 0;"><strong>Куди:</strong> <u>${addr}</u><br><span style="font-size:8.5pt;">(поштова адреса)</span></div>
+      <table style="width:100%; border-collapse:collapse; margin:8px 0; font-size:10pt;">
+        <thead>
+          <tr>
+            <th style="border:1px solid #000; padding:4px; width:36px;">№ з/п</th>
+            <th style="border:1px solid #000; padding:4px;">Найменування вкладення</th>
+            <th style="border:1px solid #000; padding:4px; width:85px;">Кількість предметів, аркушів</th>
+            <th style="border:1px solid #000; padding:4px; width:85px;">Оголошена цінність, грн</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+          <tr style="font-weight:bold;">
+            <td colspan="2" style="border:1px solid #000; padding:4px; text-align:right;">всього</td>
+            <td style="border:1px solid #000; padding:4px; text-align:center;">${qtySum}</td>
+            <td style="border:1px solid #000; padding:4px; text-align:center;">${valFmt}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin:6px 0;">Загальний підсумок предметів, аркушів і оголошеної цінності: <strong>${qtySum} арк., ${valFmt} грн</strong></div>
+      <table style="width:100%; border-collapse:collapse; margin-top:8px; font-size:10pt;">
+        <tr>
+          <td style="width:55%; vertical-align:top;">Відправник: ______________ <strong>${sender}</strong><br><span style="font-size:8pt;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(підпис)</span></td>
+          <td style="width:45%; vertical-align:top;">Перевірив: ________________________<br><span style="font-size:8pt;">(прізвище працівника поштового зв’язку)</span></td>
+        </tr>
+        <tr>
+          <td style="padding-top:6px; font-size:8.5pt;">(відбиток календарного штемпеля)</td>
+          <td style="padding-top:6px; font-size:8.5pt; font-weight:bold;">Виправлення не допускаються</td>
+        </tr>
+      </table>
+      <div style="font-size:8pt; margin-top:4px;">* номер поштового відправлення зазначається на опису, що видається відправнику</div>
+    </div>`;
+  return twoCopies ? (oneCopy + oneCopy) : oneCopy;
+}
+
+window.printF107 = function() {
+  const w = window.open('', '_blank', 'width=850,height=950');
+  if (!w) { showToast('Дозвольте спливаючі вікна для друку або завантажте .DOC!'); return; }
+  w.document.write(`<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><title>Опис вкладення Ф.107 (Укрпошта)</title><style>@page{size:A4;margin:10mm;}body{margin:0;padding:8px;background:#fff;}</style></head><body>${buildF107PrintableHtml(true)}<script>window.onload=function(){window.print();};${"</scr" + "ipt>"}</body></html>`);
+  w.document.close();
+};
+
+window.downloadF107Word = function() {
+  const content = buildF107PrintableHtml(true);
+  const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>@page Section1{size:210mm 297mm;margin:12mm 12mm 12mm 12mm;}div.Section1{page:Section1;}</style></head><body><div class="Section1">${content}</div></body></html>`;
+  const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Opys_F107_Ukrposhta_${new Date().toISOString().slice(0,10)}.doc`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  showToast('Бланк Ф.107 (.DOC Word, 2 примірники) завантажено!');
+};
+
+/* === 9. ІНІЦІАЛІЗАЦІЯ НОВИХ КАЛЬКУЛЯТОРІВ ТА ПІДСУДНОСТІ === */
+(function bootV2() {
+  function init() {
+    if (typeof window.calcCourtFee === 'function') window.calcCourtFee();
+    if (typeof window.updateJurisHint === 'function') {
+      const dt = document.getElementById('docType');
+      if (dt) window.updateJurisHint(dt.value);
+    }
+    if (typeof applyStageAndLevel === 'function') applyStageAndLevel(false);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+
+<script>
+/* === БАЗА СУДОВОЇ ПРАКТИКИ (practice-db.json + АВТОПІДБІР ПІД СКАН) === */
+const FALLBACK_PRACTICE_DB = [{"id": "vp_761_24881", "priority": 1, "court": "Велика Палата Верховного Суду", "caseNo": "№ 761/24881/16-ц від 21.03.2018", "category": "procedure", "tags": ["bank", "zkp", "procedure"], "triggers": ["судовий збір", "споживач", "апеляційн", "кредит", "комунальн", "житлово-комунальн"], "title": "0 грн судового збору для споживача в усіх інстанціях", "summary": "Споживач (кредити, МФО, ЖКГ, товари) звільнений від сплати судового збору не лише в 1-й інстанції, а й в апеляції та касації, незалежно від того, чи є він позивачем чи відповідачем (ч. 3 ст. 22 ЗУ № 1023-XII).", "insertText": "Щодо звільнення від судового збору: згідно з правовим висновком Великої Палати Верховного Суду від 21.03.2018 у справі № 761/24881/16-ц (ч. 3 ст. 22 ЗУ «Про захист прав споживачів»), споживач звільняється від сплати судового збору в усіх судових інстанціях (1-ша, апеляція, касація) незалежно від процесуального статусу."}, {"id": "vp_342_180", "priority": 1, "court": "Велика Палата Верховного Суду", "caseNo": "№ 342/180/17 від 03.07.2019", "category": "bank", "tags": ["bank"], "triggers": ["умови та правила", "умовами та правилами", "веб-сайт", "сайт", "приєднанн", "анкета-заява", "приватбанк"], "title": "Роздруківка «Умов та Правил» із сайту без підпису — НЕ доказ", "summary": "Якщо позичальник підписав лише анкету-заяву, а Умови та Правила на сайті банку не містять його підпису, банк не має права стягувати відсотки, комісії та пеню, зазначені лише на сайті.", "insertText": "Щодо відсутності погодження умов і тарифів: відповідно до правового висновку Великої Палати Верховного Суду від 03.07.2019 у справі № 342/180/17, роздруківка Умов та правил надання банківських послуг із сайту без підпису позичальника не може вважатися складовою кредитного договору та не підтверджує погодження процентної ставки, комісій чи пені."}, {"id": "vp_444_9519", "priority": 1, "court": "Велика Палата Верховного Суду", "caseNo": "№ 444/9519/12 від 28.03.2018", "category": "bank", "tags": ["bank"], "triggers": ["відсотк", "процент", "строк договору", "цесі", "факторинг", "ліквідац"], "title": "Заборона нараховувати відсотки після спливу строку кредиту", "summary": "Після закінчення строку дії кредитного договору (або після пред’явлення вимоги про дострокове повернення) право кредитора нараховувати договірні відсотки та пеню припиняється.", "insertText": "Щодо незаконності нарахування відсотків поза межами строку договору: за правовим висновком Великої Палати Верховного Суду від 28.03.2018 у справі № 444/9519/12, після спливу визначеного договором строку кредитування чи пред’явлення вимоги про дострокове повернення право кредитора нараховувати передбачені договором проценти припиняється."}, {"id": "kcs_161_16891", "priority": 1, "court": "Верховний Суд (КЦС)", "caseNo": "№ 161/16891/15-ц", "category": "bank", "tags": ["bank", "zkp"], "triggers": ["розрахунок заборгованості", "довідка-розрахунок", "виписк", "бухоблік", "первинн"], "title": "Односторонній розрахунок боргу — НЕ первинний доказ", "summary": "Таблиця-розрахунок, складена самим банком, колектором чи ЖЕКом, є лише їхньою позицією, а не первинним бухгалтерським документом (ст. 9 ЗУ «Про бухоблік»). Потрібні первинні виписки та акти.", "insertText": "Щодо недопустимості одностороннього розрахунку боргу: згідно зі ст. 9 ЗУ «Про бухгалтерський облік» та практикою Верховного Суду (справа № 161/16891/15-ц), наданий позивачем односторонній розрахунок заборгованості без первинних банківських виписок / актів звірки не є належним доказом існування та розміру боргу."}, {"id": "vp_9901_128", "priority": 1, "court": "Велика Палата Верховного Суду", "caseNo": "№ 9901/128/20", "category": "procedure", "tags": ["procedure", "zkp", "bank"], "triggers": ["повідомлен", "конверт", "адрес", "поновленн", "строк", "апеляц", "заочн"], "title": "Поновлення строку апеляції при неналежному врученні рішення", "summary": "Якщо суд надсилав повістки чи рішення не на офіційну адресу реєстрації (ЄДДР) або в справі немає доказу вручення саме повного тексту рішення, строк на апеляцію не сплив і підлягає поновленню.", "insertText": "Щодо поновлення строку на оскарження: відповідно до ч. 2 ст. 354 ЦПК України та висновку Великої Палати Верховного Суду у справі № 9901/128/20, строк на апеляційне оскарження обчислюється з дня фактичного вручення повного тексту судового рішення, а неналежне повідомлення сторони є безумовною підставою для його поновлення."}, {"id": "vp_922_1964", "priority": 1, "court": "Велика Палата Верховного Суду", "caseNo": "№ 922/1964/21 від 16.11.2022", "category": "procedure", "tags": ["procedure", "bank", "zkp"], "triggers": ["правнич", "адвокат", "гонорар", "витрат", "137"], "title": "Зменшення або відмова у стягненні витрат на адвоката", "summary": "Витрати на правничу допомогу мають бути реальними, співмірними та підтвердженими детальним описом робіт і платіжним дорученням. Шаблонні («конвеєрні») позови підлягають суттєвому зменшенню за клопотанням відповідача (ч. 4–6 ст. 137 ЦПК).", "insertText": "Щодо неспівмірності витрат на адвоката: згідно з ч. 4–6 ст. 137 ЦПК України та постановою Великої Палати Верховного Суду від 16.11.2022 у справі № 922/1964/21, заявлені витрати на правничу допомогу підлягають зменшенню/відхиленню з огляду на шаблонний характер позову та відсутність доказів реальної оплати і співмірності робіт."}, {"id": "vs_524_5536", "priority": 1, "court": "Верховний Суд (КАС)", "caseNo": "№ 524/5536/17", "category": "tck", "tags": ["tck"], "triggers": ["поліц", "пдр", "постанов", "адвокат", "268", "тцк", "210", "купап"], "title": "Скасування постанови поліції / ТЦК при порушенні права на захист", "summary": "Відмова посадової особи відкласти розгляд адмінсправи для залучення адвоката або розгляд без належного повідомлення особи є грубим порушенням ст. 268 КУпАП і тягне безумовне скасування постанови.", "insertText": "Щодо порушення права на захист (ст. 268 КУпАП): за сталою практикою Верховного Суду (зокрема справа № 524/5536/17), позбавлення особи права скористатися правничою допомогою адвоката або розгляд справи без належного повідомлення про дату й час є безумовною підставою для скасування постанови про адмінправопорушення."}, {"id": "zkp_fifo_360", "priority": 1, "court": "Верховний Суд (КЦС)", "caseNo": "ст. 257, 360, 534, 541 ЦК України (стала практика ВС)", "category": "zkp", "tags": ["zkp"], "triggers": ["жкг", "комунальн", "тепло", "водоканал", "обленерго", "співвласник", "помер", "давніст"], "title": "ЖКГ: заборона солідарного стягнення зі співвласників та зарахування поточних оплат на старі борги", "summary": "Співвласники відповідають за ЖКП пропорційно своїй частці (ст. 360 ЦК, солідарність не презюмується — ст. 541 ЦК). Поточні оплати за конкретний місяць не можуть автоматично списуватись на задавнений борг понад 3 роки (ст. 534 ЦК).", "insertText": "Щодо розподілу відповідальності та заборони FIFO у ЖКГ: згідно зі ст. 360, ч. 1 ст. 541 ЦК України солідарна відповідальність співвласників не презюмується, а поточні платежі споживача підлягають зарахуванню виключно за вказаний розрахунковий період і не переривають 3-річну позовну давність (ст. 257, 534 ЦК України)."}, {"id": "exec_kas_287", "priority": 1, "court": "Велика Палата Верховного Суду", "caseNo": "ст. 287 КАС України / ч. 7 ст. 27 ЗУ «Про ВП»", "category": "exec", "tags": ["exec", "tck"], "triggers": ["виконавч", "виконавець", "арешт", "напис нотаріус", "виконавчий збір", "10%"], "title": "Виконавчий напис / постанова ТЦК оскаржуються в адмінсуді; 10% збору повертаються", "summary": "Дії виконавця за виконавчим написом нотаріуса або постановою ТЦК/поліції оскаржуються виключно за ст. 287 КАС (10 днів). При скасуванні рішення суду виконавчий збір 10% не стягується, а стягнутий підлягає поверненню (ч. 7 ст. 27 ЗУ «Про ВП»).", "insertText": "Щодо оскарження дій виконавця та повернення 10% виконавчого збору: відповідно до практики ВП ВС, дії виконавця за виконавчим написом нотаріуса чи адмінпостановою оскаржуються за ст. 287 КАС України, а згідно з ч. 7 ст. 27 ЗУ «Про виконавче провадження» при скасуванні рішення суду виконавчий збір стягненню не підлягає."}, {"id": "mortgage_109_zhk", "priority": 1, "court": "Велика Палата Верховного Суду", "caseNo": "ч. 2 ст. 109 ЖК України · п. 5² ЗУ «Про іпотеку»", "category": "bank", "tags": ["bank", "exec"], "triggers": ["іпотек", "виселен", "закладн", "сетам", "торг", "житл"], "title": "Іпотека: заборона виселення з власного житла без іншого житла + воєнний мораторій", "summary": "Якщо житло було власністю сім’ї ДО кредиту (не куплене за кредитні кошти), виселення можливе лише з наданням іншого постійного житла (ч. 2 ст. 109 ЖК). На час воєнного стану + 30 днів діє мораторій на виселення та продаж іпотечного житла.", "insertText": "Щодо захисту іпотечного житла: згідно з п. 5² Прикінцевих положень ЗУ «Про іпотеку» на період воєнного стану та 30 днів після його скасування зупинено примусове виселення та реалізацію житла за споживчими кредитами; крім того, за практикою ВП ВС (ч. 2 ст. 109 ЖК України) виселення з житла, набутого не за кредитні кошти, можливе виключно з наданням іншого постійного житлового приміщення."}];
+let PRACTICE_DB = FALLBACK_PRACTICE_DB.slice();
+let MATCHED_PRECEDENTS = [];
+let CURRENT_PRACTICE_FILTER = 'all';
+
+(function loadPracticeDb() {
+  fetch('./practice-db.json?v=' + Date.now())
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (Array.isArray(data) && data.length) {
+        PRACTICE_DB = data;
+      }
+      renderPracticeList(CURRENT_PRACTICE_FILTER);
+    })
+    .catch(() => renderPracticeList(CURRENT_PRACTICE_FILTER));
+})();
+
+function getPriorityBadge(p) {
+  if (p === 1) return '<span style="background:#fef3c7; color:#92400e; border:1px solid #f59e0b; padding:2px 7px; border-radius:999px; font-size:0.73rem; font-weight:800;">🥇 Верховний Суд (обов’язково)</span>';
+  if (p === 2) return '<span style="background:#eff6ff; color:#1e3a8a; border:1px solid #93c5fd; padding:2px 7px; border-radius:999px; font-size:0.73rem; font-weight:800;">🥈 Апеляція (сильний орієнтир)</span>';
+  return '<span style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; padding:2px 7px; border-radius:999px; font-size:0.73rem; font-weight:800;">🥉 1-ша інстанція (аргумент)</span>';
+}
+
+window.renderPracticeList = function(filterTag) {
+  CURRENT_PRACTICE_FILTER = filterTag || 'all';
+  const box = document.getElementById('practiceListContainer');
+  const badge = document.getElementById('practiceCountBadge');
+  if (!box) return;
+  const sorted = PRACTICE_DB.slice().sort((a, b) => (a.priority || 3) - (b.priority || 3));
+  const items = CURRENT_PRACTICE_FILTER === 'all'
+    ? sorted
+    : sorted.filter(x => (x.tags || []).includes(CURRENT_PRACTICE_FILTER) || x.category === CURRENT_PRACTICE_FILTER);
+  if (badge) badge.textContent = `🥇 Справ у базі: ${PRACTICE_DB.length}`;
+  if (!items.length) {
+    box.innerHTML = '<div style="font-size:0.84rem; color:#64748b;">У цій категорії поки немає справ.</div>';
+    return;
+  }
+  box.innerHTML = items.map(item => `
+    <div style="border:1px solid #cbd5e1; border-left:4px solid ${item.priority === 1 ? '#d97706' : (item.priority === 2 ? '#2563eb' : '#64748b')}; border-radius:9px; padding:10px 12px; background:#f8fafc;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+        ${getPriorityBadge(item.priority)}
+        <span style="font-size:0.75rem; font-weight:700; color:#475569;">${esc(item.caseNo)}</span>
+      </div>
+      <div style="font-weight:800; font-size:0.88rem; color:#0f172a; margin-bottom:4px;">${esc(item.title)}</div>
+      <div style="font-size:0.83rem; color:#334155; line-height:1.45; margin-bottom:8px;">${esc(item.summary)}</div>
+      <button type="button" class="btn btn-sm btn-primary" onclick="window.insertSinglePrecedent('${item.id}')">➕ Вставити в заяву (Конструктор)</button>
+    </div>
+  `).join('');
+};
+
+window.filterPractice = function(tag, btn) {
+  window.renderPracticeList(tag);
+};
+
+window.insertSinglePrecedent = function(id) {
+  const item = PRACTICE_DB.find(x => x.id === id);
+  const factsEl = document.getElementById('f_facts');
+  if (!item || !factsEl) return;
+  if (factsEl.value.includes(item.caseNo)) {
+    if (typeof showToast === 'function') showToast('Цей прецедент уже додано в Конструктор!');
+    return;
+  }
+  factsEl.value = factsEl.value.trim() ? (factsEl.value.trim() + '\n\n' + item.insertText) : item.insertText;
+  if (typeof generateDoc === 'function') generateDoc();
+  if (typeof showToast === 'function') showToast('Прецедент додано у «Ключові обставини» Конструктора!');
+};
+
+window.autoMatchPrecedents = function(rawText) {
+  const box = document.getElementById('practiceAutoMatchedBox');
+  const title = document.getElementById('practiceAutoMatchedTitle');
+  const list = document.getElementById('practiceAutoMatchedList');
+  if (!box || !list) return;
+  const low = (rawText || '').toLowerCase();
+  if (!low || low.length < 15) { box.style.display = 'none'; MATCHED_PRECEDENTS = []; return; }
+
+  MATCHED_PRECEDENTS = PRACTICE_DB
+    .filter(item => (item.triggers || []).some(tr => low.includes(tr.toLowerCase())))
+    .sort((a, b) => (a.priority || 3) - (b.priority || 3));
+
+  if (!MATCHED_PRECEDENTS.length) {
+    box.style.display = 'none';
+    return;
+  }
+  box.style.display = 'block';
+  if (title) title.textContent = `⚡ Автопідбір під ваш скан: знайдено ${MATCHED_PRECEDENTS.length} сильних прецедентів!`;
+  list.innerHTML = MATCHED_PRECEDENTS.map(it => `
+    <div style="font-size:0.82rem; padding:5px 0; border-bottom:1px dashed #bbf7d0; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <span>${it.priority === 1 ? '🥇' : '🥈'} <b>${esc(it.title)}</b> (${esc(it.caseNo)})</span>
+      <button type="button" class="btn btn-sm btn-outline" style="min-height:28px; padding:2px 8px; font-size:0.75rem;" onclick="window.insertSinglePrecedent('${it.id}')">➕</button>
+    </div>
+  `).join('');
+
+  // Also add a quick button inside Analyzer Steps Card if present
+  const stepsCard = document.getElementById('azStepsCard');
+  if (stepsCard && !document.getElementById('azInsertPrecBtn')) {
+    const btnRow = stepsCard.querySelector('.btn-row');
+    if (btnRow) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'azInsertPrecBtn';
+      b.className = 'btn btn-warn';
+      b.textContent = `📚 Вставити ${MATCHED_PRECEDENTS.length} прецедентів ВС у заяву`;
+      b.onclick = window.insertAllMatchedPrecedents;
+      btnRow.appendChild(b);
+    }
+  }
+};
+
+window.insertAllMatchedPrecedents = function() {
+  if (!MATCHED_PRECEDENTS.length) { showToast('Спочатку проскануйте документ в Аналізаторі!'); return; }
+  const factsEl = document.getElementById('f_facts');
+  if (!factsEl) return;
+  let added = 0;
+  MATCHED_PRECEDENTS.forEach(item => {
+    if (!factsEl.value.includes(item.caseNo)) {
+      factsEl.value = factsEl.value.trim() ? (factsEl.value.trim() + '\n\n' + item.insertText) : item.insertText;
+      added++;
+    }
+  });
+  if (typeof generateDoc === 'function') generateDoc();
+  jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'));
+  showToast(added > 0 ? `Додано ${added} прецедентів ВС у ваш документ!` : 'Усі знайдені прецеденти вже в документі.');
+};
+
+/* === ІПОТЕКА І ЗАКЛАДНА + БЕЗПЕЧНІ ПОБУТОВІ УГОДИ + 4 СЕКРЕТНІ ПОДУШКИ === */
+const SAFE_DEAL_TABS = {
+  zakladna: `
+    <h4 style="margin:0 0 6px; color:#115e59;">📜 Іпотека та Закладна (ст. 17, 20–25 ЗУ «Про іпотеку»)</h4>
+    <p style="margin:0 0 8px; color:#991b1b; font-weight:600;">⚠ Закладна — це борговий цінний папір, який банк може передати іншій особі без вашої згоди. Якщо після виплати іпотеки не забрати оригінал закладної — квартира юридично лишається під ризиком!</p>
+    <ol style="margin:0; padding-left:18px;">
+      <li><b>При оформленні іпотеки:</b> перевірте, чи передбачена видача закладної. Якщо так — оригінал (1 прим.) зберігається в банку, а у вас має бути <b>нотаріально засвідчена копія</b> з відміткою про реєстрацію.</li>
+      <li><b>Під час виплати (продаж боргу):</b> якщо банк передав закладну новому кредитору, він зобов’язаний повідомити вас письмово. До надання доказів переходу закладної ви маєте право призупинити платежі (<b>ст. 517 ЦК</b>).</li>
+      <li><b>Після повного погашення іпотеки (3 обов’язкові кроки):</b><br>
+        • <b>Крок 1:</b> заберіть <b>оригінал закладної</b> з письмовою відміткою банку про повне виконання зобов’язання (ст. 25 ЗУ «Про іпотеку») — наявність оригіналу у вас є законним доказом припинення іпотеки.<br>
+        • <b>Крок 2:</b> отримайте лист-згоду банку про припинення іпотеки та довідку про <b>0,00 грн боргу</b>.<br>
+        • <b>Крок 3:</b> проконтролюйте зняття іпотеки в ДРРП — банк зобов’язаний подати заяву за <b>14 днів</b> (ч. 2 ст. 17 ЗУ «Про іпотеку»). Якщо тягне — ідіть до нотаріуса з оригіналом погашеної закладної та знімайте обтяження самі.
+      </li>
+    </ol>`,
+  contracts: `
+    <h4 style="margin:0 0 6px; color:#115e59;">📑 Безпечні побутові угоди: Пастка → Запобіжник</h4>
+    <ul style="margin:0; padding-left:18px;">
+      <li><b>Договір приєднання (ст. 634 ЦК — банки, ЖКГ, інтернет):</b> ніколи не підписуйте «Анкету» без роздруківки тарифів на дату підпису (ч. 2 ст. 634 ЦК). Кабальні пункти є нікчемними без зустрічного позову (ст. 18 ЗУ № 1023-XII).</li>
+      <li><b>Договір поруки (ст. 553–559 ЦК):</b> якщо банк збільшив ставку, суму чи штрафи <b>без письмової згоди поручителя</b> — порука <b>припиняється автоматично</b> (ч. 1 ст. 559 ЦК). Якщо в договорі не вказано строк поруки, вона припиняється через <b>3 роки</b> (ч. 4 ст. 559 ЦК).</li>
+      <li><b>Довіреність і Доручення (ст. 244–250, 1000 ЦК):</b> видавайте лише <b>цільову довіреність</b> (конкретна дія, строк 1–3 міс., <b>без права передоручення</b> та <b>без права отримання коштів</b> — оплата тільки на ваш IBAN). Скасовується миттєво у нотаріуса + письмове повідомлення представника (ст. 249 ЦК).</li>
+      <li><b>Оренда житла / Підряд на ремонт (ст. 810, 837, 844 ЦК):</b> обов’язковий <b>Акт приймання-передачі з фото</b> лічильників і дефектів. У ремонті фіксуйте <b>твердий кошторис</b> (ст. 844 ЦК) — підрядник не зможе вимагати доплату без вашої письмової згоди.</li>
+    </ul>`,
+  cushions: `
+    <h4 style="margin:0 0 6px; color:#115e59;">🛡️ 4 «секретні» інструменти подушки безпеки, про які мовчать установи</h4>
+    <ol style="margin:0; padding-left:18px;">
+      <li><b>Екстрена заборона на реєстраційні дії з вашим житлом (ст. 25 ЗУ «Про держреєстрацію речових прав»):</b> при загрозі рейдерства чи позасудового переоформлення іпотеки подайте нотаріусу/реєстратору <b>Заяву власника про заборону реєстраційних дій</b> — це миттєво блокує будь-які угоди з квартирою на <b>15 робочих днів</b> (час для судового «Стоп-крану» за 2 дні).</li>
+      <li><b>Депозит нотаріуса, коли кредитор «ховається» (ст. 537 ЦК):</b> якщо банк ліквідовано або колектор не дає правильних реквізитів, щоб накрутити пеню — внесіть кошти в депозит нотаріуса. Зобов’язання вважається виконаним, відсотки й пеня зупиняються.</li>
+      <li><b>Зарахування зустрічних однорідних вимог (ст. 601 ЦК):</b> якщо магазин/постачальник винен вам неустойку (напр., 1% за день затримки ремонту) або переплату, а ви винні йому — подайте письмову Заяву про зарахування зустрічних вимог (діє в односторонньому порядку).</li>
+      <li><b>Самозахист цивільних прав (ст. 19 ЦК) та Притримання (ст. 538, 594 ЦК):</b> закон прямо дозволяє відеофіксацію, акти з 2 свідками (Форма №42) та притримання оплати до виконання зустрічного обов’язку контрагентом.</li>
+    </ol>`
+};
+
+window.showSafeDealTab = function(tab, btn) {
+  const box = document.getElementById('safeDealTabContent');
+  if (box) box.innerHTML = SAFE_DEAL_TABS[tab] || '';
+  document.querySelectorAll('.sd-tab-btn').forEach(b => {
+    const active = b.dataset.sd === tab;
+    b.style.background = active ? '#0d9488' : '#fff';
+    b.style.color = active ? '#fff' : '#115e59';
+  });
+};
+
+(function bootSafeDeals() {
+  function init() {
+    if (typeof window.showSafeDealTab === 'function') window.showSafeDealTab('zakladna');
+    if (typeof window.renderPracticeList === 'function') window.renderPracticeList('all');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
 </body>
 </html>
