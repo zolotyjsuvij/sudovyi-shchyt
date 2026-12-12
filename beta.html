@@ -325,18 +325,35 @@
   .export-secondary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; }
 
   /* ПОПЕРЕДНІЙ ПЕРЕГЛЯД ДОКУМЕНТА (ДВОКОЛОНКОВА ФОРМА АПЕЛЯЦІЙНОЇ СКАРГИ + ДСТУ 4163:2020) */
+  .preview-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 16px; padding: 9px 12px; background: #eff6ff; border: 1.5px solid #93c5fd;
+    border-radius: 10px; font-size: 0.84rem; font-weight: 700; color: #1e3a8a;
+  }
+  .doc-sheet-wrap {
+    background: #e2e8f0; padding: 14px; border-radius: 10px; margin-top: 8px;
+    overflow-x: auto; display: flex; justify-content: center;
+  }
   .doc-sheet {
     background: #fff;
     border: 1px solid #94a3b8;
-    padding: 24px 22px;
-    margin-top: 16px;
+    padding: 18mm 14mm 18mm 20mm;
+    width: 100%;
+    max-width: 794px;
+    min-height: 420px;
     font-family: "Times New Roman", Times, serif;
-    font-size: 12pt;
-    line-height: 1.4;
+    font-size: 11.5pt;
+    line-height: 1.38;
     color: #000;
     border-radius: 4px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-    overflow-x: auto;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.12);
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .doc-sheet.compact-view {
+    max-width: 100%;
+    padding: 14px 14px;
+    font-size: 10.5pt;
   }
   .doc-header-table {
     width: 100%; border-collapse: collapse; margin-bottom: 14pt; font-size: 10.5pt; line-height: 1.3;
@@ -628,8 +645,10 @@
     #br-defense, #br-offense, #br-exec, #tab-analyzer, #tab-sectors, #tab-traps, #tab-calc, #tab-rules,
     #tab-builder > .card > *:not(#printArea) { display: none !important; }
     #br-tools, #tab-builder, #tab-builder > .card { display: block !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+    .preview-toolbar { display: none !important; }
+    .doc-sheet-wrap { background: none !important; padding: 0 !important; margin: 0 !important; display: block !important; overflow: visible !important; }
     #printArea {
-      display: block !important; position: static !important; width: 100% !important;
+      display: block !important; position: static !important; width: 100% !important; max-width: 100% !important;
       border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important;
       page-break-after: avoid !important;
     }
@@ -1668,6 +1687,12 @@
         <div class="esits-note">
           💡 <strong>Для «Електронного суду» (ЄСІТС):</strong> кнопка «Лише текст» автоматично ставить першим рядком назву документа (наприклад, <em>ВІДЗИВ НА ПОЗОВНУ ЗАЯВУ</em>) — обов’язково залишайте її в редакторі ЄСІТС, бо система формує шапку автоматично, а назву бере з вашого тексту. Якщо опонент — <strong>фізична особа без Е-кабінету</strong>, надішліть копію листом з описом Ф.107 і прикріпіть скан чека та опису з КЕП.
         </div>
+        <div style="margin-top:10px; padding:10px 12px; border-radius:9px; background:#fffbeb; border:1.5px solid #f59e0b; font-size:0.82rem; color:#78350f; line-height:1.45;">
+          <strong>🔌 Яку форму обрати для запиту балансової належності мереж та лічильників:</strong><br>
+          • Оберіть <b>Форму №23</b> (<i>Запит на отримання публічної інформації — 5 роб. днів / 48 год</i>) або <b>Форму №34</b> (<i>Досудова вимога-претензія</i>), а в полі <b>«Ключові обставини»</b> вкажіть: <i>«Вимагаю надати копію акта розмежування балансової належності сторін та експлуатаційної відповідальності, акти опломбування/повірки лічильника та визначити баланс мереж (ст. 13, 20 ЗУ № 2939-VI, ст. 27 ЗУ «Про ЖКП»)»</i>.<br>
+          <strong>📮 Правило вписання номера РПО всередину листа перед заклеюванням конверта (Правила надання послуг поштового зв’язку, Постанова КМУ № 270):</strong><br>
+          Не заклеюйте конверт заздалегідь: прийдіть на Укрпошту з відкритим конвертом, попросіть оператора сформувати відправлення та видати <b>наклейку з номером РПО (трек-номером)</b>, впишіть цей номер РПО <b>власноруч усередину самого документа</b> (у шапці або під текстом), сфотографуйте сторінку з РПО, вкладіть документ в конверт, заклейте та здайте цінним листом з описом <b>Ф.107</b>. Так навіть за втрати чи підміни конверта номер РПО всередині тексту прив’язує документ до конкретного поштового відправлення!
+        </div>
         <div style="margin-top:10px; padding:10px 12px; border-radius:9px; background:#f0fdfa; border:1.5px solid #5eead4; font-size:0.82rem; color:#115e59; line-height:1.45;">
           <strong>🛡️ Пам’ятка для подання (чому Вільна форма + 2 примірники — ваше законне право):</strong><br>
           • <b>Вільна форма обов’язкова до прийняття:</b> за <b>ст. 5, 7 ЗУ «Про звернення громадян»</b> та <b>ст. 20 ЦК України</b> установа (банк, ЖЕК, магазин, держорган) <b>НЕ має права відмовити</b> у прийнятті вашої заяви, якщо там є ПІБ, адреса, суть, підпис і дата. Внутрішній бланк установи не вищий за Закон!<br>
@@ -1681,7 +1706,16 @@
           <button type="button" class="btn btn-outline" onclick="sendEmail()">📧 Email</button>
         </div>
 
-        <div id="printArea" class="doc-sheet"></div>
+        <div class="preview-toolbar">
+          <span>👁️ Попередній вигляд документа (як на папері / PDF):</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="btnPrevA4" class="btn btn-sm btn-primary" onclick="setDocPreviewMode('a4')">📄 Аркуш А4</button>
+            <button type="button" id="btnPrevFit" class="btn btn-sm btn-outline" onclick="setDocPreviewMode('fit')">📱 На весь екран</button>
+          </div>
+        </div>
+        <div class="doc-sheet-wrap">
+          <div id="printArea" class="doc-sheet"></div>
+        </div>
       </div>
     </div>
 
@@ -2041,11 +2075,11 @@
                 <option value="kas_3m">Адмінпозов після досудової скарги — 3 міс. (ч. 4 ст. 122 КАС)</option>
                 <option value="kas_10d">Адмінпозов на штраф ПДР / постанову (КУпАП) — 10 кал. дн. (ст. 286 КАС)</option>
                 <option value="novovyyav">Нововиявлені / виключні обставини — 30 кал. дн. (ст. 424 ЦПК / 363 КАС)</option>
-                <option value="pozov_davnist">Позовна давність (ЦК України) — 3 роки (ст. 257 ЦК)</option>
+                <option value="pozov_davnist">Позовна давність — 3 роки від дати, коли особа дізналася/мала дізнатися про порушення (напр. дата неплатежу — ст. 257, 261 ЦК)</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="calcDate">2. Дата події / вручення / проголошення:</label>
+              <label for="calcDate">2. Дата, З ЯКОЇ РАХУЄТЬСЯ СТРОК (дата отримання вами копії наказу/ухвали/рішення — НЕ дата подачі вашої заяви):</label>
               <input type="date" id="calcDate" onchange="runDeadlineCalc()">
               <button type="button" class="inline-hint-btn" onclick="calcUseTodayOrAct()">🤷 Не знаю дату вручення (підставити сьогодні або дату рішення)</button>
             </div>
@@ -2189,6 +2223,17 @@
             <li>У кабінеті <strong>id.court.gov.ua</strong> прикріплюйте саме підписані файли — без КЕП на додатках опонент зможе виключити їх як недопустимі докази за ч. 3, 6 ст. 95 ЦПК України.</li>
           </ol>
         </div>
+      <div class="alert" style="margin-top:12px; background:#eff6ff; border-color:#2563eb; color:#1e3a8a;">
+        <strong>🔌 Постачальники (ПУП) та оператори мереж (ОСР), у т.ч. у західних областях:</strong><br>
+        • <b>Електроенергія — постачальники універсальних послуг (ПУП, рахунки/оплата):</b> Енергозбут, YASNO, <b>«Львівенергозбут»</b>, <b>«Тернопільелектропостач»</b>, <b>«Волиньелектрозбут»</b>, <b>«Закарпаттяенергозбут»</b>, <b>«Прикарпатенерготрейд»</b>, <b>«Чернівціенергозбут»</b>, <b>«Рівненська обласна ЕК»</b>, <b>«Хмельницькенергозбут»</b>.<br>
+        • <b>Електроенергія — оператори систем розподілу (ОСР, мережі/лічильник/баланс):</b> Обленерго, ДТЕК Мережі, <b>«Львівобленерго»</b>, <b>«Волиньобленерго»</b>, <b>«Закарпаттяобленерго»</b>, <b>«Прикарпаттяобленерго»</b>, <b>«Чернівціобленерго»</b>, <b>«Рівнеобленерго»</b>, <b>«Хмельницькобленерго»</b>.<br>
+        • <b>Газ:</b> постачання — ГК «Нафтогаз України»; розподіл/мережі/лічильники — «Газмережі» / регіональні оператори ГРМ.<br>
+        <strong>📞 Актуальні мобільні та гарячі лінії:</strong><br>
+        • <b>Урядова гаряча лінія (ЖКГ, аварії, комунальні проблеми):</b> <code>1545</code> (цілодобово) або з-за кордону: <code>+38 (044) 284-19-15</code>.<br>
+        • <b>Полтава — Служба оперативного реагування:</b> короткий <code>1580</code>, міські <code>+38 (0532) 56-48-38</code>, <code>+38 (0532) 56-29-71</code>, мобільні/месенджери (Viber/Telegram): <code>+38 (066) 286-58-87</code>, <code>+38 (067) 158-15-80</code>.<br>
+        • <b>НКРЕКП (електроенергія, газ, тепло, водопостачання):</b> гаряча лінія <code>+38 (044) 207-19-31</code>, email: <code>box@nerc.gov.ua</code>.<br>
+        • <b>Держпродспоживслужба (захист прав споживачів, тарифи ЖКП, небажані дзвінки/реклама):</b> звернення через <code>dpss.gov.ua</code> або урядову лінію <code>1545</code>.
+      </div>
       </div>
     </div>
   </div>
@@ -2373,19 +2418,26 @@ function computeDeadline(actionKey, dateStr) {
 function runDeadlineCalc() {
   const key = document.getElementById('calcAction').value, dateStr = document.getElementById('calcDate').value;
   const box = document.getElementById('calcResult');
-  if (!dateStr) { box.style.display = 'block'; box.style.background = '#fffbeb'; box.style.color = '#92400e'; box.innerHTML = 'Оберіть дату події / вручення документа.'; return; }
+  const solNote = (key === 'pozov_davnist')
+    ? `<div style="margin-bottom:8px; padding:8px 10px; border-radius:7px; background:rgba(255,255,255,0.75); font-size:0.82rem; color:#0f172a; line-height:1.42;">
+        <b>💡 Як зрозуміти «3 роки позовної давності» (ст. 257, 261 ЦК):</b> рахується не від «останнього листа юриста», а від моменту, коли особа дізналася або мала дізнатися про порушене право (наприклад, прострочення щомісячного платежу — по кожному платежу свій 3-річний строк). Увага: ваш власний платіж або підписаний акт звірки може <b>перервати</b> давність (ст. 264 ЦК), якщо не зазначено місяць оплати.
+      </div>`
+    : `<div style="margin-bottom:7px; font-size:0.81rem; opacity:0.92;">
+        <i>Підказка: ставте дату, коли ви <b>отримали</b> судовий наказ / ухвалу / рішення (або дату події/винесення, якщо копію ще не отримували). Якщо ви вже подали документ — цей розрахунок показує, чи вклалися ви у граничний строк.</i>
+      </div>`;
+  if (!dateStr) { box.style.display = 'block'; box.style.background = '#fffbeb'; box.style.color = '#92400e'; box.innerHTML = solNote + 'Оберіть дату отримання документа або події.'; return; }
   const res = computeDeadline(key, dateStr), endFmt = res.end.toLocaleDateString('uk-UA');
   const shiftNote = res.shifted ? ' <em>(перенесено з вихідного на перший робочий день — ч. 3 ст. 124 ЦПК / ч. 6 ст. 120 КАС)</em>' : '';
   box.style.display = 'block';
   if (res.diffDays < 0) {
     box.style.background = '#fef2f2'; box.style.color = '#991b1b';
-    box.innerHTML = `🔴 <strong>СТРОК СПЛИВ ${Math.abs(res.diffDays)} дн. тому (${endFmt})</strong>${shiftNote}.<br>Подавайте документ <strong>одночасно з Клопотанням про поновлення строку</strong> (ст. 127 ЦПК / ст. 121 КАС)!<br><button type="button" class="btn btn-sm btn-danger" style="margin-top:8px;" onclick="openTemplate('${res.rule.tpl}')">📄 Сформувати заяву</button>`;
+    box.innerHTML = solNote + `🔴 <strong>СТРОК СПЛИВ ${Math.abs(res.diffDays)} дн. тому (${endFmt})</strong>${shiftNote}.<br>Подавайте документ <strong>одночасно з Клопотанням про поновлення строку</strong> (ст. 127 ЦПК / ст. 121 КАС)!<br><button type="button" class="btn btn-sm btn-danger" style="margin-top:8px;" onclick="openTemplate('${res.rule.tpl}')">📄 Сформувати заяву</button>`;
   } else if (res.diffDays <= 5) {
     box.style.background = '#fffbeb'; box.style.color = '#92400e';
-    box.innerHTML = `⚠️ <strong>ТЕРМІНОВО! Залишилось ${res.diffDays} дн. (граничний день: ${endFmt} до 24:00)</strong>${shiftNote}.<br>Подайте через ЄСІТС або здайте на Укрпошту з описом Ф.107 до 24:00 останнього дня.<br><button type="button" class="btn btn-sm btn-warn" style="margin-top:8px;" onclick="openTemplate('${res.rule.tpl}')">📄 Сформувати заяву</button>`;
+    box.innerHTML = solNote + `⚠️ <strong>ТЕРМІНОВО! Залишилось ${res.diffDays} дн. (граничний день: ${endFmt} до 24:00)</strong>${shiftNote}.<br>Подайте через ЄСІТС або здайте на Укрпошту з описом Ф.107 до 24:00 останнього дня.<br><button type="button" class="btn btn-sm btn-warn" style="margin-top:8px;" onclick="openTemplate('${res.rule.tpl}')">📄 Сформувати заяву</button>`;
   } else {
     box.style.background = '#dcfce7'; box.style.color = '#166534';
-    box.innerHTML = `✅ <strong>Граничний день: ${endFmt} (залишилось ${res.diffDays} дн.)</strong>${shiftNote}.<br><button type="button" class="btn btn-sm btn-accent" style="margin-top:8px;" onclick="openTemplate('${res.rule.tpl}')">📄 Перейти до форми заяви</button>`;
+    box.innerHTML = solNote + `✅ <strong>Граничний день: ${endFmt} (залишилось ${res.diffDays} дн.)</strong>${shiftNote}.<br><button type="button" class="btn btn-sm btn-accent" style="margin-top:8px;" onclick="openTemplate('${res.rule.tpl}')">📄 Перейти до форми заяви</button>`;
   }
 }
 
@@ -6738,6 +6790,20 @@ window.showSafeDealTab = function(tab, btn) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+</script>
+
+
+<script>
+window.setDocPreviewMode = function(mode) {
+  const sheet = document.getElementById('printArea');
+  const bA4 = document.getElementById('btnPrevA4');
+  const bFit = document.getElementById('btnPrevFit');
+  if (!sheet) return;
+  const isCompact = (mode === 'fit');
+  sheet.classList.toggle('compact-view', isCompact);
+  if (bA4) bA4.className = 'btn btn-sm ' + (!isCompact ? 'btn-primary' : 'btn-outline');
+  if (bFit) bFit.className = 'btn btn-sm ' + (isCompact ? 'btn-primary' : 'btn-outline');
+};
 </script>
 
 </body>
