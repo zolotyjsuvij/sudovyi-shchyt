@@ -643,7 +643,10 @@
 
 <header>
   <h1>⚖️ СУДОВИЙ ЩИТ — Щоденний та екстрений самозахист</h1>
-  <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 35 форм (ДСТУ 4163:2020) · 12 прихованих важелів</p>
+  <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 43 форми (ДСТУ 4163:2020) · 12 прихованих важелів</p>
+  <div id="legalStatusBadge" style="display:inline-block; padding:5px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; margin-top:8px; background:#dcfce7; color:#166534; border:1px solid #86efac;">
+    ✅ Нормативна база України актуальна на <b>2026 рік</b> (ПМ: 3 328 грн · 2 МЗП: 17 294 грн · Ліміт готівки НБУ: 50 000 грн)
+  </div>
 </header>
 
 <div class="container">
@@ -653,6 +656,7 @@
     <div class="top-strip-row">
       <div class="top-strip-title">💻 Дистанційна перевірка справи, реєстрів, БКІ та КЕП</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-accent" onclick="openPanicWizard()">🧭 Майстер 1-2-3</button>
         <button type="button" class="btn btn-sm btn-outline" onclick="openPrompter('antipattern')">🚫 Чого НЕ робити</button>
         <a class="btn btn-sm btn-warn" href="door.html">🚪 Біля дверей / Відключили</a>
         <button type="button" class="btn btn-sm btn-danger" onclick="openAnalyzerTab()">🔎 Аналізатор PDF / Фото</button>
@@ -706,7 +710,7 @@
         <select id="complexity-level" onchange="applyStageAndLevel()" aria-label="Рівень складності">
           <option value="basic">1. Експрес (базовий)</option>
           <option value="pro" selected>2. Посилений (контр-удар)</option>
-          <option value="expert">3. Експерт / Реанімація (усі 35)</option>
+          <option value="expert">3. Експерт / Реанімація (усі 43)</option>
         </select>
       </div>
     </div>
@@ -809,7 +813,7 @@
       <span class="t-sub">2 МЗП за 2 дні, мораторії на житло, ЦПК vs КАС для виконавця, поворот виконання (0 грн).</span>
     </button>
     <button type="button" id="btn-br-tools" class="triage-btn tools" onclick="openBranch('br-tools', this)">
-      <span class="t-title">🔎 4. АНАЛІЗАТОР, ЗАЯВИ (35), СТРОКИ</span>
+      <span class="t-title">🔎 4. АНАЛІЗАТОР, ЗАЯВИ (43), СТРОКИ</span>
       <span class="t-sub">Сканер PDF/DOCX/Фото з підсвіткою пасток, 35 форм (ЄСІТС/Word), Галузі, Калькулятор строків.</span>
     </button>
   </div>
@@ -1088,7 +1092,7 @@
   <div id="br-tools" class="branch">
     <div class="sub-nav">
       <button type="button" id="btn-tab-analyzer" class="sub-btn" onclick="openToolTab('tab-analyzer', this)">🔎 0. Аналізатор (PDF/Фото)</button>
-      <button type="button" id="btn-tab-builder" class="sub-btn active" onclick="openToolTab('tab-builder', this)">📄 1. Заяви (35)</button>
+      <button type="button" id="btn-tab-builder" class="sub-btn active" onclick="openToolTab('tab-builder', this)">📄 1. Заяви (43)</button>
       <button type="button" id="btn-tab-sectors" class="sub-btn" onclick="openToolTab('tab-sectors', this)">🎯 2. Галузі + 🔍 Рентген</button>
       <button type="button" id="btn-tab-traps" class="sub-btn" onclick="openToolTab('tab-traps', this)">🛡️ 3. Пастки (12 важелів)</button>
       <button type="button" id="btn-tab-calc" class="sub-btn" onclick="openToolTab('tab-calc', this)">⏱️ 4. Строки й Трекер</button>
@@ -1275,8 +1279,8 @@
     <!-- 4.1 КОНСТРУКТОР (32 ФОРМИ) -->
     <div id="tab-builder" class="sub-pane active">
       <div class="card">
-        <h2>📄 Конструктор дистанційних документів (35 форм · Двоколонкова шапка + ДСТУ 4163:2020)</h2>
-        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заповніть реквізити один раз — усі 35 форм автоматично підставлять ваші дані. Для ЄСІТС є окрема кнопка копіювання тексту без шапки.</p>
+        <h2>📄 Конструктор дистанційних документів (43 форми · Двоколонкова шапка + ДСТУ 4163:2020)</h2>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заповніть реквізити один раз — усі 43 форми автоматично підставлять ваші дані. Для ЄСІТС є окрема кнопка копіювання тексту без шапки.</p>
         <details class="fold-card" style="border-color:#93c5fd; margin-bottom:12px;">
           <summary style="background:#eff6ff;">⚖️ Логіка судді: 3 фільтри перемоги на будь-якій стадії</summary>
           <div class="fold-body" style="font-size:0.87rem; line-height:1.5;">
@@ -1313,7 +1317,7 @@
 
         <div class="form-grid">
           <div class="form-group full">
-            <label for="docType">1. Оберіть процесуальний документ (35 готових форм):</label>
+            <label for="docType">1. Оберіть процесуальний документ (43 готові форми):</label>
             <select id="docType" onchange="onDocTypeChange()">
               <optgroup label="🔴 Гілка 1: Захист відповідача / боржника">
                 <option value="cancel_order">1. Заява про скасування судового наказу + поворот виконання (ст. 170, 171 ЦПК)</option>
@@ -1357,6 +1361,16 @@
                 <option value="vidstrochka">18. Заява про відстрочення / розстрочення виконання рішення (ст. 435 ЦПК / 378 КАС)</option>
                 <option value="skarga_vykonavets">19. Скарга на дії/бездіяльність виконавця (ст. 447 ЦПК або ст. 287 КАС)</option>
                 <option value="povorot">20. Заява про поворот виконання судового рішення — 0 грн збору (ст. 444 ЦПК / 380 КАС)</option>
+              </optgroup>
+              <optgroup label="🛡️ Гілка 4: Споживач, Банки, Авто/Житло та Фіксація (Форми №36–№43)">
+                <option value="vidklykannia_pd">36. Заява про відкликання згоди на обробку персональних даних і заборону передачі третім особам (ст. 8, 11, 15 ЗУ про ПД)</option>
+                <option value="povernennia_tovaru_14">37. Вимога споживача про повернення коштів за якісний товар протягом 14 днів (ст. 9 ЗУ № 1023-XII)</option>
+                <option value="vidmova_posluga_19">38. Заява про відмову від нав’язаної додаткової послуги / страховки / сертифіката (ст. 10, 19 ЗУ № 1023-XII, ст. 907 ЦК)</option>
+                <option value="povernennia_avansu">39. Вимога про повернення авансу / забезпечувального платежу за попереднім договором (ст. 570, 635, 1212 ЦК)</option>
+                <option value="pdr_pozov_40">40. Адміністративний позов про скасування постанови поліції на дорозі — 10 днів (ст. 286 КАС, ст. 251, 268 КУпАП)</option>
+                <option value="zakryttia_iban_41">41. Вимога про розірвання договору банку, закриття рахунку IBAN та видачу довідки про 0,00 грн боргу (ст. 1075 ЦК, НБУ № 162)</option>
+                <option value="akt_vidmovy_42">42. Власний Акт фіксації відмови прийняти документ або порушення прав (за участю 2 свідків — ст. 95 ЦПК)</option>
+                <option value="zayava_214_kpk_43">43. Заява про вчинення кримінального правопорушення в порядку ст. 214 КПК України (внесення в ЄРДР за 24 год)</option>
               </optgroup>
             </select>
             <div id="docHintBox" class="hint-box"></div>
@@ -2200,7 +2214,7 @@ function updateDocHint(t) {
 }
 
 const DEFENDANT_1ST_FORMS = ['vidzyv','zaperechennia_sproshen','zaperechennia_vidpovid','vytrebuvannia','rozglyad_bez_uchasti','perevirka_povnovazhen','zupynennia_provadzhennia','adresa_lystuvannia','zaperechennia_tsesiia','vykliuchennia_dokaziv','tretia_osoba_spivvlasnyk'];
-const NON_CONSUMER_FORMS = ['pozov_kas','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi'];
+const NON_CONSUMER_FORMS = ['pozov_kas','pdr_pozov_40','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi','zayava_214_kpk_43'];
 
 function syncWrittenProcLabel(t) {
   const lbl = document.getElementById('lbl_written_proc');
@@ -2974,9 +2988,126 @@ function buildDocModel() {
       `Припинити будь-які дії та погрози щодо відключення комунальної послуги на час вирішення спору.`,
       `Негайно припинити телефонні дзвінки та обробку номерів телефонів співвласників; надати мотивовану письмову відповідь по суті.`
     ];
+  } else if (type === 'vidklykannia_pd') {
+    otherLabel = 'Володілець персональних даних (Банк / МФО / ЖКГ / Компанія):';
+    feeLine = 'Вих. № ВХ-' + new Date().toLocaleDateString('uk-UA').replace(/\./g,'') + '/36 · Безоплатно (ст. 8, 11, 15 ЗУ про ПД)';
+    title = 'ЗАЯВА-ВИМОГА';
+    subtitle = 'про відкликання згоди на обробку персональних даних та заборону їх передачі третім особам (ст. 8, 11, 15 ЗУ «Про захист персональних даних»)';
+    intro = `${pibUp} (суб’єкт цивільного права за ст. 1, 19, 20 ЦК України) реалізує законне право на захист персональних даних у відносинах із ${otherName}.`;
+    sections = [{ h: 'І. Відкликання згоди та заборона передачі третім особам', p: [
+      `1. На підставі п. 5, 6, 11 ч. 2 ст. 8 та ст. 15 Закону України «Про захист персональних даних» Заявник відкликає згоду на обробку персональних даних у частині їх передачі третім особам (колекторським, факторинговим, рекламним компаніям), а також використання номера телефону (${contacts}) та електронної пошти для рекламних розсилок і дзвінків.`,
+      `2. Додаткові обставини: ${facts}.`
+    ]}];
+    legalBase = 'ст. 32 Конституції України, ст. 1, 19, 20 ЦК України, ст. 6, 8, 11, 15 ЗУ «Про захист персональних даних»';
+    asks = [
+      `Протягом 10 робочих днів припинити передачу персональних даних ${pibUp} третім особам та будь-які телефонні дзвінки / СМС-розсилки.`,
+      `Надати письмове підтвердження виконання цієї вимоги на адресу ${addrCorr} або ${contacts}.`
+    ];
+  } else if (type === 'povernennia_tovaru_14') {
+    otherLabel = 'Продавець (Торговельна мережа / ФОП / ТОВ):';
+    feeLine = 'Вих. № ВХ-' + new Date().toLocaleDateString('uk-UA').replace(/\./g,'') + '/37 · Споживач (ст. 9 ЗУ № 1023-XII)';
+    title = 'ВИМОГА СПОЖИВАЧА';
+    subtitle = 'про розірвання договору купівлі-продажу та повернення коштів за товар належної якості протягом 14 днів (ст. 9 ЗУ «Про захист прав споживачів»)';
+    intro = `${actDate} Заявником (${pibUp}) у ${otherName} придбано товар вартістю ${amount}, що підтверджується розрахунковим документом (${caseNo}).`;
+    sections = [{ h: 'І. Право на повернення коштів у 14-денний строк (ч. 1, 3 ст. 9 ЗУ № 1023-XII)', p: [
+      `1. Товар не підійшов споживачеві за формою, габаритами, фасоном, кольором або розміром, не використовувався, збережено товарний вигляд, споживчі властивості, пломби та ярлики. Обставини: ${facts}.`
+    ]}];
+    legalBase = 'ст. 1, 19, 20 ЦК України, ч. 1, 3 ст. 9 Закону України «Про захист прав споживачів» № 1023-XII';
+    asks = [
+      `Прийняти товар, розірвати договір купівлі-продажу та повернути сплачені грошові кошти у розмірі ${amount} у день розірвання договору (не пізніше 7 календарних днів) на рахунок IBAN: ${vpInfo}.`
+    ];
+  } else if (type === 'vidmova_posluga_19') {
+    otherLabel = 'Продавець / Банк / Страхова компанія:';
+    feeLine = 'Вих. № ВХ-' + new Date().toLocaleDateString('uk-UA').replace(/\./g,'') + '/38 · Споживач (ст. 10, 19 ЗУ № 1023-XII)';
+    title = 'ЗАЯВА-ВИМОГА';
+    subtitle = 'про односторонню відмову від нав’язаної додаткової послуги / сертифіката / страховки та повернення коштів (ст. 10, 19 ЗУ № 1023-XII, ст. 907 ЦК)';
+    intro = `При оформленні договору/чека (${caseNo}) від ${actDate} з ${otherName} до оплати було включено додаткову послугу / страховку вартістю ${amount}.`;
+    sections = [{ h: 'І. Неправомірність нав’язаної послуги та відмова від договору', p: [
+      `1. Фактично зазначена послуга не надавалась, акт виконаних робіт не підписувався; нав’язування додаткових послуг заборонено ст. 19 ЗУ «Про захист прав споживачів». Обставини: ${facts}.`
+    ]}];
+    legalBase = 'ст. 1, 19, 20, 907 ЦК України, ст. 10, 18, 19 Закону України «Про захист прав споживачів» № 1023-XII';
+    asks = [
+      `Зафіксувати односторонню відмову від додаткової послуги / страховки за договором (${caseNo}) від ${actDate}.`,
+      `Протягом 7 календарних днів повернути сплачені кошти у розмірі ${amount} на рахунок IBAN: ${vpInfo}.`
+    ];
+  } else if (type === 'povernennia_avansu') {
+    otherLabel = 'Отримувач коштів (Продавець / Агентство):';
+    feeLine = 'Вих. № ВХ-' + new Date().toLocaleDateString('uk-UA').replace(/\./g,'') + '/39 · Повернення авансу (ст. 570, 635, 1212 ЦК)';
+    title = 'ВИМОГА';
+    subtitle = 'про повернення авансу / забезпечувального платежу за попереднім договором (ст. 570, 635, 1212 ЦК України)';
+    intro = `${actDate} між ${pibUp} та ${otherName} підписано попередній договір / розписку про наміри, за яким передано кошти у розмірі ${amount}.`;
+    sections = [{ h: 'І. Правовий статус переданих коштів як авансу (ст. 570, 635, 1212 ЦК)', p: [
+      `1. Оскільки основний договір купівлі-продажу не укладено, а ненотаріальний попередній договір щодо нерухомості є нікчемним за ст. 635 ЦК України, передана сума є авансом (ст. 570 ЦК) та підлягає безумовному поверненню. Обставини: ${facts}.`
+    ]}];
+    legalBase = 'ст. 1, 19, 20, 570, 625, 635, 1212 ЦК України';
+    asks = [
+      `Протягом 7 календарних днів повернути безпідставно утримувані грошові кошти у розмірі ${amount} на рахунок IBAN: ${vpInfo}. У разі відмови кошти будуть стягнуті в судовому порядку разом із 3% річних та інфляційними втратами (ст. 625 ЦК).`
+    ];
+  } else if (type === 'pdr_pozov_40') {
+    otherLabel = 'Відповідач (Управління патрульної поліції / інспектор):';
+    feeLine = 'Адмінпозов за ст. 286 КАС України · Строк подання: 10 календарних днів';
+    title = 'АДМІНІСТРАТИВНИЙ ПОЗОВ';
+    subtitle = `про скасування постанови у справі про адміністративне правопорушення (ПДР) від ${actDate} (${caseNo}, ст. 286 КАС України)`;
+    intro = `Оскаржуваною постановою (${caseNo}) від ${actDate} (копію отримано ${recvDate}) ${pibUp} притягнуто до адміністративної відповідальності у вигляді штрафу ${amount}.`;
+    sections = [{ h: 'І. Відсутність доказів (ст. 251 КУпАП) та порушення процедури (ст. 268, 279 КУпАП)', p: [
+      `1. Відповідачем (${otherName}) не надано належних та допустимих доказів порушення ПДР (безперервного відеозапису, сертифіката повірки приладу).`,
+      `2. Порушено процедуру розгляду справи на місці: не роз’яснено права за ст. 63 Конституції України та ст. 268 КУпАП, проігноровано клопотання про відкладення розгляду для залучення адвоката (правова позиція ВС у справі № 524/5536/17). Деталі: ${facts}.`
+    ]}];
+    legalBase = 'ст. 63 Конституції України, ст. 251, 268, 279 КУпАП, ч. 2 ст. 77, ст. 160, 286 КАС України';
+    asks = [
+      `Визнати протиправною та скасувати постанову (${caseNo}) від ${actDate} про накладення адміністративного стягнення (${amount}).`,
+      `Провадження у справі про адміністративне правопорушення закрити; стягнути судові витрати за рахунок бюджетних асигнувань Відповідача (ст. 139 КАС).`
+    ];
+    if (writtenAsk) asks.push(writtenAsk);
+  } else if (type === 'zakryttia_iban_41') {
+    otherLabel = 'Банк (Назва, ЄДРПОУ, юридична адреса з ЄДР):';
+    feeLine = 'Вих. № ВХ-' + new Date().toLocaleDateString('uk-UA').replace(/\./g,'') + '/41 · 2 автентичні примірники (ст. 1075 ЦК, НБУ № 162)';
+    title = 'ВИМОГА';
+    subtitle = `про розірвання договору банківського обслуговування, закриття рахунку IBAN (${vpInfo}) та видачу довідки про відсутність заборгованості`;
+    intro = `Між ${pibUp} (РНОКПП ${rnokpp}) та ${otherName} укладено договір банківського обслуговування та відкрито рахунок IBAN: ${vpInfo}.`;
+    sections = [{ h: 'І. Волевиявлення про розірвання договору та закриття рахунку (ст. 1, 19, 20, 1075 ЦК)', p: [
+      `1. Керуючись ст. 1, 19, 20, ч. 1 ст. 1075 ЦК України та Постановою Правління НБУ № 162, Заявник повідомляє про своє волевиявлення щодо розірвання договору та закриття рахунку IBAN ${vpInfo}. Залишок становить 0,00 грн (або підлягає переказу на вказаний IBAN), кредитний ліміт обнулено, платні опції відключено.`,
+      `2. Додаткові обставини: ${facts}.`
+    ]}];
+    legalBase = 'ст. 1, 19, 20, 1074, 1075 ЦК України, Постанова Правління НБУ № 162, ст. 8, 15 ЗУ «Про захист персональних даних»';
+    asks = [
+      `Припинити дію договору банківського обслуговування та закрити рахунок IBAN ${vpInfo} у встановлений законом строк.`,
+      `Заборонити нарахування комісій за обслуговування неактивного рахунку та передачу персональних даних третім особам.`,
+      `Надати належним чином засвідчену Довідку про закриття рахунку IBAN ${vpInfo} та відсутність будь-якої заборгованості (0,00 грн) з печаткою банку або КЕП.`
+    ];
+  } else if (type === 'akt_vidmovy_42') {
+    otherLabel = 'Установа / Банк / ЖЕК / Орган (де зафіксовано відмову):';
+    feeLine = 'Вих. № ВХ-' + new Date().toLocaleDateString('uk-UA').replace(/\./g,'') + '/42 · Письмовий доказ за ст. 95 ЦПК України';
+    title = 'АКТ ФІКСАЦІЇ ВІДМОВИ';
+    subtitle = 'у прийнятті та реєстрації письмового документа / фіксації порушення прав споживача (за участю 2 свідків)';
+    intro = `Місце складання: ${addrCorr} | Дата: ${actDate}. Ми, що нижче підписалися — Заявник (${pibUp}) та двоє свідків — склали цей Акт про факт протиправної відмови працівника ${otherName}.`;
+    sections = [{ h: 'І. Зафіксовані обставини порушення', p: [
+      `1. Уповноважений працівник ${otherName} відмовився прийняти від Заявника письмову заяву-вимогу (${caseNo}) та поставити відмітку про її отримання (вхідний №, дату, посаду, ПІБ, підпис) на Примірнику №2 Заявника. Деталі: ${facts}.`,
+      `2. Цей Акт складено у двох автентичних примірниках на 1 аркуші кожен для подання до суду та контролюючих органів як письмовий доказ (ст. 95 ЦПК України).`,
+      `3. Свідок 1: [ПІБ, адреса, тел.] ____________ / [Ім’я ПРІЗВИЩЕ] /   |   Свідок 2: [ПІБ, адреса, тел.] ____________ / [Ім’я ПРІЗВИЩЕ] /`
+    ]}];
+    legalBase = 'ст. 5, 7 ЗУ «Про звернення громадян», ст. 95 ЦПК України';
+    asks = [
+      `Зафіксувати факт відмови для подальшого надсилання документа цінним листом з описом вкладення Ф.107 (або з Дія.Підпис) та притягнення винних осіб до відповідальності.`
+    ];
+  } else if (type === 'zayava_214_kpk_43') {
+    otherLabel = 'Особи / Організація, щодо дій яких подається заява:';
+    feeLine = 'Вих. № ВХ-' + new Date().toLocaleDateString('uk-UA').replace(/\./g,'') + '/43 · Обов’язкове внесення в ЄРДР за 24 години (ст. 214 КПК)';
+    title = 'ЗАЯВА';
+    subtitle = 'про вчинення кримінального правопорушення (в порядку ст. 214 КПК України)';
+    intro = `${actDate} за адресою ${addrCorr} особами (${otherName}) вчинено протиправні дії, що мають ознаки кримінального правопорушення (ст. 162, 190, 356, 358 КК України).`;
+    sections = [{ h: 'І. Виклад обставин та обов’язок внесення до ЄРДР за 24 години (ч. 1, 4 ст. 214 КПК)', p: [
+      `1. Фактичні обставини правопорушення (без емоцій, із датами та доказами): ${facts}.`,
+      `2. Відповідно до ч. 1, 4 ст. 214 КПК України слідчий, дізнавач, прокурор зобов’язаний невідкладно, але не пізніше 24 годин після подання заяви внести відомості до ЄРДР та видати заявнику витяг з ЄРДР (бездіяльність оскаржується слідчому судді за ст. 303 КПК — 0 грн збору).`
+    ]}];
+    legalBase = 'ст. 55, 60, ч. 1, 4 ст. 214, ст. 303 КПК України';
+    asks = [
+      `Невідкладно, не пізніше 24 годин з моменту отримання цієї заяви, внести відомості про кримінальне правопорушення до ЄРДР та розпочати досудове розслідування.`,
+      `Надати ${pibUp} пам’ятку про процесуальні права потерпілого та витяг з ЄРДР.`
+    ];
   }
 
-  const isExecOrOrg = ['rahunok_2mzp','pererahunok_zkp','vymoga_spivvlasnykiv_zkp','skarga_zap','zapyt_pub_info'].includes(type);
+  const isExecOrOrg = ['rahunok_2mzp','pererahunok_zkp','vymoga_spivvlasnykiv_zkp','skarga_zap','zapyt_pub_info','vidklykannia_pd','povernennia_tovaru_14','vidmova_posluga_19','povernennia_avansu','zakryttia_iban_41','akt_vidmovy_42','zayava_214_kpk_43'].includes(type);
   const askHeading = isExecOrOrg
     ? `${role.split(' ')[0].toUpperCase()} (СПОЖИВАЧ) ВИМАГАЄ:`
     : `${role.split(' ')[0].toUpperCase()} ЗАЯВЛЯЄ ВИМОГУ:`;
@@ -4072,12 +4203,12 @@ function applyStageAndLevel() {
 
   const stageForms = {
     all: null,
-    pretrial: ['12', '14', '23', '28', '30', '34'],
-    court: ['1', '2', '3', '4', '5', '6', '7', '8', '21', '22', '24', '25', '26', '27', '29', '30', '31', '32', '33'],
+    pretrial: ['12', '14', '23', '28', '30', '34', '36', '37', '38', '39', '41', '42', '43'],
+    court: ['1', '2', '3', '4', '5', '6', '7', '8', '21', '22', '24', '25', '26', '27', '29', '30', '31', '32', '33', '40'],
     enforcement: ['15', '16', '17', '18', '19', '20', '32'],
     revive: ['1', '6', '9', '10', '11', '17', '19', '20', '22', '29', '32']
   };
-  const basicForms = ['1', '2', '6', '10', '12', '13', '16', '17', '20', '21', '32', '34'];
+  const basicForms = ['1', '2', '6', '10', '12', '13', '16', '17', '20', '21', '32', '34', '36', '37', '38', '40', '41', '42'];
   const allowedByStage = stageForms[currentStage];
 
   Array.from(docSelect.options).forEach(opt => {
@@ -4665,9 +4796,7 @@ window.transferEdrsrToFacts = function() {
   const cleanSummary = resDiv.innerText
     .replace('📊 Знайдені аргументи з практики ЄДРСР:', 'Релевантна судова практика ЄДРСР щодо опонента (ч. 4 ст. 263 ЦПК):')
     .replace('📥 Перенести ці аргументи у «Ключові обставини» конструктора', '').trim();
-  factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '
-
-' + cleanSummary : cleanSummary;
+  factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '\n\n' + cleanSummary : cleanSummary;
   if (typeof generateDoc === 'function') generateDoc();
   if (typeof showToast === 'function') showToast('Практику ЄДРСР додано у конструктор!');
 };
@@ -4681,9 +4810,7 @@ window.insertLawyerConveyorArg = function() {
     if (typeof showToast === 'function') showToast('Аргумент щодо адвоката та ліцензії вже додано!');
     return;
   }
-  factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '
-
-' + argText : argText;
+  factsEl.value = factsEl.value.trim() ? factsEl.value.trim() + '\n\n' + argText : argText;
   if (typeof generateDoc === 'function') generateDoc();
   if (typeof showToast === 'function') showToast('Аргумент проти гонорару адвоката та ліцензії додано!');
 };
@@ -5149,249 +5276,550 @@ var regList = [
   }
 })();
  </script>
-<!-- === ЄДИНИЙ КОМПАКТНИЙ БЛОК ДОДАТКОВИХ ІНСТРУМЕНТІВ (ЗГОРНУТИЙ) === -->
-<div style="max-width:820px; margin:12px auto 95px auto; padding:0 10px; display:flex; flex-direction:column; gap:10px; font-family:inherit;">
+<!-- === ЄДИНИЙ КОМПАКТНИЙ БЛОК ДОДАТКОВИХ ІНСТРУМЕНТІВ (ЗГОРНУТИЙ, ПОВНИЙ ПАКЕТ 2026) === -->
+<div id="uaExtraToolsWrap" style="max-width:1060px; margin:14px auto 96px auto; padding:0 12px; display:flex; flex-direction:column; gap:10px; font-family:inherit;">
 
-  <!-- 1. ПЕРЕХОПЛЮВАЧ БЛАНКІВ + ФОТО -->
-  <details class="card" style="margin:0; padding:12px 14px; border:1px solid #cbd5e1; border-left:4px solid #7c3aed; border-radius:12px; background:#fff;">
-    <summary style="font-weight:700; font-size:0.95rem; color:#1e293b; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
-      <span>🔄 Перехоплювач чужих бланків + Фото</span>
-      <span style="font-size:0.75rem; color:#6d28d9; background:#f3e8ff; padding:2px 8px; border-radius:6px;">ДСТУ 4163:2020</span>
+  <!-- 1. РЕНТГЕН ДО ПІДПИСУ (БАНК, ЖКГ, ДОРОГА, МАГАЗИН, НЕРУХОМІСТЬ, АВТО) -->
+  <details class="card" id="preSignXrayBlock" style="margin:0; padding:12px 14px; border:1.5px solid #93c5fd; border-left:5px solid #2563eb; border-radius:12px; background:#fff;">
+    <summary style="font-weight:800; font-size:0.96rem; color:#1e3a8a; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+      <span>✍ Рентген ДО підпису: Договір, Постанова ПДР, Товар, Житло та Авто</span>
+      <span style="font-size:0.74rem; color:#1d4ed8; background:#dbeafe; padding:2px 8px; border-radius:6px;">Превентивний захист</span>
+    </summary>
+    <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
+      <p style="font-size:0.86rem; margin:0 0 10px 0; color:#334155;">
+        <b>Головне правило:</b> 80% проблем створюються в момент підпису. Перевірте текст документа на приховані пастки <b>ДО того</b>, як поставите підпис!
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+        <button type="button" class="ps-tab-btn" data-ps="contract" onclick="window.selectPreSignMode('contract', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #2563eb; background:#2563eb; color:#fff; font-weight:600; font-size:0.8rem; cursor:pointer;">🏦 Банк / ЖКГ / Послуги</button>
+        <button type="button" class="ps-tab-btn" data-ps="road" onclick="window.selectPreSignMode('road', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #2563eb; background:#fff; color:#1e3a8a; font-weight:600; font-size:0.8rem; cursor:pointer;">🚗 Постанова на дорозі</button>
+        <button type="button" class="ps-tab-btn" data-ps="consumer" onclick="window.selectPreSignMode('consumer', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #2563eb; background:#fff; color:#1e3a8a; font-weight:600; font-size:0.8rem; cursor:pointer;">🛒 Повернення товару</button>
+        <button type="button" class="ps-tab-btn" data-ps="realestate" onclick="window.selectPreSignMode('realestate', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #2563eb; background:#fff; color:#1e3a8a; font-weight:600; font-size:0.8rem; cursor:pointer;">🏠 Купівля нерухомості</button>
+        <button type="button" class="ps-tab-btn" data-ps="auto" onclick="window.selectPreSignMode('auto', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #2563eb; background:#fff; color:#1e3a8a; font-weight:600; font-size:0.8rem; cursor:pointer;">🚘 Купівля авто</button>
+      </div>
+      <textarea id="preSignInput" rows="4" placeholder="Вставте сюди текст анкети банку, договору ЖКГ, попереднього договору купівлі-продажу або постанови поліції..." style="width:100%; padding:9px; border-radius:8px; border:1px solid #cbd5e1; font-family:inherit; font-size:0.86rem; margin-bottom:8px;"></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" onclick="window.runPreSignScan()" style="background:#dc2626; color:#fff; border:none; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.84rem; cursor:pointer;">🔍 Просканувати на пастки ДО підпису</button>
+        <button type="button" onclick="document.getElementById('preSignInput').value=''; document.getElementById('preSignScanResult').innerHTML='';" style="background:#e2e8f0; color:#334155; border:none; padding:9px 12px; border-radius:8px; font-size:0.84rem; cursor:pointer;">Очистити</button>
+      </div>
+      <div id="preSignScanResult" style="margin-bottom:10px;"></div>
+      <div id="preSignGuideContent" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; font-size:0.86rem; line-height:1.5;"></div>
+    </div>
+  </details>
+
+  <!-- 2. ПЕРЕХОПЛЮВАЧ ЧУЖИХ БЛАНКІВ + ФОТО OCR -->
+  <details class="card" id="blankInterceptorBlock" style="margin:0; padding:12px 14px; border:1.5px solid #c4b5fd; border-left:5px solid #7c3aed; border-radius:12px; background:#fff;">
+    <summary style="font-weight:800; font-size:0.96rem; color:#5b21b6; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+      <span>🔄 Перехоплювач чужих бланків + Фото OCR («Ми вашу форму не приймаємо»)</span>
+      <span style="font-size:0.74rem; color:#6d28d9; background:#f3e8ff; padding:2px 8px; border-radius:6px;">ДСТУ 4163:2020</span>
     </summary>
     <div style="margin-top:12px; border-top:1px solid #f1f5f9; padding-top:10px;">
       <p style="font-size:0.85rem; margin:0 0 10px 0; color:#475569; line-height:1.45;">
-        Якщо установа каже <i>«ми вашу форму не приймаємо»</i> — сфотографуйте їхній бланк або вставте текст. Система виріже кабальні приписки та сформує <b>Дзеркальну Вимогу</b> (ст. 5, 7 ЗУ №393/96).
+        Якщо банк, ЖЕК чи магазин нав’язує свій бланк із кабальними приписками — сфотографуйте його або вставте текст. Інструмент виріже пастки та створить <b>Дзеркальну Вимогу</b> (ст. 1, 19, 20 ЦК, ст. 5, 7 ЗУ «Про звернення громадян»).
       </p>
-      <label style="display:block; text-align:center; padding:9px; background:#f8fafc; border:1px dashed #94a3b8; border-radius:8px; color:#334155; font-weight:600; font-size:0.86rem; cursor:pointer; margin-bottom:8px;">
-        📷 Сфотографувати / вибрати фото бланка
-        <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="window.scanUaBlankPhoto(this)">
+      <label style="display:block; text-align:center; padding:9px; background:#f8fafc; border:1px dashed #7c3aed; border-radius:8px; color:#5b21b6; font-weight:700; font-size:0.86rem; cursor:pointer; margin-bottom:8px;">
+        📷 Сфотографувати / вибрати фото бланка (OCR)
+        <input type="file" accept="image/*" style="display:none;" onchange="window.scanUaBlankPhoto(this)">
       </label>
       <div id="uaBlankOcrStatus" style="display:none; font-size:0.82rem; color:#6d28d9; margin-bottom:8px; font-weight:600;"></div>
-      <input type="text" id="uaIntOrg" placeholder="Назва юрособи та ЄДРПОУ (напр.: ТОВ «...», 12345678)" style="width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:8px; font-size:0.88rem;">
-      <textarea id="uaIntText" rows="3" placeholder="Текст з фото бланка або суть вашої вимоги..." style="width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:8px; font-size:0.88rem; font-family:inherit;"></textarea>
+      <input type="text" id="uaIntOrg" placeholder="Назва юрособи, ЄДРПОУ та адреса з ЄДР (напр.: ТОВ «...», ЄДРПОУ 12345678)" style="width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:8px; font-size:0.86rem;">
+      <textarea id="uaIntText" rows="3" placeholder="Вставте текст з бланка установи або суть вашої вимоги..." style="width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:8px; font-size:0.86rem; font-family:inherit;"></textarea>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" onclick="window.runUaInt()" style="flex:1 1 180px; padding:10px; background:#1e3a8a; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.88rem;">⚡ Сформувати Дзеркальну Вимогу</button>
-        <button type="button" id="uaIntCopyBtn" onclick="window.copyUaField('uaIntResult')" style="display:none; flex:1 1 120px; padding:10px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.88rem;">📋 Скопіювати</button>
+        <button type="button" onclick="window.runUaInt()" style="flex:1 1 200px; padding:10px; background:#7c3aed; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem;">⚡ Перетворити на Дзеркальну Вимогу</button>
+        <button type="button" id="uaIntCopyBtn" onclick="window.copyUaField('uaIntResult')" style="display:none; flex:1 1 130px; padding:10px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem;">📋 Скопіювати</button>
       </div>
-      <textarea id="uaIntResult" rows="8" style="display:none; width:100%; box-sizing:border-box; margin-top:10px; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.82rem; background:#f8fafc; color:#0f172a; line-height:1.4;"></textarea>
+      <textarea id="uaIntResult" rows="10" style="display:none; width:100%; box-sizing:border-box; margin-top:10px; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.83rem; background:#f8fafc; color:#0f172a; line-height:1.45;"></textarea>
     </div>
   </details>
 
-  <!-- 2. ІНСТРУКЦІЯ ПІСЛЯ СТВОРЕННЯ ДОКУМЕНТА -->
-  <details class="card" style="margin:0; padding:12px 14px; border:1px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:12px; background:#fff;">
-    <summary style="font-weight:700; font-size:0.95rem; color:#1e293b; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
-      <span>📌 Що робити після створення: підпис, копії, вручення</span>
-      <span style="font-size:0.75rem; color:#1d4ed8; background:#dbeafe; padding:2px 8px; border-radius:6px;">Гайд</span>
-    </summary>
-    <div style="margin-top:12px; border-top:1px solid #f1f5f9; padding-top:10px; font-size:0.86rem; line-height:1.5; color:#334155;">
-      <div style="margin-bottom:8px;"><b>1. Підпис за ДСТУ 4163:2020:</b> у шапці пишіть повне ПІБ, а біля підпису — <b>Власне ім'я ПРІЗВИЩЕ</b> (напр.: <i>Олена КОВАЛЕНКО</i>). Друкуйте у <b>2 примірниках</b>.</div>
-      <div style="margin-bottom:8px;"><b>2. Особисто під штамп:</b> вимагайте на вашому примірнику вхідний №, дату, посаду та підпис (ст. 7 ЗУ №393/96). Якщо відмовляють — фіксуйте на відео та йдіть на пошту.</div>
-      <div style="margin-bottom:8px;"><b>3. Укрпошта:</b> лише <b>цінний лист з описом вкладення (Форма 107)</b> + повідомлення про вручення. Опис зі штампом та чек — залізний доказ для суду.</div>
-      <div style="margin-bottom:10px;"><b>4. Електронно (ст. 5 ЗУ №393/96):</b> збережіть у PDF, накладіть <b>Дія.Підпис</b> на <i>id.gov.ua</i> та надішліть на офіційний e-mail установи.</div>
-      <div style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
-        <div style="font-weight:600; margin-bottom:6px; color:#0f172a;">🛡️ Захисний напис на копіях паспорта / квитанцій:</div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <input type="text" id="uaCopyRecipient" placeholder="Кому надається (напр.: АТ «ПриватБанк»)" style="flex:1 1 180px; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.85rem;">
-          <button type="button" onclick="window.genUaCopyNote()" style="padding:8px 12px; background:#1e3a8a; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.85rem;">Сформувати</button>
-        </div>
-        <div id="uaCopyStampResult" style="display:none; margin-top:8px; padding:8px; background:#fff; border:1px solid #cbd5e1; border-radius:8px; font-size:0.82rem; color:#0f172a;"></div>
-      </div>
-    </div>
-  </details>
-
-  <!-- 3. ПОБУТОВИЙ САМОЗАХИСТ -->
-  <details class="card" style="margin:0; padding:12px 14px; border:1px solid #cbd5e1; border-left:4px solid #0f766e; border-radius:12px; background:#fff;">
-    <summary style="font-weight:700; font-size:0.95rem; color:#1e293b; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
-      <span>🛡️ Побутовий самозахист: ЖКГ, Банки, Страховки, Майно</span>
-      <span style="font-size:0.75rem; color:#0f766e; background:#ccfbf1; padding:2px 8px; border-radius:6px;">4 шаблони</span>
+  <!-- 3. ПРОТОКОЛ ЮРИДИЧНОЇ РІВНОСТІ: БАНКИ, АКРЕДИТИВ, ЕСКРОУ, ЧАРДЖБЕК, СЕКРЕТИ ЮРИСТІВ -->
+  <details class="card" id="mirrorBureaucracyBlock" style="margin:0; padding:12px 14px; border:1.5px solid #99f6e4; border-left:5px solid #0f766e; border-radius:12px; background:#fff;">
+    <summary style="font-weight:800; font-size:0.96rem; color:#115e59; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+      <span>🛡 Протокол юридичної рівності: Банки (IBAN), Акредитив, Ескроу, Чарджбек та Секрети юристів</span>
+      <span style="font-size:0.74rem; color:#0f766e; background:#ccfbf1; padding:2px 8px; border-radius:6px;">Фінанси й Право</span>
     </summary>
     <div style="margin-top:12px; border-top:1px solid #f1f5f9; padding-top:10px;">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
-        <button type="button" onclick="window.openUaShieldCase('jkh')" style="padding:8px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.82rem; text-align:left;">🏠 ЖКГ: Акт (2 сусіди)</button>
-        <button type="button" onclick="window.openUaShieldCase('bank')" style="padding:8px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.82rem; text-align:left;">🏦 Фінмоніторинг банку</button>
-        <button type="button" onclick="window.openUaShieldCase('shop')" style="padding:8px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.82rem; text-align:left;">🛒 Нав'язана страховка</button>
-        <button type="button" onclick="window.openUaShieldCase('buy')" style="padding:8px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:600; cursor:pointer; font-size:0.82rem; text-align:left;">🔍 Перевірка авто/житла</button>
+      <p style="font-size:0.85rem; margin:0 0 10px 0; color:#134e4a;">
+        <b>Принцип ст. 1, 19, 20 ЦК України:</b> ви і банк/ЖКГ/установа — <b>юридично рівні сторони</b>. Ніколи не просіть — фіксуйте волевиявлення та дзеркальте систему паперами.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+        <button type="button" class="mir-tab-btn" data-mir="bank" onclick="window.showMirrorTab('bank', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #0f766e; background:#0f766e; color:#fff; font-weight:600; font-size:0.8rem; cursor:pointer;">🏦 Закрити рахунок IBAN</button>
+        <button type="button" class="mir-tab-btn" data-mir="copies" onclick="window.showMirrorTab('copies', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #0f766e; background:#fff; color:#115e59; font-weight:600; font-size:0.8rem; cursor:pointer;">📑 2 примірники і копії</button>
+        <button type="button" class="mir-tab-btn" data-mir="payments" onclick="window.showMirrorTab('payments', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #0f766e; background:#fff; color:#115e59; font-weight:600; font-size:0.8rem; cursor:pointer;">💳 Акредитив, Ескроу, Чарджбек</button>
+        <button type="button" class="mir-tab-btn" data-mir="secrets" onclick="window.showMirrorTab('secrets', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #0f766e; background:#fff; color:#115e59; font-weight:600; font-size:0.8rem; cursor:pointer;">🕵 7 секретів юристів</button>
       </div>
-      <div id="uaShieldGuideBox" style="display:none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px; font-size:0.84rem; line-height:1.45; margin-bottom:8px; color:#334155;"></div>
-      <textarea id="uaShieldDocBox" rows="7" style="display:none; width:100%; box-sizing:border-box; padding:9px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.82rem; background:#f8fafc; color:#0f172a; line-height:1.4;"></textarea>
-      <button type="button" id="uaShieldCopyBtn" onclick="window.copyUaField('uaShieldDocBox')" style="display:none; width:100%; margin-top:8px; padding:9px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:0.86rem;">📋 Скопіювати шаблон</button>
+      <div id="mirrorTabContent" style="background:#f8fafc; border:1px solid #99f6e4; border-radius:10px; padding:12px; font-size:0.86rem; line-height:1.5;"></div>
+    </div>
+  </details>
+
+  <!-- 4. ЩО РОБИТИ ПІСЛЯ СТВОРЕННЯ ДОКУМЕНТА (4 ВКЛАДКИ + ГЕНЕРАТОР ЗАХИСНОГО НАПИСУ) -->
+  <details class="card" id="postDocActionGuide" style="margin:0; padding:12px 14px; border:1.5px solid #bfdbfe; border-left:5px solid #1d4ed8; border-radius:12px; background:#fff;">
+    <summary style="font-weight:800; font-size:0.96rem; color:#1e3a8a; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+      <span>📋 Що робити ПІСЛЯ створення документа: ДСТУ-підпис, 2 примірники, Ф.107, Дія.Підпис</span>
+      <span style="font-size:0.74rem; color:#1d4ed8; background:#dbeafe; padding:2px 8px; border-radius:6px;">Пост-гайд</span>
+    </summary>
+    <div style="margin-top:12px; border-top:1px solid #f1f5f9; padding-top:10px;">
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+        <button type="button" class="pg-tab-btn" data-pg="hand" onclick="window.renderPostGuide('hand', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #1d4ed8; background:#1d4ed8; color:#fff; font-weight:600; font-size:0.8rem; cursor:pointer;">🏢 Особисто в руки</button>
+        <button type="button" class="pg-tab-btn" data-pg="ukrposhta" onclick="window.renderPostGuide('ukrposhta', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #1d4ed8; background:#fff; color:#1e3a8a; font-weight:600; font-size:0.8rem; cursor:pointer;">📮 Укрпоштою (Ф.107)</button>
+        <button type="button" class="pg-tab-btn" data-pg="kep" onclick="window.renderPostGuide('kep', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #1d4ed8; background:#fff; color:#1e3a8a; font-weight:600; font-size:0.8rem; cursor:pointer;">📱 Дія.Підпис (КЕП / ЄСІТС)</button>
+        <button type="button" class="pg-tab-btn" data-pg="dstu" onclick="window.renderPostGuide('dstu', this)" style="padding:7px 10px; border-radius:8px; border:1px solid #1d4ed8; background:#fff; color:#1e3a8a; font-weight:600; font-size:0.8rem; cursor:pointer;">✍ Колізія: Ім’я ПРІЗВИЩЕ vs ПІБ</button>
+      </div>
+      <div id="postGuideBody" style="background:#f8fafc; border:1px solid #bfdbfe; border-radius:10px; padding:12px; font-size:0.86rem; line-height:1.5; margin-bottom:12px;"></div>
+
+      <div style="background:#f8fafc; padding:11px; border-radius:10px; border:1px dashed #2563eb;">
+        <div style="font-weight:700; margin-bottom:7px; color:#1e3a8a; font-size:0.87rem;">🛡️ Генератор захисного цільового напису на копіях паспорта / РНОКПП / чеків:</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+          <input type="text" id="uaCopyRecipient" placeholder="Кому надається (напр.: АТ КБ «ПриватБанк»)" style="flex:1 1 170px; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.84rem;">
+          <input type="text" id="uaCopyGoal" placeholder="Мета (напр.: закриття рахунку IBAN UA...)" style="flex:1 1 170px; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.84rem;">
+          <input type="text" id="uaCopySigner" placeholder="Ім’я ПРІЗВИЩЕ (напр.: Іван ПЕТРЕНКО)" style="flex:1 1 150px; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.84rem;">
+          <button type="button" onclick="window.genUaCopyNote()" style="padding:8px 14px; background:#16a34a; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.84rem;">Сформувати</button>
+        </div>
+        <div id="uaCopyStampResult" style="display:none; padding:9px; background:#fff; border:1px solid #cbd5e1; border-radius:8px; font-family:monospace; font-size:0.82rem; color:#0f172a; line-height:1.45;"></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 5. ПОБУТОВИЙ САМОЗАХИСТ (4 ШВИДКІ ШАБЛОНИ + АЛГОРИТМИ) -->
+  <details class="card" style="margin:0; padding:12px 14px; border:1.5px solid #cbd5e1; border-left:5px solid #0f766e; border-radius:12px; background:#fff;">
+    <summary style="font-weight:800; font-size:0.96rem; color:#1e293b; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+      <span>🛡️ Побутовий самозахист: ЖКГ (2 сусіди), Фінмоніторинг банку, Страховки, Авто/Житло</span>
+      <span style="font-size:0.74rem; color:#0f766e; background:#ccfbf1; padding:2px 8px; border-radius:6px;">4 шаблони</span>
+    </summary>
+    <div style="margin-top:12px; border-top:1px solid #f1f5f9; padding-top:10px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:6px; margin-bottom:10px;">
+        <button type="button" onclick="window.openUaShieldCase('jkh')" style="padding:9px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:700; cursor:pointer; font-size:0.82rem; text-align:left;">🏠 ЖКГ: Акт (2 сусіди)</button>
+        <button type="button" onclick="window.openUaShieldCase('bank')" style="padding:9px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:700; cursor:pointer; font-size:0.82rem; text-align:left;">🏦 Фінмоніторинг банку</button>
+        <button type="button" onclick="window.openUaShieldCase('shop')" style="padding:9px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:700; cursor:pointer; font-size:0.82rem; text-align:left;">🛒 Нав’язана страховка</button>
+        <button type="button" onclick="window.openUaShieldCase('buy')" style="padding:9px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e293b; font-weight:700; cursor:pointer; font-size:0.82rem; text-align:left;">🔍 Перевірка авто/житла</button>
+      </div>
+      <div id="uaShieldGuideBox" style="display:none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px; font-size:0.84rem; line-height:1.48; margin-bottom:8px; color:#334155;"></div>
+      <textarea id="uaShieldDocBox" rows="7" style="display:none; width:100%; box-sizing:border-box; padding:9px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.82rem; background:#f8fafc; color:#0f172a; line-height:1.42;"></textarea>
+      <button type="button" id="uaShieldCopyBtn" onclick="window.copyUaField('uaShieldDocBox')" style="display:none; width:100%; margin-top:8px; padding:9px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem;">📋 Скопіювати шаблон</button>
     </div>
   </details>
 
 </div>
 
 <script>
+/* === 1. ЗАВАНТАЖЕННЯ laws-config.json ТА ІНДИКАТОР АКТУАЛЬНОСТІ === */
+(function initLegalConfigBadge() {
+  const FALLBACK_CFG = {
+    legalBaseYear: 2026,
+    lastVerifiedDate: "01.01.2026",
+    pmAbleBodied: 3328,
+    minWage: 8647,
+    maxCashLimitUAH: 50000
+  };
+  async function loadCfg() {
+    let cfg = FALLBACK_CFG;
+    try {
+      const res = await fetch('./laws-config.json?v=' + Date.now());
+      if (res.ok) cfg = await res.json();
+    } catch (e) {}
+    window.SUD_SHCHYT_CFG = cfg;
+    const badge = document.getElementById('legalStatusBadge');
+    if (!badge) return;
+    const curYear = new Date().getFullYear();
+    if (curYear <= cfg.legalBaseYear) {
+      badge.style.background = '#dcfce7';
+      badge.style.color = '#166534';
+      badge.style.borderColor = '#86efac';
+      badge.innerHTML = `✅ Нормативна база актуальна на <b>${cfg.legalBaseYear} р.</b> (ПМ: ${cfg.pmAbleBodied} грн · 2 МЗП: ${cfg.minWage * 2} грн · Ліміт готівки: ${cfg.maxCashLimitUAH} грн)`;
+    } else {
+      badge.style.background = '#fef9c3';
+      badge.style.color = '#854d0e';
+      badge.style.borderColor = '#fde047';
+      badge.innerHTML = `⚠ База зафіксована станом на <b>${cfg.legalBaseYear} р.</b> Перевірте актуальні ПМ та МЗП на ${curYear} рік!`;
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadCfg);
+  else loadCfg();
+})();
+
+/* === 2. РЕЖИМ «МАЙСТЕР 1-2-3» (ДЛЯ ЛЮДИНИ У СТРЕСІ) === */
+window.openPanicWizard = function() {
+  const modal = document.getElementById('prompterModal');
+  const title = document.getElementById('modalTitle');
+  const body = document.getElementById('modalBody');
+  if (!modal || !title || !body) return;
+  title.textContent = '🧭 Майстер 1-2-3: швидкий маршрут без паніки';
+  body.innerHTML = `
+    <div style="font-size:0.88rem; line-height:1.5;">
+      <p style="margin-top:0; color:#334155;">Оберіть, що саме сталося — система одразу переведе вас до потрібного кроку й форми:</p>
+      <div style="display:grid; gap:8px;">
+        <button type="button" class="btn btn-danger" style="justify-content:flex-start;" onclick="closePrompter(); openTemplate('rahunok_2mzp')">1️⃣ Арештували картку → Розблокувати 2 МЗП за 2 дні (Форма №16)</button>
+        <button type="button" class="btn btn-warn" style="justify-content:flex-start;" onclick="closePrompter(); openTemplate('cancel_order')">2️⃣ Судовий наказ / Заочне → Скасувати за 15–20 днів (Форма №1 / №6)</button>
+        <button type="button" class="btn btn-primary" style="justify-content:flex-start;" onclick="closePrompter(); openTemplate('vidzyv')">3️⃣ Подали позов (Банк / ЖКГ) → Повний Відзив + давність (Форма №2)</button>
+        <button type="button" class="btn btn-purple" style="justify-content:flex-start;" onclick="closePrompter(); openTemplate('zakryttia_iban_41')">4️⃣ Закрити рахунок у банку / Фінмоніторинг → Вимога IBAN (Форма №41)</button>
+        <button type="button" class="btn btn-accent" style="justify-content:flex-start;" onclick="closePrompter(); const d=document.getElementById('preSignXrayBlock'); if(d){d.open=true; d.scrollIntoView({behavior:'smooth'});}">5️⃣ Нав’язують договір / бланк / штраф ПДР → Рентген ДО підпису</button>
+        <button type="button" class="btn btn-outline" style="justify-content:flex-start;" onclick="closePrompter(); openAnalyzerTab()">6️⃣ Є PDF або фото документа → Завантажити в Експрес-Аналізатор</button>
+      </div>
+    </div>`;
+  modal.classList.add('open');
+};
+
+/* === 3. РЕНТГЕН ДО ПІДПИСУ === */
+const PRE_SIGN_TRAPS = [
+  {
+    name: "🚨 Одностороння зміна тарифів / ставок / умов",
+    regex: /(односторонн[ьому|ьої|ій]|змінювати тариф|зміну умов|змінити розмір процентної ставки|публічн[ої|их] пропозиц|умовами та правилами|ознайомлений та приєднуюсь)/gi,
+    risk: "Ви підписуєте «кота в мішку» (бланкетний договір). Банк або постачальник зможе підняти тарифи чи комісії на сайті без вашого підпису.",
+    action: "Вимагайте роздрукувати ПОВНИЙ текст Умов і Правил з печаткою менеджера або викресліть згоду на односторонню зміну (ст. 18 ЗУ № 1023-XII)."
+  },
+  {
+    name: "🚨 Передача персональних даних третім особам / колекторам",
+    regex: /(третім особам|передачу персональних даних|відступлення права вимоги|факторинг|банківської таємниці|бюро кредитних історій|розкриття інформації)/gi,
+    risk: "Ваші контакти та дані зможуть передати колекторам, рекламним базам або факторинговим компаніям.",
+    action: "За ст. 6, 8, 11 ЗУ «Про захист персональних даних» ви маєте право викреслити згоду або відкликати її Формою №36."
+  },
+  {
+    name: "⚠ Автопролонгація (автоматичне продовження договору)",
+    regex: /(пролонгац|автоматично продовжується|вважається продовженим|на новий строк|якщо жодна зі сторін не заявить)/gi,
+    risk: "Договір автоматично продовжиться і з вас спишуть абонплату чи комісію.",
+    action: "Зафіксуйте дату закінчення договору (подати відмову за 30 днів) або викресліть пункт про автопролонгацію."
+  },
+  {
+    name: "🚨 Приховані штрафи, пеня, комісії та договірне списання",
+    regex: /(штраф|пеня|неустойк|комісі[яюї]|за кожен день прострочення|3% річних|індекс інфляції|безакцептне списання|договірне списання)/gi,
+    risk: "Увага на «договірне списання» — банк зможе списувати гроші з інших ваших карток без суду!",
+    action: "Вимагайте виключити пункт про договірне списання та перевірте співмірність неустойки (ст. 18 ЗУ № 1023-XII)."
+  },
+  {
+    name: "🚨 «Кишеньковий» суд (Договірна підсудність) або третейський суд",
+    regex: /(третейськ|за місцезнаходженням банку|за місцем реєстрації виконавця|договірна підсудність|судом міста)/gi,
+    risk: "Спроба перенести суд в інше місто або у приватний третейський суд.",
+    action: "Третейські застереження у споживчих кредитах заборонені законом; позов споживача завжди можна подати за вашим місцем проживання (ч. 5 ст. 28 ЦПК)."
+  },
+  {
+    name: "⚠ Завдаток замість Авансу (ризик втратити гроші при купівлі житла/авто)",
+    regex: /(завдаток|завдатку|попередній договір|договір намірів|забезпечувальний платіж)/gi,
+    risk: "Ненотаріальний попередній договір щодо нерухомості є нікчемним (ст. 635 ЦК) — продавець може відмовитися повертати гроші.",
+    action: "Попередній договір купівлі нерухомості посвідчується ТІЛЬКИ нотаріально! Для повернення грошей — Форма №39."
+  },
+  {
+    name: "⚠ Перевірка повноважень підписанта",
+    regex: /(діє на підставі довіреності|в особі представника|за дорученням|менеджер|агент)/gi,
+    risk: "Прострочена або неповна довіреність підписанта робить договір вразливим.",
+    action: "Сфотографуйте паспорт представника та оригінал довіреності, перевірте строк дії та право приймати оплату."
+  }
+];
+
+const PRE_SIGN_GUIDES = {
+  contract: `
+    <h4 style="margin:0 0 6px; color:#1e3a8a;">🏦 Чек-лист перед підписом у Банку / ЖКГ / Постачальника послуг</h4>
+    <ul style="margin:0; padding-left:18px;">
+      <li><b>1. Не підписуйте «Анкету про приєднання» без повних Умов:</b> вимагайте паперові тарифи на дату підпису (ч. 2 ст. 634 ЦК).</li>
+      <li><b>2. Заборона нав’язаних послуг (ст. 19 ЗУ № 1023-XII):</b> страховка чи СМС-банкінг не є обов’язковими (відмова — Форма №38).</li>
+      <li><b>3. Персональні дані:</b> викресліть галочку про передачу даних третім особам (відкликання — Форма №36).</li>
+      <li><b>4. ЖКГ:</b> не підписуйте акт звірки чи реструктуризацію старого боргу понад 3 роки — це обнулить давність (ст. 264 ЦК)!</li>
+    </ul>`,
+  road: `
+    <h4 style="margin:0 0 6px; color:#1e3a8a;">🚗 Зупинила поліція: як підписати постанову, НЕ відмовляючись від підпису</h4>
+    <div style="background:#fef9c3; border:1px solid #fde047; padding:8px; border-radius:8px; margin-bottom:8px;">
+      <b>❌ Не відмовляйтеся від підпису!</b> Інакше залучать 2 свідків і не дадуть копію, а ви дізнаєтесь про штраф після арешту рахунку.
+    </div>
+    <ol style="margin:0 0 8px; padding-left:18px;">
+      <li>Вимагайте відеодоказ або сертифікат повірки TruCAM (ст. 251 КУпАП).</li>
+      <li>Заявіть клопотання про перенесення розгляду для залучення адвоката (ст. 268 КУпАП).</li>
+      <li>У графі «Пояснення» впишіть: <code>«З порушенням не згоден, ПДР не порушував. Права за ст. 63 Конституції та ст. 268 КУпАП не роз’яснено. Клопотав про адвоката — відмовлено. Доказів не надано.»</code></li>
+    </ol>
+    <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('pdr_pozov_40')">📄 Форма №40: Адмінпозов на постанову ПДР (10 днів)</button>`,
+  consumer: `
+    <h4 style="margin:0 0 6px; color:#1e3a8a;">🛒 Повернення товару (14 днів) та нав’язаних послуг</h4>
+    <ul style="margin:0 0 8px; padding-left:18px;">
+      <li><b>Якісний товар (ст. 9 ЗУ № 1023-XII):</b> 14 днів на обмін/повернення коштів за 7 днів (Форма №37).</li>
+      <li><b>Нав’язані «додаткові гарантії / налаштування ПЗ» (ст. 10, 19):</b> подайте відмову (Форма №38) — кошти повертаються за 7 днів.</li>
+      <li><b>Ремонт понад 14 днів (ст. 8):</b> 1% вартості товару за кожен день затримки + підмінний товар (Постанова КМУ № 172).</li>
+    </ul>
+    <div class="btn-row"><button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('povernennia_tovaru_14')">📄 №37 Повернення товару</button><button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('vidmova_posluga_19')">📄 №38 Відмова від страховки/послуги</button></div>`,
+  realestate: `
+    <h4 style="margin:0 0 6px; color:#1e3a8a;">🏠 Перевірка нерухомості за 15 хв ДО завдатку</h4>
+    <ol style="margin:0 0 8px; padding-left:18px;">
+      <li><b>ДРРП (Дія / kap.minjust.gov.ua — 40 грн):</b> історія власників за 3 роки, арешти, іпотека, заборони.</li>
+      <li><b>ЄРБ (erb.minjust.gov.ua) та АСВП:</b> перевірте ПІБ/РНОКПП продавця.</li>
+      <li><b>ЄДРСР (reyestr.court.gov.ua):</b> свіжі ухвали про арешт за адресою квартири (з’являються на 1–3 дні раніше за ДРРП).</li>
+      <li><b>Витяг про прописаних у Дії + нотаріальна згода подружжя (ст. 65 СК).</b></li>
+      <li><b>Завдаток — ТІЛЬКИ нотаріально (ст. 635 ЦК) + безготівковий розрахунок понад 50 000 грн (НБУ № 148) через акредитив/ескроу/депозит нотаріуса.</b></li>
+    </ol>
+    <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('povernennia_avansu')">📄 №39 Повернення авансу / завдатку</button>`,
+  auto: `
+    <h4 style="margin:0 0 6px; color:#1e3a8a;">🚘 Перевірка авто за 10 хв ДО оплати</h4>
+    <ol style="margin:0; padding-left:18px;">
+      <li><b>ДРОРМ та ЄРБ (erb.minjust.gov.ua):</b> перевірте борги власника (штрафи, аліменти, ТЦК — авто заблокують при перереєстрації).</li>
+      <li><b>Перевірка VIN-коду (Кабінет водія / МВС) + експертний огляд МВС до передачі грошей.</b></li>
+      <li><b>Ніколи не купуйте по «генеральній довіреності»:</b> вона не передає право власності! Оформлюйте договір у СЦ МВС або в Дії із <b>100% реальною ціною</b>.</li>
+    </ol>`
+};
+
+window.selectPreSignMode = function(mode, btn) {
+  const box = document.getElementById('preSignGuideContent');
+  if (box) box.innerHTML = PRE_SIGN_GUIDES[mode] || '';
+  document.querySelectorAll('.ps-tab-btn').forEach(b => {
+    const active = b.dataset.ps === mode;
+    b.style.background = active ? '#2563eb' : '#fff';
+    b.style.color = active ? '#fff' : '#1e3a8a';
+  });
+};
+
+window.runPreSignScan = function() {
+  const text = (document.getElementById('preSignInput').value || '').trim();
+  const out = document.getElementById('preSignScanResult');
+  if (!out) return;
+  if (!text) {
+    out.innerHTML = '<div style="padding:9px; background:#fef2f2; color:#991b1b; border-radius:8px; font-size:0.85rem;">Вставте текст документа для перевірки.</div>';
+    return;
+  }
+  let foundHtml = '', count = 0;
+  PRE_SIGN_TRAPS.forEach(trap => {
+    const matches = text.match(trap.regex);
+    if (matches && matches.length > 0) {
+      count++;
+      const uniq = [...new Set(matches.map(m => m.toLowerCase()))].join(', ');
+      foundHtml += `<div style="border-left:4px solid #dc2626; background:#fff1f2; padding:9px 11px; margin-bottom:7px; border-radius:6px; font-size:0.84rem;">
+        <div style="font-weight:700; color:#991b1b;">${trap.name}</div>
+        <div style="color:#7f1d1d; margin:2px 0;"><b>Знайдено:</b> «${uniq}»</div>
+        <div style="color:#1e293b; margin:3px 0;"><b>Пастка:</b> ${trap.risk}</div>
+        <div style="color:#166534; background:#dcfce7; padding:5px 7px; border-radius:5px; margin-top:4px;"><b>✅ Що робити:</b> ${trap.action}</div>
+      </div>`;
+    }
+  });
+  out.innerHTML = count === 0
+    ? '<div style="padding:10px; background:#f0fdf4; border:1px solid #86efac; color:#166534; border-radius:8px; font-size:0.85rem;"><b>Явних стоп-слів не виявлено</b>, але звірте суму, реквізити сторін, дату закінчення та повноваження підписанта.</div>'
+    : `<div style="font-weight:700; color:#dc2626; margin-bottom:7px; font-size:0.87rem;">⚠ Виявлено потенційних пасток у тексті: ${count}</div>` + foundHtml;
+};
+
+/* === 4. ПРОТОКОЛ ЮРИДИЧНОЇ РІВНОСТІ (БАНКИ, ПЛАТЕЖІ, СЕКРЕТИ) === */
+const MIRROR_TABS = {
+  bank: `
+    <h4 style="margin:0 0 6px; color:#115e59;">🏦 5 кроків правильного закриття рахунку IBAN без «хвостів»</h4>
+    <p style="color:#b91c1c; font-weight:700; margin:0 0 6px;">⚠ Закрити картку в додатку ≠ закрити рахунок! Рахунок IBAN продовжує працювати.</p>
+    <ol style="margin:0 0 8px; padding-left:18px;">
+      <li>Обнуліть залишок до <b>0,00 грн</b> (зачекайте проведення заблокованих сум 3–5 днів).</li>
+      <li>Обнуліть кредитний ліміт до 0 грн, вимкніть СМС-інформування, страховки та автоплатежі.</li>
+      <li>Подайте письмову <b>ВИМОГУ (Форма №41)</b> у 2 примірниках про закриття саме <b>рахунку IBAN UA...</b> (ст. 1075 ЦК).</li>
+      <li>Через 30–45 днів отримайте <b>Довідку про закриття рахунку та 0,00 грн боргу</b> з печаткою або КЕП.</li>
+      <li>Через 60 днів перевірте статус у Дії («Дія.AI» → <i>«Отримати кредитний звіт»</i> УБКІ): статус має бути <b>«Закритий»</b>.</li>
+    </ol>
+    <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('zakryttia_iban_41')">📄 Сформувати Форму №41 (Закриття IBAN)</button>`,
+  copies: `
+    <h4 style="margin:0 0 6px; color:#115e59;">📑 Правило 2 примірників, наскрізна нумерація та Z-прочерк</h4>
+    <ul style="margin:0; padding-left:18px;">
+      <li><b>Прибираємо «Прошу» у досудових документах:</b> використовуйте <b>«ВИМАГАЮ» / «ПОВІДОМЛЯЮ ПРО ВОЛЕВИЯВЛЕННЯ» / «ЗАЯВЛЯЮ»</b> (ст. 1, 19, 20 ЦК).</li>
+      <li><b>2 автентичні примірники як єдине ціле:</b> власний <code>Вих. №</code> та наскрізна нумерація з додатками (<code>Арк. 1 з 4 ... Арк. 4 з 4</code>).</li>
+      <li><b>Порожні графи перекреслюйте літерою «Z»</b>, на багатосторінкових договорах ставте підпис унизу кожної сторінки.</li>
+      <li><b>Якщо відмовляються ставити вхідний штамп:</b> складіть <b>Акт фіксації відмови з 2 свідками (Форма №42)</b> і відправте з Ф.107 або Дія.Підпис.</li>
+    </ul>`,
+  payments: `
+    <h4 style="margin:0 0 6px; color:#115e59;">💳 Безпечні платіжні інструменти при великих угодах та онлайн-покупках</h4>
+    <ul style="margin:0; padding-left:18px;">
+      <li><b>Безвідкличний покритий акредитив (ст. 1093–1098 ЦК):</b> банк видає гроші продавцю житла лише після реєстрації права власності на покупця в ДРРП.</li>
+      <li><b>Рахунок Ескроу (ст. 1076¹–1076⁸ ЦК):</b> кошти розблоковуються після виконання умов (виписка мешканців, акт ключів, перереєстрація авто); захищено від арештів.</li>
+      <li><b>Депозит нотаріуса (ст. 85 ЗУ «Про нотаріат»):</b> безготівковий розрахунок прямо в офісі нотаріуса.</li>
+      <li><b>Чарджбек (Visa/Mastercard + ст. 86 ЗУ «Про платіжні послуги»):</b> примусове повернення карткового платежу через банк (до 120 днів).</li>
+      <li><b>Призначення платежу (ст. 534 ЦК):</b> завжди пишіть <code>Оплата за [послуга] за [Місяць, Рік], о/р № [Номер]</code>.</li>
+    </ul>`,
+  secrets: `
+    <h4 style="margin:0 0 6px; color:#115e59;">🕵 7 робочих прийомів системних юристів</h4>
+    <ul style="margin:0 0 8px; padding-left:18px;">
+      <li><b>1. Опис вкладення Ф.107:</b> єдиний паперовий доказ змісту конверта (або email з Дія.Підпис).</li>
+      <li><b>2. Запит на публічну інформацію (5 роб. днів / 48 год):</b> штраф посадовцю за ст. 212³ КУпАП (Форма №23).</li>
+      <li><b>3. Власноручна розписка:</b> весь текст (10–15 рядків) боржник пише від руки для 100% почеркознавчої експертизи.</li>
+      <li><b>4. Фіксація переписки:</b> видаліть ім’я контакту, щоб світився номер <code>+380...</code>, запишіть відео екрана з переходом із профілю в чат.</li>
+      <li><b>5. Податкова знижка (18% ПДФО, ст. 166 ПКУ):</b> повернення через <code>cabinet.tax.gov.ua</code> (навчання, іпотека, оренда ВПО).</li>
+      <li><b>6. Перевірка ЄДРСР перед купівлею житла/авто:</b> свіжі арешти з’являються там на 1–3 дні раніше за ДРРП.</li>
+      <li><b>7. Заява за ст. 214 КПК (Форма №43):</b> внесення в ЄРДР за 24 години при самоправстві/підробці (скарга слідчому судді за ст. 303 КПК — 0 грн).</li>
+    </ul>
+    <div class="btn-row"><button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('akt_vidmovy_42')">📄 №42 Акт відмови (2 свідки)</button><button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('zayava_214_kpk_43')">📄 №43 Заява ст. 214 КПК</button></div>`
+};
+
+window.showMirrorTab = function(tab, btn) {
+  const box = document.getElementById('mirrorTabContent');
+  if (box) box.innerHTML = MIRROR_TABS[tab] || '';
+  document.querySelectorAll('.mir-tab-btn').forEach(b => {
+    const active = b.dataset.mir === tab;
+    b.style.background = active ? '#0f766e' : '#fff';
+    b.style.color = active ? '#fff' : '#115e59';
+  });
+};
+
+/* === 5. ПОСТ-ІНСТРУКЦІЯ (4 ВКЛАДКИ) + ГЕНЕРАТОР ЗАХИСНОГО НАПИСУ === */
+const POST_GUIDES = {
+  hand: `
+    <h4 style="margin:0 0 6px; color:#1e3a8a;">🏢 Подання особисто в руки (2 примірники як єдине ціле)</h4>
+    <ol style="margin:0; padding-left:18px;">
+      <li><b>Роздрукуйте 2 ідентичні примірники</b> з наскрізною нумерацією разом із додатками (<code>Арк. 1 з 4 ... Арк. 4 з 4</code>) та власним <code>Вих. №</code>.</li>
+      <li><b>Підпишіть за ДСТУ 4163:2020:</b> <code>_________ Ім’я ПРІЗВИЩЕ</code>. Порожні поля перекресліть літерою «Z».</li>
+      <li><b>На Примірнику №2 отримайте штамп:</b> <code>Вхідний №, дата, час, посада, ПІБ, підпис, прийнято на ___ арк.</code></li>
+      <li><b>При відмові прийняти:</b> відеозапис + <b>Акт фіксації відмови (Форма №42)</b> з 2 свідками + відправка Укрпоштою з Ф.107 або з Дія.Підпис.</li>
+    </ol>`,
+  ukrposhta: `
+    <h4 style="margin:0 0 6px; color:#1e3a8a;">📮 Відправка Укрпоштою (Орієнтовно 100–150 грн)</h4>
+    <ol style="margin:0; padding-left:18px;">
+      <li>Знайдіть офіційну <b>юридичну адресу з ЄДР</b> (Opendatabot / YouControl / Мін’юст) — навіть якщо лист не заберуть, він вважається врученим.</li>
+      <li>Оформлюйте ТІЛЬКИ <b>«Цінний лист з описом вкладення (Форма 107) та повідомленням про вручення»</b>.</li>
+      <li>В Описі Ф.107 розпишіть кожен аркуш і документ. Збережіть чек із треком, ваш примірник Ф.107 зі штампом та Примірник №2.</li>
+    </ol>`,
+  kep: `
+    <h4 style="margin:0 0 6px; color:#1e3a8a;">📱 Електронно з Дія.Підпис (КЕП — 0 грн, миттєво)</h4>
+    <ol style="margin:0; padding-left:18px;">
+      <li>Збережіть документ та кожен додаток у <b>PDF</b> (із вашим <code>Вих. №</code> та підписом ДСТУ <code>Ім’я ПРІЗВИЩЕ</code>).</li>
+      <li>Накладіть <b>Дія.Підпис</b> через <b>czo.gov.ua/sign</b> або <b>id.gov.ua</b> на заяву і кожен додаток (отримаєте <code>.p7s</code> або PDF з КЕП).</li>
+      <li>Надішліть у суд через <b>id.court.gov.ua (ЄСІТС)</b> (додавши інших учасників!) або на офіційний email установи з ЄДР (ст. 7 ЗУ «Про електронні документи»).</li>
+    </ol>`,
+  dstu: `
+    <h4 style="margin:0 0 6px; color:#1e3a8a;">✍ Колізія підпису: ДСТУ 4163:2020 (Ім’я ПРІЗВИЩЕ) vs ПІБ у чужих бланках</h4>
+    <ul style="margin:0; padding-left:18px;">
+      <li><b>Стандарт (п. 5.22, 5.26 ДСТУ 4163:2020):</b> статус/посада — особистий підпис — <b>Власне ім’я ПРІЗВИЩЕ</b> (приклад: <code>Іван ПЕТРЕНКО</code>).</li>
+      <li><b>У власних документах:</b> у шапці повне ПІБ, а в підписі та на копіях: <code>Фізична особа (Суб’єкт цивільного права) _________ Ім’я ПРІЗВИЩЕ</code>.</li>
+      <li><b>На чужому бланку:</b> перекресліть «Z» кабальні приписки дрібним шрифтом і допишіть поруч із підписом: <i>«Підписано виключно в частині [суть дії], без згоди на передачу даних третім особам. Ім’я ПРІЗВИЩЕ»</i>.</li>
+    </ul>`
+};
+
+window.renderPostGuide = function(type, btn) {
+  const box = document.getElementById('postGuideBody');
+  if (box) box.innerHTML = POST_GUIDES[type] || '';
+  document.querySelectorAll('.pg-tab-btn').forEach(b => {
+    const active = b.dataset.pg === type;
+    b.style.background = active ? '#1d4ed8' : '#fff';
+    b.style.color = active ? '#fff' : '#1e3a8a';
+  });
+};
+
+window.genUaCopyNote = function() {
+  const org = (document.getElementById('uaCopyRecipient')?.value || '').trim() || '[Повна назва організації, ЄДРПОУ]';
+  const goal = (document.getElementById('uaCopyGoal')?.value || '').trim() || '[конкретна мета подання]';
+  const signer = (document.getElementById('uaCopySigner')?.value || '').trim() || 'Ім’я ПРІЗВИЩЕ';
+  const today = new Date().toLocaleDateString('uk-UA');
+  const stamp = `Згідно з оригіналом. Копія виготовлена та надана виключно для ${org} з метою: ${goal}. Використання для укладення інших договорів, оформлення кредитів, поруки або передачі третім особам ЗАБОРОНЕНО. ${today} [Підпис] ${signer}`;
+  const out = document.getElementById('uaCopyStampResult');
+  if (out) {
+    out.textContent = stamp;
+    out.style.display = 'block';
+  }
+  if (typeof fallbackCopy === 'function') fallbackCopy(stamp, 'Захисний напис сформовано та скопійовано!');
+};
+
+/* === 6. ПЕРЕХОПЛЮВАЧ ЧУЖИХ БЛАНКІВ + ФОТО OCR + КОПІЮВАННЯ === */
 window.copyUaField = function(id) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  el.select();
-  document.execCommand('copy');
-  alert('Скопійовано! Також текст автоматично передано у Конструктор заяв.');
+  const el = document.getElementById(id);
+  if (!el || !el.value) return;
+  if (typeof fallbackCopy === 'function') {
+    fallbackCopy(el.value, 'Текст скопійовано!');
+  } else {
+    el.select();
+    document.execCommand('copy');
+  }
 };
 
 window.scanUaBlankPhoto = function(input) {
-  if (!input.files || !input.files) return;
-  var st = document.getElementById('uaBlankOcrStatus');
-  st.style.display = 'block';
-  st.textContent = '⏳ Розпізнаємо текст з фото бланка (5-10 сек)...';
-  if (typeof Tesseract !== 'undefined') {
-    Tesseract.recognize(input.files, 'ukr+rus').then(function(res) {
-      document.getElementById('uaIntText').value = res.data.text;
-      st.textContent = '✅ Текст з фото розпізнано! Натисніть кнопку «Сформувати Дзеркальну Вимогу».';
-    }).catch(function() {
-      st.textContent = '⚠️ Не вдалося розпізнати фото. Спробуйте чіткіший знімок або впишіть суть вручну.';
-    });
-  } else {
-    st.textContent = '⚠️ Модуль розпізнавання фото ще завантажується, спробуйте через 3 секунди.';
+  if (!input.files || !input.files[0]) return;
+  const st = document.getElementById('uaBlankOcrStatus');
+  if (st) {
+    st.style.display = 'block';
+    st.textContent = '⏳ Розпізнаємо текст з фото бланка (5–15 сек)...';
   }
+  const runOcr = async () => {
+    try {
+      const T = (typeof ensureTesseract === 'function') ? await ensureTesseract() : window.Tesseract;
+      if (!T) throw new Error('Tesseract не завантажено');
+      const res = await T.recognize(input.files[0], 'ukr+rus');
+      document.getElementById('uaIntText').value = (res && res.data && res.data.text) ? res.data.text.trim() : '';
+      if (st) st.textContent = '✅ Текст з фото розпізнано! Натисніть «Перетворити на Дзеркальну Вимогу».';
+    } catch (e) {
+      if (st) st.textContent = '⚠️ Не вдалося розпізнати фото. Спробуйте чіткіший знімок або впишіть суть вручну.';
+    }
+  };
+  runOcr();
 };
 
 window.runUaInt = function() {
-  var raw = document.getElementById('uaIntText').value;
-  var org = document.getElementById('uaIntOrg').value || '[Повна назва юрособи, ЄДРПОУ, адреса з ЄДР]';
-  var d = new Date().toLocaleDateString('uk-UA');
-  var clean = raw.replace(/прошу\s+/gi, '').replace(/підписанням[\s\S]*/gi, '').replace(/надаю\s+згоду[\s\S]*/gi, '').trim();
-  var doc = 'Вих. № ВХ-' + d.replace(/\./g, '') + '/01 від ' + d + '\n\n' +
-    'Кому: ' + org + '\n' +
-    'Заявник: [Прізвище Ім\'я По батькові повністю], РНОКПП: [10 цифр]\n' +
-    'Адреса: [Індекс, місто, вулиця, буд., кв.], Тел.: [Телефон]\n\n' +
-    'ЗАЯВА-ВИМОГА (ст. 1, 19, 20 ЦК України, ст. 5, 7 ЗУ «Про звернення громадян»)\n\n' +
-</script>
-<script>
-(function() {
-  var fileInp = document.querySelector('input[onchange*="scanUaBlankPhoto"]');
-  if (fileInp) {
-    fileInp.removeAttribute('capture');
-    fileInp.setAttribute('accept', 'image/*');
-  }
+  const raw = (document.getElementById('uaIntText')?.value || '').trim();
+  const org = (document.getElementById('uaIntOrg')?.value || '').trim() || '[Повна назва юрособи, ЄДРПОУ, юридична адреса з ЄДР]';
+  const d = new Date().toLocaleDateString('uk-UA');
+  const pib = (document.getElementById('f_pib')?.value || '').trim() || '[Прізвище Ім’я По батькові повністю]';
+  const rnokpp = (document.getElementById('f_rnokpp')?.value || '').trim() || '[РНОКПП]';
+  const addr = (document.getElementById('f_addr_corr')?.value || '').trim() || '[Адреса для кореспонденції]';
+  const contacts = (document.getElementById('f_contacts')?.value || '').trim() || '[Телефон / Email]';
+  const signDstu = (typeof formatDstuSign === 'function' && pib !== '[Прізвище Ім’я По батькові повністю]') ? formatDstuSign(pib) : 'Ім’я ПРІЗВИЩЕ';
 
-  window.scanUaBlankPhoto = function(input) {
-    if (!input.files || !input.files[0]) return;
-    var st = document.getElementById('uaBlankOcrStatus');
-    st.style.display = 'block';
-    st.textContent = '⏳ Розпізнаємо текст з фото бланка (5-10 сек)...';
-    if (typeof Tesseract !== 'undefined') {
-      Tesseract.recognize(input.files[0], 'ukr+rus').then(function(res) {
-        document.getElementById('uaIntText').value = res.data.text;
-        st.textContent = '✅ Текст з фото розпізнано! Натисніть «Сформувати Дзеркальну Вимогу».';
-      }).catch(function() {
-        st.textContent = '⚠️ Не вдалося розпізнати фото. Спробуйте чіткіший знімок або впишіть текст вручну.';
-      });
-    } else {
-      st.textContent = '⚠️ Модуль фото ще завантажується, зачекайте 3 секунди.';
-    }
-  };
+  const ibanMatch = raw.match(/UA\d{27}/i);
+  const contractMatch = raw.match(/(?:договор[у|і]?|рахунок|о\/р|№)\s*[:№]?\s*([A-ZА-Я0-9\-\/]{4,25})/i);
+  const refInfo = ibanMatch ? ('рахунок № ' + ibanMatch[0]) : (contractMatch ? ('договір/рахунок № ' + contractMatch[1]) : 'правовідносини між сторонами');
+  const clean = raw
+    .replace(/прошу\s+/gi, '')
+    .replace(/підписанням[\s\S]*?(?=\n\n|$)/gi, '')
+    .replace(/надаю\s+згоду[\s\S]*?(?=\n\n|$)/gi, '')
+    .trim() || '[Вкажіть суть дії з бланка установи: закрити рахунок / провести звірку / розірвати договір / повернути кошти]';
 
-  var extraTools = document.querySelector('details summary')?.closest('div[style*="max-width:820px"]');
-  var footerMarkers = Array.from(document.querySelectorAll('div, p, footer')).filter(function(el) {
-    return el.textContent && el.textContent.indexOf('Правове застереження:') !== -1 && el.textContent.length < 700;
-  });
-  if (extraTools && footerMarkers.length > 0) {
-    var footerBlock = footerMarkers[0].parentElement;
-    if (footerBlock && footerBlock.parentElement) {
-      extraTools.style.margin = '14px auto';
-      footerBlock.parentElement.insertBefore(extraTools, footerBlock);
-    }
-  }
+  const doc = `Вих. № ВХ-${d.replace(/\./g, '')}/01 від ${d}
+Примірник №1 (для Адресата) / Примірник №2 (для Заявника) — складено як єдиний юридичний документ
 
-  var titlesToCollapse = [
-    'Розвідка опонента та перевірка реєстрів',
-    'Активний калькулятор процесуальних строків',
-    'Повний гайд 100% дистанційної подачі'
-  ];
+Кому: ${org}
+Від: ${pib}, РНОКПП: ${rnokpp}
+Адреса: ${addr} | Контакти: ${contacts}
 
-  titlesToCollapse.forEach(function(titleText) {
-    var headings = Array.from(document.querySelectorAll('h2, h3, div')).filter(function(el) {
-      return el.children.length === 0 && el.textContent && el.textContent.indexOf(titleText) !== -1;
-    });
-    if (headings.length > 0) {
-      var card = headings[0].closest('.card') || headings[0].parentElement;
-      if (card && !card.dataset.collapsedReady) {
-        card.dataset.collapsedReady = '1';
-        var det = document.createElement('details');
-        det.className = 'card';
-        det.style.cssText = 'margin:10px auto; padding:12px 14px; border:1px solid #cbd5e1; border-radius:12px; background:#fff;';
-        var sum = document.createElement('summary');
-        sum.style.cssText = 'font-weight:700; font-size:0.96rem; color:#1e3a8a; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center;';
-        sum.innerHTML = '<span>' + headings[0].textContent.trim() + '</span><span style="font-size:0.78rem; color:#64748b; font-weight:500;">Розгорнути ▾</span>';
-        headings[0].style.display = 'none';
-        card.parentNode.insertBefore(det, card);
-        det.appendChild(sum);
-        det.appendChild(card);
-        card.style.boxShadow = 'none';
-        card.style.border = 'none';
-        card.style.padding = '10px 0 0 0';
-        card.style.margin = '0';
-      }
-    }
-  });
-})();
-</script>
-<script>
+ЗАЯВА-ВИМОГА
+про реалізацію права шляхом вільного волевиявлення (ст. 1, 19, 20 ЦК України)
+
+Керуючись ст. 1, 3, 12, 19, 20 Цивільного кодексу України (принцип юридичної рівності та вільного волевиявлення) та ст. 5, 7 Закону України «Про звернення громадян» (обов’язок юридичної особи прийняти та зареєструвати звернення незалежно від внутрішніх бланків), повідомляю про своє волевиявлення щодо ${refInfo}:
+
+${clean}
+
+ЗАСТЕРЕЖЕННЯ ТА ПРАВОВА ПОЗИЦІЯ:
+1. Ця заява-вимога замінює запропонований установою типовий бланк у частині кабальних чи нав’язаних умов (ст. 18 ЗУ «Про захист прав споживачів»).
+2. Я НЕ надаю згоди на односторонню зміну тарифів/умов, договірне списання коштів з інших рахунків, визнання неузгодженої заборгованості та передачу персональних даних третім особам (ст. 8, 15 ЗУ «Про захист персональних даних»).
+
+ВИМАГАЮ:
+1. Прийняти та зареєструвати цю заяву-вимогу з проставленням вхідного №, дати, часу, посади та підпису уповноваженої особи на Примірнику №2.
+2. Виконати зазначену дію у встановлений законом строк та надати письмове підтвердження.
+
+Дата: ${d}
+Фізична особа (Суб’єкт цивільного права)   _______________   ${signDstu}`;
+
+  const resEl = document.getElementById('uaIntResult');
+  const copyBtn = document.getElementById('uaIntCopyBtn');
+  if (resEl) { resEl.value = doc; resEl.style.display = 'block'; }
+  if (copyBtn) copyBtn.style.display = 'inline-block';
+  if (typeof showToast === 'function') showToast('Дзеркальну Вимогу сформовано (без кабальних пасток)!');
+};
+
+/* === 7. ПОБУТОВИЙ САМОЗАХИСТ (4 ШАБЛОНИ + СИНХРОНІЗАЦІЯ З f_facts) === */
 window.openUaShieldCase = function(type) {
-  var g = document.getElementById('uaShieldGuideBox');
-  var b = document.getElementById('uaShieldDocBox');
-  var c = document.getElementById('uaShieldCopyBtn');
-  var d = new Date().toLocaleDateString('uk-UA');
+  const g = document.getElementById('uaShieldGuideBox');
+  const b = document.getElementById('uaShieldDocBox');
+  const c = document.getElementById('uaShieldCopyBtn');
+  const d = new Date().toLocaleDateString('uk-UA');
+  if (!g || !b) return;
 
   if (type === 'jkh') {
-    g.innerHTML = '<b>ЖКГ (ст. 27 ЗУ «Про ЖКП»):</b> 1. Зафіксуйте заявку на гарячій лінії. 2. Якщо представник не прийшов — підпишіть Акт-претензію самі + <b>2 сусіди</b>. 3. Надішліть цінним листом з описом Ф.107.';
-    b.value = 'АКТ-ПРЕТЕНЗІЯ (ст. 27 ЗУ «Про житлово-комунальні послуги»)\nДата: ' + d + '\nСпоживач: [ПІБ, адреса, о/р №]. Виконавець: [Назва компанії, ЄДРПОУ].\nЗафіксовано порушення якості послуги: [опис проблеми]. Заявка № [Номер]. Представник не прибув.\nВИМАГАЮ провести перерахунок.\nСпоживач: ________ / Власне імя ПРІЗВИЩЕ /\nПідписи 2 сусідів (ч. 5 ст. 27 ЗУ «Про ЖКП»):\n1. ________ / Власне імя ПРІЗВИЩЕ /, кв. ___\n2. ________ / Власне імя ПРІЗВИЩЕ /, кв. ___';
+    g.innerHTML = '<b>ЖКГ (ст. 27 ЗУ «Про ЖКП»):</b> 1. Зафіксуйте заявку на гарячій лінії. 2. Якщо представник не прийшов за 1 добу — підпишіть Акт-претензію самі + <b>2 сусіди</b>. 3. Надішліть цінним листом з описом Ф.107 (мовчання 5 роб. днів = визнання претензії).';
+    b.value = `АКТ-ПРЕТЕНЗІЯ (ст. 27 ЗУ «Про житлово-комунальні послуги»)\nДата: ${d}\nСпоживач: [ПІБ, адреса, о/р №]. Виконавець: [Назва компанії, ЄДРПОУ].\nЗафіксовано порушення якості / відсутність послуги: [опис проблеми]. Заявка № [Номер]. Представник не прибув.\nВИМАГАЮ провести перерахунок.\nСпоживач: ________ / Ім’я ПРІЗВИЩЕ /\nПідписи 2 сусідів (ч. 5 ст. 27 ЗУ «Про ЖКП»):\n1. ________ / Ім’я ПРІЗВИЩЕ /, кв. ___\n2. ________ / Ім’я ПРІЗВИЩЕ /, кв. ___`;
   } else if (type === 'bank') {
-    g.innerHTML = '<b>Фінмоніторинг (ст. 1074, 1075 ЦК):</b> Банк не має права утримувати ваші гроші. При закритті рахунку зобовязаний переказати залишок на ваш рахунок в іншому банку.';
-    b.value = 'Кому: [Назва банку, ЄДРПОУ]\nВід: [ПІБ, РНОКПП, Тел]\nВИМОГА (ст. 1074, 1075 ЦК України)\nВимагаю у 3-денний строк зняти обмеження з рахунку IBAN [UA...] або, у разі розірвання договору, перерахувати залишок власних коштів на рахунок IBAN [UA... в іншому банку].\nДата: ' + d + '   Підпис: ________ / Власне імя ПРІЗВИЩЕ /';
+    g.innerHTML = '<b>Фінмоніторинг (ст. 1074, 1075 ЦК, ч. 11 ст. 15 ЗУ № 361-IX):</b> Надайте прості документи походження коштів (ОК-5/ОК-7 з Дії, декларація ФОП, скріншоти продажу особистих речей). При відмові банку від обслуговування він зобов’язаний переказати залишок на ваш IBAN в іншому банку.';
+    b.value = `Кому: [Назва банку, ЄДРПОУ]\nВід: [ПІБ, РНОКПП, Тел]\nВИМОГА (ст. 1074, 1075 ЦК України, ч. 11 ст. 15 ЗУ № 361-IX)\nВимагаю у 3-денний строк надати письмове обґрунтування обмежень та зняти блокування з рахунку IBAN [UA...] або, у разі розірвання договору, перерахувати залишок власних коштів на рахунок IBAN [UA... в іншому банку].\nДата: ${d}   Підпис: ________ / Ім’я ПРІЗВИЩЕ /`;
   } else if (type === 'shop') {
-    g.innerHTML = '<b>Навязана страховка / послуга (ст. 19 ЗУ №1023-XII):</b> Навязування додаткових послуг незаконне. Якщо ви не користувалися сертифікатом/страховкою — вимагайте 100% повернення коштів.';
-    b.value = 'Кому: [Назва продавця / страхової, ЄДРПОУ]\nВід: [ПІБ, РНОКПП, Адреса]\nЗАЯВА-ВИМОГА (ст. 10, 18, 19 ЗУ «Про захист прав споживачів»)\nВідмовляюсь від навязаної додаткової послуги [Назва] за чеком/договором № [Номер] від ' + d + '. Послуга не надавалась. Вимагаю повернути [Сума] грн на IBAN [UA...] у 7-денний строк.\nДата: ' + d + '   Підпис: ________ / Власне імя ПРІЗВИЩЕ /';
+    g.innerHTML = '<b>Нав’язана страховка / послуга (ст. 10, 19 ЗУ № 1023-XII):</b> Нав’язування додаткових послуг незаконне. Якщо ви не користувалися сертифікатом/страховкою — вимагайте 100% повернення коштів за 7 днів (також є повна Форма №38 у Конструкторі).';
+    b.value = `Кому: [Назва продавця / страхової, ЄДРПОУ]\nВід: [ПІБ, РНОКПП, Адреса]\nЗАЯВА-ВИМОГА (ст. 10, 18, 19 ЗУ «Про захист прав споживачів», ст. 907 ЦК)\nВідмовляюсь від нав’язаної додаткової послуги [Назва] за чеком/договором № [Номер] від ${d}. Послуга не надавалась. Вимагаю повернути [Сума] грн на IBAN [UA...] у 7-денний строк.\nДата: ${d}   Підпис: ________ / Ім’я ПРІЗВИЩЕ /`;
   } else if (type === 'buy') {
-    g.innerHTML = '<b>Перевірка авто/квартири за 15 хв:</b> 1. Витяг ДРРП у Дії (40 грн) на арешти/іпотеки. 2. ЄРБ (erb.minjust.gov.ua) за ПІБ/РНОКПП продавця. 3. Судовий реєстр (ЄДРСР) на спори подружжя. 4. VIN-код авто у Дії/МВС.';
-    b.value = 'ЗАСТЕРЕЖЕННЯ ПРОДАВЦЯ\nПродавець [ПІБ, РНОКПП] гарантує відсутність арештів, іпотек, судових спорів та боргів у ЄРБ. У разі виявлення прихованих обтяжень зобовязується повернути 100% суми за 3 дні.\nДата: ' + d + '   Підпис: ________ / Власне імя ПРІЗВИЩЕ /';
+    g.innerHTML = '<b>Перевірка авто/квартири за 15 хв:</b> 1. Витяг ДРРП у Дії (40 грн) на арешти/іпотеки. 2. ЄРБ (erb.minjust.gov.ua) за ПІБ/РНОКПП продавця. 3. ЄДРСР на судові ухвали. 4. Витяг про прописаних + згода подружжя / VIN-код авто у МВС.';
+    b.value = `ЗАСТЕРЕЖЕННЯ ПРОДАВЦЯ\nПродавець [ПІБ, РНОКПП] гарантує відсутність арештів, іпотек, судових спорів, прописаних осіб та боргів у ЄРБ щодо об’єкта [Адреса / VIN]. У разі виявлення прихованих обтяжень зобов’язується повернути 100% отриманої суми за 3 дні.\nДата: ${d}   Підпис: ________ / Ім’я ПРІЗВИЩЕ /`;
   }
 
   g.style.display = 'block';
   b.style.display = 'block';
   if (c) c.style.display = 'block';
-
-  var t = document.getElementById('docCustomText') || document.getElementById('docText');
-  if (t) { t.value = b.value; t.dispatchEvent(new Event('input')); }
 };
-      </script>
-  <script>
-(function() {
-  var btns = Array.from(document.querySelectorAll('a, button')).filter(function(el) {
-    return el.textContent && el.textContent.indexOf('102') !== -1;
-  });
-  var targetBox = document.querySelector('#uaShieldGuideBox')?.parentElement;
-  btns.forEach(function(btn) {
-    if (btn.closest('.sticky-bar') || btn.style.position === 'fixed' || getComputedStyle(btn).position === 'fixed') {
-      if (targetBox) {
-        btn.style.cssText = 'display:block; width:100%; text-align:center; margin-top:10px; padding:10px; background:#dc2626; color:#fff; border-radius:8px; font-weight:700; text-decoration:none; position:static;';
-        targetBox.appendChild(btn);
-      } else {
-        btn.style.display = 'none';
-      }
-    }
-  });
+
+/* === 8. ІНІЦІАЛІЗАЦІЯ ВКЛАДОК НОВИХ МОДУЛІВ === */
+(function initExtraModules() {
+  function boot() {
+    if (typeof window.selectPreSignMode === 'function') window.selectPreSignMode('contract');
+    if (typeof window.showMirrorTab === 'function') window.showMirrorTab('bank');
+    if (typeof window.renderPostGuide === 'function') window.renderPostGuide('hand');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
-  </script>
-  <script>
-(function() {
-  var btns = Array.from(document.querySelectorAll('a, button')).filter(function(el) {
-    return el.textContent && el.textContent.indexOf('102') !== -1;
-  });
-  var targetBox = document.querySelector('#uaShieldGuideBox')?.parentElement;
-  btns.forEach(function(btn) {
-    if (btn.closest('.sticky-bar') || btn.style.position === 'fixed' || getComputedStyle(btn).position === 'fixed') {
-      if (targetBox) {
-        btn.style.cssText = 'display:block; width:100%; text-align:center; margin-top:10px; padding:10px; background:#dc2626; color:#fff; border-radius:8px; font-weight:700; text-decoration:none; position:static;';
-        targetBox.appendChild(btn);
-      } else {
-        btn.style.display = 'none';
-      }
-    }
-  });
-})();
-  </script>
+</script>
 </body>
 </html>
-
