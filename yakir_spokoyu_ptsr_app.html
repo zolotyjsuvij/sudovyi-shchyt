@@ -221,6 +221,11 @@
       <p>Надиктуйте голосом або напишіть усе, що тисне зсередини. Нікуди не передається.</p>
       <textarea id="burnInput" rows="3" placeholder="Випиши думки сюди..."></textarea>
       <button type="button" class="btn" id="burnBtn">🔥 Спалити запис</button>
+
+      <h3 style="margin-top:18px;">🌙 Перемішування спокійних образів перед сном (36 образів)</h3>
+      <p>Уявляй кожен образ на 3–4 секунди — це м’яко збиває нав’язливі нічні думки:</p>
+      <div id="ykCalmWord" style="background:var(--bg); border:1px dashed var(--border); border-radius:12px; padding:14px; text-align:center; font-size:1.2em; font-weight:700; letter-spacing:0.04em; margin:8px 0; color:var(--accent);">ТЕПЛИЙ ХЛІБ</div>
+      <button type="button" class="btn" id="ykNextWordBtn">🔄 Наступний образ</button>
     </section>
 
     <!-- 3. ТОЧКА ОПОРИ -->
@@ -385,6 +390,37 @@
           btn.classList.add('active');
         });
       });
+
+      // 36 спокійних образів без повторів
+      const words = [
+        'ТЕПЛИЙ ХЛІБ', 'ТИХИЙ БЕРЕГ', 'СВІЖА ТРАВА', 'ЧИСТЕ НЕБО',
+        'ДЕРЕВ’ЯНИЙ СТІЛ', 'РАНКОВА КАВА', 'СОНЯЧНИЙ ЗАЙЧИК', 'М’ЯКИЙ ПЛЕД',
+        'ЗАПАХ ХВОЇ', 'ТЕПЛИЙ ЧАЙ З М’ЯТОЮ', 'ПІСЧАНА СТЕЖКА', 'ТИХИЙ ДОЩ ЗА ВІКНОМ',
+        'СПІЛА ЧЕРЕШНЯ', 'ЧИСТА ДЖЕРЕЛЬНА ВОДА', 'СВІЖА ПОСТІЛЬ', 'ВІТЕРЕЦЬ У ЛИСТІ',
+        'ТЕПЛЕ ЯБЛУКО', 'СПОКІЙНА РІЧКА', 'ЛАГІДНЕ СОНЦЕ', 'КВІТУЧА ЛИПА',
+        'БІЛІ ХМАРИНКИ', 'ЗАТИШНА КУХНЯ', 'МЕДОВИЙ ПРЯНИК', 'ТИХИЙ САД',
+        'ВОВНЯНІ ШКАРПЕТКИ', 'ГЛАДЕНЬКИЙ КАМІНЕЦЬ', 'ЗАПАХ СІНА', 'ТЕПЛА ДОЛОНЯ',
+        'ВЕСНЯНИЙ РАНОК', 'СВІЖИЙ ОГІРОК', 'ТИХА ГАЛЯВИНА', 'ПТАШИНИЙ СПІВ',
+        'КНИЖКОВА ПОЛИЦЯ', 'СВІТЛО ВІД ЛАМПИ', 'РІВНЕ ДИХАННЯ', 'ДОМАШНІЙ ЗАТИШОК'
+      ];
+      let bag = [];
+      function nextCalmWord() {
+        if (!bag.length) {
+          bag = words.slice();
+          for (let i = bag.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [bag[i], bag[j]] = [bag[j], bag[i]];
+          }
+        }
+        return bag.pop();
+      }
+      const ykWordEl = document.getElementById('ykCalmWord');
+      const ykNextBtn = document.getElementById('ykNextWordBtn');
+      if (ykNextBtn && ykWordEl) {
+        ykNextBtn.addEventListener('click', () => {
+          ykWordEl.textContent = nextCalmWord();
+        });
+      }
 
       // Спалити думки
       document.getElementById('burnBtn').addEventListener('click', () => {
