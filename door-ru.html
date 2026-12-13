@@ -434,12 +434,41 @@
     }
   }
 
+    .doc-preview {
+    background: #fff; border: 1px solid #94a3b8; padding: 22px 20px;
+    margin-top: 14px; font-family: "Times New Roman", Times, serif;
+    font-size: 12pt; line-height: 1.42; color: #000;
+    border-radius: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+    overflow-x: auto; white-space: normal;
+  }
+  .doc-hdr-tbl { width: 100%; border-collapse: collapse; margin-bottom: 14pt; border: none !important; min-width: 0 !important; }
+  .doc-hdr-tbl td { border: none !important; padding: 0 !important; vertical-align: top; font-size: 11.5pt; line-height: 1.35; }
+  .doc-hdr-tbl tr { background: transparent !important; border: none !important; margin: 0 !important; padding: 0 !important; }
+  .doc-t { text-align: center; font-weight: bold; font-size: 13pt; text-transform: uppercase; margin: 12pt 0 3pt; }
+  .doc-st { text-align: center; font-weight: bold; font-size: 11.5pt; margin: 0 0 12pt; }
+  .doc-p { text-align: justify; margin: 0 0 6pt; text-indent: 12.5mm; }
+  .doc-p.no-ind { text-indent: 0; }
+  .doc-pre { font-family: "Courier New", Courier, monospace; font-size: 10pt; white-space: pre-wrap; margin: 8pt 0; }
+  .doc-sign-tbl { width: 100%; border-collapse: collapse; margin-top: 18pt; border: none !important; min-width: 0 !important; }
+  .doc-sign-tbl td { border: none !important; padding: 4pt 0 !important; vertical-align: bottom; font-size: 12pt; }
+  .doc-sign-tbl tr { background: transparent !important; border: none !important; margin: 0 !important; padding: 0 !important; }
+
   @media print {
     @page { size: A4; margin: 18mm 12mm 18mm 22mm; }
-    .sticky-bar, .modal-backdrop { display: none !important; }
-    body * { visibility: hidden; }
-    #printArea, #printArea * { visibility: visible; }
-    #printArea { position: absolute; left: 0; top: 0; width: 100% !important; max-width: 100% !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; font-size: 12pt !important; white-space: pre-wrap !important; }
+    html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; margin: 0 !important; padding: 0 !important; }
+    .container { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+    header, footer, .city-bar, .triage-grid, .sub-nav, .sticky-bar, .modal-backdrop, .toast,
+    #sc-door, #sc-cutoff, #sub-money, #sub-meter, #sub-coowner, #sub-filing,
+    #sub-builder > .card > *:not(#printArea) { display: none !important; }
+    #sc-prep, #sub-builder, #sub-builder > .card { display: block !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+    #printArea {
+      display: block !important; position: static !important; width: 100% !important; max-width: 100% !important;
+      border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important;
+      font-size: 12pt !important; page-break-after: avoid !important;
+    }
+    .doc-hdr-tbl, .doc-sign-tbl { display: table !important; width: 100% !important; }
+    .doc-hdr-tbl tr, .doc-sign-tbl tr { display: table-row !important; }
+    .doc-hdr-tbl td, .doc-sign-tbl td { display: table-cell !important; }
   }
 </style>
 </head>
@@ -1289,7 +1318,7 @@ function copyText(id) {
   if (el) fallbackCopy(el.textContent.trim(), 'Скопировано в буфер обмена!');
 }
 
-function copyDoc() { fallbackCopy(document.getElementById('printArea').textContent, 'Готовый документ скопирован!'); }
+function copyDoc() { fallbackCopy((window._lastPlainDoc || document.getElementById('printArea').innerText), 'Готовый документ скопирован!'); }
 
 function copyTracker() {
   const saved = getTrackerData();
@@ -1451,6 +1480,84 @@ function clearData() {
   try { localStorage.removeItem('sz_shield_ru_v1'); localStorage.removeItem('sz_tracker_ru_v1'); } catch(e) {}
   fields.forEach(f => { const el = document.getElementById(f); if (el && f !== 'docType' && f !== 'senderStatus' && f !== 'citySelect') el.value = ''; });
   renderCityUI(); generateDoc(); showToast('Все ваши данные очищены из браузера.');
+}
+
+function escHtmlDoor(s) {
+  return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function formatDoorDocHtml(header, body, type) {
+  let hdrLines = [];
+  let mainLines = (body || '').split('\n');
+
+  if (header && header.trim()) {
+    hdrLines = header.split('\n').map(l => l.trim()).filter(Boolean);
+  } else {
+    // Extract indented header lines from top of body (for court forms)
+    let i = 0;
+    while (i < mainLines.length && (/^\s{10,}/.test(mainLines[i]) || mainLines[i].trim() === '')) {
+      if (mainLines[i].trim()) hdrLines.push(mainLines[i].trim());
+      i++;
+    }
+    if (hdrLines.length && type !== 'f107') {
+      mainLines = mainLines.slice(i);
+    } else {
+      hdrLines = [];
+    }
+  }
+
+  let out = '';
+  if (hdrLines.length) {
+    out += '<table class="doc-hdr-tbl"><tr><td style="width:44%;"></td><td style="width:56%;">' +
+      hdrLines.map(l => escHtmlDoor(l)).join('<br>') + '</td></tr></table>';
+  }
+
+  if (type === 'f107') {
+    out += '<div class="doc-pre">' + escHtmlDoor(body.trim()) + '</div>';
+    return out;
+  }
+
+  // Trim leading/trailing empty lines
+  while (mainLines.length && !mainLines[0].trim()) mainLines.shift();
+  while (mainLines.length && !mainLines[mainLines.length - 1].trim()) mainLines.pop();
+
+  // Check if last line is a signature line (contains ______)
+  let signHtml = '';
+  if (mainLines.length && /_{5,}/.test(mainLines[mainLines.length - 1]) && !/^(Споживач|Свідок|Потребитель|Свидетель)/.test(mainLines[mainLines.length - 1].trim())) {
+    const sigLine = mainLines.pop().trim();
+    const parts = sigLine.split(/\s{4,}/);
+    if (parts.length >= 2) {
+      signHtml = '<table class="doc-sign-tbl"><tr><td>' + escHtmlDoor(parts[0]) +
+        '</td><td style="text-align:right;">' + escHtmlDoor(parts.slice(1).join(' ')) + '</td></tr></table>';
+    } else {
+      signHtml = '<p class="doc-p no-ind" style="margin-top:14pt;">' + escHtmlDoor(sigLine) + '</p>';
+    }
+  }
+
+  // Render title (first line if UPPERCASE) and subtitle (second line if short)
+  let idx = 0;
+  if (mainLines.length && mainLines[0].trim() === mainLines[0].trim().toUpperCase() && mainLines[0].trim().length > 2) {
+    out += '<div class="doc-t">' + escHtmlDoor(mainLines[0].trim()) + '</div>';
+    idx = 1;
+    if (idx < mainLines.length && mainLines[idx].trim() && mainLines[idx].trim().length < 180) {
+      out += '<div class="doc-st">' + escHtmlDoor(mainLines[idx].trim()) + '</div>';
+      idx++;
+    }
+  }
+
+  for (; idx < mainLines.length; idx++) {
+    const rawLine = mainLines[idx];
+    const tr = rawLine.trim();
+    if (!tr) continue;
+    if (/^(Додатки:|Приложения:|Споживач:|Свідок|Потребитель:|Свидетель|\d+\.\s)/.test(tr)) {
+      out += '<p class="doc-p no-ind">' + escHtmlDoor(tr) + '</p>';
+    } else if (tr === tr.toUpperCase() && tr.length > 4 && tr.length < 90) {
+      out += '<p class="doc-p no-ind" style="font-weight:bold; margin-top:8pt;">' + escHtmlDoor(tr) + '</p>';
+    } else {
+      out += '<p class="doc-p">' + escHtmlDoor(tr) + '</p>';
+    }
+  }
+
+  return out + signHtml;
 }
 
 function generateDoc() {
@@ -1691,20 +1798,21 @@ ${today}                                        ________________ / ${senderSign}
 Отправитель: ________________ / ${senderSign} /    Дата: ${today}`;
   }
 
-  document.getElementById('printArea').textContent = header + body;
+  window._lastPlainDoc = (header + body).replace(/^[ \t]{20,}/gm, '').trim();
+  document.getElementById('printArea').innerHTML = formatDoorDocHtml(header, body, type);
 }
 
 function sendEmail() {
   const select = document.getElementById('docType');
   const title = select.options[select.selectedIndex].text.replace(/^[^\wА-Яа-яЁё]+/, '');
-  const body = document.getElementById('printArea').textContent;
+  const body = (window._lastPlainDoc || document.getElementById('printArea').innerText);
   const recAddr = document.getElementById('recAddress').value;
   const m = recAddr.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
   window.location.href = `mailto:${encodeURIComponent(m ? m[0] : '')}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 
 function sendToTgAccount() {
-  const body = document.getElementById('printArea').textContent;
+  const body = (window._lastPlainDoc || document.getElementById('printArea').innerText);
   let user = document.getElementById('tgTarget').value.trim();
   if (!user) { showToast('Введите @username получателя!'); document.getElementById('tgTarget').focus(); return; }
   user = user.replace(/^@+/, '').replace(/^https?:\/\/t\.me\//i, '').replace(/\s+/g, '');
@@ -1713,31 +1821,39 @@ function sendToTgAccount() {
 }
 
 function sendToTgSaved() {
-  const body = document.getElementById('printArea').textContent;
+  const body = (window._lastPlainDoc || document.getElementById('printArea').innerText);
   const shortShare = body.length > 1200 ? body.slice(0, 1200) + '...' : body;
   fallbackCopy(body, 'Полный документ скопирован! Выберите «Избранное» в Telegram.');
   setTimeout(() => { window.open(`https://t.me/share/url?url=${encodeURIComponent('https://zolotyjsuvij.github.io/')}&text=${encodeURIComponent(shortShare)}`, '_blank', 'noopener'); }, 250);
 }
 
 function downloadDocWord() {
-  const escaped = document.getElementById('printArea').textContent
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/\n/g, '<br>');
-  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman',serif;font-size:14pt;line-height:1.45;">${escaped}</body></html>`;
-  const blob = new Blob(['\uFEFF', html], { type: 'application/msword' });
+  const inner = document.getElementById('printArea').innerHTML;
+  const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>
+@page Section1 { size: 210mm 297mm; margin: 20mm 10mm 20mm 30mm; }
+div.Section1 { page: Section1; font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.4; color: #000; }
+.doc-hdr-tbl { width: 100%; border-collapse: collapse; margin-bottom: 14pt; }
+.doc-hdr-tbl td { border: none; padding: 0; vertical-align: top; font-size: 11.5pt; line-height: 1.35; }
+.doc-t { text-align: center; font-weight: bold; font-size: 13pt; text-transform: uppercase; margin: 12pt 0 3pt; }
+.doc-st { text-align: center; font-weight: bold; font-size: 11.5pt; margin: 0 0 12pt; }
+.doc-p { text-align: justify; margin: 0 0 6pt; text-indent: 12.5mm; }
+.doc-p.no-ind { text-indent: 0; }
+.doc-pre { font-family: "Courier New", monospace; font-size: 10pt; white-space: pre-wrap; }
+.doc-sign-tbl { width: 100%; border-collapse: collapse; margin-top: 18pt; }
+.doc-sign-tbl td { border: none; padding: 4pt 0; vertical-align: bottom; font-size: 12pt; }
+</style></head><body><div class="Section1">${inner}</div></body></html>`;
+  const blob = new Blob(['\uFEFF', wordHtml], { type: 'application/msword' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'Spokoynaya_Zashchita_RF_Dokument.doc';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  showToast('Файл .DOC скачан!');
+  showToast('Файл .DOC (ГОСТ Р 7.0.97-2016) скачан!');
 }
 
 function downloadTxt() {
-  const blob = new Blob([document.getElementById('printArea').textContent], { type: 'text/plain;charset=utf-8' });
+  const blob = new Blob([(window._lastPlainDoc || document.getElementById('printArea').innerText)], { type: 'text/plain;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'Spokoynaya_Zashchita_RF.txt';
