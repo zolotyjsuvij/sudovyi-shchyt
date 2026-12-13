@@ -1,1 +1,301 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Єдиний Щит — Спокій, Захист, Опора</title>
+  <style>
+    :root {
+      --bg: #121417;
+      --card: #1b1e24;
+      --border: #2c313c;
+      --text: #eceef2;
+      --muted: #98a0b0;
+      --accent: #e09f3e;
+      --accent-soft: rgba(224, 159, 62, 0.14);
+      --green: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 14px 12px 60px;
+    }
+    body.big-ui { font-size: 1.18rem; }
+    .wrap { max-width: 740px; margin: 0 auto; }
+    .hotlines {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 16px; font-size: 0.88em;
+    }
+    .hotline {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none;
+      padding: 6px 12px; border-radius: 99px; font-weight: 600;
+    }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    }
+    h1 { margin: 0; font-size: 1.5em; }
+    .ui-btn {
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--border); padding: 7px 12px;
+      border-radius: 99px; cursor: pointer; font-size: 0.86em;
+    }
+    .ui-btn.active { border-color: var(--accent); color: var(--accent); }
+    .rule-box {
+      background: var(--accent-soft); border: 1px solid var(--accent);
+      border-radius: 14px; padding: 14px; margin-bottom: 18px;
+      font-size: 0.94em;
+    }
+    .nav-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px; margin-bottom: 24px;
+    }
+    .nav-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; text-decoration: none; color: var(--text);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .nav-card:hover { border-color: var(--accent); }
+    .nav-card small { color: var(--muted); }
+    section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 16px; margin-bottom: 18px;
+    }
+    h2 { margin: 0 0 8px; font-size: 1.3em; }
+    h3 { margin: 16px 0 6px; font-size: 1.05em; }
+    p { margin: 0 0 10px; color: var(--muted); }
+    .btn {
+      display: inline-block; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); padding: 12px 16px;
+      border-radius: 12px; text-decoration: none; font-weight: 600;
+      cursor: pointer; font-size: 0.96em; text-align: center;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      display: block; width: 100%; background: var(--accent);
+      color: #121417; border: none; font-weight: 700; margin-bottom: 10px;
+    }
+    .btn-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
+    }
+    @media (max-width: 520px) { .btn-row { grid-template-columns: 1fr; } }
+    .emdr-track {
+      height: 44px; background: var(--bg); border-radius: 99px;
+      border: 1px solid var(--border); position: relative;
+      overflow: hidden; margin: 10px 0;
+    }
+    .emdr-dot {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--green); position: absolute; top: 9px; left: 10px;
+    }
+    .word-box {
+      background: var(--bg); border: 1px dashed var(--border);
+      border-radius: 12px; padding: 16px; text-align: center;
+      font-size: 1.25em; font-weight: 700; letter-spacing: 0.04em;
+      margin: 10px 0; color: var(--accent);
+    }
+    textarea {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; font-family: inherit; font-size: 1em; margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hotlines">
+      <a href="tel:7333" class="hotline">📞 7333 (Лінія підтримки 24/7)</a>
+      <a href="tel:0800332029" class="hotline">📞 0 800 33 20 29 (Ветеранський фонд)</a>
+      <a href="tel:1545" class="hotline">📞 1545 (Урядова лінія)</a>
+    </div>
 
+    <div class="top-bar">
+      <h1>🛡 Єдиний Щит</h1>
+      <button type="button" class="ui-btn" id="toggleBig">👁 1 рука / Великий шрифт</button>
+    </div>
+
+    <div class="rule-box">
+      <strong>🧭 Головне правило:</strong> захист прав і відновлення починаються з особистої відповідальності за кожен підпис, копію й крок. Спирайся на власні сили та рухайся у своєму темпі.
+    </div>
+
+    <div class="nav-grid">
+      <a href="#calm" class="nav-card">
+        <strong>⚓ 1. Якір Спокою</strong>
+        <small>Тілесні техніки за 15–30 секунд</small>
+      </a>
+      <a href="#legal" class="nav-card">
+        <strong>⚖ 2. Правовий Захист</strong>
+        <small>Суд, ЖКГ, дорога, заяви без принтера</small>
+      </a>
+      <a href="#support" class="nav-card">
+        <strong>🔥 3. Точка Опори</strong>
+        <small>Майстерня творця та готові приклади</small>
+      </a>
+    </div>
+
+    <!-- РОЗДІЛ 1 -->
+    <section id="calm">
+      <h2>⚓ Якір Спокою</h2>
+      <p>Коли пульс зашкалює — спершу заспокой тіло за 15–30 секунд.</p>
+
+      <h3>1. М'який тиск на повіки (15 сек)</h3>
+      <p>Закрий очі й легко натисни подушечками пальців на повіки — це сповільнить серцебиття.</p>
+      <button type="button" class="btn" id="timerBtn">▶ Старт 15 секунд</button>
+
+      <h3>2. Стеження очима (30 сек)</h3>
+      <p>Тримай голову рівно, стеж лише поглядом за зеленою точкою.</p>
+      <div class="emdr-track"><div class="emdr-dot" id="emdrDot"></div></div>
+      <button type="button" class="btn" id="emdrBtn">▶ Рух точки</button>
+
+      <h3>3. Панорамний зір</h3>
+      <p>Опусти язик на дно рота, розтисни щелепи та розшир погляд, щоб бачити стіни зліва й справа одночасно.</p>
+
+      <h3>4. Перемішування образів перед сном</h3>
+      <div class="word-box" id="calmWord">ТЕПЛИЙ ХЛІБ</div>
+      <button type="button" class="btn" id="nextWordBtn">🔄 Наступний образ</button>
+
+      <h3>5. Вивантаження думок (нікуди не передається)</h3>
+      <textarea id="burnNote" rows="2" placeholder="Випиши те, що заважає заснути..."></textarea>
+      <button type="button" class="btn" id="burnBtn">🔥 Спалити запис</button>
+      <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+        <a href="yakir_spokoyu_ptsr_app.html" class="btn" style="display:block; width:100%;">⚓ Відкрити повний «Якір Спокою» (звуки дощу, дихання 4-2-6, мікро-перемоги)</a>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 2 -->
+    <section id="legal">
+      <h2>⚖ Правовий Захист і Заяви</h2>
+      <p>У лікарні чи в дорозі без принтера дій дзвінками (фіксуй дату, час, оператора та номер заявки) або надсилай звернення з Дія.Підпис.</p>
+      <div class="btn-row">
+        <a id="toCourtLink" href="index.html" class="btn">⚖ Судовий Щит (83 форми)</a>
+        <a id="toBuilderLink" href="index.html?open_builder=1" class="btn">📄 Конструктор заяв</a>
+        <a id="toDoorLink" href="door.html" class="btn">🚪 Дії біля дверей / ЖКГ</a>
+        <a id="toRoadLink" href="road-shield.html" class="btn">🚗 Дорожній Щит (Водій)</a>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 3: ТОЧКА ОПОРИ -->
+    <section id="support">
+      <h2>🔥 Точка Опори (1 рука + голос)</h2>
+      <p>Ти не обмежений обставинами: перетвори свій досвід, ремесло чи пораду для дитини на власний веб-інструмент за пару хвилин.</p>
+
+      <a href="maysternya_tvortsya.html" class="btn btn-primary">🔥 Відкрити Майстерню Творця (Голос + ШІ)</a>
+      <a href="pryklady_opory.html" class="btn" style="display:block; width:100%;">✨ Подивитися і поклацати живі приклади</a>
+    </section>
+  </div>
+
+  <script>
+    (function() {
+      // Динамічна прив'язка до beta.html або index.html без втрати прогресу
+      try {
+        const p = new URLSearchParams(window.location.search || '');
+        const from = p.get('from');
+        if (from === 'beta' || from === 'index') {
+          sessionStorage.setItem('sz_main_page', from + '.html');
+        } else if ((document.referrer || '').toLowerCase().includes('beta.html')) {
+          sessionStorage.setItem('sz_main_page', 'beta.html');
+        }
+        const mainPage = sessionStorage.getItem('sz_main_page') || 'index.html';
+        const tag = mainPage.replace('.html', '');
+        const cLink = document.getElementById('toCourtLink');
+        const bLink = document.getElementById('toBuilderLink');
+        const dLink = document.getElementById('toDoorLink');
+        const rLink = document.getElementById('toRoadLink');
+        if (cLink) cLink.href = mainPage;
+        if (bLink) bLink.href = mainPage + '?open_builder=1';
+        if (dLink) dLink.href = 'door.html?from=' + encodeURIComponent(tag);
+        if (rLink) rLink.href = 'road-shield.html?from=' + encodeURIComponent(tag);
+      } catch (e) {}
+
+      const bigBtn = document.getElementById('toggleBig');
+      bigBtn.addEventListener('click', () => {
+        document.body.classList.toggle('big-ui');
+        bigBtn.classList.toggle('active');
+      });
+
+      const timerBtn = document.getElementById('timerBtn');
+      let timerId = null;
+      timerBtn.addEventListener('click', () => {
+        if (timerId) return;
+        let sec = 15;
+        timerBtn.textContent = `⏳ Залишилось: ${sec} с`;
+        timerId = setInterval(() => {
+          sec--;
+          if (sec > 0) {
+            timerBtn.textContent = `⏳ Залишилось: ${sec} с`;
+          } else {
+            clearInterval(timerId);
+            timerId = null;
+            timerBtn.textContent = '✅ Готово! Повторити 15 с';
+          }
+        }, 1000);
+      });
+
+      const emdrBtn = document.getElementById('emdrBtn');
+      const dot = document.getElementById('emdrDot');
+      let animId = null;
+      let start = null;
+      emdrBtn.addEventListener('click', () => {
+        if (animId) {
+          cancelAnimationFrame(animId);
+          animId = null;
+          emdrBtn.textContent = '▶ Рух точки';
+          return;
+        }
+        emdrBtn.textContent = '⏹ Зупинити';
+        start = performance.now();
+        function step(now) {
+          const elapsed = (now - start) / 1000;
+          if (elapsed >= 30) {
+            animId = null;
+            emdrBtn.textContent = '✅ Завершено (30 с)';
+            return;
+          }
+          const trackW = dot.parentElement.clientWidth - 34;
+          const pos = (Math.sin(elapsed * 3) + 1) / 2 * trackW + 5;
+          dot.style.left = pos + 'px';
+          animId = requestAnimationFrame(step);
+        }
+        animId = requestAnimationFrame(step);
+      });
+
+      const words = [
+        'ТЕПЛИЙ ХЛІБ', 'ТИХИЙ БЕРЕГ', 'СВІЖА ТРАВА', 'ЧИСТЕ НЕБО',
+        'ДЕРЕВ’ЯНИЙ СТІЛ', 'РАНКОВА КАВА', 'СОНЯЧНИЙ ЗАЙЧИК', 'М’ЯКИЙ ПЛЕД',
+        'ЗАПАХ ХВОЇ', 'ТЕПЛИЙ ЧАЙ З М’ЯТОЮ', 'ПІСЧАНА СТЕЖКА', 'ТИХИЙ ДОЩ ЗА ВІКНОМ',
+        'СПІЛА ЧЕРЕШНЯ', 'ЧИСТА ДЖЕРЕЛЬНА ВОДА', 'СВІЖА ПОСТІЛЬ', 'ВІТЕРЕЦЬ У ЛИСТІ',
+        'ТЕПЛЕ ЯБЛУКО', 'СПОКІЙНА РІЧКА', 'ЛАГІДНЕ СОНЦЕ', 'КВІТУЧА ЛИПА',
+        'БІЛІ ХМАРИНКИ', 'ЗАТИШНА КУХНЯ', 'МЕДОВИЙ ПРЯНИК', 'ТИХИЙ САД',
+        'ВОВНЯНІ ШКАРПЕТКИ', 'ГЛАДЕНЬКИЙ КАМІНЕЦЬ', 'ЗАПАХ СІНА', 'ТЕПЛА ДОЛОНЯ',
+        'ВЕСНЯНИЙ РАНОК', 'СВІЖИЙ ОГІРОК', 'ТИХА ГАЛЯВИНА', 'ПТАШИНИЙ СПІВ',
+        'КНИЖКОВА ПОЛИЦЯ', 'СВІТЛО ВІД ЛАМПИ', 'РІВНЕ ДИХАННЯ', 'ДОМАШНІЙ ЗАТИШОК'
+      ];
+      let bag = [];
+      function nextCalmWord() {
+        if (!bag.length) {
+          bag = words.slice();
+          for (let i = bag.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [bag[i], bag[j]] = [bag[j], bag[i]];
+          }
+        }
+        return bag.pop();
+      }
+      document.getElementById('nextWordBtn').addEventListener('click', () => {
+        document.getElementById('calmWord').textContent = nextCalmWord();
+      });
+
+      document.getElementById('burnBtn').addEventListener('click', () => {
+        const note = document.getElementById('burnNote');
+        note.value = '';
+        note.placeholder = '🔥 Запис спалено. Голова вільна.';
+      });
+    })();
+  </script>
+</body>
+</html>
