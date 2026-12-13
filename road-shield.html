@@ -187,6 +187,24 @@
     padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
     z-index: 9999; display: none; max-width: 92vw; text-align: center;
   }
+/* СТАРТОВИЙ ПЕРЕМИКАЧ ДЛЯ СТРЕСОВОЇ СИТУАЦІЇ: ЗУПИНИЛИ / ПОВНИЙ ФУНКЦІОНАЛ */
+  .top-mode-switch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+  }
+  .tms-btn {
+    min-height: 52px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--border);
+    background: #fff; font-weight: 800; font-size: 0.92rem; cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
+  }
+  .tms-btn.tms-stop { border-color: #fca5a5; color: var(--danger); }
+  .tms-btn.tms-stop.active { background: var(--danger); border-color: var(--danger); color: #fff; box-shadow: 0 4px 12px rgba(185,28,28,0.28); }
+  .tms-btn.tms-full { border-color: #93c5fd; color: var(--primary); }
+  .tms-btn.tms-full.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  /* У режимі «Зупинили» ховаємо все зайве, щоб не перевантажувати водія у стресі */
+  body.stop-now-mode .safety-banner,
+  body.stop-now-mode .auth-note-box,
+  body.stop-now-mode .mode-grid { display: none !important; }
 </style>
 </head>
 <body>
@@ -202,7 +220,11 @@
 </header>
 
 <div class="container">
-
+<!-- ДВА РЕЖИМИ НА ПОЧАТКУ ЕКРАНА -->
+  <div class="top-mode-switch">
+    <button type="button" id="tmsStopBtn" class="tms-btn tms-stop active" onclick="setDriverViewMode('stop')">🚨 ЗУПИНИЛИ</button>
+    <button type="button" id="tmsFullBtn" class="tms-btn tms-full" onclick="setDriverViewMode('full')">🛡️ Повний функціонал</button>
+  </div>
   <div class="safety-banner">
     🛡️ <strong>Безпека насамперед:</strong> не виходьте на проїжджу частину без світловідбивного жилета, увімкніть «аварійку» та відео-/аудіофіксацію з салону. Не вступайте в силовий конфлікт на трасі — фіксуйте порушення на відео та у бланку документа для спокійного оскарження.
   </div>
@@ -257,7 +279,7 @@
         <br><button type="button" class="btn btn-outline" style="min-height:36px; margin-top:7px; font-size:0.8rem;" onclick="copyEl('scStop')">📋 Скопіювати фразу</button>
       </div>
       <div class="alert">
-        <strong>🪪 Ст. 35 vs Ст. 32 (водій не пішохід!):</strong> На дорозі водій пред’являє посвідчення водія, реєстраційний документ на ТЗ та поліс страхування (п. 2.1, 2.4 ПДР, ст. 35 ЗУ «Про НП» — можна у «Дії»). <strong>Пред’явити ≠ передавати в руки</strong> для утримання. Перевірка паспорта та ВОД (ст. 32 ЗУ «Про НП», ПКМУ № 560) допускається лише за наявності законних підстав і уповноважених осіб із вписаними повноваженнями.
+        <strong>🪪 Ст. 35 vs Ст. 32 (водій не пішохід!):</strong> На дорозі водій пред’являє посвідчення водія, реєстраційний документ на ТЗ та поліс страхування (п. 2.1, 2.4 ПДР, ст. 35 ЗУ «Про НП» — у паперовій або, за бажанням, електронній формі). <strong>Пред’явити ≠ передавати в руки</strong> для утримання. Перевірка паспорта та ВОД (ст. 32 ЗУ «Про НП», ПКМУ № 560) допускається лише за наявності законних підстав і уповноважених осіб із вписаними повноваженнями.
       </div>
     </div>
 
@@ -394,7 +416,7 @@
             <tr>
               <td><strong>4. Пред’явити чи передати в руки?</strong></td>
               <td>п. 2.1, п. 2.4 ПДР України; ч. 2 ст. 16 ЗУ «Про дорожній рух».</td>
-              <td>Водій <strong>пред’являє</strong> документи (зокрема у «Дії») так, щоб можна було прочитати реквізити. Вилучення посвідчення — лише у визначених законом випадках (ст. 265¹ КУпАП).</td>
+              <td>Водій <strong>пред’являє</strong> документи (у паперовій або, за бажанням, електронній формі) так, щоб можна було прочитати реквізити. Вилучення посвідчення — лише у визначених законом випадках (ст. 265¹ КУпАП).</td>
             </tr>
             <tr>
               <td><strong>5. Чому не можна «розглядати справу усно»?</strong></td>
@@ -580,7 +602,7 @@ function calcRoadDeadline() {
   if (d.getDay() === 6) d.setDate(d.getDate() + 2);
   else if (d.getDay() === 0) d.setDate(d.getDate() + 1);
   out.style.display = 'block';
-  out.innerHTML = `⏱️ <strong>Граничний день оскарження постанови (10 днів, ст. 289 КУпАП / ст. 286 КАС): ${d.toLocaleDateString('uk-UA')}</strong>. Подавайте позов через Електронний суд або поштою з описом Ф.107.`;
+  out.innerHTML = `⏱️ <strong>Граничний день оскарження постанови (10 днів, ст. 289 КУпАП / ст. 286 КАС): ${d.toLocaleDateString('uk-UA')}</strong>. Оберіть зручний спосіб подачі: Укрпоштою (цінним листом з описом Ф.107), нарочно в канцелярію суду (2 примірники) або, за бажанням, через Електронний кабінет.`;
 }
 
 function sendToCourtShield(tplKey) {
@@ -614,6 +636,16 @@ function sendToCourtShield(tplKey) {
 loadRoadState();
 updateRoadRegion();
 renderSignFormula();
+  function setDriverViewMode(mode) {
+  const isStop = mode === 'stop';
+  document.body.classList.toggle('stop-now-mode', isStop);
+  document.getElementById('tmsStopBtn')?.classList.toggle('active', isStop);
+  document.getElementById('tmsFullBtn')?.classList.toggle('active', !isStop);
+  if (isStop) {
+    switchRoadMode('m-emerg', document.getElementById('btn-m-emerg'));
+  }
+}
+setDriverViewMode('stop');
 </script>
 </body>
 </html>
