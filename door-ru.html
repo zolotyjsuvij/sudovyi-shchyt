@@ -892,7 +892,8 @@
 
         <div class="export-primary">
           <button type="button" class="btn btn-primary" onclick="copyDoc()">📋 Копировать</button>
-          <button type="button" class="btn btn-accent" onclick="window.print()">🖨️ Печать / PDF</button>
+          <button type="button" class="btn btn-primary" onclick="openDoorPreview('ru')">👁️ Предпросмотр, Редактор и Печать (А4)</button>
+          <button type="button" class="btn btn-accent" onclick="shareDoorAsFile('ru')">📤 Отправить файл (.DOC) в чат</button>
         </div>
         <div class="export-secondary">
           <button type="button" class="btn btn-outline" onclick="downloadDocWord()">📄 .DOC</button>
@@ -2037,5 +2038,37 @@ initResponsiveTables();
 syncCourtShieldLink();
 syncSharedCallLog();
 </script>
+
+<script>
+function openDoorPreview(lang) {
+  const area = document.getElementById('printArea');
+  if (!area || !area.innerHTML.trim()) return;
+  const docKey = 'door_ru_' + (document.getElementById('docType')?.value || 'doc');
+  try {
+    localStorage.setItem('sz_doc_preview_payload_ru', JSON.stringify({
+      html: area.innerHTML,
+      filename: 'Spokojnaya_Zashchita_' + docKey + '.doc',
+      docKey: docKey,
+      backUrl: window.location.pathname.split('/').pop() || 'door-ru.html'
+    }));
+  } catch (e) {}
+  window.location.href = 'doc-preview-ru.html';
+}
+async function shareDoorAsFile(lang) {
+  const area = document.getElementById('printArea');
+  if (!area || !area.innerHTML.trim()) return;
+  const fname = 'Spokojnaya_Zashchita_' + (document.getElementById('docType')?.value || 'doc') + '.doc';
+  const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>@page Section1{size:210mm 297mm;margin:20mm 10mm 20mm 30mm;}div.Section1{page:Section1;font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4;color:#000;}</style></head><body><div class="Section1">${area.innerHTML}</div></body></html>`;
+  const blob = new Blob(['\uFEFF', wordHtml], { type: 'application/msword' });
+  const file = new File([blob], fname, { type: 'application/msword' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: fname }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  if (typeof showToast === 'function') showToast('Файл .DOC скачан — прикрепите его в чат!');
+}
+</script>
+
 </body>
 </html>
