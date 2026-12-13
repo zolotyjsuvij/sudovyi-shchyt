@@ -2207,11 +2207,11 @@
           </label>
         </div>
 
-        <div class="tg-box" style="background:#f0fdfa; border-color:#5eead4;">
-          <strong>📤 Поділитися документом напряму в додаток (Telegram / Viber / Друк):</strong>
+        <div class="tg-box" style="background:#eff6ff; border-color:#3b82f6;">
+          <strong>📄 Попередній перегляд А4, Редактор і Відправка файлу (.DOC):</strong>
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
-            <button type="button" class="btn btn-accent btn-sm" style="flex:1;" onclick="shareDocNative()">📤 Поділитися в додаток (Telegram / Viber)</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="copyDoc()">📋 Копіювати текст</button>
+            <button type="button" class="btn btn-primary" style="flex:2; min-width:210px;" onclick="openDocPreviewPage('uk')">👁️ Відкрити Попередній перегляд, Редактор і Друк (А4)</button>
+            <button type="button" class="btn btn-accent" style="flex:1; min-width:170px;" onclick="shareDocAsFile('uk')">📤 Надіслати файл (.DOC) у чат</button>
           </div>
         </div>
 
@@ -2261,8 +2261,6 @@
           <button type="button" class="btn btn-accent" onclick="printCleanDoc()">🖨️ Друк / PDF</button>
           <button type="button" class="btn btn-warn" onclick="openF107Modal()">✉️ Опис Ф.107 (Укрпошта)</button>
           <button type="button" class="btn btn-outline" onclick="downloadDocWord()">📄 .DOC (Word)</button>
-          <button type="button" class="btn btn-outline" onclick="downloadTxt()">📝 .TXT</button>
-          <button type="button" class="btn btn-outline" onclick="sendEmail()">📧 Email</button>
           <button type="button" class="btn btn-purple" onclick="openPrintShopGuide()">🏪 Інструкція для друкарні</button>
         </div>
         <div style="margin-top:8px; padding:8px 11px; border-radius:8px; background:#eff6ff; border:1px solid #93c5fd; font-size:0.8rem; color:#1e3a8a; line-height:1.42;">
@@ -9887,6 +9885,49 @@ function openAnchorCalm() {
     const el = document.getElementById('sec-recovery');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, 60);
+}
+
+
+function openDocPreviewPage(lang) {
+  const area = document.getElementById('printArea');
+  if (!area || !area.innerHTML.trim()) {
+    if (typeof showToast === 'function') showToast('Спочатку сформуйте документ.');
+    return;
+  }
+  const docKey = (document.getElementById('docType')?.value || 'doc');
+  const fname = 'Sudovyi_Shchyt_' + docKey + '.doc';
+  try {
+    localStorage.setItem('sz_doc_preview_payload_' + lang, JSON.stringify({
+      html: area.innerHTML,
+      filename: fname,
+      docKey: docKey,
+      backUrl: window.location.pathname.split('/').pop() || 'beta.html'
+    }));
+  } catch (e) {}
+  window.location.href = 'doc-preview.html?lang=' + lang;
+}
+
+async function shareDocAsFile(lang) {
+  const area = document.getElementById('printArea');
+  if (!area || !area.innerHTML.trim()) return;
+  const docKey = (document.getElementById('docType')?.value || 'doc');
+  const fname = (lang === 'ru' ? 'Sudebnyi_Shchit_' : 'Sudovyi_Shchyt_') + docKey + '.doc';
+  const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>@page Section1{size:210mm 297mm;margin:20mm 10mm 20mm 30mm;}div.Section1{page:Section1;font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4;color:#000;}.doc-canon-tbl{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:14pt;font-size:10.5pt;line-height:1.32;}.doc-canon-tbl td{vertical-align:top;word-wrap:break-word;}.doc-title{text-align:center;font-weight:bold;font-size:13.5pt;text-transform:uppercase;margin:12pt 0 4pt;}.doc-subtitle{text-align:center;font-weight:bold;font-size:11.5pt;margin:0 0 12pt;}.doc-sec{font-weight:bold;font-size:12pt;margin:10pt 0 5pt;text-indent:12.5mm;}.doc-p{text-align:justify;margin:0 0 6pt;text-indent:12.5mm;}.doc-p.no-indent{text-indent:0;}.doc-ask-title{font-weight:bold;text-align:center;margin:12pt 0 6pt;text-transform:uppercase;}.doc-list{margin:4pt 0 8pt;padding-left:18pt;}.doc-list li{text-align:justify;margin-bottom:4pt;}.doc-sign-table{width:100%;border-collapse:collapse;margin-top:18pt;font-size:12pt;}.doc-sign-table td{border:none;vertical-align:bottom;padding:4pt 0;}.doc-sign-table td:last-child{text-align:right;}</style></head><body><div class="Section1">${area.innerHTML}</div></body></html>`;
+  const blob = new Blob(['\uFEFF', wordHtml], { type: 'application/msword' });
+  const file = new File([blob], fname, { type: 'application/msword' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: fname });
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  if (typeof showToast === 'function') showToast(lang === 'ru' ? 'Файл .DOC скачан — прикрепите его в чат!' : 'Файл .DOC завантажено — прикріпіть його у чат!');
 }
 
 </script>
