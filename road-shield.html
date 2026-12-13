@@ -38,7 +38,7 @@
     text-align: center;
   }
   header h1 { margin: 0 0 4px; font-size: 1.2rem; }
-  header p { margin: 0 auto; max-width: 760px; color: #cbd5e1; font-size: 0.82rem; }
+  header p { margin: 0 auto; max-width: 780px; color: #cbd5e1; font-size: 0.82rem; }
   .top-links {
     display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
     margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.14);
@@ -46,12 +46,18 @@
   .top-pill {
     color: #e2e8f0; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
     border-radius: 999px; padding: 4px 10px; font-size: 0.76rem; font-weight: 700; text-decoration: none;
+    cursor: pointer; font-family: inherit;
   }
+  .top-pill:hover { background: rgba(255,255,255,0.2); }
   .container { max-width: 980px; margin: 0 auto; padding: 12px; }
 
   .safety-banner {
     background: #fefce8; border: 1.5px solid #facc15; border-left: 5px solid #ca8a04;
     border-radius: 10px; padding: 9px 12px; margin-bottom: 12px; font-size: 0.84rem; color: #713f12;
+  }
+  .auth-note-box {
+    background: #eff6ff; border: 1.5px solid #60a5fa; border-left: 5px solid #1e3a8a;
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.84rem; color: #0f172a;
   }
 
   .city-strip {
@@ -64,7 +70,6 @@
   }
   .city-strip select { flex: 1; min-width: 175px; font-weight: 700; color: var(--primary); }
 
-  /* 3 РЕЖИМИ РОБОТИ ВОДІЯ */
   .mode-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 9px; margin-bottom: 14px;
@@ -188,24 +193,27 @@
 
 <header>
   <h1>🚗 ДОРОЖНІЙ ЩИТ — Правовий навігатор водія</h1>
-  <p>Блокпости (ПКМУ № 1456), ст. 35 vs ст. 32, заборона «усного» розгляду, підпис із застереженням + жетон № та оскарження вдома у 2 примірниках.</p>
+  <p>Блокпости (ПКМУ № 1456), ст. 35 vs ст. 32, заборона «усного» розгляду, підпис із застереженням + жетон № та оскарження у 2 примірниках.</p>
   <div class="top-links">
-    <a class="top-pill" href="beta.html">⚖️ Судовий Щит (83 форми)</a>
-    <a class="top-pill" href="door.html">🚪 Спокійний Захист</a>
-    <a class="top-pill" href="doc-preview.html">📄 Редактор А4</a>
+    <a id="navCourtShield" class="top-pill" href="index.html" onclick="goCourtShield(event, '')">⚖️ Судовий Щит (83 форми)</a>
+    <a id="navDoorShield" class="top-pill" href="door.html" onclick="goDoorPage(event)">🚪 Спокійний Захист</a>
+    <a id="navPreviewShield" class="top-pill" href="doc-preview.html">📄 Редактор А4</a>
   </div>
 </header>
 
 <div class="container">
 
   <div class="safety-banner">
-    🛡️ <strong>Безпека насамперед:</strong> не виходьте на проїжджу частину без світловідбивного жилета, увімкніть «аварійку» та відео-/аудіофіксацію з салону. Не вступайте в силовий конфлікт на трасі — фіксуйте порушення на відео та у бланку документа для спокійного скасування вдома.
+    🛡️ <strong>Безпека насамперед:</strong> не виходьте на проїжджу частину без світловідбивного жилета, увімкніть «аварійку» та відео-/аудіофіксацію з салону. Не вступайте в силовий конфлікт на трасі — фіксуйте порушення на відео та у бланку документа для спокійного оскарження.
   </div>
 
-  <!-- ВИБІР РЕГІОНУ ДЛЯ ЕКСТРЕНОГО ЗВ'ЯЗКУ З ГУНП -->
+  <div class="auth-note-box">
+    🪪 <strong>Повноваження поліції та ТЦК (обов’язково перевіряйте на місці):</strong> самого лише <strong>військового квитка</strong> чи форми недостатньо. Поліцейський пред’являє <strong>службове посвідчення</strong> та називає ПІБ, посаду, звання й номер жетона (ч. 3 ст. 18, ст. 35 ЗУ «Про Нацполіцію»). Представники ТЦК / групи оповіщення / блокпоста (Порядок КМУ № 1456) зобов’язані мати <strong>службове посвідчення</strong> та <strong>документи з вписаними ПІБ і повноваженнями</strong> (наказ/розпорядження керівника чи коменданта на проведення перевірки/оповіщення).
+  </div>
+
   <div class="city-strip">
     <strong style="font-size:0.86rem; color:var(--primary);">📍 Регіон зупинки:</strong>
-    <select id="roadCity" onchange="updateRoadRegion()">
+    <select id="roadCity" onchange="updateRoadRegion(); saveRoadState();">
       <option value="kyiv">м. Київ (ГУНП у м. Києві)</option>
       <option value="kyiv_obl">Київська область (ГУНП в Київській обл.)</option>
       <option value="poltava">м. Полтава та Полтавська обл.</option>
@@ -216,6 +224,132 @@
       <option value="zaporizhzhia">м. Запоріжжя та обл.</option>
       <option value="vinnytsia">м. Вінниця та обл.</option>
       <option value="other">Інший регіон України (102 / 0-800-50-02-02)</option>
+    </select>
+    <a id="gunpQuickLink" class="btn btn-warn" style="min-height:40px; padding:6px 11px; font-size:0.82rem;" href="tel:+380442719731">☎️ Чергова ГУНП</a>
+  </div>
+
+  <div class="mode-grid">
+    <button type="button" id="btn-m-emerg" class="mode-btn emerg active" onclick="switchRoadMode('m-emerg', this)">
+      <span class="m-t">🚨 1. ЕКСТРЕНИЙ РЕЖИМ (ЗАРАЗ НА ДОРОЗІ)</span>
+      <span class="m-s">Зупинили, блокпост, погрожують постановою/затриманням. Короткий скрипт на папір + підпис із жетоном.</span>
+    </button>
+    <button type="button" id="btn-m-post" class="mode-btn post" onclick="switchRoadMode('m-post', this)">
+      <span class="m-t">📩 2. ПІСЛЯ ОТРИМАННЯ ПОСТАНОВИ / ШТРАФУ</span>
+      <span class="m-s">Дзеркальний протест у 2 примірниках, калькулятор 10 днів (ст. 286 КАС) та перехід до позову №40.</span>
+    </button>
+    <button type="button" id="btn-m-calm" class="mode-btn calm" onclick="switchRoadMode('m-calm', this)">
+      <span class="m-t">📘 3. ДОВІДНИК У СПОКОЇ (ВСІ НОРМИ)</span>
+      <span class="m-s">Блокпости ПКМУ № 1456, ст. 35 vs ст. 32, пред’явити vs передати, ст. 14² КУпАП (пошта).</span>
+    </button>
+  </div>
+
+  <!-- РЕЖИМ 1 -->
+  <div id="m-emerg" class="panel active">
+
+    <div class="step-card">
+      <div class="step-head"><span class="badge">1</span><span>Зупинка авто / Блокпост: відео + питання про повноваження і підставу</span></div>
+      <div style="font-size:0.87rem; color:var(--muted);">
+        Увімкніть камеру/диктофон (ст. 307 ЦК України). Вимагайте службове посвідчення, номер жетона та документ із вписаними ПІБ і повноваженнями (наказ коменданта за ПКМУ № 1456 або законну підставу за ст. 35 ЗУ «Про Нацполіцію»).
+      </div>
+      <div class="script-box">
+        <span class="script-tag">🗣️ Читати вголос на камеру:</span>
+        <span id="scStop">«Доброго дня. Водій здійснює відкриту відеофіксацію (ст. 307 ЦК України). Назвіть посаду, звання, ПІБ, номер жетона, пред’явіть службове посвідчення та документ із вписаними ПІБ і повноваженнями (наказ за ПКМУ № 1456 або підставу зупинки за ст. 35 ЗУ "Про Нацполіцію")».</span>
+        <br><button type="button" class="btn btn-outline" style="min-height:36px; margin-top:7px; font-size:0.8rem;" onclick="copyEl('scStop')">📋 Скопіювати фразу</button>
+      </div>
+      <div class="alert">
+        <strong>🪪 Ст. 35 vs Ст. 32 (водій не пішохід!):</strong> На дорозі водій пред’являє посвідчення водія, реєстраційний документ на ТЗ та поліс страхування (п. 2.1, 2.4 ПДР, ст. 35 ЗУ «Про НП» — можна у «Дії»). <strong>Пред’явити ≠ передавати в руки</strong> для утримання. Перевірка паспорта та ВОД (ст. 32 ЗУ «Про НП», ПКМУ № 560) допускається лише за наявності законних підстав і уповноважених осіб із вписаними повноваженнями.
+      </div>
+    </div>
+
+    <div class="step-card warn">
+      <div class="step-head"><span class="badge warn">2</span><span>Заборона «усного» розгляду та погрози «затриманням» (ст. 254, 261, 268, 279 КУпАП)</span></div>
+      <div style="font-size:0.88rem;">
+        • <strong>«Усного розгляду справи на місці» не існує:</strong> рішення оформлюється письмово (протокол за ст. 254, 256 або письмова постанова за ст. 283 КУпАП) із врученням копії (ст. 285 КУпАП) та фіксацією ваших пояснень і клопотань (ст. 268, 279 КУпАП).<br>
+        • <strong>Адмінзатримання (ст. 260–261 КУпАП):</strong> лише за наявності визначених законом підстав і з оформленням письмового протоколу затримання.
+      </div>
+      <div class="script-box">
+        <span class="script-tag">🗣️ Якщо кажуть «розглянемо усно на місці» або «затримаємо»:</span>
+        <span id="scOral">«Усного розгляду закон не передбачає. Вимагаю письмового оформлення за ст. 254, 256, 268, 279, 283 КУпАП, фіксації моїх заперечень, клопотання про захисника та видачі копії. Для затримання — підстава за ст. 260 і протокол за ст. 261 КУпАП».</span>
+        <br><button type="button" class="btn btn-outline" style="min-height:36px; margin-top:7px; font-size:0.8rem;" onclick="copyEl('scOral')">📋 Скопіювати фразу</button>
+      </div>
+    </div>
+
+    <div class="step-card green" id="signFormulaBlock">
+      <div class="step-head"><span class="badge green">3</span><span>Як підписати на дорозі: поради щодо застережних підписів + короткий скрипт на папір</span></div>
+      <div style="font-size:0.87rem; margin-bottom:6px;">
+        <strong>Поради щодо застережного підпису на папері:</strong><br>
+        1) <strong>Прокресліть порожні рядки</strong> (Z-лінією), щоб ніхто не дописав текст після вас;<br>
+        2) <strong>Вказуйте «ПРОТЕСТ / ПІДЛЯГАЄ ОСКАРЖЕННЮ / ЗАПЕРЕЧЕННЯ»</strong> (замість слова «незгода») та <strong>номер жетона поліцейського</strong>;<br>
+        3) <strong>Пишіть коротко</strong> — на папері довго писати зазвичай не дають;<br>
+        4) <strong>Обов’язково сфотографуйте заповнений бланк</strong> до передачі та заберіть свою копію (ст. 268, 285 КУпАП).
+      </div>
+
+      <div class="formula-pills">
+        <button type="button" class="f-pill active" onclick="pickFormula('short_protest', this)">⚡ Короткий 1: ПРОТЕСТ (на папір)</button>
+        <button type="button" class="f-pill" onclick="pickFormula('short_objection', this)">⚡ Короткий 2: ЗАПЕРЕЧЕННЯ + адвокат</button>
+        <button type="button" class="f-pill" onclick="pickFormula('short_no_proof', this)">⚡ Короткий 3: Без доказів ст. 251</button>
+        <button type="button" class="f-pill" onclick="pickFormula('full_protest', this)">📜 Повніший: ПРОТЕСТ + права</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="fg">
+          <label for="badgeNumInput">Номер жетона поліцейського (обов’язково!):</label>
+          <input type="text" id="badgeNumInput" placeholder="Напр.: 0014582 (або «жетон не пред’явлено»)" oninput="renderSignFormula(); saveRoadState();">
+        </div>
+        <div class="fg">
+          <label for="copNameInput">ПІБ та посада інспектора:</label>
+          <input type="text" id="copNameInput" placeholder="Напр.: лейтенант поліції Коваленко О.П." oninput="renderSignFormula(); saveRoadState();">
+        </div>
+      </div>
+
+      <div class="script-box" style="border-left-color:#0f766e; background:#f0fdfa;">
+        <span class="script-tag" style="color:#0f766e;">✍️ Короткий текст для запису ручкою на папері перед підписом:</span>
+        <strong id="finalSignText"></strong>
+        <br>
+        <div class="btn-row">
+          <button type="button" class="btn btn-accent" style="min-height:38px; font-size:0.82rem;" onclick="copyEl('finalSignText')">📋 Скопіювати на папір</button>
+          <button type="button" class="btn btn-primary" style="min-height:38px; font-size:0.82rem;" onclick="sendToCourtShield('pdr_pozov_40')">📄 Перейти в Конструктор (Форма №40) →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" id="sosCallBlock">
+      <div class="step-head"><span class="badge">4</span><span>Авто заблокували / критична ситуація: екстрений виклик ГУНП та 102</span></div>
+      <div class="script-box" style="border-left-color:#b91c1c; background:#fef2f2;">
+        <span class="script-tag" style="color:#b91c1c;">📞 Текст для диспетчера ГУНП / 102:</span>
+        <span id="sosDispatcherScript"></span>
+        <br><button type="button" class="btn btn-danger" style="min-height:38px; margin-top:8px; font-size:0.82rem;" onclick="copyEl('sosDispatcherScript')">📋 Скопіювати текст дзвінка</button>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-danger" href="tel:102">🚔 Подзвонити 102</a>
+        <a id="gunpMainBtn" class="btn btn-warn" href="tel:+380442719731">☎️ Чергова ГУНП</a>
+        <a class="btn btn-primary" href="tel:0800500202">📞 0-800-50-02-02 (НПУ)</a>
+        <a class="btn btn-outline" href="tel:0800213103">⚖️ 0-800-213-103 (БПД)</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- РЕЖИМ 2 -->
+  <div id="m-post" class="panel">
+    <div class="card">
+      <h2>📩 Дії після отримання постанови / протоколу (у 2 примірниках)</h2>
+      <div class="alert warn">
+        <strong>⏱️ Строк оскарження постанови — 10 календарних днів</strong> з дня вручення або отримання копії постанови (ст. 289 КУпАП, ч. 2 ст. 286 КАС України). Орієнтовна ставка судового збору за позовом за ст. 286 КАС у 2026 р. — <b>0,2 ПМ (665,60 грн; у ЄСІТС зі знижкою 20% — 532,48 грн)</b>, якщо ви не звільнені від сплати збору за законом (ст. 5, 8 ЗУ «Про судовий збір»).
+      </div>
+
+      <div class="form-grid">
+        <div class="fg">
+          <label for="postDocDate">Дата винесення / отримання постанови:</label>
+          <input type="date" id="postDocDate" onchange="calcRoadDeadline(); saveRoadState();">
+        </div>
+        <div class="fg">
+          <label for="postDocNum">Серія та № постанови / протоколу:</label>
+          <input type="text" id="postDocNum" placeholder="Напр.: ЕАС № 1234567" oninput="saveRoadState()">
+        </div>
+        <div class="fg">
+          <label for="postSum">Сума штрафу (грн):</label>
+          <inher">Інший регіон України (102 / 0-800-50-02-02)</option>
     </select>
     <a id="gunpQuickLink" class="btn btn-warn" style="min-height:40px; padding:6px 11px; font-size:0.82rem;" href="tel:+380442719731">☎️ Чергова ГУНП</a>
   </div>
