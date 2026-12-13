@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Єдиний Щит: Спокій, Захист, Точка Опори (1 рука + голос)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --success: #22c55e;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --purple: #a78bfa;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 14px 14px 96px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.5; font-size: 16px;
+  }
+  h1 { font-size: 21px; margin: 0 0 8px; line-height: 1.25; }
+  p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
+
+  .sos-bar { display: flex; gap: 6px; margin-bottom: 14px; }
+  .sos-link {
+    flex: 1; text-align: center; padding: 9px 4px; border-radius: 10px;
+    background: rgba(239, 68, 68, 0.16); color: #fca5a5;
+    text-decoration: none; font-weight: 700; font-size: 12.5px;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+  }
+
+  .resp-banner {
+    background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4);
+    border-left: 4px solid var(--warn); border-radius: 12px;
+    padding: 11px 12px; margin-bottom: 14px; font-size: 13.5px; color: #fde68a; line-height: 1.45;
+  }
+
+  .hub-btn {
+    width: 100%; text-align: left; padding: 18px 16px; margin-bottom: 12px;
+    border-radius: var(--radius); border: 1px solid #334155;
+    background: var(--card); color: #fff; cursor: pointer;
+    display: flex; align-items: center; gap: 14px; transition: 0.15s; font-family: inherit;
+  }
+  .hub-btn:active { transform: scale(0.98); }
+  .hub-icon { font-size: 30px; flex-shrink: 0; }
+  .hub-title { font-size: 17px; font-weight: 800; display: block; margin-bottom: 3px; }
+  .hub-desc { font-size: 13.5px; color: var(--muted); display: block; }
+  .hub-danger { border-left: 5px solid var(--danger); }
+  .hub-calm { border-left: 5px solid var(--accent); }
+  .hub-power { border-left: 5px solid var(--success); }
+
+  .card {
+    background: var(--card); border-radius: var(--radius);
+    padding: 15px; margin-bottom: 13px; border: 1px solid #334155;
+  }
+  .card-title { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; color: #fff; }
+  .badge {
+    display: inline-block; padding: 3px 8px; border-radius: 6px;
+    font-size: 12px; font-weight: 700; background: rgba(56, 189, 248, 0.15);
+    color: var(--accent); margin-bottom: 8px;
+  }
+
+  .btn {
+    width: 100%; padding: 14px; border: none; border-radius: 12px;
+    font-size: 15.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    background: var(--accent); color: #020617; margin-top: 8px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-success { background: var(--success); color: #020617; }
+  .btn-purple { background: var(--purple); color: #020617; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .btn-row .btn { flex: 1; min-width: 140px; margin-top: 0; padding: 12px 10px; font-size: 14px; }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .timer-box {
+    text-align: center; padding: 16px; background: #0f172a;
+    border-radius: 12px; margin: 10px 0; border: 1px dashed var(--accent);
+  }
+  .timer-count { font-size: 34px; font-weight: 800; color: var(--accent); }
+  .emdr-track {
+    position: relative; height: 52px; background: #0f172a;
+    border-radius: 26px; overflow: hidden; margin: 10px 0; border: 1px solid #334155;
+  }
+  .emdr-dot {
+    position: absolute; top: 6px; left: 8px; width: 40px; height: 40px;
+    border-radius: 50%; background: var(--success); box-shadow: 0 0 12px var(--success);
+  }
+  @keyframes slideDot {
+    0% { left: 8px; }
+    50% { left: calc(100% - 48px); }
+    100% { left: 8px; }
+  }
+  .emdr-running { animation: slideDot 2.4s ease-in-out infinite; }
+  .word-display {
+    font-size: 24px; font-weight: 800; text-align: center;
+    color: var(--warn); padding: 14px; background: #0f172a;
+    border-radius: 12px; margin: 10px 0; letter-spacing: 1px;
+  }
+
+  .scenario-btn {
+    width: 100%; text-align: left; padding: 13px; margin-bottom: 9px;
+    background: var(--card); border: 1.5px solid #334155; border-radius: 12px;
+    color: #fff; cursor: pointer; font-family: inherit;
+  }
+  .scenario-btn.selected { border-color: var(--success); background: rgba(34, 197, 94, 0.12); }
+  .field-wrap { margin-bottom: 12px; }
+  .field-label { display: block; font-size: 13.5px; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
+  .voice-field {
+    width: 100%; padding: 13px; border-radius: 10px; border: 1.5px solid #475569;
+    background: #0f172a; color: #fff; font-size: 15.5px; font-family: inherit;
+  }
+  .voice-field:focus { outline: none; border-color: var(--success); }
+  .prompt-box {
+    background: #020617; padding: 13px; border-radius: 10px;
+    font-size: 13.5px; color: #cbd5e1; border: 1px solid #334155;
+    white-space: pre-wrap; margin-top: 10px; line-height: 1.48;
+  }
+
+  .mission-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px;
+    background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+    margin-bottom: 7px; cursor: pointer; font-size: 13.5px;
+  }
+  .mission-item input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: #22c55e; }
+  .mission-item.done { border-color: var(--success); color: #86efac; }
+
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #020617; border-top: 1px solid #1e293b;
+    display: flex; padding: 8px; gap: 6px; z-index: 100;
+  }
+  .nav-btn {
+    flex: 1; padding: 12px 4px; border: none; border-radius: 10px;
+    background: var(--card); color: var(--text);
+    font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .nav-btn.active { background: var(--accent); color: #020617; }
+  .toast {
+    position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
+    background: #f8fafc; color: #0f172a; padding: 10px 16px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 700; display: none; z-index: 999; text-align: center;
+  }
+</style>
+</head>
+<body>
+
+  <div class="sos-bar">
+    <a href="tel:7333" class="sos-link">📞 7333 (24/7)</a>
+    <a href="tel:0800332029" class="sos-link">📞 0 800 33 20 29 (УВФ)</a>
+    <a href="tel:1545" class="sos-link">📞 1545 (Урядова)</a>
+  </div>
+
+  <!-- ЕКРАН 0: ГОЛОВНИЙ ХАБ -->
+  <div id="scr-hub" class="screen active">
+    <h1>🛡️ Обери, що потрібно зараз</h1>
+    <p>Почни з простого — один дотик до потрібного інструменту. Розширюй можливості у своєму темпі:</p>
+
+    <div class="resp-banner">
+      <strong>🧭 Головне правило:</strong> захист прав і відновлення починаються з <b>особистої відповідальності</b> за кожну дію, підпис, передачу копій і договір. Розраховуй свої сили й спирайся насамперед на себе — тільки сама людина може реально собі допомогти.
+    </div>
+
+    <button type="button" class="hub-btn hub-calm" onclick="goScreen('calm', 1)">
+      <span class="hub-icon">⚓</span>
+      <div>
+        <span class="hub-title">1. Якір Спокою (15–30 сек)</span>
+        <span class="hub-desc">Тілесні техніки: тиск на повіки, EMDR-точка, панорамний зір, сон без тривоги</span>
+      </div>
+    </button>
+
+    <button type="button" class="hub-btn hub-danger" onclick="goScreen('law', 2)">
+      <span class="hub-icon">⚖️</span>
+      <div>
+        <span class="hub-title">2. Правовий захист (Суд, ЖКГ, Банк, ТЦК)</span>
+        <span class="hub-desc">Протокол біля дверей, скасування наказу, 83 форми, дзвінки/email без принтера</span>
+      </div>
+    </button>
+
+    <button type="button" class="hub-btn hub-power" onclick="goScreen('power', 3)">
+      <span class="hub-icon">🔥</span>
+      <div>
+        <span class="hub-title">3. Точка Опори (1 рука + голос)</span>
+        <span class="hub-desc">Передай досвід побратиму, зроби листівку сім’ї, калькулятор ремесла чи квест дитині</span>
+      </div>
+    </button>
+
+    <!-- Скринька побажань -->
+    <div class="card" style="margin-top:14px; border-color:#6d28d9;">
+      <div class="card-title">📬 Скринька побажань (для розробника)</div>
+      <p style="font-size:13px;">Чого вам не вистачило? Запишіть і збережіть файл <code>pobazhannia.txt</code> (100% приватно, без серверів):</p>
+      <textarea id="hubWishInput" class="voice-field" style="min-height:64px;" placeholder="Напишіть або надиктуйте голосом, що додати..."></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn btn-purple" onclick="addHubWish()">➕ Зберегти</button>
+        <button type="button" class="btn btn-success" onclick="downloadHubWishes()">💾 Файл (.txt)</button>
+      </div>
+      <div id="hubWishList" style="margin-top:8px; font-size:13px; color:#cbd5e1;"></div>
+    </div>
+  </div>
+
+  <!-- ЕКРАН 1: ЯКІР СПОКОЮ -->
+  <div id="scr-calm" class="screen">
+    <h1>⚓ Якір Спокою</h1>
+    <p>Коли серце калатає — думати марно. Заспокой спершу тіло (15–30 секунд):</p>
+
+    <div class="card">
+      <span class="badge">15 секунд · Пульс вниз</span>
+      <div class="card-title">1. М’який тиск на повіки (Рефлекс Ашнера)</div>
+      <p>Закрий очі й легко (без болю) натисни подушечками пальців на повіки на 15 секунд — блукаючий нерв загальмує пульс.</p>
+      <div class="timer-box">
+        <div id="eye-timer" class="timer-count">15</div>
+        <div id="eye-status">Натисни старт і закрий очі</div>
+      </div>
+      <button type="button" class="btn" onclick="startEyeTimer()">▶️ Старт 15 секунд</button>
+    </div>
+
+    <div class="card">
+      <span class="badge">30 секунд · Стоп флешбек</span>
+      <div class="card-title">2. Стеження очима (принцип EMDR)</div>
+      <p>Тримай голову <b>рівно</b>. Слідкуй лише очима за зеленою точкою зліва направо.</p>
+      <div class="emdr-track"><div id="emdr-dot" class="emdr-dot"></div></div>
+      <button type="button" id="emdr-btn" class="btn btn-outline" onclick="toggleEmdr()">▶️ Увімкнути рух точки</button>
+    </div>
+
+    <div class="card">
+      <span class="badge">Миттєво · Зняття напруги</span>
+      <div class="card-title">3. Панорамний зір + розтискання щелепи</div>
+      <p>1. Опусти язик на дно рота і злегка розтисни зуби.<br>
+         2. Дивись прямо, але розшир погляд так, щоб одночасно бачити стіни зліва і справа — мозок вимкне тунельну загрозу.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">Перед сном · Зупинка думок</span>
+      <div class="card-title">4. Перемішування картинок (для засинання)</div>
+      <p>Натискай кнопку й уявляй кожен нейтральний образ на 3 секунди — це збиває нічні думки.</p>
+      <div id="sleep-word" class="word-display">ТЕПЛИЙ ХЛІБ</div>
+      <button type="button" class="btn btn-outline" onclick="nextSleepWord()">🔄 Наступний образ</button>
+    </div>
+
+    <div class="card">
+      <span class="badge">100% приватно · Нікуди не передається</span>
+      <div class="card-title">5. Вивантаження голови перед сном</div>
+      <textarea id="calmBurnArea" class="voice-field" style="min-height:70px;" placeholder="Надиктуй голосом те, що тисне, і спали запис..."></textarea>
+      <button type="button" class="btn btn-danger" onclick="burnCalmNote()">🔥 Спалити запис</button>
+    </div>
+  </div>
+
+  <!-- ЕКРАН 2: ПРАВОВИЙ ЗАХИСТ -->
+  <div id="scr-law" class="screen">
+    <h1>⚖️ Правовий Щит (Швидкий перехід)</h1>
+    <p>Якщо ви у лікарні без принтера — дійте <b>дзвінками</b> (фіксуйте дату, час, оператора і № заявки) та <b>електронним листом із Дія.Підпис</b>, або попросіть лікаря/персонал роздрукувати 2 примірники.</p>
+
+    <div class="card">
+      <div class="card-title">🚪 Стоять під дверима / відключили світло, газ, воду</div>
+      <p>Камера, перевірка бригади, фраза-протест, телефонний марафон із журналом.</p>
+      <a class="btn" href="door.html">🚪 Відкрити «Біля дверей» (door.html)</a>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚖️ Повний «Судовий Щит» (83 форми + Сканер + ТЦК/ВЛК)</div>
+      <p>Суд, арешт карток (2 МЗП), банки, ЖКГ, Навігатор 2.0 для близьких, Сканер договорів.</p>
+      <a class="btn btn-success" href="beta.html">⚖️ Відкрити «Судовий Щит» (beta.html)</a>
+    </div>
+  </div>
+
+  <!-- ЕКРАН 3: ТОЧКА ОПОРИ (1 РУКА + ГОЛОС, БЕЗ КВАДРАТНИХ ДУЖОК) -->
+  <div id="scr-power" class="screen">
+    <h1>🔥 Точка Опори (1 рука + голос)</h1>
+    <p>ШІ не забирає роботу в людини — він бере на себе рутину, щоб ти міг швидко реалізувати свою ідею голосом. Обери сценарій і надиктуй відповіді через 🎙️ на клавіатурі:</p>
+
+    <button type="button" class="scenario-btn selected" onclick="selectScenario(0, this)">
+      <div class="card-title">🤝 1. Пам’ятка для побратима в шпиталі</div>
+      <div style="font-size:13px; color:#94a3b8;">Передай свій досвід ВЛК/лікування тим, хто тільки потрапив у палату</div>
+    </button>
+    <button type="button" class="scenario-btn" onclick="selectScenario(1, this)">
+      <div class="card-title">💛 2. «Перекладач» для дружини / рідних</div>
+      <div style="font-size:13px; color:#94a3b8;">Поясни без важких розмов, чому ти реагуєш на шум чи мовчиш</div>
+    </button>
+    <button type="button" class="scenario-btn" onclick="selectScenario(2, this)">
+      <div class="card-title">🛠️ 3. Секрети мого ремесла (для новачків)</div>
+      <div style="font-size:13px; color:#94a3b8;">Зроби калькулятор чи чек-лист зі своєї мирної професії</div>
+    </button>
+    <button type="button" class="scenario-btn" onclick="selectScenario(3, this)">
+      <div class="card-title">👶 4. Квест або казка для дитини від тата</div>
+      <div style="font-size:13px; color:#94a3b8;">Іменна гра на 5–10 хв із твоїми теплими підказками</div>
+    </button>
+    <button type="button" class="scenario-btn" onclick="selectScenario(4, this)">
+      <div class="card-title">⏳ 5. Сімейна капсула часу для дитини</div>
+      <div style="font-size:13px; color:#94a3b8;">Листи й поради від тата на 10, 14 та 18 років</div>
+    </button>
+    <button type="button" class="scenario-btn" onclick="selectScenario(5, this)">
+      <div class="card-title">😄 6. Анти-нудьга для палати (гумор без пафосу)</div>
+      <div style="font-size:13px; color:#94a3b8;">Симулятор ідеальної риболовлі, калькулятор шашлику на взвод чи переговорів із ЖЕКом</div>
+    </button>
+
+    <div class="card">
+      <div class="card-title">🎙️ Надиктуй голосом (натисни поле → мікрофон 🎙️):</div>
+      <div id="dynamic-inputs"></div>
+
+      <div class="prompt-box" id="prompt-output"></div>
+
+      <button type="button" id="copy-btn" class="btn btn-success" onclick="copyPrompt()">📋 Скопіювати готове завдання для ШІ</button>
+      <div class="btn-row">
+        <a class="btn btn-outline" href="https://gemini.google.com/" target="_blank" rel="noopener">🚀 Відкрити Gemini</a>
+        <a class="btn btn-outline" href="https://chatgpt.com/" target="_blank" rel="noopener">🚀 Відкрити ChatGPT</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚀 5 місій до власного сервісу на телефоні (0 грн):</div>
+      <label class="mission-item"><input type="checkbox" data-m="1" onchange="saveMissions()"><span><b>1. Голос:</b> натисни мікрофон 🎙️ на клавіатурі і заповни 2 поля вище.</span></label>
+      <label class="mission-item"><input type="checkbox" data-m="2" onchange="saveMissions()"><span><b>2. Генерація:</b> встав скопійоване завдання в Gemini або ChatGPT і отримай код <code>index.html</code>.</span></label>
+      <label class="mission-item"><input type="checkbox" data-m="3" onchange="saveMissions()"><span><b>3. Запуск на телефоні:</b> збережи код у QuickEdit як <code>index.html</code> і відкрий у браузері.</span></label>
+      <label class="mission-item"><input type="checkbox" data-m="4" onchange="saveMissions()"><span><b>4. Публікація (0 грн):</b> завантаж файл на GitHub Pages → отримай своє постійне посилання.</span></label>
+      <label class="mission-item"><input type="checkbox" data-m="5" onchange="saveMissions()"><span><b>5. Перший користувач:</b> скинь посилання дитині, дружині або побратиму!</span></label>
+    </div>
+  </div>
+
+  <!-- НИЖНЯ НАВІГАЦІЯ ПІД ВЕЛИКИЙ ПАЛЕЦЬ -->
+  <div class="bottom-nav">
+    <button type="button" class="nav-btn active" onclick="goScreen('hub', 0)">🏠 Меню</button>
+    <button type="button" class="nav-btn" onclick="goScreen('calm', 1)">⚓ Спокій</button>
+    <button type="button" class="nav-btn" onclick="goScreen('law', 2)">⚖️ Захист</button>
+    <button type="button" class="nav-btn" onclick="goScreen('power', 3)">🔥 Опора</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+<script>
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.style.display = 'block';
+    clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = 'none', 2600);
+  }
+
+  function goScreen(name, navIdx) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const el = document.getElementById('scr-' + name);
+    if (el) el.classList.add('active');
+    const btns = document.querySelectorAll('.nav-btn');
+    if (btns[navIdx]) btns[navIdx].classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // 1. Таймер Ашнера (15 сек)
+  let eyeInterval;
+  function startEyeTimer() {
+    clearInterval(eyeInterval);
+    let sec = 15;
+    const countEl = document.getElementById('eye-timer');
+    const statusEl = document.getElementById('eye-status');
+    countEl.textContent = sec;
+    statusEl.textContent = 'Очі закриті. Легкий тиск пальцями...';
+    eyeInterval = setInterval(() => {
+      sec--;
+      countEl.textContent = sec;
+      if (sec <= 0) {
+        clearInterval(eyeInterval);
+        countEl.textContent = '✓';
+        statusEl.textContent = 'Відпусти. Зроби спокійний повільний видих.';
+        try { if (navigator.vibrate) navigator.vibrate(60); } catch(e) {}
+      }
+    }, 1000);
+  }
+
+  // 2. EMDR-точка
+  let emdrActive = false;
+  function toggleEmdr() {
+    const dot = document.getElementById('emdr-dot');
+    const btn = document.getElementById('emdr-btn');
+    emdrActive = !emdrActive;
+    dot.classList.toggle('emdr-running', emdrActive);
+    btn.textContent = emdrActive ? '⏹️ Зупинити точку' : '▶️ Увімкнути рух точки';
+  }
+
+  // 3. Когнітивне перемішування для сну
+  const sleepWords = [
+    'ТЕПЛИЙ ХЛІБ', 'СТАРИЙ КОМПАС', 'ЛІСОВЕ ОЗЕРО', 'ДЕРЕВ’ЯНИЙ МІСТ',
+    'ГАРЯЧИЙ ЧАЙ', 'ДОЩ ПО ДАХУ', 'ГІРСЬКА СТЕЖКА', 'НІЧНЕ БАГАТТЯ',
+    'СПОКІЙНЕ МОРЕ', 'ДОМАШНІЙ КІТ', 'ЯБЛУНЕВИЙ САД', 'ЗОРЯНЕ НЕБО'
+  ];
+  let wordIdx = 0;
+  function nextSleepWord() {
+    wordIdx = (wordIdx + 1) % sleepWords.length;
+    document.getElementById('sleep-word').textContent = sleepWords[wordIdx];
+  }
+
+  // 4. Спалити запис
+  function burnCalmNote() {
+    const el = document.getElementById('calmBurnArea');
+    if (!el || !el.value.trim()) { showToast('Поле вже порожнє.'); return; }
+    el.style.transition = 'opacity 0.45s';
+    el.style.opacity = '0.15';
+    setTimeout(() => { el.value = ''; el.style.opacity = '1'; showToast('🔥 Запис спалено і видалено.'); }, 450);
+  }
+
+  // 5. Конструктор промптів під одну руку (6 сценаріїв)
+  const scenarios = [
+    {
+      fields: [
+        { id: 'f1', label: 'Етап (шпиталь / ВЛК / протезування)', placeholder: 'Проходження ВЛК після поранення' },
+        { id: 'f2', label: '3 головні поради побратиму', placeholder: 'Одразу фотографувати виписки, не підписувати папери не читаючи' }
+      ],
+      build: (v) => `Ти — старший веб-розробник. Створи в одному файлі index.html зручний офлайн-довідник і чек-лист для побратима на тему: «${v.f1 || 'шпиталь і ВЛК'}».\nВключи туди мій практичний досвід: «${v.f2 || 'зберігати копії всіх медичних документів'}».\nЗроби великі кнопки під одну руку, темну тему, збереження відміток у localStorage і кнопку «Поділитися в Telegram». Видай повний код без скорочень.`
+    },
+    {
+      fields: [
+        { id: 'f1', label: 'Для кого листівка (дружини, матері, сім’ї)', placeholder: 'Для дружини Олени' },
+        { id: 'f2', label: 'Що хочеш пояснити без зайвих слів', placeholder: 'Коли я мовчу — я не злюсь, просто нервова система перезавантажується' }
+      ],
+      build: (v) => `Ти — психолог і веб-дизайнер. Створи в одному файлі index.html теплу інтерактивну веб-листівку «${v.f1 || 'Для моєї родини'}».\nГоловна думка від мене: «${v.f2 || 'Я вас люблю, мені просто потрібен час і тиша'}».\nЗроби картки ситуацій із підказками для рідних, як підтримати мене поруч. Затишна темна тема, великий шрифт. Видай повний код.`
+    },
+    {
+      fields: [
+        { id: 'f1', label: 'Твоя сфера або ремесло (авто, електрика, риболовля)', placeholder: 'Ремонт авто та електрика' },
+        { id: 'f2', label: 'Який калькулятор або підказку зробити', placeholder: 'Калькулятор перерізу кабелю та чек-лист перевірки авто' }
+      ],
+      build: (v) => `Ти — старший інженер-розробник. Перетвори мій досвід у сфері «${v.f1 || 'будівництво'}» на мобільний калькулятор-довідник в одному файлі index.html.\nЩо має робити інструмент: «${v.f2 || 'розрахунок матеріалів та чек-лист перевірки'}».\nВеликі кнопки під одну руку, темна тема, робота без інтернету, localStorage. Видай повний код.`
+    },
+    {
+      fields: [
+        { id: 'f1', label: 'Ім’я та вік дитини', placeholder: 'Максим, 7 років' },
+        { id: 'f2', label: 'Тема гри та фраза від тебе в кінці', placeholder: 'Космічна пригода; фраза: Пишаюся тобою, сину!' }
+      ],
+      build: (v) => `Ти — дитячий педагог і розробник ігор. Створи в одному файлі index.html яскраву мобільну міні-гру на 5–10 хвилин для дитини: «${v.f1 || 'моєї дитини'}».\nТема і моє послання в кінці: «${v.f2 || 'Пригода скарбів; Я завжди поруч і пишаюся тобою'}».\nВеликі кнопки, прості загадки, зірочки за кожен рівень і робота без інтернету. Видай повний код.`
+    },
+    {
+      fields: [
+        { id: 'f1', label: 'Ім’я дитини', placeholder: 'Софійка' },
+        { id: 'f2', label: 'Головна життєва порада від тата', placeholder: 'Завжди вір у себе, читай усе перед підписом і бережи гідність' }
+      ],
+      build: (v) => `Ти — веб-інженер. Створи в одному файлі index.html «Сімейну капсулу часу від тата» для «${v.f1 || 'моєї дитини'}».\nДодай картки-листи на майбутнє (на 10, 14, 18 років) із моєю головною порадою: «${v.f2 || 'Бережи гідність і завжди спирайся на власну силу'}». Збереження в localStorage та експорт у файл. Видай повний код.`
+    },
+    {
+      fields: [
+        { id: 'f1', label: 'Весела ідея симулятора для палати', placeholder: 'Калькулятор ідеального шашлику на взвод або риболовля без комарів' },
+        { id: 'f2', label: 'Головна «фішка» з гумором', placeholder: 'Додай кнопку «Хто забув сіль» та випадкові жарти побратимів' }
+      ],
+      build: (v) => `Ти — веб-розробник із почуттям гумору. Створи в одному файлі index.html легкий, веселий мобільний симулятор-калькулятор: «${v.f1 || 'Ідеальна риболовля без комарів'}».\nФішка: «${v.f2 || 'смішні статуси і кнопка поділитися результатом'}». Великі кнопки під одну руку, темна тема, робота офлайн. Видай повний код.`
+    }
+  ];
+
+  let currentScenario = 0;
+  function selectScenario(idx, btn) {
+    currentScenario = idx;
+    document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('selected'));
+    if (btn) btn.classList.add('selected');
+    renderInputs();
+  }
+
+  function renderInputs() {
+    const container = document.getElementById('dynamic-inputs');
+    const sc = scenarios[currentScenario];
+    container.innerHTML = '';
+    sc.fields.forEach(f => {
+      const wrap = document.createElement('div');
+      wrap.className = 'field-wrap';
+      const lbl = document.createElement('label');
+      lbl.className = 'field-label';
+      lbl.textContent = f.label;
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.id = f.id;
+      inp.className = 'voice-field';
+      inp.placeholder = f.placeholder;
+      inp.addEventListener('input', updatePrompt);
+      wrap.appendChild(lbl);
+      wrap.appendChild(inp);
+      container.appendChild(wrap);
+    });
+    updatePrompt();
+  }
+
+  function updatePrompt() {
+    const sc = scenarios[currentScenario];
+    const values = {};
+    sc.fields.forEach(f => {
+      const el = document.getElementById(f.id);
+      values[f.id] = el ? el.value.trim() : '';
+    });
+    document.getElementById('prompt-output').textContent = sc.build(values);
+  }
+
+  function copyPrompt() {
+    const text = document.getElementById('prompt-output').textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => showToast('✅ Скопійовано! Натисни «Відкрити Gemini» або «ChatGPT» і встав.'));
+    } else {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('✅ Скопійовано!');
+    }
+  }
+
+  // 6. Місії (localStorage)
+  function saveMissions() {
+    const st = {};
+    document.querySelectorAll('.mission-item input').forEach(c => {
+      st[c.dataset.m] = c.checked;
+      c.parentElement.classList.toggle('done', c.checked);
+    });
+    try { localStorage.setItem('tochka_opory_missions_v2', JSON.stringify(st)); } catch(e) {}
+  }
+  (function loadMissions() {
+    try {
+      const st = JSON.parse(localStorage.getItem('tochka_opory_missions_v2') || '{}');
+      document.querySelectorAll('.mission-item input').forEach(c => { if (st[c.dataset.m]) c.checked = true; });
+    } catch(e) {}
+    saveMissions();
+  })();
+
+  // 7. Скринька побажань
+  const HUB_WISH_KEY = 'tochka_opory_wishes_v1';
+  function getHubWishes() { try { return JSON.parse(localStorage.getItem(HUB_WISH_KEY) || '[]'); } catch(e) { return []; } }
+  function renderHubWishes() {
+    const box = document.getElementById('hubWishList');
+    const arr = getHubWishes();
+    box.innerHTML = arr.length ? arr.map((w, i) => `<div>${i+1}. [${w.date}] ${w.text}</div>`).join('') : '';
+  }
+  function addHubWish() {
+    const inp = document.getElementById('hubWishInput');
+    const txt = (inp.value || '').trim();
+    if (!txt) { showToast('Напишіть побажання у поле вище.'); return; }
+    const arr = getHubWishes();
+    arr.push({ date: new Date().toLocaleDateString('uk-UA'), text: txt });
+    try { localStorage.setItem(HUB_WISH_KEY, JSON.stringify(arr)); } catch(e) {}
+    inp.value = '';
+    renderHubWishes();
+    showToast('📬 Збережено! Натисніть «Файл (.txt)», щоб вивантажити розробнику.');
+  }
+  function downloadHubWishes() {
+    const arr = getHubWishes();
+    const cur = (document.getElementById('hubWishInput').value || '').trim();
+    if (cur) { arr.push({ date: new Date().toLocaleDateString('uk-UA'), text: cur }); document.getElementById('hubWishInput').value = ''; }
+    if (!arr.length) { showToast('Спочатку додайте побажання.'); return; }
+    const content = 'СКРИНЬКА ПОБАЖАНЬ (ТОЧКА ОПОРИ)\n\n' + arr.map((w, i) => `${i+1}. [${w.date}] ${w.text}`).join('\n');
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `pobazhannia_opora_${new Date().toISOString().slice(0,10)}.txt`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    showToast('💾 Файл побажань збережено!');
+  }
+
+  renderInputs();
+  renderHubWishes();
+</script>
+</body>
+</html>
