@@ -933,6 +933,46 @@
   }
   .mode-pick-card.mp-emerg { border-color: #dc2626; background: #fef2f2; }
 
+
+  /* === ДСТУ 4163:2020 КУТОВЕ РОЗТАШУВАННЯ РЕКВІЗИТІВ + ТОЧНИЙ МАСШТАБ А4 НА ТЕЛЕФОНІ === */
+  .doc-sheet-wrap {
+    background: #cbd5e1;
+    padding: 12px 8px;
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .doc-sheet.a4-scaled {
+    width: 794px;
+    min-width: 794px;
+    max-width: 794px;
+    padding: 56px 38px 56px 85px;
+    margin-top: 0;
+    transform-origin: top center;
+    box-sizing: border-box;
+  }
+  .doc-corner-tbl {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-bottom: 14pt;
+    font-size: 11pt;
+    line-height: 1.32;
+  }
+  .doc-corner-tbl td {
+    border: none !important;
+    padding: 0 !important;
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .doc-corner-tbl td.corner-spacer { width: 42%; }
+  .doc-corner-tbl td.corner-body { width: 58%; text-align: left; }
+  .doc-corner-block { margin-bottom: 8pt; }
+
 </style>
 </head>
 <body>
@@ -2177,7 +2217,7 @@
           • <b>Завжди 2 автентичні примірники:</b> Примірник №1 віддаєте установі, а Примірник №2 із штампом (вхідний №, дата, посада, ПІБ, підпис) або з <b>чеком + описом Ф.107</b> — це ваш єдиний залізний доказ у суді (ст. 95 ЦПК України).<br>• <b>3 способи оформити будь-який шаблон:</b> (1) у критичній ситуації — <b>перепишіть від руки на аркуші паперу</b> (2 прим.); (2) якщо є час — заповніть тут, роздрукуйте і надішліть цінним листом (Ф.107 + РПО); (3) або завантажте, підпишіть КЕП (Дія.Підпис) та надішліть електронно.
         </div>
         <div class="export-secondary">
-          <button type="button" class="btn btn-accent" onclick="window.print()">🖨️ Друк / PDF</button>
+          <button type="button" class="btn btn-accent" onclick="printCleanDoc()">🖨️ Друк / PDF</button>
           <button type="button" class="btn btn-warn" onclick="openF107Modal()">✉️ Опис Ф.107 (Укрпошта)</button>
           <button type="button" class="btn btn-outline" onclick="downloadDocWord()">📄 .DOC (Word)</button>
           <button type="button" class="btn btn-outline" onclick="downloadTxt()">📝 .TXT</button>
@@ -5110,26 +5150,31 @@ function generateDoc() {
   const attHtml = m.attLines.length ? `<p class="doc-p no-indent" style="margin-top:10pt;"><strong>Додатки (дистанційно через ЄСІТС / поштою з Ф.107):</strong></p><ol class="doc-list">${m.attLines.map(a => `<li>${esc(a)}</li>`).join('')}</ol>` : '';
 
   document.getElementById('printArea').innerHTML = `
-    <table class="doc-header-table">
+    <table class="doc-corner-tbl">
       <tr>
-        <td>
-          <strong>${esc(m.role)}:</strong><br>
-          <strong>${esc(m.pibUp)}</strong><br>
-          Дата народження: ${esc(m.dob)}<br>
-          РНОКПП / УНЗР: ${esc(m.rnokpp)}<br>
-          Паспорт: ${esc(m.pass)}<br>
-          <strong>Адреса для кореспонденції:</strong> ${esc(m.addrCorr)}${addrRegHtml}<br>
-          Контакти: ${esc(m.contacts)}<br>
-          Електронний кабінет ЄСІТС: ${esc(m.ecab)}
-        </td>
-        <td>
-          <strong>До ${esc(m.court)}</strong><br>
-          ${esc(m.courtAddr)}<br><br>
-          <strong>${esc(m.otherLabel)}</strong><br>
-          ${esc(m.otherName)}<br>
-          ${esc(m.otherMeta)}${firstCourtHtml}<br>
-          <strong>${esc(m.caseNo)}</strong><br>
-          ${esc(m.feeLine)}
+        <td class="corner-spacer"></td>
+        <td class="corner-body">
+          <div class="doc-corner-block">
+            <strong>До ${esc(m.court)}</strong><br>
+            ${esc(m.courtAddr)}
+          </div>
+          <div class="doc-corner-block">
+            <strong>${esc(m.role)}:</strong><br>
+            <strong>${esc(m.pibUp)}</strong><br>
+            Дата народження: ${esc(m.dob)}<br>
+            РНОКПП / УНЗР: ${esc(m.rnokpp)}<br>
+            Паспорт: ${esc(m.pass)}<br>
+            Адреса для кореспонденції: ${esc(m.addrCorr)}${addrRegHtml}<br>
+            Контакти: ${esc(m.contacts)}<br>
+            Електронний кабінет ЄСІТС: ${esc(m.ecab)}
+          </div>
+          <div class="doc-corner-block">
+            <strong>${esc(m.otherLabel)}</strong><br>
+            ${esc(m.otherName)}<br>
+            ${esc(m.otherMeta)}${firstCourtHtml}<br>
+            <strong>${esc(m.caseNo)}</strong><br>
+            ${esc(m.feeLine)}
+          </div>
         </td>
       </tr>
     </table>
@@ -5190,6 +5235,11 @@ function downloadDocWord() {
   const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>
 @page Section1 { size: 210mm 297mm; margin: 20mm 10mm 20mm 30mm; }
 div.Section1 { page: Section1; font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.4; color: #000; }
+.doc-corner-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 11pt; line-height: 1.32; }
+.doc-corner-tbl td { border: none; padding: 0; vertical-align: top; }
+.doc-corner-tbl td.corner-spacer { width: 42%; }
+.doc-corner-tbl td.corner-body { width: 58%; text-align: left; }
+.doc-corner-block { margin-bottom: 8pt; }
 .doc-header-table { width: 100%; border-collapse: collapse; margin-bottom: 14pt; font-size: 10.5pt; line-height: 1.28; }
 .doc-header-table td { width: 50%; vertical-align: top; padding: 0 8pt 0 0; }
 .doc-header-table td:last-child { padding: 0 0 0 10pt; border-left: 1pt solid #999; }
@@ -5204,6 +5254,106 @@ div.Section1 { page: Section1; font-family: "Times New Roman", serif; font-size:
 .doc-sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; font-size: 12pt; }
 .doc-sign-table td:last-child { text-align: right; }
 </style></head><body><div class="Section1">${inner}</div>
+
+
+<script>
+/* === ІЗОЛЬОВАНИЙ ДРУК / PDF (БЕЗ ЕЛЕМЕНТІВ САЙТУ) + ТОЧНИЙ МАСШТАБ А4 НА СМАРТФОНІ === */
+function printCleanDoc() {
+  const area = document.getElementById('printArea');
+  if (!area || !area.innerHTML.trim()) {
+    if (typeof showToast === 'function') showToast('Спочатку сформуйте документ.');
+    return;
+  }
+  const titleTxt = (document.getElementById('docType')?.selectedOptions?.[0]?.text || 'Заява_ДСТУ_4163_2020').slice(0, 80);
+  const printHtml = `<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>${titleTxt.replace(/</g,'&lt;')}</title>
+<style>
+  @page { size: A4; margin: 20mm 10mm 20mm 30mm; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.4; }
+  .doc-corner-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 11pt; line-height: 1.32; }
+  .doc-corner-tbl td { border: none; padding: 0; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }
+  .doc-corner-tbl td.corner-spacer { width: 42%; }
+  .doc-corner-tbl td.corner-body { width: 58%; text-align: left; }
+  .doc-corner-block { margin-bottom: 8pt; }
+  .doc-title { text-align: center; font-weight: bold; font-size: 13.5pt; text-transform: uppercase; margin: 12pt 0 4pt; letter-spacing: 0.02em; }
+  .doc-subtitle { text-align: center; font-weight: bold; font-size: 11.5pt; margin: 0 0 12pt; }
+  .doc-sec { font-weight: bold; font-size: 12pt; margin: 10pt 0 5pt; text-indent: 12.5mm; }
+  .doc-p { text-align: justify; margin: 0 0 6pt; text-indent: 12.5mm; }
+  .doc-p.no-indent { text-indent: 0; }
+  .doc-ask-title { font-weight: bold; text-align: center; margin: 12pt 0 6pt; text-transform: uppercase; }
+  .doc-list { margin: 4pt 0 8pt; padding-left: 18pt; }
+  .doc-list li { text-align: justify; margin-bottom: 4pt; }
+  .doc-sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; font-size: 12pt; }
+  .doc-sign-table td { border: none; vertical-align: bottom; padding: 4pt 0; }
+  .doc-sign-table td:last-child { text-align: right; }
+</style>
+</head>
+<body>${area.innerHTML}</body>
+</html>`;
+
+  const oldFrame = document.getElementById('cleanPrintIframe');
+  if (oldFrame) oldFrame.remove();
+
+  const iframe = document.createElement('iframe');
+  iframe.id = 'cleanPrintIframe';
+  iframe.style.cssText = 'position:fixed; right:0; bottom:0; width:0; height:0; border:0; visibility:hidden;';
+  document.body.appendChild(iframe);
+
+  const doc = iframe.contentWindow.document;
+  doc.open();
+  doc.write(printHtml);
+  doc.close();
+
+  setTimeout(() => {
+    try {
+      iframe.contentWindow.focus();
+      iframe.contentWindow.print();
+    } catch (e) {
+      window.print();
+    }
+  }, 250);
+}
+
+function fitA4SheetToMobile() {
+  const pa = document.getElementById('printArea');
+  const wrap = pa ? pa.parentElement : null;
+  if (!pa || !wrap) return;
+  if (pa.classList.contains('compact-view')) {
+    pa.classList.remove('a4-scaled');
+    pa.style.transform = '';
+    wrap.style.height = '';
+    return;
+  }
+  const availW = Math.max(260, wrap.clientWidth - 16);
+  if (availW < 794) {
+    pa.classList.add('a4-scaled');
+    const scale = availW / 794;
+    pa.style.transform = `scale(${scale.toFixed(4)})`;
+    const naturalH = pa.offsetHeight || 1100;
+    wrap.style.height = Math.ceil(naturalH * scale + 24) + 'px';
+  } else {
+    pa.classList.remove('a4-scaled');
+    pa.style.transform = '';
+    wrap.style.height = '';
+  }
+}
+
+const _origSetDocPreviewMode = window.setDocPreviewMode;
+window.setDocPreviewMode = function(mode) {
+  if (typeof _origSetDocPreviewMode === 'function') _origSetDocPreviewMode(mode);
+  setTimeout(fitA4SheetToMobile, 30);
+};
+const _origGenerateDocScale = window.generateDoc;
+window.generateDoc = function() {
+  if (typeof _origGenerateDocScale === 'function') _origGenerateDocScale();
+  setTimeout(fitA4SheetToMobile, 30);
+};
+window.addEventListener('resize', () => setTimeout(fitA4SheetToMobile, 80));
+setTimeout(fitA4SheetToMobile, 200);
+</script>
 
 </body></html>`;
   const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
