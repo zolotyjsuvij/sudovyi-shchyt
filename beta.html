@@ -5255,106 +5255,6 @@ div.Section1 { page: Section1; font-family: "Times New Roman", serif; font-size:
 .doc-sign-table td:last-child { text-align: right; }
 </style></head><body><div class="Section1">${inner}</div>
 
-
-<script>
-/* === ІЗОЛЬОВАНИЙ ДРУК / PDF (БЕЗ ЕЛЕМЕНТІВ САЙТУ) + ТОЧНИЙ МАСШТАБ А4 НА СМАРТФОНІ === */
-function printCleanDoc() {
-  const area = document.getElementById('printArea');
-  if (!area || !area.innerHTML.trim()) {
-    if (typeof showToast === 'function') showToast('Спочатку сформуйте документ.');
-    return;
-  }
-  const titleTxt = (document.getElementById('docType')?.selectedOptions?.[0]?.text || 'Заява_ДСТУ_4163_2020').slice(0, 80);
-  const printHtml = `<!DOCTYPE html>
-<html lang="uk">
-<head>
-<meta charset="UTF-8">
-<title>${titleTxt.replace(/</g,'&lt;')}</title>
-<style>
-  @page { size: A4; margin: 20mm 10mm 20mm 30mm; }
-  html, body { margin: 0; padding: 0; background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.4; }
-  .doc-corner-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 11pt; line-height: 1.32; }
-  .doc-corner-tbl td { border: none; padding: 0; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }
-  .doc-corner-tbl td.corner-spacer { width: 42%; }
-  .doc-corner-tbl td.corner-body { width: 58%; text-align: left; }
-  .doc-corner-block { margin-bottom: 8pt; }
-  .doc-title { text-align: center; font-weight: bold; font-size: 13.5pt; text-transform: uppercase; margin: 12pt 0 4pt; letter-spacing: 0.02em; }
-  .doc-subtitle { text-align: center; font-weight: bold; font-size: 11.5pt; margin: 0 0 12pt; }
-  .doc-sec { font-weight: bold; font-size: 12pt; margin: 10pt 0 5pt; text-indent: 12.5mm; }
-  .doc-p { text-align: justify; margin: 0 0 6pt; text-indent: 12.5mm; }
-  .doc-p.no-indent { text-indent: 0; }
-  .doc-ask-title { font-weight: bold; text-align: center; margin: 12pt 0 6pt; text-transform: uppercase; }
-  .doc-list { margin: 4pt 0 8pt; padding-left: 18pt; }
-  .doc-list li { text-align: justify; margin-bottom: 4pt; }
-  .doc-sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; font-size: 12pt; }
-  .doc-sign-table td { border: none; vertical-align: bottom; padding: 4pt 0; }
-  .doc-sign-table td:last-child { text-align: right; }
-</style>
-</head>
-<body>${area.innerHTML}</body>
-</html>`;
-
-  const oldFrame = document.getElementById('cleanPrintIframe');
-  if (oldFrame) oldFrame.remove();
-
-  const iframe = document.createElement('iframe');
-  iframe.id = 'cleanPrintIframe';
-  iframe.style.cssText = 'position:fixed; right:0; bottom:0; width:0; height:0; border:0; visibility:hidden;';
-  document.body.appendChild(iframe);
-
-  const doc = iframe.contentWindow.document;
-  doc.open();
-  doc.write(printHtml);
-  doc.close();
-
-  setTimeout(() => {
-    try {
-      iframe.contentWindow.focus();
-      iframe.contentWindow.print();
-    } catch (e) {
-      window.print();
-    }
-  }, 250);
-}
-
-function fitA4SheetToMobile() {
-  const pa = document.getElementById('printArea');
-  const wrap = pa ? pa.parentElement : null;
-  if (!pa || !wrap) return;
-  if (pa.classList.contains('compact-view')) {
-    pa.classList.remove('a4-scaled');
-    pa.style.transform = '';
-    wrap.style.height = '';
-    return;
-  }
-  const availW = Math.max(260, wrap.clientWidth - 16);
-  if (availW < 794) {
-    pa.classList.add('a4-scaled');
-    const scale = availW / 794;
-    pa.style.transform = `scale(${scale.toFixed(4)})`;
-    const naturalH = pa.offsetHeight || 1100;
-    wrap.style.height = Math.ceil(naturalH * scale + 24) + 'px';
-  } else {
-    pa.classList.remove('a4-scaled');
-    pa.style.transform = '';
-    wrap.style.height = '';
-  }
-}
-
-const _origSetDocPreviewMode = window.setDocPreviewMode;
-window.setDocPreviewMode = function(mode) {
-  if (typeof _origSetDocPreviewMode === 'function') _origSetDocPreviewMode(mode);
-  setTimeout(fitA4SheetToMobile, 30);
-};
-const _origGenerateDocScale = window.generateDoc;
-window.generateDoc = function() {
-  if (typeof _origGenerateDocScale === 'function') _origGenerateDocScale();
-  setTimeout(fitA4SheetToMobile, 30);
-};
-window.addEventListener('resize', () => setTimeout(fitA4SheetToMobile, 80));
-setTimeout(fitA4SheetToMobile, 200);
-</script>
-
 </body></html>`;
   const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Sudovyi_Shchyt_${document.getElementById('docType').value}.doc`;
@@ -9767,6 +9667,111 @@ window.runDetector500 = function() {
       restoreScrollAnchor();
     };
   }
+})();
+</script>
+
+
+<script>
+/* === ІЗОЛЬОВАНИЙ ДРУК / PDF (БЕЗ ЕЛЕМЕНТІВ САЙТУ) + ТОЧНИЙ МАСШТАБ А4 НА СМАРТФОНІ === */
+function printCleanDoc() {
+  const area = document.getElementById('printArea');
+  if (!area || !area.innerHTML.trim()) {
+    if (typeof showToast === 'function') showToast('Спочатку сформуйте документ.');
+    return;
+  }
+  const titleTxt = (document.getElementById('docType')?.selectedOptions?.[0]?.text || 'Заява_ДСТУ_4163_2020').slice(0, 80);
+  const printHtml = '<!DOCTYPE html><html lang="uk"><head><meta charset="UTF-8"><title>' +
+    titleTxt.replace(/</g, '&lt;') + '</title><style>' +
+    '@page { size: A4; margin: 20mm 10mm 20mm 30mm; }' +
+    'html, body { margin: 0; padding: 0; background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.4; }' +
+    '.doc-corner-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 11pt; line-height: 1.32; }' +
+    '.doc-corner-tbl td { border: none; padding: 0; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }' +
+    '.doc-corner-tbl td.corner-spacer { width: 42%; }' +
+    '.doc-corner-tbl td.corner-body { width: 58%; text-align: left; }' +
+    '.doc-corner-block { margin-bottom: 8pt; }' +
+    '.doc-title { text-align: center; font-weight: bold; font-size: 13.5pt; text-transform: uppercase; margin: 12pt 0 4pt; letter-spacing: 0.02em; }' +
+    '.doc-subtitle { text-align: center; font-weight: bold; font-size: 11.5pt; margin: 0 0 12pt; }' +
+    '.doc-sec { font-weight: bold; font-size: 12pt; margin: 10pt 0 5pt; text-indent: 12.5mm; }' +
+    '.doc-p { text-align: justify; margin: 0 0 6pt; text-indent: 12.5mm; }' +
+    '.doc-p.no-indent { text-indent: 0; }' +
+    '.doc-ask-title { font-weight: bold; text-align: center; margin: 12pt 0 6pt; text-transform: uppercase; }' +
+    '.doc-list { margin: 4pt 0 8pt; padding-left: 18pt; }' +
+    '.doc-list li { text-align: justify; margin-bottom: 4pt; }' +
+    '.doc-sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; font-size: 12pt; }' +
+    '.doc-sign-table td { border: none; vertical-align: bottom; padding: 4pt 0; }' +
+    '.doc-sign-table td:last-child { text-align: right; }' +
+    '</style></head><body>' + area.innerHTML + '</body></html>';
+
+  const oldFrame = document.getElementById('cleanPrintIframe');
+  if (oldFrame) oldFrame.remove();
+
+  const iframe = document.createElement('iframe');
+  iframe.id = 'cleanPrintIframe';
+  iframe.style.cssText = 'position:fixed; right:0; bottom:0; width:0; height:0; border:0; visibility:hidden;';
+  document.body.appendChild(iframe);
+
+  const doc = iframe.contentWindow.document;
+  doc.open();
+  doc.write(printHtml);
+  doc.close();
+
+  setTimeout(() => {
+    try {
+      iframe.contentWindow.focus();
+      iframe.contentWindow.print();
+    } catch (e) {
+      window.print();
+    }
+  }, 250);
+}
+
+function fitA4SheetToMobile() {
+  const pa = document.getElementById('printArea');
+  const wrap = pa ? pa.parentElement : null;
+  if (!pa || !wrap) return;
+  if (wrap.clientWidth < 100 || pa.classList.contains('compact-view')) {
+    pa.classList.remove('a4-scaled');
+    pa.style.transform = '';
+    wrap.style.height = '';
+    return;
+  }
+  const availW = Math.max(260, wrap.clientWidth - 16);
+  if (availW < 794) {
+    pa.classList.add('a4-scaled');
+    const scale = availW / 794;
+    pa.style.transform = 'scale(' + scale.toFixed(4) + ')';
+    const naturalH = pa.offsetHeight || 1100;
+    wrap.style.height = Math.ceil(naturalH * scale + 24) + 'px';
+  } else {
+    pa.classList.remove('a4-scaled');
+    pa.style.transform = '';
+    wrap.style.height = '';
+  }
+}
+
+(function hookA4Scaling() {
+  const origPrev = window.setDocPreviewMode;
+  if (typeof origPrev === 'function') {
+    window.setDocPreviewMode = function(mode) {
+      origPrev(mode);
+      setTimeout(fitA4SheetToMobile, 40);
+    };
+  }
+  const origGen = window.generateDoc;
+  if (typeof origGen === 'function') {
+    window.generateDoc = function() {
+      origGen();
+      setTimeout(fitA4SheetToMobile, 40);
+    };
+  }
+  const origTool = window.openToolTab;
+  if (typeof origTool === 'function') {
+    window.openToolTab = function(tabId, btn) {
+      origTool(tabId, btn);
+      if (tabId === 'tab-builder') setTimeout(fitA4SheetToMobile, 60);
+    };
+  }
+  window.addEventListener('resize', () => setTimeout(fitA4SheetToMobile, 80));
 })();
 </script>
 
