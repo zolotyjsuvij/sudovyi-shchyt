@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Спокойная Защита (РФ) — У двери / Отключили свет, газ, воду</title>
+<title>Спокойная Защита (РФ) — Юридический Щит (v14)</title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -435,23 +435,20 @@
   }
 
   @media print {
+    @page { size: A4; margin: 18mm 12mm 18mm 22mm; }
     .sticky-bar, .modal-backdrop { display: none !important; }
     body * { visibility: hidden; }
     #printArea, #printArea * { visibility: visible; }
-    #printArea { position: absolute; left: 0; top: 0; width: 100%; border: none; box-shadow: none; padding: 0; margin: 0; }
+    #printArea { position: absolute; left: 0; top: 0; width: 100% !important; max-width: 100% !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; font-size: 12pt !important; white-space: pre-wrap !important; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div style="display:flex; justify-content:flex-end; gap:6px; margin-bottom:4px;">
-    <a href="door.html" style="background:rgba(255,255,255,0.1); color:#cbd5e1; padding:3px 9px; border-radius:999px; font-size:0.76rem; font-weight:700; text-decoration:none; border:1px solid rgba(255,255,255,0.25);">🇺🇦 UA (Україна)</a>
-    <span style="background:rgba(255,255,255,0.22); color:#fff; padding:3px 9px; border-radius:999px; font-size:0.76rem; font-weight:800;">🇷🇺 RU (РФ)</span>
-  </div>
   <h1>🛡️ СПОКОЙНАЯ ЗАЩИТА (РФ): Юридический Щит</h1>
   <p>Выберите вашу текущую ситуацию — навигатор покажет только нужные действия и документы (ПП РФ № 354, ФЗ-59, ГОСТ Р 7.0.97-2016).</p>
-  <p style="margin:6px auto 0;"><a href="ru.html" style="color:#bfdbfe; font-weight:700; text-decoration:underline;">⚖️ Полный навигатор «Судебный Щит (РФ)» (35 форм, Анализатор, Сроки)</a></p>
+  <p style="margin:6px auto 0;"><a id="courtShieldLink" href="ru.html" style="color:#bfdbfe; font-weight:700; text-decoration:underline;">⚖️ Полный навигатор «Судебный Щит (РФ)» (Формы, Экстренный режим, Анализатор, Сроки)</a></p>
 </header>
 
 <div class="container">
@@ -503,7 +500,7 @@
   <div id="sc-door" class="scenario active">
     <div class="door-step">
       <div class="door-step-head"><span class="door-badge">1</span><strong>Не открывайте дверь — включите видео на смартфоне</strong></div>
-      <div style="font-size:0.88rem; color:var(--muted); margin-bottom:6px;">Съемка сотрудников при исполнении должностных обязанностей в общественных местах и на лестничной площадке разрешена (ст. 29 Конституции РФ, ст. 152.1 ГК РФ). Произнесите в начале видео:</div>
+      <div style="font-size:0.88rem; color:var(--muted); margin-bottom:6px;">Съемка сотрудников при исполнении должностных обязанностей в общественных местах и на лестничной площадке разрешена (ст. 29 Конституции РФ, ст. 152.1 ГК РФ). Если видеосъемку запрещают (кабинет, учреждение, больница) — включите <b>открытый диктофон</b>: аудиозапись собственного разговора с должностным лицом при исполнении обязанностей законом не запрещена (ст. 77 ГПК РФ). Произнесите в начале записи:</div>
       <div class="script-box">
         <span id="scriptVideoRu">«Сегодня [Дата], время [Часы:Минуты], адрес: <span class="dyn-city">г. Москва</span>, [ул., д., кв.]. Потребитель [И.О. Фамилия] осуществляет открытую видеофиксацию действий лиц, прибывших к жилому помещению, для защиты прав потребителя».</span>
       </div>
@@ -588,6 +585,11 @@
         <button type="button" class="btn btn-primary" onclick="copyTracker()">📋 Скопировать весь журнал звонков</button>
         <button type="button" class="btn btn-accent" onclick="openDocTemplate('nkrekp_corner', 'details')">📸 Сформировать жалобу в ГЖИ / Роспотребнадзор / Прокуратуру</button>
         <button type="button" class="btn btn-outline" onclick="clearTracker()">🗑️ Очистить журнал</button>
+      </div>
+      <div class="btn-row" style="margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1;">
+        <button type="button" class="btn btn-danger" onclick="transferCallsToCourt('pozov_tsvk')">⚖️ Перенести журнал в «Судебный Щит» → №12 (Иск + Обеспечение)</button>
+        <button type="button" class="btn btn-primary" onclick="transferCallsToCourt('vymoga_spivvlasnykiv_zkp')">🛡️ Перенести журнал в «Судебный Щит» → №34 (Досудебная претензия)</button>
+        <button type="button" class="btn btn-outline" onclick="exportCallLogJson()">💾 Сохранить журнал в Профиль дела (.json)</button>
       </div>
     </div>
   </div>
@@ -685,7 +687,7 @@
             <tbody>
               <tr><td><strong>ГИС ЖКХ (dom.gosuslugi.ru) / Госуслуги</strong></td><td>Учетная запись ЕСИА / Госключ</td><td>Официальный электронный канал для жалоб в ГЖИ, УК и РСО (срок ответа на обращение по начислениям — 3–10 раб. дней).</td></tr>
               <tr><td><strong>Лично в офис / канцелярию УК или органа</strong></td><td>Живая подпись (И.О. Фамилия)</td><td>В <strong>2 экземплярах</strong>: на вашем экземпляре обязаны поставить штамп, входящий номер, дату, должность и подпись принявшего.</td></tr>
-              <tr><td><strong>Почта России</strong></td><td>Живая подпись</td><td><strong>Заказное письмо с описью вложения (ф. 107)</strong> и уведомлением о вручении — чек и опись являются доказательством в суде.</td></tr>
+              <tr><td><strong>Почта России</strong></td><td>Живая подпись</td><td><strong>Ценное (заказное) письмо с описью вложения (ф. 107)</strong> и уведомлением о вручении. <b>Ход с РПО:</b> попросите на почте наклейку с трек-номером (ШПИ/РПО) до заклеивания конверта, впишите номер РПО <b>внутрь текста заявления</b>, сфотографируйте лист и только потом заклеивайте.</td></tr>
               <tr><td><strong>ГАС «Правосудие» (ej.sudrf.ru)</strong></td><td>ЕСИА / УКЭП (Госключ)</td><td>Для обеспечения иска (ст. 139 ГПК РФ) и исков КАС РФ нужна УКЭП (бесплатно выпускается в приложении «Госключ»).</td></tr>
             </tbody>
           </table>
@@ -821,7 +823,20 @@
           <button type="button" class="btn btn-outline" onclick="sendEmail()">📧 Email</button>
         </div>
 
-        <div id="printArea" class="doc-preview"></div>
+        <div style="margin-top:10px; padding:9px 11px; border-radius:8px; background:#f0fdfa; border:1.5px solid #5eead4; font-size:0.82rem; color:#115e59; line-height:1.45;">
+          <strong>🛡️ 3 способа оформить документ (Свободная форма + 2 экземпляра — ФЗ-59, ЗоЗПП):</strong><br>
+          1) В критической ситуации — <b>перепишите шаблон от руки на листе бумаги</b> (2 экз.);<br>
+          2) Если есть время — распечатайте и отправьте ценным письмом с описью <b>Ф.107</b> (впишите номер <b>РПО/ШПИ</b> внутрь листа до заклеивания конверта);<br>
+          3) Или скачайте PDF/.DOC, подпишите ЭП (Госключ) и подайте через ГИС ЖКХ / Госуслуги / ГАС «Правосудие».
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding:8px 12px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:8px; font-size:0.84rem; font-weight:700; color:#1e3a8a;">
+          <span>👁️ Предварительный просмотр (обновляется автоматически):</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="doorPrevFit" class="btn btn-primary" style="min-height:34px; padding:4px 10px; font-size:0.78rem;" onclick="setDoorPreviewMode('fit')">📱 Удобно на экране</button>
+            <button type="button" id="doorPrevA4" class="btn btn-outline" style="min-height:34px; padding:4px 10px; font-size:0.78rem;" onclick="setDoorPreviewMode('a4')">📄 Как на бумаге А4</button>
+          </div>
+        </div>
+        <div id="printArea" class="doc-preview" style="font-size:11pt; line-height:1.42; overflow-wrap:break-word; word-break:break-word;"></div>
       </div>
     </div>
   </div>
@@ -1002,6 +1017,7 @@ function saveTracker(idx, key, val) {
   if (!saved[idx]) saved[idx] = { dt: '', op: '', num: '' };
   saved[idx][key] = val;
   try { localStorage.setItem('sz_tracker_ru_v1', JSON.stringify(saved)); } catch(e) {}
+  syncSharedCallLog();
 }
 
 function renderCityUI() {
@@ -1217,7 +1233,7 @@ function copyTracker() {
 }
 
 function clearTracker() {
-  try { localStorage.removeItem('sz_tracker_ru_v1'); } catch(e) {}
+  try { localStorage.removeItem('sz_tracker_ru_v1'); localStorage.removeItem('sz_shared_call_log_ru_v1'); } catch(e) {}
   renderCityUI();
   showToast('Журнал звонков очищен.');
 }
@@ -1225,19 +1241,20 @@ function clearTracker() {
 function calcLimitation() {
   const val = document.getElementById('debtDateInput').value;
   const res = document.getElementById('limitationResult');
+  const expl = '<div style="font-size:0.8rem; font-weight:500; margin-bottom:6px; color:#334155;">💡 <b>Какую дату ставить (ст. 196, 200 ГК РФ):</b> дату, когда возникла просрочка по конкретному ежемесячному платежу (по каждому месяцу течет свой 3-летний срок). Оплата без указания расчетного месяца или подписанный акт сверки могут <b>прервать</b> давность (ст. 203 ГК РФ).</div>';
   if (!val) {
     res.style.display = 'block'; res.style.background = '#fffbeb'; res.style.color = '#92400e';
-    res.textContent = 'Выберите дату возникновения задолженности.'; return;
+    res.innerHTML = expl + 'Выберите дату начала просрочки / возникновения задолженности.'; return;
   }
   const limitDate = new Date(val); limitDate.setFullYear(limitDate.getFullYear() + 3);
   res.style.display = 'block';
   if (new Date() > limitDate) {
     res.style.background = '#dcfce7'; res.style.color = '#166534';
-    res.innerHTML = '✅ <strong>3-летний срок исковой давности ИСТЕК</strong> (' + limitDate.toLocaleDateString('ru-RU') + '). Заявите ст. 196, 199 ГК РФ в суде 1-й инстанции и НЕ подписывайте акты сверки / реструктуризацию!';
+    res.innerHTML = expl + '✅ <strong>3-летний срок исковой давности ИСТЕК</strong> (' + limitDate.toLocaleDateString('ru-RU') + '). Заявите ст. 196, 199 ГК РФ в суде 1-й инстанции и НЕ подписывайте акты сверки / реструктуризацию!';
   } else {
     const days = Math.ceil((limitDate - new Date()) / 86400000);
     res.style.background = '#fef2f2'; res.style.color = '#991b1b';
-    res.innerHTML = '⏳ <strong>Срок еще идет</strong> (до ' + limitDate.toLocaleDateString('ru-RU') + ', ~' + days + ' дн.). Указывайте конкретный расчетный месяц в назначении платежа.';
+    res.innerHTML = expl + '⏳ <strong>Срок еще идет</strong> (до ' + limitDate.toLocaleDateString('ru-RU') + ', ~' + days + ' дн.). Указывайте конкретный расчетный месяц в назначении платежа.';
   }
 }
 
@@ -1329,10 +1346,10 @@ const rolePresets = {
     script: '«ПОД ПРОТЕСТОМ. Потребитель является законным правообладателем жилого помещения (выписка ЕГРН), но исполнитель не актуализировал лицевой счет. Потребитель чужой долг и полномочия на отключение не признает (ст. 210 ГК РФ, ст. 153 ЖК РФ, п. 119 ПП РФ № 354). [Дата, Время, Подпись]»'
   },
   registered: {
-    cls: 'alert',
-    advice: '<strong>Подписывать ли Акт? НЕТ.</strong> Зарегистрированный жилец, не являющийся собственником, не отвечает по долгам собственника при отсутствии договора. Заявите на видео об отсутствии полномочий собственника.',
-    label: '🎥 Фраза на камеру для зарегистрированного лица (не собственника):',
-    script: '«Зарегистрированное лицо не является собственником данного жилого помещения и не имеет доверенности или полномочий подписывать акты либо признавать задолженность. Все требования подлежат направлению письменно собственнику жилого помещения».'
+    cls: 'alert warn',
+    advice: '<strong>Подписывать ли Акт? ДА, исключительно «ПОД ПРОТЕСТОМ» с указанием статуса.</strong> По ст. 31 ЖК РФ и ПП РФ № 354 зарегистрированный член семьи является потребителем и вправе зафиксировать возражения в Акте, чтобы контролеры не составили односторонний акт с 2 свидетелями. Обязательно укажите: «Член семьи собственника / потребитель, не являюсь собственником жилья».',
+    label: '✍️ Формула защитной подписи в Акте для зарегистрированного члена семьи (не собственника):',
+    script: '«ПОД ПРОТЕСТОМ. Член семьи собственника / потребитель (ст. 31 ЖК РФ), не являюсь собственником жилья. Нарушение, долг и полномочия бригады не признаю. Предупреждение за 20 дней по п. 119 ПП РФ № 354 не вручено. Все требования направлять письменно собственнику жилого помещения. [Дата, Время, Подпись]»'
   },
   tenant: {
     cls: 'alert danger',
@@ -1586,6 +1603,8 @@ ${today}                                        ________________ / ${senderSign}
                         ОПИСЬ ВЛОЖЕНИЯ
             в ценное (заказное) почтовое отправление
 
+[СОВЕТ ДО ЗАКЛЕИВАНИЯ КОНВЕРТА: попросите у оператора наклейку с трек-номером РПО/ШПИ, впишите этот номер от руки внутрь документа, сфотографируйте лист с РПО и только потом вложите в конверт и заклейте!]
+
 Куда: ${recAddr}
 Кому: ${rec}
 От кого: ${senderHeader}, ${senderInfo}
@@ -1711,42 +1730,125 @@ function closePrompter() {
   document.getElementById('prompterModal').classList.remove('open');
 }
 
+
+function setDoorPreviewMode(mode) {
+  const pa = document.getElementById('printArea');
+  const bFit = document.getElementById('doorPrevFit');
+  const bA4 = document.getElementById('doorPrevA4');
+  if (!pa) return;
+  if (mode === 'a4') {
+    pa.style.fontSize = '12pt';
+    pa.style.padding = '22px 20px';
+    pa.style.maxWidth = '794px';
+    pa.style.margin = '12px auto 0';
+    if (bA4) bA4.className = 'btn btn-primary';
+    if (bFit) bFit.className = 'btn btn-outline';
+  } else {
+    pa.style.fontSize = '10.5pt';
+    pa.style.padding = '14px 12px';
+    pa.style.maxWidth = '100%';
+    pa.style.margin = '10px 0 0';
+    if (bFit) bFit.className = 'btn btn-primary';
+    if (bA4) bA4.className = 'btn btn-outline';
+  }
+}
+
+const CALL_LOG_NAMES_RU = [
+  '1. Полиция (102 / 112)', '2. ГЖИ', '3. Администрация / ЕДДС',
+  '4. Роспотребнадзор', '5. АДС УК / РСО', '6. МЧС / ЕДДС (101 / 112)'
+];
+
+function buildFormattedCallLog() {
+  const saved = getTrackerData();
+  const { data } = getCurrentCityData();
+  const lines = [];
+  CALL_LOG_NAMES_RU.forEach((n, idx) => {
+    const r = saved[idx] || {};
+    if ((r.dt && r.dt.trim()) || (r.op && r.op.trim()) || (r.num && r.num.trim())) {
+      lines.push(`${n}: время ${r.dt || '-'}, оператор ${r.op || '-'}, № регистрации/КУСП ${r.num || '-'}`);
+    }
+  });
+  if (!lines.length) return '';
+  return `Фиксация нарушения в журнале обращений (${data.label}, телефонный марафон):\n` + lines.join('\n');
+}
+
+function syncSharedCallLog() {
+  const txt = buildFormattedCallLog();
+  try {
+    if (txt) localStorage.setItem('sz_shared_call_log_ru_v1', txt);
+    else localStorage.removeItem('sz_shared_call_log_ru_v1');
+  } catch(e) {}
+}
+
+function getCourtShieldBaseUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search || '');
+    if (params.get('from') === 'beta') {
+      sessionStorage.setItem('sz_court_target_ru', 'beta-ru.html');
+      return 'beta-ru.html';
+    }
+    if ((document.referrer || '').toLowerCase().includes('beta-ru.html')) {
+      sessionStorage.setItem('sz_court_target_ru', 'beta-ru.html');
+      return 'beta-ru.html';
+    }
+    const saved = sessionStorage.getItem('sz_court_target_ru');
+    if (saved) return saved;
+  } catch(e) {}
+  return 'ru.html';
+}
+
+function syncCourtShieldLink() {
+  const link = document.getElementById('courtShieldLink');
+  if (link) link.href = getCourtShieldBaseUrl();
+}
+
+function transferCallsToCourt(tplKey) {
+  syncSharedCallLog();
+  const txt = buildFormattedCallLog();
+  if (!txt) {
+    showToast('Журнал звонков пока пуст — впишите хотя бы один звонок или перейдем к форме без него.');
+  }
+  const base = getCourtShieldBaseUrl();
+  const url = `${base}?import_calls=1&tpl=${encodeURIComponent(tplKey || 'pozov_tsvk')}`;
+  window.location.href = url;
+}
+
+function exportCallLogJson() {
+  const txt = buildFormattedCallLog();
+  if (!txt) {
+    showToast('Журнал звонков пуст — сначала заполните хотя бы одно поле (время, ФИО оператора или № регистрации).');
+    return;
+  }
+  const { key, data } = getCurrentCityData();
+  const payload = {
+    app: 'Spokoynaya_Zashchita_RF_CallLog',
+    version: 'v14',
+    exportedAt: new Date().toISOString(),
+    cityKey: key,
+    cityLabel: data.label,
+    entries: getTrackerData(),
+    formattedText: txt
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Zhurnal_Zvonkov_RF_${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  showToast('Журнал звонков (.json) сохранен — его можно загрузить в Профиль дела «Судебного Щита»!');
+}
+
+const _origOnCityChange = onCityChange;
+onCityChange = function() {
+  _origOnCityChange();
+  syncSharedCallLog();
+};
+
 loadFromLocal();
 renderCityUI();
 generateDoc();
 initResponsiveTables();
-</script>
-<script>
-(function() {
-  function cleanDoorRuLight() {
-    document.querySelectorAll('a, button, span').forEach(function(el) {
-      var t = (el.textContent || '').trim();
-      var h = el.getAttribute ? (el.getAttribute('href') || '') : '';
-      if (t.indexOf('UA (Україна)') !== -1 || t.indexOf('RU (РФ)') !== -1 || h === 'door.html') {
-        var p = el.parentElement;
-        if (p && p.tagName === 'DIV' && p.children.length <= 2) p.remove();
-        else el.remove();
-      }
-    });
-
-    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false), n;
-    while ((n = w.nextNode())) {
-      if (n.parentElement && (n.parentElement.tagName === 'SCRIPT' || n.parentElement.tagName === 'STYLE')) continue;
-      var v = n.nodeValue
-        .replace(/Должника|должника/g, 'потребителя')
-        .replace(/Должнику|должнику/g, 'потребителю')
-        .replace(/Должник/g, 'Потребитель (Заявитель)')
-        .replace(/должник/g, 'потребитель (заявитель)')
-        .replace(/ПРОШУ:/g, 'ПОТРЕБИТЕЛЬ ТРЕБУЕТ:')
-        .replace(/Прошу:/g, 'Потребитель требует:')
-        .replace(/просит/gi, 'требует')
-        .replace(/просим/gi, 'требуем');
-      if (v !== n.nodeValue) n.nodeValue = v;
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cleanDoorRuLight);
-  else cleanDoorRuLight();
-})();
+syncCourtShieldLink();
+syncSharedCallLog();
 </script>
 </body>
 </html>
