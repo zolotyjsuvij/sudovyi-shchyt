@@ -448,7 +448,7 @@
 <header>
   <h1>🛡️ СПОКОЙНАЯ ЗАЩИТА (РФ): Юридический Щит</h1>
   <p>Выберите вашу текущую ситуацию — навигатор покажет только нужные действия и документы (ПП РФ № 354, ФЗ-59, ГОСТ Р 7.0.97-2016).</p>
-  <p style="margin:6px auto 0;"><a id="courtShieldLink" href="ru.html" style="color:#bfdbfe; font-weight:700; text-decoration:underline;">⚖️ Полный навигатор «Судебный Щит (РФ)» (Формы, Экстренный режим, Анализатор, Сроки)</a></p>
+  <p style="margin:6px auto 0;"><a id="courtShieldLink" href="ru.html" style="color:#bfdbfe; font-weight:700; text-decoration:underline;">⚖️ Полный навигатор «Судебный Щит (РФ)» (75 форм, Экстренный режим, Анализатор, Сроки)</a></p>
 </header>
 
 <div class="container">
@@ -639,6 +639,23 @@
         <p style="font-size:0.9rem; margin:4px 0;">Холодные батареи или нет воды? Сообщите в АДС; если представитель не прибыл в согласованное время — составьте <strong>Акт проверки качества с 2 соседями и председателем совета дома/ТСЖ</strong> (п. 110(1) ПП РФ № 354).</p>
         <button type="button" class="btn btn-outline" onclick="openDocTemplate('claim_act', 'details')">📋 Сформировать Акт о некачественной услуге</button>
       </div>
+
+      <div class="card">
+        <h2>🔌 Кто продает ресурс, а кто обслуживает сети (кому куда писать)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Ресурс</th><th>Поставщик (расчеты / квитанции)</th><th>Сетевая организация / УК (сети / счетчик / отключение)</th><th>Куда и какую претензию писать?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Электроэнергия</strong></td><td>Гарантирующий поставщик (Мосэнергосбыт, ПСК, ТНС энерго и др.)</td><td>Сетевая организация (Россети) + УК/ТСЖ (внутри дома)</td><td>Сверку и перерасчет — в <strong>Сбыт</strong>; замену/поверку счетчика, пломбы и акт разграничения — в <strong>Сбыт / Россети</strong>.</td></tr>
+              <tr><td><strong>Газ</strong></td><td>Межрегионгаз (поставщик)</td><td>Горгаз / Облгаз (ГРО — газораспределительная организация)</td><td>Сверку — поставщику; поверку, пломбы, техобслуживание ВДГО — в <strong>ГРО</strong>.</td></tr>
+              <tr><td><strong>Тепло / ГВС</strong></td><td>РСО (МОЭК, Квадра, Т Плюс) или УК/ТСЖ</td><td>РСО (до стены дома) + УК/ТСЖ (стояки и батареи)</td><td>Претензию о перерасчете — исполнителю в квитанции; акт замера температуры — с <strong>УК/ТСЖ</strong>.</td></tr>
+              <tr><td><strong>Холодная вода</strong></td><td>Водоканал или УК/ТСЖ</td><td>Водоканал + УК/ТСЖ (внутридомовые сети)</td><td>Отключать ХВС и отопление в МКД <strong>прямо запрещено</strong> (п. 122 ПП РФ № 354).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
     <!-- КАТЕГОРИЯ 2 -->
@@ -675,6 +692,30 @@
           <button type="button" class="btn btn-outline" onclick="openPrevOwnerClaim()">🏠 Претензия правообладателя (счет на другого)</button>
         </div>
       </div>
+
+      <div class="card">
+        <h2>⚠️ Вы являетесь правообладателем, но лицевой счет оформлен на другого</h2>
+        <div class="alert warn">
+          <strong>Типовая манипуляция УК / РСО:</strong> «Лицевой счет оформлен на прежнего / умершего собственника, поэтому расчеты не дадим из-за ФЗ-152». По закону (ст. 210 ГК РФ, ст. 153 ЖК РФ) обязанность по оплате следует за правом собственности — новый собственник не отвечает по чужим долгам (кроме взносов на капремонт по ч. 3 ст. 158 ЖК РФ).
+        </div>
+        <div class="script-box">
+          <span class="script-label">🗣️ Устный скрипт (для телефона, камеры или офиса УК/РСО):</span>
+          <span id="scriptOtherOwner">«Потребитель является законным правообладателем жилого помещения согласно выписке из ЕГРН. Потребитель не запрашивает персональные данные третьих лиц — потребитель требует детальный расчет начислений и показаний по принадлежащему ему жилому помещению на основании п. 31 ПП РФ № 354 и ст. 8, 10 Закона РФ № 2300-1. Отказ правообладателю в предоставлении расчетов незаконен и будет обжалован в ГЖИ и Роспотребнадзор».</span>
+          <br><button type="button" class="copy-mini" onclick="copyText('scriptOtherOwner')">📋 Скопировать ответ на «счет на другого»</button>
+        </div>
+        <h3>📋 Сводная таблица действий по статусу</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Статус</th><th>Подписывать ли Акт?</th><th>Что делать при давлении?</th><th>Норма закона РФ</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Правообладатель (счет на вас)</strong></td><td>Да, «ПОД ПРОТЕСТОМ»</td><td>Z-прочерк пустых строк, формула протеста, фото до передачи.</td><td>ПП РФ № 354, Закон РФ № 2300-1</td></tr>
+              <tr><td><strong>Правообладатель (счет на другого)</strong></td><td>Да, «ПОД ПРОТЕСТОМ»</td><td>Указать в акте статус собственника (ЕГРН), чужие долги не признавать.</td><td>ст. 210 ГК РФ, ст. 153 ЖК РФ</td></tr>
+              <tr><td><strong>Зарегистрированный (не собственник)</strong></td><td>Да, «ПОД ПРОТЕСТОМ»</td><td>Указать «Член семьи собственника / потребитель, не являюсь собственником жилья».</td><td>ст. 31 ЖК РФ, ПП РФ № 354</td></tr>
+              <tr><td><strong>Наниматель / гость</strong></td><td>Категорически НЕТ</td><td>Паспорт не передавать, ничего не подписывать, сообщить собственнику.</td><td>ст. 182, 185 ГК РФ</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
     <!-- КАТЕГОРИЯ 4 -->
@@ -695,6 +736,13 @@
         <div class="btn-row">
           <button type="button" class="btn btn-outline" onclick="openDocTemplate('f107', 'details')">📮 Опись вложения (Форма 107 Почты России)</button>
           <button type="button" class="btn btn-outline" onclick="openDocTemplate('gate_complaint', 'details')">🚪 Жалоба на отказ принять заявление</button>
+        </div>
+        <h3>📌 Если на входе / в офисе УК говорят «бросайте в ящик для обращений»</h3>
+        <p style="font-size:0.89rem; margin:4px 0 8px;">Ящик не дает входящего номера и доказательства вручения. Позвоните прямо от входа в приемную или отправьте заказным письмом с описью Ф.107:</p>
+        <div class="script-box">
+          <span class="script-label">📞 Скрипт со входа / КПП в приемную УК или органа:</span>
+          <span id="script2">«Здравствуйте. Потребитель [И.О. Фамилия] находится на входе по адресу: <span class="dyn-city">г. Москва</span>, [Адрес]. Сотрудники отказывают в приеме письменного заявления под отметку о вручении на втором экземпляре. На основании ст. 33 Конституции РФ, ФЗ-59 и Закона РФ № 2300-1 прошу направить сотрудника канцелярии для регистрации обращения».</span>
+          <br><button type="button" class="copy-mini" onclick="copyText('script2')">📋 Скопировать скрипт</button>
         </div>
       </div>
     </div>
@@ -1182,7 +1230,30 @@ function onCityChange() {
   showToast(`Выбран ${getCurrentCityData().data.label} — телефоны, скрипты и реквизиты обновлены!`);
 }
 
-function onCustomCityInput() { renderCityUI(); saveToLocal(); }
+function onCustomCityInput() {
+  renderCityUI();
+  saveToLocal();
+  const typed = (document.getElementById('customCityInput').value || '').trim();
+  if (typed.length >= 3) {
+    const qBox = document.getElementById('cityQuickOrgs');
+    if (qBox && !document.getElementById('dynCustomCityPill')) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'dynCustomCityPill';
+      b.className = 'city-org-pill';
+      b.textContent = '🏛️ Администрация: ' + typed;
+      b.onclick = () => {
+        document.getElementById('recipient').value = 'Администрация муниципального образования (' + typed + ')';
+        document.getElementById('recAddress').value = typed + ' (уточните почтовый индекс и улицу в ЕГРЮЛ)';
+        generateDoc();
+        showToast('Подставлен шаблон реквизитов для ' + typed);
+      };
+      qBox.prepend(b);
+    } else if (document.getElementById('dynCustomCityPill')) {
+      document.getElementById('dynCustomCityPill').textContent = '🏛️ Администрация: ' + typed;
+    }
+  }
+}
 
 function toggleCityPhones() {
   const strip = document.getElementById('cityPhonesStrip');
@@ -1689,7 +1760,7 @@ function openPrompter(mode) {
       body.innerHTML = `<div class="modal-prompter">${txt}</div>`;
     } else {
       const txt = document.getElementById('script1').textContent.trim();
-      title.textContent = '🛑 Протест (читать вголос на камеру)';
+      title.textContent = '🛑 Протест (читать вслух на камеру)';
       body.innerHTML = `<div class="modal-prompter">${txt}</div>`;
     }
   } else {
@@ -1701,7 +1772,7 @@ function openPrompter(mode) {
       <div class="modal-checklist" id="authChecklist">
         <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>1. Служебное удостоверение</strong> каждого визитера (ФИО, фото, срок действия, должность — именно бригада, не контролер).</span></label>
         <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>2. Доверенность или приказ руководителя</strong> (если не руководитель из ЕГРЮЛ — без доверенности по ст. 182, 185 ГК РФ полномочий нет).</span></label>
-        <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>3. Наряд-задание</strong> именно на этот адрес с номером, датою, печатью и подписью руководителя.</span></label>
+        <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>3. Наряд-задание</strong> именно на этот адрес с номером, датой, печатью и подписью руководителя.</span></label>
         <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>4. Удостоверение по электро-/газобезопасности</strong> (действующий допуск к работам).</span></label>
         <label class="modal-check-item"><input type="checkbox" onchange="updateAuthCheck(this)"><span><strong>5. Доказательство письменного предупреждения за 20 дней</strong> (п. 119 ПП РФ № 354) и <strong>Акт разграничения балансовой принадлежности</strong>.</span></label>
       </div>

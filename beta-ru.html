@@ -780,19 +780,78 @@
   .triage-opt-btn.red { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
   .triage-opt-btn.warn { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
 
-  .sticky-bar { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  .sticky-bar {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    z-index: 9999 !important;
+    width: 100%; max-width: 100vw; box-sizing: border-box;
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom)) !important;
+    gap: 5px !important;
+  }
+  .sticky-btn {
+    min-width: 0; width: 100%; box-sizing: border-box;
+    min-height: 44px; padding: 4px 2px !important;
+    font-size: 0.72rem !important;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .modal-backdrop { z-index: 10050 !important; align-items: center !important; }
+  .toast { z-index: 10150 !important; }
   .sticky-btn.spheres { background: #1e3a8a; color: #fff; }
   .sticky-btn.planb { background: #d97706; color: #fff; }
+  .hub-card.c-med { border-color: #34d399; background: #ecfdf5; }
+  .hub-card.c-med strong { color: #065f46; }
+  .hub-card.c-work { border-color: #fbbf24; background: #fffbeb; }
+  .hub-card.c-work strong { color: #92400e; }
+  .hub-card.c-school { border-color: #a78bfa; background: #f5f3ff; }
+  .hub-card.c-school strong { color: #5b21b6; }
+  .hub-card.c-life { border-color: #60a5fa; background: #eff6ff; }
+  .hub-card.c-life strong { color: #1e40af; }
+  .hub-card.c-lawyer { border-color: #f472b6; background: #fdf2f8; }
+  .hub-card.c-lawyer strong { color: #9d174d; }
+  .q-help {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 19px; height: 19px; border-radius: 50%; border: 1px solid #93c5fd;
+    background: #eff6ff; color: #1e3a8a; font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; margin-left: 5px; vertical-align: middle; padding: 0;
+  }
+  .q-help:hover { background: #1e3a8a; color: #fff; }
+  .juris-box {
+    margin-top: 5px; padding: 7px 9px; border-radius: 7px;
+    background: #f0fdfa; border: 1px solid #5eead4; color: #115e59;
+    font-size: 0.79rem; line-height: 1.38;
+  }
+  .detector500-box {
+    background: #fdf2f8; border: 1.5px solid #f472b6; border-left: 5px solid #be185d;
+    border-radius: 12px; padding: 13px 15px; margin-bottom: 14px;
+  }
+  .d500-hit {
+    padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid #fbcfe8;
+    margin-bottom: 6px; font-size: 0.85rem; line-height: 1.42;
+  }
+  .f107-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.86rem; }
+  .f107-tbl th, .f107-tbl td { border: 1px solid #0f172a; padding: 6px 8px; }
+  .f107-tbl th { background: #f1f5f9; text-align: center; }
+  .region-picker-card {
+    background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 12px;
+    padding: 12px 14px; margin-top: 12px;
+  }
+  .region-info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px; margin-top: 10px;
+  }
+  .region-info-item {
+    background: #fff; border: 1px solid #bfdbfe; border-radius: 9px;
+    padding: 9px 11px; font-size: 0.83rem; line-height: 1.42;
+  }
+  .copy-quote-box {
+    background: #f8fafc; border: 1.5px solid #94a3b8; border-left: 5px solid #0f766e;
+    border-radius: 10px; padding: 11px 13px; margin: 8px 0; font-size: 0.88rem; line-height: 1.48;
+  }
 
 </style>
 </head>
 <body>
 
 <header>
-  <div style="display:flex; justify-content:flex-end; gap:6px; margin-bottom:4px;">
-    <a href="beta.html" style="background:rgba(255,255,255,0.1); color:#cbd5e1; padding:3px 9px; border-radius:999px; font-size:0.76rem; font-weight:700; text-decoration:none; border:1px solid rgba(255,255,255,0.25);">🇺🇦 UA (BETA)</a>
-    <span style="background:rgba(255,255,255,0.22); color:#fff; padding:3px 9px; border-radius:999px; font-size:0.76rem; font-weight:800;">🇷🇺 RU (BETA · РФ)</span>
-  </div>
   <h1>⚖️ СУДЕБНЫЙ ЩИТ (РФ · BETA) — Ежедневная и экстренная самозащита
     <span class="font-switcher" title="Размер шрифта (для удобного чтения)">
       <button type="button" id="fs-md" class="active" onclick="setFontScale('md')">А</button>
@@ -802,7 +861,7 @@
     <button type="button" class="mode-btn-emerg" onclick="openEmergencyTriage()" title="Экстренный пошаговый триаж за 30 секунд">🚨 Экстренный режим</button>
     <button type="button" id="modeToggleBtn" class="mode-btn-hdr" onclick="toggleSimpleMode()" title="Переключить между Простым режимом и Полным режимом">📖 Простой режим</button>
   </h1>
-  <p>Профили дел + Резервная копия (.json) · Анализатор PDF / DOCX / Фото OCR · 35 форм (ГОСТ Р 7.0.97-2016) · ГПК / КАС / КоАП / ФЗ-229 / ЗоЗПП РФ</p>
+  <p>Профили дел + Резервная копия (.json) · Анализатор PDF / DOCX / Фото OCR · 75 форм (ГОСТ Р 7.0.97-2016) · ГПК / КАС / КоАП / ФЗ-229 / ЗоЗПП РФ</p>
   <div id="legalStatusBadge" style="display:inline-block; padding:5px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; margin-top:8px; background:#dcfce7; color:#166534; border:1px solid #86efac;">
     ✅ Нормативная база РФ (<b>2026</b>) · Сбор ФССП: 12% (мин. 2 000 руб.) · Потребитель до 1 млн руб.: 0 руб. госпошлины · ПМ (ст. 69 ФЗ-229)
   </div>
@@ -830,7 +889,7 @@
         <div style="font-weight:800; font-size:1.12rem; color:#0f766e;">👴 Простой пошаговый режим — выберите, что случилось:</div>
         <div style="font-size:0.86rem; color:#475569;">Спокойно, без лишних таблиц. Нажмите одну карточку — откроется понятный шаг и готовое заявление.</div>
       </div>
-      <button type="button" class="btn btn-sm btn-outline" onclick="setUiMode('full')">⚡ Перейти в Полный режим (35 форм)</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="setUiMode('full')">⚡ Перейти в Полный режим (75 форм)</button>
     </div>
     <div class="simple-grid">
       <button type="button" class="simple-card sc-amber" onclick="openPrompter('oral_refusal')">
@@ -881,6 +940,8 @@
       <a class="pill-link blue" href="https://kad.arbitr.ru/" target="_blank">📑 Картотека арбитражных дел</a>
       <a class="pill-link green" href="https://www.gosuslugi.ru/600109/1/form" target="_blank">📊 ЦККИ / БКИ (беспл. 2/год)</a>
       <a class="pill-link green" href="https://fedresurs.ru/" target="_blank">🔎 Федресурс (банкротство)</a>
+      <a class="pill-link blue" href="https://minjust.gov.ru/" target="_blank" rel="noopener">⚖️ Реестр адвокатов РФ</a>
+      <a class="pill-link green" href="https://www.cbr.ru/finorg/" target="_blank" rel="noopener">🏦 Реестры МФО / Банков ЦБ РФ</a>
     </div>
   </div>
 
@@ -915,11 +976,27 @@
         <strong>🏠 6. Ипотека и Залог</strong>
         <span>Каникулы 6 мес., ст. 1102 ГК, торги (1 год), авто.</span>
       </button>
+      <button type="button" class="hub-card c-med" onclick="simpleGoSector('sec-life')">
+        <strong>🏥 7. Медицина, Работа, Школа</strong>
+        <span>ОМС, ТК РФ, запрет медвмешательств и передачи ПД.</span>
+      </button>
+      <button type="button" class="hub-card c-work" onclick="simpleGoSector('sec-rights')">
+        <strong>🎁 8. Льготы, СФР, Соцзащита</strong>
+        <span>Ветеран труда, ТСР, пенсии СФР, ФЗ-442, «Двойной замок».</span>
+      </button>
+      <button type="button" class="hub-card c-life" onclick="simpleGoSector('sec-everyday')">
+        <strong>📜 9. Наследство, Залив, Быт</strong>
+        <span>Долги наследства, залив, 14 дн. товар, чарджбэк, полиция.</span>
+      </button>
+      <button type="button" class="hub-card c-lawyer" onclick="simpleGoSector('sec-lawyer')">
+        <strong>🛡️ 10. Сам себе юрист + ⚓ Спокойствие</strong>
+        <span>Оферта-акцепт, планшет, моральный вред, стаб. при стрессе.</span>
+      </button>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; padding-top:9px; border-top:1px dashed #cbd5e1;">
       <button type="button" class="btn btn-sm btn-danger" style="flex:1; min-width:175px;" onclick="openAnalyzerTab()">🔎 Скан документа (PDF / Фото OCR)</button>
       <button type="button" class="btn btn-sm btn-warn" style="flex:1; min-width:175px;" onclick="openPrompter('oral_refusal')">✋ Отказывают устно (План Б + Линии РФ)</button>
-      <button type="button" class="btn btn-sm btn-primary" style="flex:1; min-width:175px;" onclick="jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'))">📄 Все 35 форм (с быстрым поиском)</button>
+      <button type="button" class="btn btn-sm btn-primary" style="flex:1; min-width:175px;" onclick="jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'))">📄 Все 75 форм (с быстрым поиском)</button>
     </div>
   </div>
 
@@ -935,7 +1012,7 @@
         <select id="complexity-level" onchange="applyStageAndLevel()" aria-label="Уровень сложности">
           <option value="basic">1. Экспресс (базовый)</option>
           <option value="pro" selected>2. Усиленный (контр-удар)</option>
-          <option value="expert">3. Эксперт / Реанимация (все 35)</option>
+          <option value="expert">3. Эксперт / Реанимация (все 75)</option>
         </select>
       </div>
     </div>
@@ -1047,8 +1124,8 @@
       <span class="t-sub">Прожиточный минимум, ст. 101/446, сбор 12% (2026), жалоба (10 дн.), поворот исполнения.</span>
     </button>
     <button type="button" id="btn-br-tools" class="triage-btn tools" onclick="openBranch('br-tools', this)">
-      <span class="t-title">🔎 4. АНАЛИЗАТОР, ЗАЯВЛЕНИЯ (35), СРОКИ</span>
-      <span class="t-sub">Сканер PDF/DOCX/Фото с подсветкой ловушек, 35 форм (ГОСТ 2025), Отрасли, Калькулятор.</span>
+      <span class="t-title">🔎 4. АНАЛИЗАТОР, ЗАЯВЛЕНИЯ (75), СРОКИ</span>
+      <span class="t-sub">Сканер PDF/DOCX/Фото с подсветкой ловушек, 75 форм (ГОСТ Р 7.0.97-2016), Отрасли, Калькулятор.</span>
     </button>
   </div>
 
@@ -1060,6 +1137,43 @@
       <h3>🛡️ Золотое правило суда: Не ходите в зал заседаний без адвоката — работайте с документами!</h3>
       <p>Ваша сила — в четких письменных документах, а не в устных спорах в зале. <b>Не прячьтесь от дела:</b> ознакомление с материалами (ст. 35 ГПК РФ) позволяет найти все ошибки оппонента. Подавать документы можно через ГАС «Правосудие» / Госуслуги, Почту России <b>или лично (нарочно) в канцелярию суда за 0 руб.</b> — в 2 экземплярах под штамп входящего номера.</p>
     </div>
+
+    <!-- ПОДАЧА НАРОЧНО В КАНЦЕЛЯРИЮ + ОЗНАКОМЛЕНИЕ С ДЕЛОМ (0 РУБ. ЗА ПОЧТУ) -->
+    <details class="fold-card" style="border-color:#2563eb; margin-bottom:12px;">
+      <summary style="background:#eff6ff; color:#1e3a8a;">🏛️ Подача лично (нарочно) в канцелярию (0 руб. за почту) и Ознакомление с делом (ст. 35 ГПК РФ)</summary>
+      <div class="fold-body" style="font-size:0.87rem; line-height:1.52;">
+        <div class="alert success" style="margin-top:0;">
+          <strong>💡 Спокойно и без лишних расходов:</strong> канцелярия / экспедиция суда — это обычное окошко приема документов, а не судебное заседание. Там нет судьи, оппонента и допросов. Подача лично экономит расходы на заказные письма Почты России.
+        </div>
+        <ol style="margin:4px 0 10px 18px; padding:0;">
+          <li><strong>Подготовьте 2 экземпляра:</strong> экземпляр №1 (с приложениями) — для суда; экземпляр №2 — для вас (на нем сотрудник обязан поставить <b>штамп суда, дату, входящий номер и подпись</b>).</li>
+          <li><strong>Ознакомление с делом (ст. 35 ГПК РФ):</strong> подайте <b>Форму №32</b> и сфотографируйте ВСЕ листы дела, включая почтовые конверты с ШПИ, расчеты и доверенности.</li>
+          <li><strong>Осторожно с подписью:</strong> расписываясь за ознакомление, пишите: <i>«С материалами дела ознакомлен [Дата], сняты фотокопии, [Подпись]»</i>. Не подписывайте задним числом!</li>
+        </ol>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('skanuvannia_spravy')">📂 №32 Ознакомление с делом (ст. 35 ГПК)</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('rozglyad_bez_uchasti')">🛡️ №21 Рассмотрение без явки в зал</button>
+        </div>
+      </div>
+    </details>
+
+    <!-- ЗАЩИТА РОДИТЕЛЕЙ-ПЕНСИОНЕРОВ ВЗРОСЛЫМИ ДЕТЬМИ -->
+    <details class="fold-card" style="border-color:#0f766e; margin-bottom:12px;">
+      <summary style="background:#f0fdfa; color:#0f766e;">👨‍👩‍👧 Как взрослым детям защитить родителей-пенсионеров в суде (БЕЗ перекладывания долга на себя)</summary>
+      <div class="fold-body" style="font-size:0.88rem; line-height:1.5;">
+        <div class="alert warn" style="margin-top:0;">
+          <strong>⚠️ Важно:</strong> дети не становятся законными представителями дееспособных родителей автоматически. <b>Чтобы не переложить долг на себя</b> — <u>НЕ просите привлечь вас соответчиком</u>!
+        </div>
+        <ol style="margin:6px 0 10px 18px; padding:0;">
+          <li style="margin-bottom:6px;"><strong>Шлях 1 — Дистанционное ведение через Госуслуги / ГАС «Правосудие»:</strong> помогите родителю подать Возражения (Форма №2) и заявление о рассмотрении в отсутствие (Форма №21) от его имени.</li>
+          <li style="margin-bottom:6px;"><strong>Шлях 2 — Вступление как Третьего лица на стороне ответчика (ст. 43 ГПК РФ, Форма №33):</strong> если вы сособственник или зарегистрированы в квартире. Финансовый риск для вас = 0 руб., но вы получаете права на подачу доказательств и апелляции.</li>
+          <li><strong>Шлях 3 — Представительство в мировом и районном суде (ст. 49, 53 ГПК РФ):</strong> в мировых и районных судах диплом юриста не требуется! Доверенность можно заверить бесплатно по месту работы, в управляющей компании (ТСЖ) или у главврача в стационаре (ч. 2 ст. 53 ГПК РФ).</li>
+        </ol>
+        <div class="alert success" style="margin-bottom:8px;">
+          <strong>🛡️ Финансовый щит для пенсионера:</strong> сохранение прожиточного минимума на счете обязательно по заявлению в ФССП / банк (ч. 5.1 ст. 69 ФЗ-229, Форма №16), а на единственное неипотечное жилье взыскание запрещено (ст. 446 ГПК РФ).
+        </div>
+      </div>
+    </details>
 
     <div class="timeline-bar" aria-label="Шкала времени судебного дела">
       <button type="button" class="tl-step active" onclick="scrollTimelineStep(0, this)"><span class="tl-num">ШАГ 0 · 10 / 7 ДН.</span><span class="tl-name">📩 Приказ / Заочное</span></button>
@@ -1331,12 +1445,59 @@
   <div id="br-tools" class="branch">
     <div class="sub-nav">
       <button type="button" id="btn-tab-analyzer" class="sub-btn" onclick="openToolTab('tab-analyzer', this)">🔎 0. Анализатор (PDF/Фото)</button>
-      <button type="button" id="btn-tab-builder" class="sub-btn active" onclick="openToolTab('tab-builder', this)">📄 1. Заявления (35)</button>
+      <button type="button" id="btn-tab-builder" class="sub-btn active" onclick="openToolTab('tab-builder', this)">📄 1. Заявления (75)</button>
       <button type="button" id="btn-tab-sectors" class="sub-btn" onclick="openToolTab('tab-sectors', this)">🎯 2. Отрасли + 🔍 Рентген</button>
       <button type="button" id="btn-tab-traps" class="sub-btn" onclick="openToolTab('tab-traps', this)">🛡️ 3. Ловушки (12 рычагов)</button>
       <button type="button" id="btn-tab-calc" class="sub-btn" onclick="openToolTab('tab-calc', this)">⏱️ 4. Сроки и Трекер</button>
       <button type="button" id="btn-tab-rules" class="sub-btn" onclick="openToolTab('tab-rules', this)">📋 5. Подача ГАС / Госуслуги</button>
     </div>
+
+    <!-- РАЗВЕДКА ОППОНЕНТА И ПРОВЕРКА РЕЕСТРОВ (РФ) — СВОРАЧИВАЕТСЯ -->
+    <details class="fold-card" style="border-color:#93c5fd; margin-bottom:14px;">
+      <summary style="background:#eff6ff; color:#1e3a8a;">🕵️ Разведка оппонента и проверка реестров РФ (ЕГРЮЛ, ЦБ РФ, ФССП, Минюст, КАД)</summary>
+      <div class="fold-body" style="background:#eff6ff;">
+        <div style="font-size:0.86rem; color:#1e40af; margin-bottom:10px; line-height:1.4;">
+          Перед подачей возражений или жалобы проверьте оппонента и его представителя по 4 государственным реестрам РФ:
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; margin-bottom:12px;">
+          <a href="https://egrul.nalog.ru/" target="_blank" rel="noopener" style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:8px; text-decoration:none; color:#1e3a8a; font-weight:700; font-size:0.82rem; display:block;">
+            🏢 ЕГРЮЛ ФНС РФ<br><span style="font-weight:400; font-size:0.75rem; color:#475569;">Директор, статус, ликвидация</span>
+          </a>
+          <a href="https://www.cbr.ru/finorg/" target="_blank" rel="noopener" style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:8px; text-decoration:none; color:#1e3a8a; font-weight:700; font-size:0.82rem; display:block;">
+            🏦 Реестр ЦБ РФ<br><span style="font-weight:400; font-size:0.75rem; color:#475569;">Лицензия банка / МФО</span>
+          </a>
+          <a href="https://fssp.gov.ru/iss/svedeniya_o_yuridicheskih_licah" target="_blank" rel="noopener" style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:8px; text-decoration:none; color:#1e3a8a; font-weight:700; font-size:0.82rem; display:block;">
+            ⚖️ Реестр ПКО (ФССП)<br><span style="font-weight:400; font-size:0.75rem; color:#475569;">Легальность коллекторов (ФЗ-230)</span>
+          </a>
+          <a href="https://bsr.sudrf.ru/" target="_blank" rel="noopener" style="background:#fff; border:1px solid #bfdbfe; border-radius:8px; padding:8px; text-decoration:none; color:#1e3a8a; font-weight:700; font-size:0.82rem; display:block;">
+            📂 БСР / ГАС / КАД<br><span style="font-weight:400; font-size:0.75rem; color:#475569;">«Конвейерные» иски и отказы</span>
+          </a>
+        </div>
+        <div style="background:#fff; border:1px solid #dbeafe; border-radius:10px; padding:10px; margin-bottom:10px;">
+          <div style="font-weight:700; font-size:0.86rem; color:#0f172a; margin-bottom:6px;">Отметьте найденные нарушения оппонента:</div>
+          <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.84rem; margin-bottom:6px; cursor:pointer;">
+            <input type="checkbox" class="ru-intel-chk" value="no_diploma" style="margin-top:3px; width:18px; height:18px; min-height:18px;">
+            <span><strong>Ненадлежащий представитель:</strong> нет диплома о высшем юридическом образовании (ч. 2 ст. 49 ГПК РФ), дефектная доверенность без спецполномочий (ст. 54 ГПК РФ) или просрочен срок.</span>
+          </label>
+          <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.84rem; margin-bottom:6px; cursor:pointer;">
+            <input type="checkbox" class="ru-intel-chk" value="no_license" style="margin-top:3px; width:18px; height:18px; min-height:18px;">
+            <span><strong>Нет в реестре ЦБ РФ / ФССП:</strong> у МФО исключена запись в реестре ЦБ РФ либо коллектор (ПКО) отсутствует в госреестре ФССП (ФЗ-353, ФЗ-230).</span>
+          </label>
+          <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.84rem; margin-bottom:6px; cursor:pointer;">
+            <input type="checkbox" class="ru-intel-chk" value="conveyor" style="margin-top:3px; width:18px; height:18px; min-height:18px;">
+            <span><strong>«Конвейерный» представитель / завышенные расходы:</strong> сотни типовых шаблонных исков, нет акта и платежного поручения об оплате (ст. 100 ГПК РФ, ПП ВС РФ № 1).</span>
+          </label>
+          <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.84rem; cursor:pointer;">
+            <input type="checkbox" class="ru-intel-chk" value="no_primary" style="margin-top:3px; width:18px; height:18px; min-height:18px;">
+            <span><strong>Дефект подписи / первички:</strong> иск подписан лицом без полномочий в ЕГРЮЛ, копии не заверены по ГОСТ Р 7.0.97-2016 (ч. 2 ст. 71 ГПК РФ), нет первичных документов (ст. 9 ФЗ-402).</span>
+          </label>
+        </div>
+        <button type="button" onclick="insertRuIntelToDoc()" style="width:100%; background:#1d4ed8; color:#fff; border:none; border-radius:10px; padding:11px; font-weight:800; font-size:0.9rem; cursor:pointer;">
+          ➕ Вставить найденные аргументы в текст заявления (Конструктор)
+        </button>
+        <div id="ruIntelPreview" style="display:none; margin-top:8px; background:#fff; border:1px dashed #3b82f6; border-radius:8px; padding:8px; font-size:0.82rem; color:#0f172a; white-space:pre-line;"></div>
+      </div>
+    </details>
 
     <!-- 4.0 ЭКСПРЕСС-АНАЛИЗАТОР -->
     <div id="tab-analyzer" class="sub-pane">
@@ -1347,6 +1508,19 @@
         <input type="file" id="azFiles" class="sr-file-input" multiple accept="application/pdf,image/*,.pdf,.docx,.txt,.jpg,.jpeg,.png,.webp">
         <input type="file" id="azFilesPdf" class="sr-file-input" multiple accept="application/pdf,.pdf,.docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
         <input type="file" id="azFilesImg" class="sr-file-input" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.bmp">
+
+        <div class="detector500-box" id="detector500Box">
+          <div style="font-weight:800; color:#9d174d; font-size:0.95rem; margin-bottom:4px;">🔍 Детектор ловушек в договорах (Банки, правила присоединения, ЖКХ — ст. 428 ГК РФ, ст. 16 ЗоЗПП)</div>
+          <div style="font-size:0.83rem; color:#475569; margin-bottom:8px;">
+            Загрузите ниже <b>1 или несколько страниц (фото / PDF)</b> анкеты-заявления, кредитного договора или договора с УК и нажмите кнопку — сканер найдет <b>10 критических ловушек</b> (одностороннее изменение тарифов, безакцептное списание, навязанная страховка, автопролонгация, подсудность банка).
+          </div>
+          <div class="btn-row" style="margin-top:4px;">
+            <button type="button" class="btn btn-sm btn-danger" onclick="runDetector500()">⚡ Проверить договор на 10 ловушек + Вывод</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('anketa_500_58')">📄 №58 Непризнание неподписанных правил</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('digital_zasterezh_60')">🛡️ №60 Застережение (планшет / биометрия)</button>
+          </div>
+          <div id="detector500Result" style="display:none; margin-top:10px;"></div>
+        </div>
 
         <label class="drop-zone" id="dropZone" for="azFiles">
           <div class="dz-title">📂 Нажмите или перетащите сюда файлы по делу (1 или сразу 5–10 файлов)</div>
@@ -1446,8 +1620,8 @@
     <!-- 4.1 КОНСТРУКТОР (34 ФОРМЫ ПО ЗАКОНОДАТЕЛЬСТВУ РФ) -->
     <div id="tab-builder" class="sub-pane active">
       <div class="card">
-        <h2>📄 Конструктор процессуальных документов РФ (35 форм · ГОСТ Р 7.0.97-2016)</h2>
-        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заполните реквизиты один раз — все 35 форм по ГПК, КАС, КоАП, ФЗ-229, ЗоЗПП и ПП РФ № 354 автоматически подставят ваши данные.</p>
+        <h2>📄 Конструктор процессуальных документов РФ (75 форм · ГОСТ Р 7.0.97-2016)</h2>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заполните реквизиты один раз — все 75 форм по ГПК, КАС, КоАП, ФЗ-229, ЗоЗПП и ПП РФ № 354 автоматически подставят ваши данные.</p>
 
         <details class="fold-card" style="border-color:#93c5fd; margin-bottom:12px;">
           <summary style="background:#eff6ff;">⚖️ Логика судьи: 3 фильтра победы на любой стадии</summary>
@@ -1482,10 +1656,10 @@
 
         <div class="form-grid">
           <div class="form-group full">
-            <label for="docType">1. Выберите процессуальный документ (35 готовых форм РФ):</label>
+            <label for="docType">1. Выберите процессуальный документ (75 готовых форм РФ):</label>
             <div class="form-search-wrap">
-              <input type="text" id="formLiveSearch" placeholder="🔎 Быстрый поиск среди 35 форм (напр.: приказ, арест, ПМ, цессия, ГИБДД, апелляция)..." oninput="filterFormsByKeyword()">
-              <span id="formSearchCount" class="form-search-count">Все 35 форм</span>
+              <input type="text" id="formLiveSearch" placeholder="🔎 Быстрый поиск среди 75 форм (напр.: приказ, арест, ПМ, цессия, ГИБДД, апелляция)..." oninput="filterFormsByKeyword()">
+              <span id="formSearchCount" class="form-search-count">Все 75 форм</span>
               <button type="button" class="btn btn-sm btn-outline" style="min-height:34px; padding:3px 9px;" onclick="document.getElementById('formLiveSearch').value=''; filterFormsByKeyword();">✕</button>
             </div>
             <select id="docType" onchange="onDocTypeChange()">
@@ -1532,6 +1706,58 @@
                 <option value="skarga_vykonavets">19. Административный иск / Жалоба на действия пристава и возврат сбора 12% (ст. 219, 360 КАС РФ, ст. 112, 122 ФЗ-229)</option>
                 <option value="povorot">20. Заявление о повороте исполнения судебного решения / приказа — 0 руб. пошлины (ст. 443–445 ГПК РФ)</option>
               </optgroup>
+              <optgroup label="🛡️ Ветка 4: Потребитель, Банки, ГИБДД и Фиксация (№36–№43)">
+                <option value="vidklykannia_pd_36">36. Заявление об отзыве согласия на обработку персональных данных и запрете передачи третьим лицам (ст. 9 ФЗ-152)</option>
+                <option value="povernennia_tovaru_37">37. Требование потребителя о возврате / обмене товара в течение 14 дней (ст. 25 Закона РФ № 2300-1)</option>
+                <option value="vidmova_posluga_38">38. Заявление об отказе от навязанной страховки / допуслуги — период охлаждения 30 дней (ст. 16 ЗоЗПП, Указание ЦБ РФ)</option>
+                <option value="povernennia_avansu_39">39. Требование о возврате аванса / задатка / неосновательного обогащения (ст. 1102 ГК РФ)</option>
+                <option value="pdr_pozov_40">40. Жалоба на постановление ГИБДД на дороге — 10 дней, 0 руб. госпошлины (ст. 30.1–30.3 КоАП РФ)</option>
+                <option value="zakryttia_iban_41">41. Требование о закрытии банковского счета и выдаче справки об отсутствии долга 0,00 руб. (ст. 859 ГК РФ)</option>
+                <option value="akt_vidmovy_42">42. Акт фиксации отказа принять документ или нарушения прав (с участием 2 свидетелей)</option>
+                <option value="zayava_kusp_43">43. Заявление в полицию (регистрация в КУСП — ст. 144–145 УПК РФ, ст. 19.1 КоАП РФ, ст. 330 УК РФ)</option>
+              </optgroup>
+              <optgroup label="🏥 Ветка 5: Медицина (ОМС), Работа (ТК РФ), Школа и План Б (№44–№49)">
+                <option value="med_dovirenist_44">44. Доверенность пациента в стационаре (заверение главврачом — ч. 2 ст. 53 ГПК РФ, ст. 22 ФЗ-323)</option>
+                <option value="med_vymoga_45">45. Требование пациента о выдаче меддокументов и бесплатных лекарств по ОМС / ЖНВЛП (ст. 22, 80 ФЗ-323)</option>
+                <option value="robota_zahyst_46">46. Заявление работника о сохранении условий труда и зарплаты (ст. 72, 74, 179 ТК РФ)</option>
+                <option value="protokol_rozbizh_47">47. Протокол разногласий к трудовому или гражданскому договору (ст. 445 ГК РФ, ТК РФ)</option>
+                <option value="shkola_pd_zahyst_48">48. Заявление родителей (Детсад / Школа): запрос Устава, запрет медвмешательств и передачи ПД (ФЗ-273, ФЗ-323, ФЗ-152)</option>
+                <option value="vidmova_pysm_49">49. Универсальное требование мотивированного письменного отказа (План Б для любого кабинета — ФЗ-59)</option>
+              </optgroup>
+              <optgroup label="🎁 Ветка 6: Льготы, СФР, Наследство, Залив, Чарджбэк (№50–№54)">
+                <option value="veteran_pravo_50">50. Заявление-требование ветерана труда / пенсионера / инвалида (льготы, ТСР, соцобслуживание ФЗ-442 — «Двойной замок»)</option>
+                <option value="sfr_audit_51">51. Заявление в СФР о проверке пенсионного дела, стажа, перерасчете и индексации пенсии (ФЗ-400)</option>
+                <option value="spadshchyna_borg_52">52. Заявление наследника кредитору / банку / УК об ограничении ответственности стоимостью наследства (ст. 1175 ГК РФ)</option>
+                <option value="zalyttia_akt_53">53. Акт о заливе квартиры с 2 соседями + претензия о возмещении ущерба (ст. 1064 ГК РФ, ПП РФ № 354)</option>
+                <option value="bank_chargeback_54">54. Заявление в банк о возврате несанкционированного списания (ст. 9 ФЗ-161) / отказе от кредита</option>
+              </optgroup>
+              <optgroup label="🛡️ Ветка 7: Сам себе юрист, Цифровая безопасность, Моральный вред (№55–№60)">
+                <option value="oplata_protest_55">55. Заявление-протест о вынужденной оплате под принуждением («Оплата под протестом» — ст. 179, 1102 ГК РФ)</option>
+                <option value="zustrichna_oferta_56">56. Встречная оферта / Уведомление о заключении договора на условиях Протокола разногласий (ст. 443 ГК РФ)</option>
+                <option value="vidmova_poslugy_57">57. Заявление об одностороннем отказе от договора услуг и возврате аванса (ст. 32 ЗоЗПП, ст. 782 ГК РФ)</option>
+                <option value="anketa_500_58">58. Заявление потребителя о непризнании неподписанных правил банка (ст. 428 ГК РФ, ст. 16 ЗоЗПП)</option>
+                <option value="moralna_shkoda_59">59. Претензия о возмещении морального вреда за нарушение прав потребителя (ст. 151 ГК РФ, ст. 15 ЗоЗПП)</option>
+                <option value="digital_zasterezh_60">60. Первичное застережение клиента / пациента (планшет, биометрия, ПД — ст. 23, 24 Конституции РФ, ФЗ-152)</option>
+              </optgroup>
+              <optgroup label="⚖️ Ветка 8: Суд, Доверенности, Школа и Медицина на дому (№61–№65)">
+                <option value="vidkladennia_zasidannia_61">61. Экстренное ходатайство об отложении судебного заседания (суд уже завтра — ст. 167, 169 ГПК РФ)</option>
+                <option value="dovirenist_bez_notar_62">62. Бесплатная доверенность для мирового/районного суда без нотариуса (ч. 2 ст. 53 ГПК РФ — УК/работа/стационар)</option>
+                <option value="shkola_dostup_63">63. Требование родителей об обеспечении доступа к ребенку в школе / детсаду (ст. 44 ФЗ-273, ст. 63 СК РФ)</option>
+                <option value="shkola_simeyna_64">64. Заявление родителей о переводе ребенка на семейное образование / экстернат (ст. 17 ФЗ-273)</option>
+                <option value="med_paliatyv_65">65. Заявление о паллиативной помощи / реабилитации на дому по ОМС (ст. 36, 40 ФЗ-323)</option>
+              </optgroup>
+              <optgroup label="🕯️ Ветка 9: Утрата близкого, Вскрытие, Земля, Совет МКД/ТОС и Безопасность (№66–№75)">
+                <option value="bank_smert_stop_66">66. Заявление в банк / МФО о смерти заемщика и остановке процентов и штрафов (ст. 418, 1175 ГК РФ)</option>
+                <option value="notarius_rahunky_67">67. Заявление нотариусу о розыске банковских счетов умершего и средствах на похороны (ст. 1174 ГК РФ)</option>
+                <option value="volevyavlennia_68">68. Прижизненное волеизъявление (доверенное лицо на лечение, врачебная тайна, отказ от вскрытия — ст. 20, 67 ФЗ-323)</option>
+                <option value="vidmova_roztyn_69">69. Заявление родственников об отказе от патологоанатомического вскрытия (ч. 3 ст. 67 ФЗ-323)</option>
+                <option value="zemlia_orenda_70">70. Уведомление об отказе от автоматического продления аренды земельного участка (ст. 610, 621 ГК РФ, ЗК РФ)</option>
+                <option value="sovet_mkd_71">71. Протокол собрания и заявление о создании Совета МКД / ТОС (ст. 161.1 ЖК РФ, ст. 27 ФЗ-131)</option>
+                <option value="mkd_remont_akt_72">72. Акт обследования дома и коллективное требование Совета МКД / ТОС о ремонте (ЖК РФ, ПП РФ № 491)</option>
+                <option value="soc_doglyad_73">73. Заявление о признании нуждающимся и бесплатном соцобслуживании на дому (ст. 15, 31 ФЗ-442 — от гражданина/соседа)</option>
+                <option value="vidklykannia_pidpysu_74">74. Заявление об отзыве подписи и недействительности документа, подписанного под давлением (ст. 179 ГК РФ)</option>
+                <option value="dogovir_podruzhzhia_75">75. Договор поручения и взаимного представительства супругов / партнеров без нотариуса (ст. 971 ГК РФ)</option>
+              </optgroup>
             </select>
             <div id="docHintBox" class="hint-box"></div>
           </div>
@@ -1551,7 +1777,7 @@
           </div>
           <div class="form-group"><label for="f_pib">Ваше ФИО (полностью):</label><input type="text" id="f_pib" placeholder="Иванов Иван Иванович" oninput="generateDoc()"></div>
           <div class="form-group"><label for="f_dob">Дата и место рождения (ст. 131 ГПК РФ):</label><input type="text" id="f_dob" placeholder="15.05.1985, г. Москва" oninput="generateDoc()"></div>
-          <div class="form-group"><label for="f_rnokpp">ИНН / СНИЛС:</label><input type="text" id="f_rnokpp" placeholder="ИНН 770123456789 | СНИЛС 123-456-789 00" oninput="generateDoc()"></div>
+          <div class="form-group"><label for="f_rnokpp">ИНН / СНИЛС: <button type="button" class="q-help" onclick="showFieldTip('rnokpp')" title="Где найти?">?</button></label><input type="text" id="f_rnokpp" placeholder="ИНН 770123456789 | СНИЛС 123-456-789 00" oninput="generateDoc()"></div>
           <div class="form-group"><label for="f_passport">Паспорт РФ (серия, №, кем и когда выдан):</label><input type="text" id="f_passport" placeholder="45 10 № 123456, выдан МВД России по ..." oninput="generateDoc()"></div>
           <div class="form-group"><label for="f_addr_corr">Адрес для корреспонденции (с индексом):</label><input type="text" id="f_addr_corr" placeholder="123456, г. ..., ул. ..., д. ..., кв. ..." oninput="generateDoc()"></div>
           <div class="form-group"><label for="f_addr_reg">Адрес регистрации (если отличается):</label><input type="text" id="f_addr_reg" placeholder="Заполните, если отличается от почтового" oninput="generateDoc()"></div>
@@ -1568,11 +1794,11 @@
         <div class="extra-box">
           <strong style="color:var(--primary); display:block; margin-bottom:8px;">🏛️ Суд / Орган / ФССП и Другая сторона (правая колонка шапки):</strong>
           <div class="form-grid">
-            <div class="form-group"><label for="f_court">Куда подается (Суд / Судебный участок / ОСП ФССП / Орган):</label><input type="text" id="f_court" placeholder="Тверской районный суд г. Москвы / Мировому судье судебного участка № ..." oninput="generateDoc()"></div>
+            <div class="form-group"><label for="f_court">Куда подается (Суд / Судебный участок / ОСП ФССП / Орган): <button type="button" class="q-help" onclick="showFieldTip('court')" title="Какой суд выбрать?">?</button></label><input type="text" id="f_court" placeholder="Тверской районный суд г. Москвы / Мировому судье судебного участка № ..." oninput="generateDoc()"><div id="jurisHintBox" class="juris-box"></div></div>
             <div class="form-group"><label for="f_court_addr">Адрес суда / органа (индекс, улица, email):</label><input type="text" id="f_court_addr" placeholder="123456, г. ..., ул. ..., д. ..." oninput="generateDoc()"></div>
             <div class="form-group"><label for="f_other_name">Другая сторона (Истец / Взыскатель / Ответчик / Пристав):</label><input type="text" id="f_other_name" placeholder="ПАО «...» / ООО ПКО «...» / ОСП ФССП по ..." oninput="generateDoc()"></div>
             <div class="form-group"><label for="f_other_meta">ИНН, ОГРН, адрес другой стороны (из ЕГРЮЛ):</label><input type="text" id="f_other_meta" placeholder="ИНН ..., ОГРН ..., адрес: ..." oninput="generateDoc()"></div>
-            <div class="form-group"><label for="f_case_no">№ дела / УИД / Судья:</label><input type="text" id="f_case_no" placeholder="Дело № 2-1234/2026 | УИД ... | судья ..." oninput="generateDoc()"></div>
+            <div class="form-group"><label for="f_case_no">№ дела / УИД / Судья: <button type="button" class="q-help" onclick="showFieldTip('case_no')" title="Где найти?">?</button></label><input type="text" id="f_case_no" placeholder="Дело № 2-1234/2026 | УИД ... | судья ..." oninput="generateDoc()"></div>
             <div class="form-group"><label for="f_first_court">Суд первой инстанции (для апелляции / кассации):</label><input type="text" id="f_first_court" placeholder="Напр.: Тверской районный суд г. Москвы" oninput="generateDoc()"></div>
             <div class="form-group"><label for="f_act_date">Дата решения / приказа / постановления / события:</label><input type="text" id="f_act_date" placeholder="12.10.2026" oninput="generateDoc()"></div>
             <div class="form-group">
@@ -1581,7 +1807,7 @@
               <button type="button" class="inline-hint-btn" onclick="useActDateAsRecv()">🤷 Не знаю дату вручения (взять дату решения/события)</button>
             </div>
             <div class="form-group"><label for="f_amount">Цена иска / Спорная сумма (руб.):</label><input type="text" id="f_amount" placeholder="45 000,00 руб." oninput="generateDoc()"></div>
-            <div class="form-group"><label for="f_vp_info">№ ИП ФССП, Лицевой счет ЖКХ / Номер счета в банке (20 цифр):</label><input type="text" id="f_vp_info" placeholder="ИП № 123456/26/77001-ИП | Счет 40817810..." oninput="generateDoc()"></div>
+            <div class="form-group"><label for="f_vp_info">№ ИП ФССП, Лицевой счет ЖКХ / Номер счета в банке (20 цифр): <button type="button" class="q-help" onclick="showFieldTip('vp_info')" title="Где найти?">?</button></label><input type="text" id="f_vp_info" placeholder="ИП № 123456/26/77001-ИП | Счет 40817810..." oninput="generateDoc()"></div>
             <div class="form-group full">
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px;">
                 <label for="f_facts" style="margin:0;">Ключевые обстоятельства, нарушения и доказательства:</label>
@@ -1630,10 +1856,11 @@
           <button type="button" class="btn btn-purple" onclick="copyBodyOnly()">✂️ Только текст (для ГАС / Госуслуг)</button>
         </div>
         <div class="esits-note">
-          💡 <strong>Для ГАС «Правосудие» / Госуслуг:</strong> скачайте файл <strong>.DOC (Word)</strong>, сохраните его в <strong>PDF</strong> и прикрепите в личном кабинете на <strong>ej.sudrf.ru</strong> (при подаче через Госуслуги требуется простая или усиленная ЭП). Не забудьте приложить квитанцию об отправке копии оппоненту (ч. 6 ст. 132 ГПК РФ)!
+          💡 <strong>Для ГАС «Правосудие» / Госуслуг:</strong> нажмите <strong>🖨️ Печать / PDF</strong> (сохранить как PDF) или скачайте файл <strong>.DOC (Word)</strong> и прикрепите в личном кабинете на <strong>ej.sudrf.ru</strong> (при подаче через Госуслуги требуется простая или усиленная ЭП). Не забудьте приложить квитанцию об отправке копии оппоненту (ч. 6 ст. 132 ГПК РФ)!
         </div>
         <div class="export-secondary">
           <button type="button" class="btn btn-accent" onclick="window.print()">🖨️ Печать / PDF</button>
+          <button type="button" class="btn btn-warn" onclick="openF107Modal()">✉️ Опись Ф.107 (Почта)</button>
           <button type="button" class="btn btn-outline" onclick="downloadDocWord()">📄 .DOC (Word)</button>
           <button type="button" class="btn btn-outline" onclick="downloadTxt()">📝 .TXT</button>
           <button type="button" class="btn btn-outline" onclick="sendEmail()">📧 Email</button>
@@ -1661,6 +1888,11 @@
           <button type="button" class="sub-btn" onclick="openSub('sectorBox','sec-zkp',this)">🏠 ЖКХ (ПП №354), Правообладатели, Умерший</button>
           <button type="button" class="sub-btn" onclick="openSub('sectorBox','sec-pdr',this)">🚗 Штрафы ГИБДД и КоАП РФ</button>
           <button type="button" class="sub-btn" onclick="openSub('sectorBox','sec-mortgage',this)">🏠 Ипотека и Залог (жилье / авто)</button>
+          <button type="button" id="btn-sec-life" class="sub-btn" style="border-color:#0f766e; color:#0f766e;" onclick="openSub('sectorBox','sec-life',this)">🏥 Медицина, Работа, Школа</button>
+          <button type="button" id="btn-sec-rights" class="sub-btn" style="border-color:#16a34a; color:#166534; background:#f0fdf4;" onclick="openSub('sectorBox','sec-rights',this)">🎁 Льготы, СФР, Соцзащита</button>
+          <button type="button" id="btn-sec-everyday" class="sub-btn" style="border-color:#2563eb; color:#1e40af;" onclick="openSub('sectorBox','sec-everyday',this)">📜 Наследство, Залив, Быт</button>
+          <button type="button" id="btn-sec-lawyer" class="sub-btn" style="border-color:#be185d; color:#9d174d; background:#fdf2f8;" onclick="openSub('sectorBox','sec-lawyer',this)">🛡️ Сам себе юрист</button>
+          <button type="button" id="btn-sec-recovery" class="sub-btn" style="border-color:#0f766e; color:#0f766e; background:#f0fdfa;" onclick="openSub('sectorBox','sec-recovery',this)">⚓ Якорь Спокойствия (Стресс)</button>
         </div>
 
         <div id="sectorBox">
@@ -1772,6 +2004,149 @@
               </div>
             </div>
           </div>
+
+          <!-- МЕДИЦИНА (ОМС), РАБОТА (ТК РФ) И ШКОЛА / ДЕТСАД -->
+          <div id="sec-life" class="sub-pane">
+            <div class="flow-step green">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge green">1</span><strong>🏥 Медицина и ОМС (ФЗ-323): меддокументация, лекарства ЖНВЛП и отказ от лишнего</strong></div><span class="deadline-tag green">⚖️ ФЗ № 323-ФЗ</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Право на меддокументацию (ст. 22 ФЗ-323):</strong> пациент или его представитель вправе бесплатно получать копии карты, выписки и результаты анализов.<br>
+                • <strong>Лекарства в стационаре бесплатны (ст. 80 ФЗ-323):</strong> препараты из перечня ЖНВЛП в стационаре обеспечиваются за счет ОМС — при требовании «купить самим» звоните в свою страховую компанию (телефон на полисе ОМС).<br>
+                • <strong>Информированное согласие (ст. 20 ФЗ-323):</strong> вы вправе отказаться от любого вмешательства или присутствия посторонних лиц.
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('med_dovirenist_44')">📄 №44 Доверенность в стационаре</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('med_vymoga_45')">📄 №45 Требование меддокументов / лекарств ОМС</button>
+              </div>
+            </div>
+            <div class="flow-step warn">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge warn">2</span><strong>💼 Трудовой щит (ТК РФ): защита зарплаты, стажа и отказ от «добровольных» заявлений</strong></div><span class="deadline-tag warn">⚖️ ст. 72, 74, 179 ТК РФ</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Изменение условий труда и зарплаты (ст. 72, 74 ТК РФ):</strong> возможно только по письменному соглашению сторон либо с уведомлением за <b>2 месяца</b> при организационных/технологических изменениях.<br>
+                • <strong>Преимущественное право при сокращении (ст. 179 ТК РФ):</strong> работники с более высокой квалификацией и производительностью труда имеют приоритет.<br>
+                • <strong>✍️ Формула «Подпись с оговоркой»</strong> (допишите от руки перед подписью):
+                <div class="copy-quote-box">
+                  <span id="workCaveatQuoteRu">«Ознакомлен(а). Подпись ставится исключительно при условии сохранения текущего размера заработной платы, оклада и всех существенных условий трудового договора. При любом ухудшении условий труда считать данную подпись категорическим несогласием работника (ст. 72, 74 ТК РФ). [Дата, подпись]»</span>
+                  <div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-accent" onclick="fallbackCopy(document.getElementById('workCaveatQuoteRu').textContent,'Формула скопирована!')">📋 Скопировать формулу</button></div>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-warn" onclick="openTemplate('robota_zahyst_46')">📄 №46 Заявление о сохранении условий труда</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('protokol_rozbizh_47')">📄 №47 Протокол разногласий</button>
+              </div>
+            </div>
+            <div class="flow-step purple">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge purple">3</span><strong>🏫 Детсад и Школа: Устав, медвмешательства и защита персональных данных (ФЗ-273, ФЗ-152)</strong></div><span class="deadline-tag blue">⚖️ ФЗ-273 · ФЗ-152</span></div>
+              <div style="font-size:0.89rem;">
+                • Запрашивайте Устав и лицензию до подачи заявления (ст. 29 ФЗ-273). Любые прививки, пробы, осмотры и психологические тесты без письменного согласия родителей запрещены (ст. 20 ФЗ-323).<br>
+                • Передача персональных данных ребенка третьим лицам без согласия родителей запрещена (ст. 7, 9 ФЗ-152).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('shkola_pd_zahyst_48')">📄 №48 Заявление родителей (Устав + ПД + медвмешательства)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ЛЬГОТЫ, СФР (ПЕНСИИ), СОЦЗАЩИТА -->
+          <div id="sec-rights" class="sub-pane">
+            <div class="flow-step green">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge green">1</span><strong>🎁 Ветеран труда, Пенсионеры, ТСР и Соцобслуживание на дому (ФЗ-442)</strong></div><span class="deadline-tag green">📞 СФР: 8-800-100-00-01</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Ветеран труда (ФЗ-5 «О ветеранах» и региональные законы):</strong> компенсация 50% ЖКУ, бесплатное зубопротезирование, проезд, ежемесячная денежная выплата (ЕДВ).<br>
+                • <strong>Бесплатный уход и соцобслуживание на дому (ФЗ № 442-ФЗ):</strong> для одиноких пенсионеров и инвалидов при доходе ниже 1,5 ПМ услуги соцработника предоставляются бесплатно.<br>
+                • <strong>«Двойной замок» против отписок:</strong> подавайте письменное требование (Форма №50) с копией в Прокуратуру / региональный Минсоц и ссылкой на запрет пересылки нарушителю (ч. 6 ст. 8 ФЗ-59).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('veteran_pravo_50')">📄 №50 Требование льгот / ТСР / соцобслуживания</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('sfr_audit_51')">👴 №51 Аудит пенсии и перерасчет в СФР</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- НАСЛЕДСТВО, ЗАЛИВ, ПОТРЕБИТЕЛЬ, ЧАРДЖБЭК -->
+          <div id="sec-everyday" class="sub-pane">
+            <div class="flow-step red">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge red">1</span><strong>📜 Наследство и долги (ст. 1154, 1175 ГК РФ)</strong></div><span class="deadline-tag">⏱️ Срок: 6 мес.</span></div>
+              <div style="font-size:0.89rem;">
+                • Наследники отвечают по долгам наследодателя <strong>строго в пределах стоимости перешедшего имущества</strong> (п. 1 ст. 1175 ГК РФ) и в пределах 3-летней исковой давности (ст. 196 ГК РФ).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('spadshchyna_borg_52')">📄 №52 Заявление наследника (ст. 1175 ГК РФ)</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('zakryttia_smert')">⚰️ №29 Прекратить суд (смерть ответчика)</button>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge">2</span><strong>🏠 Залив квартиры, 14 дней на товар и Чарджбэк (ст. 9 ФЗ-161)</strong></div><span class="deadline-tag blue">⚖️ ЗоЗПП · ФЗ-161</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Залив квартиры (п. 152 ПП РФ № 354):</strong> УК обязана составить акт в течение 12 часов; если не пришли — составьте Акт с 2 соседями + фото/видео (Форма №53).<br>
+                • <strong>Мошенническое списание с карты (ст. 9 ФЗ-161):</strong> уведомите банк не позднее следующего дня после получения уведомления о списании (Форма №54).<br>
+                • <strong>Возврат товара (ст. 25 ЗоЗПП):</strong> 14 дней (дистанционная покупка — 7 дней по ст. 26.1 ЗоЗПП); период охлаждения по страховке — <b>30 дней</b>.
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('zalyttia_akt_53')">📄 №53 Акт о заливе (2 соседа)</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('bank_chargeback_54')">💳 №54 Чарджбэк (ст. 9 ФЗ-161)</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('povernennia_tovaru_37')">🛒 №37 Возврат товара 14 дн.</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('vidmova_posluga_38')">🛡️ №38 Отказ от страховки (30 дн.)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- САМ СЕБЕ ЮРИСТ -->
+          <div id="sec-lawyer" class="sub-pane">
+            <div class="flow-step purple">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge purple">1</span><strong>⚖️ Оферта-Акцепт, «Оплата под протестом», Планшет и Моральный вред</strong></div><span class="deadline-tag blue">⚖️ ст. 428, 438, 443, 151 ГК РФ</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Молчание НЕ является акцептом (п. 2 ст. 438 ГК РФ):</strong> односторонние приписки банков и УК юридически ничтожны.<br>
+                • <strong>Оплата под протестом (ст. 179, 1102 ГК РФ):</strong> если вынуждены заплатить под угрозой отключения — укажите в назначении платежа: <em>«Вынужденный платеж под протестом за [месяц]. Долг не признается»</em> и направьте Форму №55.<br>
+                • <strong>Слепая подпись на планшете / биометрия:</strong> требуйте бумажный экземпляр договора ДО подписи (ст. 10 ЗоЗПП); сдача биометрии строго добровольна (ФЗ-572, ФЗ-152).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('oplata_protest_55')">📄 №55 Оплата под протестом</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('zustrichna_oferta_56')">📄 №56 Встречная оферта</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('digital_zasterezh_60')">🛡️ №60 Застережение (планшет / биометрия)</button>
+                <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('moralna_shkoda_59')">⚖️ №59 Моральный вред</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ЯКОРЬ СПОКОЙСТВИЯ (СТАБИЛИЗАЦИЯ ПРИ СТРЕССЕ) -->
+          <div id="sec-recovery" class="sub-pane">
+            <div class="flow-step" style="border-left-color:#0f766e; background:#f0fdfa;">
+              <div class="flow-head">
+                <div class="flow-title-wrap"><span class="step-badge green">⚓</span><strong>Якорь Спокойствия: Тактическая стабилизация при остром стрессе (60 сек)</strong></div>
+                <span class="deadline-tag green">📞 112 · +7 (495) 989-50-50 (МЧС)</span>
+              </div>
+              <div style="font-size:0.81rem; color:#115e59; background:#fff; border:1px solid #99f6e4; border-radius:8px; padding:8px 10px; margin-bottom:10px;">
+                ℹ️ <b>Инструмент самопомощи:</b> не заменяет врача или психотерапевта. Помогает быстро снизить пульс и вернуть ясность мышления перед звонком или подписанием документов.
+              </div>
+              <div style="background:#fff; border:1.5px solid #5eead4; border-radius:12px; padding:12px; margin-bottom:10px; text-align:center;">
+                <div style="font-weight:800; color:#0f766e; font-size:0.93rem; margin-bottom:6px;">🫁 1. Сброс пульса: Дыхание 4–4–6 (60 сек)</div>
+                <div id="breathCircle" style="width:110px; height:110px; border-radius:50%; background:linear-gradient(135deg,#0f766e,#1e3a8a); color:#fff; display:flex; align-items:center; justify-content:center; flex-direction:column; margin:10px auto; font-weight:800; font-size:0.95rem; transition:transform 1s ease;">
+                  <span id="breathPhase">Готов</span>
+                  <span id="breathSec" style="font-size:1.3rem;">—</span>
+                </div>
+                <div class="btn-row" style="justify-content:center; margin-top:6px;">
+                  <button type="button" id="btnBreathToggle" class="btn btn-sm btn-accent" onclick="toggleBreathTimer()">▶️ Запустить 60-сек дыхание</button>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="showColdWaterTip()">❄️ Холодовая перезагрузка (30 сек)</button>
+                </div>
+              </div>
+              <div style="background:#fff; border:1.5px solid #93c5fd; border-radius:12px; padding:12px; margin-bottom:10px;">
+                <div style="font-weight:800; color:#1e3a8a; font-size:0.92rem; margin-bottom:6px;">🧭 2. Заземление «5–4–3–2–1» (отмечайте по очереди):</div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <label class="chk-item" style="margin:0;"><input type="checkbox" onchange="toggleChk(this)"><span><b>5 вещей, которые видишь сейчас</b> (стена, окно, чашка, телефон, свет).</span></label>
+                  <label class="chk-item" style="margin:0;"><input type="checkbox" onchange="toggleChk(this)"><span><b>4 вещи, которых касаешься</b> (одежда, пол под ногами, телефон, стул).</span></label>
+                  <label class="chk-item" style="margin:0;"><input type="checkbox" onchange="toggleChk(this)"><span><b>3 звука, которые слышишь</b> (улица, дыхание, бытовые звуки).</span></label>
+                  <label class="chk-item" style="margin:0;"><input type="checkbox" onchange="toggleChk(this)"><span><b>2 запаха</b> (воздух, кофе, мыло, ткань).</span></label>
+                  <label class="chk-item" style="margin:0;"><input type="checkbox" onchange="toggleChk(this)"><span><b>1 глоток воды</b>. Ты здесь и сейчас, в безопасности.</span></label>
+                </div>
+              </div>
+              <div style="background:#fff; border:1.5px solid #c4b5fd; border-radius:12px; padding:12px;">
+                <div style="font-weight:800; color:#5b21b6; font-size:0.92rem; margin-bottom:4px;">🔥 3. «Выгрузка головы» (100% приватно — никуда не отправляется)</div>
+                <textarea id="burnNoteArea" style="min-height:65px;" placeholder="Напишите всё, что давит, и нажмите «Сжечь запись»..."></textarea>
+                <div class="btn-row" style="margin-top:6px;"><button type="button" class="btn btn-sm btn-danger" onclick="burnMindNote()">🔥 Сжечь запись (очистить)</button></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1849,6 +2224,7 @@
         <div class="secret-card"><h4>11. Внесудебное банкротство через МФЦ за 0 руб. (ст. 223.2 ФЗ-127)</h4><div style="font-size:0.87rem;">Списание долгов от 25 тыс. до 1 млн руб. за 6 месяцев бесплатно без суда (при окончании ИП по п. 4 ч. 1 ст. 46 ФЗ-229, либо для пенсионеров и получателей пособий, если лист исполняется более 1 года).</div></div>
         <div class="secret-card"><h4>12. Частное определение суда (ст. 226 ГПК РФ) и ст. 5.59 КоАП РФ</h4><div style="font-size:0.87rem;">При грубых нарушениях закона со стороны банка, УК, пристава или чиновника требуйте вынесения судом частного определения (ст. 226 ГПК РФ) либо привлечения к ответственности через прокуратуру по ст. 5.59 КоАП РФ.</div></div>
       </div>
+      </details>
     </div>
 
     <!-- 4.4 КАЛЬКУЛЯТОР И ТРЕКЕР СРОКОВ РФ -->
@@ -1899,6 +2275,43 @@
         <h3>📌 Мой активный трекер сроков по делу</h3>
         <div id="trackerList"></div>
         <div class="btn-row"><button type="button" class="btn btn-sm btn-outline" onclick="clearTracker()">🗑️ Очистить трекер</button></div>
+      </div>
+
+      <!-- КАЛЬКУЛЯТОР ГОСПОШЛИНЫ РФ (НК РФ ст. 333.19, 333.36) -->
+      <div class="card" style="border-color:#93c5fd;">
+        <h2>💰 Калькулятор госпошлины в суды общей юрисдикции РФ (ст. 333.19, 333.36 НК РФ)</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="feeType">Тип заявления / иска:</label>
+            <select id="feeType" onchange="calcCourtFeeRF()">
+              <option value="consumer">Потребитель до 1 млн руб. (пп. 4 п. 2 ст. 333.36 НК РФ)</option>
+              <option value="civil_prop">Имущественный иск гражданина (новая шкала ст. 333.19 НК РФ)</option>
+              <option value="civil_nonprop">Неимущественный иск гражданина (3 000 руб.)</option>
+              <option value="order_cancel">Возражения на судебный приказ / Отмена заочного (0 руб.)</option>
+              <option value="kas_pdr">Жалоба КоАП (ГИБДД) / Админиск на пристава ФССП (0 руб.)</option>
+              <option value="kas_nonprop">Админиск (КАС РФ) к органу власти (3 000 руб.)</option>
+              <option value="appeal_civil">Апелляционная жалоба гражданина (3 000 руб.; потребитель — 0 руб.)</option>
+              <option value="cassation_civil">Кассационная жалоба гражданина (5 000 руб.; потребитель — 0 руб.)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="feeAmount">Цена иска (руб., для имущественных):</label>
+            <input type="number" id="feeAmount" placeholder="Напр.: 150000" min="0" step="100" oninput="calcCourtFeeRF()">
+          </div>
+        </div>
+        <div id="feeResultBox" class="calc-result" style="display:block; background:#eff6ff; color:#1e3a8a; border:1px solid #93c5fd;"></div>
+      </div>
+
+      <!-- ПРОВЕРКА РАСЧЕТА ОППОНЕНТА: ПРОЦЕНТЫ ПО СТ. 395 ГК РФ -->
+      <div class="card" style="border-color:#c4b5fd;">
+        <h2 style="color:var(--purple);">🧮 Проверка расчета оппонента: проценты по ст. 395 ГК РФ</h2>
+        <div class="form-grid">
+          <div class="form-group"><label for="c395Sum">Основной долг (руб.):</label><input type="number" id="c395Sum" placeholder="Напр.: 50000" min="0" step="0.01" oninput="calcArt395RF()"></div>
+          <div class="form-group"><label for="c395From">Дата начала просрочки:</label><input type="date" id="c395From" oninput="calcArt395RF()"></div>
+          <div class="form-group"><label for="c395To">Дата окончания расчета:</label><input type="date" id="c395To" oninput="calcArt395RF()"></div>
+          <div class="form-group"><label for="c395Rate">Ключевая ставка ЦБ РФ (% годовых):</label><input type="number" id="c395Rate" value="21" min="0" step="0.25" oninput="calcArt395RF()"></div>
+        </div>
+        <div id="c395ResultBox" class="calc-result" style="display:none;"></div>
       </div>
 
       <details class="fold-card">
@@ -1959,6 +2372,31 @@
             <li>Отправьте PDF-файлы в приложение «Госключ» на подпись — на выходе вы получите файл документа и отсоединенную подпись формата <code>.sig</code>.</li>
             <li>При загрузке на <strong>ej.sudrf.ru</strong> прикрепите сам PDF-файл и соответствующий ему файл <code>.sig</code> (обязательно для обеспечения иска по ст. 139 ГПК РФ, исков по КАС РФ и кассационных жалоб).</li>
           </ol>
+        </div>
+        <div class="region-picker-card" id="regionDirectoryCard">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <strong style="color:#1e3a8a; font-size:0.95rem;">📍 Региональный справочник контактов РФ (ГЖИ, Роспотребнадзор, ЕДДС, Администрация):</strong>
+            <select id="regionSelectRF" onchange="renderRegionContactsRF(this.value)" style="width:auto; min-width:220px; min-height:38px; font-weight:700; color:#1e3a8a;">
+              <option value="moscow">г. Москва</option>
+              <option value="spb">г. Санкт-Петербург</option>
+              <option value="tula">г. Тула и область</option>
+              <option value="chelyabinsk">г. Челябинск и область</option>
+              <option value="smolensk">г. Смоленск и область</option>
+              <option value="zelenograd">г. Зеленоград (ЗелАО Москвы)</option>
+              <option value="ekb">г. Екатеринбург</option>
+              <option value="novosibirsk">г. Новосибирск</option>
+              <option value="kazan">г. Казань</option>
+            </select>
+          </div>
+          <div id="regionInfoGridRF" class="region-info-grid"></div>
+          <div style="margin-top:10px; font-size:0.82rem; color:#1e3a8a; border-top:1px dashed #93c5fd; padding-top:8px;">
+            <strong>📞 Федеральные горячие линии РФ:</strong>
+            Полиция: <a href="tel:102">102</a> · Единый: <a href="tel:112">112</a> ·
+            Роспотребнадзор: <a href="tel:+78005554943">8-800-555-49-43</a> ·
+            ЦБ РФ: <a href="tel:+78003003000">8-800-300-30-00</a> ·
+            ФССП: <a href="tel:+78003030000">8-800-303-00-00</a> ·
+            СФР: <a href="tel:+78001000001">8-800-100-00-01</a>
+          </div>
         </div>
       </div>
     </div>
@@ -2779,6 +3217,57 @@ function buildDocModel() {
     legalBase = 'ст. 17, 196, 244, 249, 322, 406 ГК РФ, ст. 35, 43 ГПК РФ';
     asks = [`Привлечь ${pibUp} к участию в деле ${caseNo} в качестве третьего лица на стороне ответчика и приобщить представленные доказательства.`];
     if (writtenAsk) asks.push(writtenAsk);
+  } else if (['vidklykannia_pd_36','povernennia_tovaru_37','vidmova_posluga_38','povernennia_avansu_39','pdr_pozov_40','zakryttia_iban_41','akt_vidmovy_42','zayava_kusp_43','med_dovirenist_44','med_vymoga_45','robota_zahyst_46','protokol_rozbizh_47','shkola_pd_zahyst_48','vidmova_pysm_49','veteran_pravo_50','sfr_audit_51','spadshchyna_borg_52','zalyttia_akt_53','bank_chargeback_54','oplata_protest_55','zustrichna_oferta_56','vidmova_poslugy_57','anketa_500_58','moralna_shkoda_59','digital_zasterezh_60','vidkladennia_zasidannia_61','dovirenist_bez_notar_62','shkola_dostup_63','shkola_simeyna_64','med_paliatyv_65','bank_smert_stop_66','notarius_rahunky_67','volevyavlennia_68','vidmova_roztyn_69','zemlia_orenda_70','sovet_mkd_71','mkd_remont_akt_72','soc_doglyad_73','vidklykannia_pidpysu_74','dogovir_podruzhzhia_75'].includes(type)) {
+    const extTemplates = {
+      vidklykannia_pd_36: { t: 'ЗАЯВЛЕНИЕ ОБ ОТЗЫВЕ СОГЛАСИЯ НА ОБРАБОТКУ ПЕРСОНАЛЬНЫХ ДАННЫХ', s: 'и запрете передачи данных третьим лицам (ст. 9 ФЗ № 152-ФЗ)', l: 'ст. 23, 24 Конституции РФ, ст. 7, 9, 21 ФЗ № 152-ФЗ «О персональных данных»', a: ['Немедленно прекратить обработку и передачу персональных данных заявителя третьим лицам и направить письменное подтверждение.'] },
+      povernennia_tovaru_37: { t: 'ТРЕБОВАНИЕ ПОТРЕБИТЕЛЯ', s: 'о возврате / обмене товара в течение 14 дней (ст. 25, 26.1 Закона РФ № 2300-1)', l: 'ст. 18, 25, 26.1 Закона РФ № 2300-1 «О защите прав потребителей»', a: ['Принять товар и вернуть уплаченную сумму ' + amount + ' в установленный законом срок (3–10 дней).'] },
+      vidmova_posluga_38: { t: 'ЗАЯВЛЕНИЕ ОБ ОТКАЗЕ ОТ НАВЯЗАННОЙ СТРАХОВКИ / ДОПУСЛУГИ', s: 'в период охлаждения 30 дней (ст. 16 ЗоЗПП, ФЗ-353, Указание ЦБ РФ)', l: 'ст. 16, 32 Закона РФ № 2300-1, ч. 2.7 ст. 7 ФЗ № 353-ФЗ', a: ['Расторгнуть договор дополнительной услуги/страхования и вернуть полную сумму ' + amount + ' на счет ' + vpInfo + ' в течение 7 рабочих дней.'] },
+      povernennia_avansu_39: { t: 'ТРЕБОВАНИЕ О ВОЗВРАТЕ АВАНСА / НЕОСНОВАТЕЛЬНОГО ОБОГАЩЕНИЯ', s: 'в порядке ст. 1102 ГК РФ', l: 'ст. 309, 310, 1102 ГК РФ', a: ['Вернуть денежные средства в размере ' + amount + ' на счет ' + vpInfo + ' в течение 7 календарных дней.'] },
+      pdr_pozov_40: { t: 'ЖАЛОБА НА ПОСТАНОВЛЕНИЕ ПО ДЕЛУ ОБ АДМИНИСТРАТИВНОМ ПРАВОНАРУШЕНИИ', s: 'в порядке ст. 30.1–30.3 КоАП РФ (10 дней, госпошлина 0 руб.)', l: 'ст. 1.5, 24.5, 25.1, 26.8, 30.1–30.3, 30.7 КоАП РФ', a: ['Отменить постановление от ' + actDate + ' и прекратить производство по делу за отсутствием состава правонарушения.'] },
+      zakryttia_iban_41: { t: 'ЗАЯВЛЕНИЕ О ЗАКРЫТИИ БАНКОВСКОГО СЧЕТА И ВЫДАЧЕ СПРАВКИ О 0,00 РУБ.', s: 'в порядке ст. 859 ГК РФ', l: 'ст. 859 ГК РФ, ст. 10 Закона РФ № 2300-1', a: ['Расторгнуть договор банковского счета ' + vpInfo + ', закрыть счет и выдать заверенную справку об отсутствии задолженности (0,00 руб.).'] },
+      akt_vidmovy_42: { t: 'АКТ ФИКСАЦИИ ОТКАЗА В ПРИЕМЕ ДОКУМЕНТА / НАРУШЕНИЯ ПРАВ', s: 'составлен с участием двух незаинтересованных свидетелей', l: 'ст. 33 Конституции РФ, ФЗ № 59-ФЗ, ст. 55 ГПК РФ', a: ['Зафиксировать факт отказа сотрудников ' + otherName + ' принять и зарегистрировать письменное заявление заявителя.'] },
+      zayava_kusp_43: { t: 'ЗАЯВЛЕНИЕ В ПОЛИЦИЮ (РЕГИСТРАЦИЯ В КУСП)', s: 'о совершении самоуправных / противоправных действий (ст. 19.1 КоАП РФ, ст. 330 УК РФ)', l: 'ст. 144–145 УПК РФ, ФЗ «О полиции», ст. 19.1 КоАП РФ, ст. 330 УК РФ', a: ['Зарегистрировать заявление в КУСП, выдать талон-уведомление, провести проверку и привлечь виновных лиц к ответственности.'] },
+      med_dovirenist_44: { t: 'ДОВЕРЕННОСТЬ ПАЦИЕНТА В СТАЦИОНАРЕ', s: 'на представление интересов и получение медицинских сведений (ч. 2 ст. 53 ГПК РФ, ст. 22 ФЗ-323)', l: 'ст. 185, 185.1 ГК РФ, ч. 2 ст. 53 ГПК РФ, ст. 13, 22 ФЗ № 323-ФЗ', a: ['Уполномочить представителя на получение сведений о состоянии здоровья, копий меддокументов и подачу заявлений.'] },
+      med_vymoga_45: { t: 'ТРЕБОВАНИЕ ПАЦИЕНТА', s: 'о выдаче заверенных копий меддокументов и обеспечении лекарствами по ОМС / ЖНВЛП (ст. 22, 80 ФЗ-323)', l: 'ст. 19, 22, 80 ФЗ № 323-ФЗ «Об основах охраны здоровья граждан в РФ»', a: ['Выдать заверенные копии медицинской карты/выписок и обеспечить бесплатное лечение препаратами из перечня ЖНВЛП по полису ОМС.'] },
+      robota_zahyst_46: { t: 'ЗАЯВЛЕНИЕ РАБОТНИКА', s: 'о сохранении существенных условий трудового договора и заработной платы (ст. 72, 74, 179 ТК РФ)', l: 'ст. 21, 72, 74, 135, 179 ТК РФ', a: ['Сохранить действующий размер оплаты труда и условия трудового договора; при любых изменениях соблюдать письменный порядок ст. 74 ТК РФ.'] },
+      protokol_rozbizh_47: { t: 'ПРОТОКОЛ РАЗНОГЛАСИЙ', s: 'к проекту договора (ст. 445 ГК РФ / ТК РФ)', l: 'ст. 421, 443, 445 ГК РФ, ст. 9 ТК РФ', a: ['Заключить договор исключительно в редакции настоящего Протокола разногласий с исключением невыгодных и кабальных пунктов.'] },
+      shkola_pd_zahyst_48: { t: 'ЗАЯВЛЕНИЕ РОДИТЕЛЕЙ (ЗАКОННЫХ ПРЕДСТАВИТЕЛЕЙ)', s: 'о запросе Устава/лицензии, запрете медвмешательств и передачи ПД без письменного согласия (ФЗ-273, ФЗ-323, ФЗ-152)', l: 'ст. 29, 44 ФЗ № 273-ФЗ, ст. 20 ФЗ № 323-ФЗ, ст. 7, 9 ФЗ № 152-ФЗ', a: ['Предоставить Устав и лицензию, исключить любые медицинские/психологические вмешательства и передачу ПД ребенка без отдельного письменного согласия родителей.'] },
+      vidmova_pysm_49: { t: 'ТРЕБОВАНИЕ О ПРЕДОСТАВЛЕНИИ МОТИВИРОВАННОГО ПИСЬМЕННОГО ОТКАЗА', s: 'в порядке ФЗ № 59-ФЗ (План Б при устном отказе)', l: 'ст. 33 Конституции РФ, ст. 2, 10, 12 ФЗ № 59-ФЗ, ст. 5.59 КоАП РФ', a: ['Принять и зарегистрировать обращение либо выдать мотивированный письменный отказ со ссылкой на конкретную норму закона.'] },
+      veteran_pravo_50: { t: 'ЗАЯВЛЕНИЕ-ТРЕБОВАНИЕ О РЕАЛИЗАЦИИ ЛЬГОТ / СОЦОБСЛУЖИВАНИЯ', s: 'ветеран труда / пенсионер / инвалид (ФЗ-5, ФЗ-442 — «Двойной замок»)', l: 'ФЗ № 5-ФЗ «О ветеранах», ФЗ № 442-ФЗ «Об основах социального обслуживания», ФЗ № 59-ФЗ', a: ['Обеспечить предоставление гарантированных законом льгот / ТСР / соцобслуживания на дому и направить мотивированный письменный ответ (копия — в Прокуратуру / Минсоц).'] },
+      sfr_audit_51: { t: 'ЗАЯВЛЕНИЕ В СОЦИАЛЬНЫЙ ФОНД РОССИИ (СФР)', s: 'о проверке пенсионного дела, стажа, перерасчете и индексации пенсии (ФЗ № 400-ФЗ)', l: 'ФЗ № 400-ФЗ «О страховых пенсиях», ФЗ № 59-ФЗ', a: ['Провести проверку пенсионного дела, предоставить подробную выписку расчета (стаж, ИПК, индексации) и произвести перерасчет пенсии.'] },
+      spadshchyna_borg_52: { t: 'ЗАЯВЛЕНИЕ НАСЛЕДНИКА', s: 'об ограничении ответственности стоимостью наследства и применении исковой давности (ст. 196, 1175 ГК РФ)', l: 'ст. 196, 199, 1175 ГК РФ', a: ['Прекратить начисление штрафов/пеней, учесть ограничение ответственности стоимостью наследственного имущества и 3-летний срок давности.'] },
+      zalyttia_akt_53: { t: 'АКТ О ЗАЛИВЕ ЖИЛОГО ПОМЕЩЕНИЯ И ПРЕТЕНЗИЯ О ВОЗМЕЩЕНИИ УЩЕРБА', s: 'составлен с участием двух соседей (п. 152 ПП РФ № 354, ст. 1064 ГК РФ)', l: 'ст. 15, 1064 ГК РФ, п. 152 ПП РФ № 354', a: ['Зафиксировать повреждения жилого помещения от залива и возместить причиненный материальный ущерб в размере ' + amount + '.'] },
+      bank_chargeback_54: { t: 'ЗАЯВЛЕНИЕ В БАНК О НЕСАНКЦИОНИРОВАННОМ СПИСАНИИ (ЧАРДЖБЭК)', s: 'в порядке ст. 9 ФЗ № 161-ФЗ «О национальной платежной системе»', l: 'ст. 9 ФЗ № 161-ФЗ, ст. 854 ГК РФ, Закон РФ № 2300-1', a: ['Провести расследование несанкционированной операции по счету ' + vpInfo + ' и вернуть списанную сумму ' + amount + '.'] },
+      oplata_protest_55: { t: 'ЗАЯВЛЕНИЕ-ПРОТЕСТ («ОПЛАТА ПОД ПРОТЕСТОМ»)', s: 'о вынужденном платеже под угрозой отключения / давления (ст. 179, 1102 ГК РФ)', l: 'ст. 179, 438, 1102 ГК РФ, Закон РФ № 2300-1', a: ['Зафиксировать, что вынужденный платеж на сумму ' + amount + ' не является признанием долга или акцептом спорных условий и подлежит возврату/перерасчету.'] },
+      zustrichna_oferta_56: { t: 'ВСТРЕЧНАЯ ОФЕРТА', s: 'уведомление о заключении договора на условиях Протокола разногласий (ст. 443 ГК РФ)', l: 'ст. 421, 435, 438, 443 ГК РФ', a: ['Считать договор заключенным исключительно на условиях встречной оферты и Протокола разногласий.'] },
+      vidmova_poslugy_57: { t: 'ЗАЯВЛЕНИЕ ОБ ОДНОСТОРОННЕМ ОТКАЗЕ ОТ ДОГОВОРА УСЛУГ', s: 'и возврате неиспользованного аванса (ст. 32 ЗоЗПП, ст. 782 ГК РФ)', l: 'ст. 32 Закона РФ № 2300-1, ст. 782 ГК РФ', a: ['Расторгнуть договор оказания услуг с даты получения заявления и вернуть неиспользованную сумму ' + amount + ' в течение 10 дней.'] },
+      anketa_500_58: { t: 'ЗАЯВЛЕНИЕ ПОТРЕБИТЕЛЯ О НЕПРИЗНАНИИ НЕПОДПИСАННЫХ ПРАВИЛ', s: 'оспаривание условий договора присоединения (ст. 428 ГК РФ, ст. 10, 16 ЗоЗПП)', l: 'ст. 428, 432 ГК РФ, ст. 10, 16 Закона РФ № 2300-1', a: ['Признать неподписанные и не врученные на бумаге «Условия и правила» несогласованными и не подлежащими применению к потребителю.'] },
+      moralna_shkoda_59: { t: 'ПРЕТЕНЗИЯ О ВОЗМЕЩЕНИИ МОРАЛЬНОГО ВРЕДА', s: 'за нарушение прав потребителя / незаконные действия (ст. 151 ГК РФ, ст. 15 ЗоЗПП)', l: 'ст. 21 Конституции РФ, ст. 151, 1099 ГК РФ, ст. 15 Закона РФ № 2300-1', a: ['Выплатить компенсацию морального вреда в размере ' + amount + ' на счет ' + vpInfo + ' в 10-дневный срок.'] },
+      digital_zasterezh_60: { t: 'ПЕРВИЧНОЕ ЗАСТЕРЕЖЕНИЕ КЛИЕНТА / ПАЦИЕНТА', s: 'отказ от слепой подписи на планшете, биометрии и передачи ПД (ст. 23, 24 Конституции РФ, ФЗ-152, ФЗ-572)', l: 'ст. 23, 24 Конституции РФ, ФЗ № 152-ФЗ, ФЗ № 572-ФЗ, ст. 10 ЗоЗПП', a: ['Предоставлять все договоры на бумаге ДО подписи, не собирать биометрию и не передавать персональные данные третьим лицам без отдельного письменного согласия.'] },
+      vidkladennia_zasidannia_61: { t: 'ХОДАТАЙСТВО ОБ ОТЛОЖЕНИИ СУДЕБНОГО ЗАСЕДАНИЯ', s: 'экстренный перенос заседания для подготовки возражений / ознакомления с делом (ст. 35, 167, 169 ГПК РФ)', l: 'ст. 35, 167, 169 ГПК РФ (ст. 150, 152 КАС РФ)', a: ['Отложить судебное заседание по ' + caseNo + ' на более позднюю дату для ознакомления с материалами дела и подготовки письменных возражений; не допускать заочного рассмотрения.'] },
+      dovirenist_bez_notar_62: { t: 'ДОВЕРЕННОСТЬ НА ПРЕДСТАВИТЕЛЬСТВО В СУДЕ (БЕЗ НОТАРИУСА)', s: 'для заверения по месту работы, в УК/ТСЖ или главврачом стационара (ч. 2 ст. 53 ГПК РФ)', l: 'ч. 2 ст. 53, ст. 54 ГПК РФ, ст. 185 ГК РФ', a: ['Уполномочить представителя вести гражданское дело ' + caseNo + ' в мировом/районном суде со всеми правами участника дела (включая подачу возражений, ходатайств и обжалование).'] },
+      shkola_dostup_63: { t: 'ТРЕБОВАНИЕ РОДИТЕЛЕЙ О ДОСТУПЕ К РЕБЕНКУ В УЧРЕЖДЕНИИ ОБРАЗОВАНИЯ', s: 'защита прав законных представителей (ст. 44 ФЗ-273, ст. 63, 64 СК РФ)', l: 'ст. 44 ФЗ № 273-ФЗ «Об образовании в РФ», ст. 63, 64 СК РФ', a: ['Обеспечить беспрепятственный доступ законного представителя к ребенку и не проводить беседы с ребенком без присутствия родителей.'] },
+      shkola_simeyna_64: { t: 'УВЕДОМЛЕНИЕ О ПЕРЕВОДЕ НА СЕМЕЙНОЕ ОБРАЗОВАНИЕ / ЭКСТЕРНАТ', s: 'в орган местного самоуправления и образовательную организацию (ст. 17, 63 ФЗ-273)', l: 'ст. 17, 34, 44, 63 ФЗ № 273-ФЗ «Об образовании в РФ»', a: ['Принять уведомление о выборе семейной формы получения образования (экстерната) и обеспечить прохождение промежуточной/итоговой аттестации.'] },
+      med_paliatyv_65: { t: 'ЗАЯВЛЕНИЕ О ПАЛЛИАТИВНОЙ ПОМОЩИ / РЕАБИЛИТАЦИИ НА ДОМУ ПО ОМС', s: 'организация выездной бригады и бесплатного обезболивания (ст. 36, 40 ФЗ-323)', l: 'ст. 19, 36, 40, 80 ФЗ № 323-ФЗ «Об основах охраны здоровья граждан в РФ»', a: ['Организовать оказание паллиативной медицинской помощи / реабилитации на дому за счет средств ОМС и обеспечить необходимыми медизделиями и препаратами.'] },
+      bank_smert_stop_66: { t: 'УВЕДОМЛЕНИЕ О СМЕРТИ ЗАЕМЩИКА И ОСТАНОВКЕ ПРОЦЕНТОВ / ШТРАФОВ', s: 'в банк / МФО / ПКО (ст. 418, 1175 ГК РФ)', l: 'ст. 17, 418, 1175 ГК РФ, ПП ВС РФ № 9', a: ['Зафиксировать факт смерти заемщика (' + actDate + '), остановить начисление неустоек, штрафов и пеней, и направить нотариусу заверенный расчет остатка долга на дату смерти.'] },
+      notarius_rahunky_67: { t: 'ЗАЯВЛЕНИЕ НОТАРИУСУ О РОЗЫСКЕ СЧЕТОВ И СРЕДСТВАХ НА ПОХОРОНЫ', s: 'в рамках наследственного дела (ст. 1174 ГК РФ)', l: 'ст. 1171, 1174 ГК РФ, Основы законодательства РФ о нотариате', a: ['Направить запросы в банки и ФНС РФ о наличии счетов/вкладов умершего и вынести постановление о возмещении расходов на достойные похороны (до 100 000 руб. по ст. 1174 ГК РФ).'] },
+      volevyavlennia_68: { t: 'ПРИЖИЗНЕННОЕ ВОЛЕИЗЪЯВЛЕНИЕ ГРАЖДАНИНА', s: 'о доверенном лице, врачебной тайне и отказе от вскрытия (ст. 13, 20, 67 ФЗ-323)', l: 'ст. 13, 20, 22, 67 ФЗ № 323-ФЗ, ст. 5 ФЗ № 8-ФЗ «О погребении и похоронном деле»', a: ['Приобщить настоящее волеизъявление к медицинской карте, допускать указанное доверенное лицо к сведениям о здоровье и соблюдать отказ от патологоанатомического вскрытия.'] },
+      vidmova_roztyn_69: { t: 'ЗАЯВЛЕНИЕ РОДСТВЕННИКОВ ОБ ОТКАЗЕ ОТ ПАТОЛОГОАНАТОМИЧЕСКОГО ВСКРЫТИЯ', s: 'по религиозным или иным мотивам (ч. 3 ст. 67 ФЗ-323)', l: 'ч. 3 ст. 67 ФЗ № 323-ФЗ «Об основах охраны здоровья граждан в РФ»', a: ['Не проводить патологоанатомическое вскрытие тела умершего при отсутствии подозрений на насильственную смерть и выдать медицинское свидетельство о смерти.'] },
+      zemlia_orenda_70: { t: 'УВЕДОМЛЕНИЕ ОБ ОТКАЗЕ ОТ АВТОПРОДЛЕНИЯ АРЕНДЫ ЗЕМЕЛЬНОГО УЧАСТКА', s: 'прекращение договора аренды по истечении срока (ст. 610, 621 ГК РФ, ЗК РФ)', l: 'ст. 610, 621, 622 ГК РФ, ст. 22 ЗК РФ', a: ['Зафиксировать отказ собственника от возобновления договора аренды на новый срок и обязать арендатора вернуть земельный участок по акту приема-передачи.'] },
+      sovet_mkd_71: { t: 'ПРОТОКОЛ И ЗАЯВЛЕНИЕ О СОЗДАНИИ СОВЕТА МКД / ТОС', s: 'общественный контроль за УК и ремонтом дома (ст. 161.1 ЖК РФ, ст. 27 ФЗ-131)', l: 'ст. 44–48, 161.1 ЖК РФ, ст. 27 ФЗ № 131-ФЗ', a: ['Зафиксировать избрание Совета многоквартирного дома (ТОС), уведомить управляющую организацию и администрацию, и ввести обязательное подписание актов выполненных работ председателем Совета МКД.'] },
+      mkd_remont_akt_72: { t: 'АКТ ОБСЛЕДОВАНИЯ ДОМА И КОЛЛЕКТИВНОЕ ТРЕБОВАНИЕ О РЕМОНТЕ', s: 'от Совета МКД / жильцов в УК, ГЖИ и Администрацию (ЖК РФ, ПП РФ № 491)', l: 'ст. 161, 161.1, 162 ЖК РФ, ПП РФ № 491, ст. 7.22 КоАП РФ', a: ['Включить выявленные дефекты общего имущества в план текущего/капитального ремонта, устранить нарушения и не подписывать акты без проверки Совета МКД.'] },
+      soc_doglyad_73: { t: 'ЗАЯВЛЕНИЕ О ПРИЗНАНИИ НУЖДАЮЩИМСЯ И СОЦОБСЛУЖИВАНИИ НА ДОМУ', s: 'бесплатный соцработник для одиноких пожилых и инвалидов (ст. 15, 31 ФЗ-442)', l: 'ст. 15, 16, 31 ФЗ № 442-ФЗ «Об основах социального обслуживания граждан в РФ»', a: ['Провести обследование условий проживания, признать гражданина нуждающимся в социальном обслуживании и предоставить бесплатный уход на дому.'] },
+      vidklykannia_pidpysu_74: { t: 'ЗАЯВЛЕНИЕ ОБ ОТЗЫВЕ ПОДПИСИ И НЕДЕЙСТВИТЕЛЬНОСТИ ДОКУМЕНТА', s: 'документ подписан под давлением, угрозой или заблуждением (ст. 178, 179 ГК РФ)', l: 'ст. 178, 179 ГК РФ, ст. 21 Конституции РФ', a: ['Признать подпись отозванной, документ недействительным ввиду отсутствия добровольного волеизъявления и прекратить любые действия на его основании.'] },
+      dogovir_podruzhzhia_75: { t: 'ДОГОВОР ПОРУЧЕНИЯ И ВЗАИМНОГО ПРЕДСТАВИТЕЛЬСТВА СУПРУГОВ / ПАРТНЕРОВ', s: 'простая письменная форма без нотариуса (ст. 421, 971 ГК РФ)', l: 'ст. 421, 971–975 ГК РФ', a: ['Установить взаимные полномочия на представление интересов, получение справок, подачу обращений и защиту прав друг друга в учреждениях и организациях.'] }
+    };
+    const cfg = extTemplates[type];
+    feeLine = 'Подается бесплатно / в досудебном порядке (или 0 руб. для потребителя)';
+    title = cfg.t;
+    subtitle = cfg.s;
+    intro = `${role}, ${pibUp} (адрес: ${addrCorr}, контакты: ${contacts}), обращается к ${otherName} по следующим основаниям.`;
+    sections = [{ h: '1. Фактические обстоятельства и правовая позиция', p: [`Обстоятельства: ${facts}. Спорная сумма / реквизиты: ${amount} (${vpInfo}).`] }];
+    legalBase = cfg.l;
+    asks = cfg.a;
   } else if (type === 'vymoga_spivvlasnykiv_zkp') {
     otherLabel = 'УК / РСО / Кредитор / ПКО:'; feeLine = `Лицевой счет / Договор: ${vpInfo}`; title = 'ДОСУДЕБНАЯ ПРЕТЕНЗИЯ И ЗАЯВЛЕНИЕ ОБ ОТКАЗЕ ОТ ВЗАИМОДЕЙСТВИЯ';
     subtitle = `о проведении сверки, применении ст. 249, 406 ГК РФ, запрете отключения (ПП РФ № 354) и отказе от телефонного давления (ст. 8 ФЗ-230)`;
@@ -3745,7 +4234,7 @@ function applyStageAndLevel() {
     statusEl.style.cssText = 'margin-top:8px; padding:7px 10px; border-radius:8px; background:#eff6ff; color:#1e3a8a; font-size:0.8rem; font-weight:700;';
     routerBox.appendChild(statusEl);
   }
-  const levelNames = { basic: '1. Експресс (базовый)', pro: '2. Усиленный (контр-удар)', expert: '3. Эксперт / Реанимация (все 35)' };
+  const levelNames = { basic: '1. Экспресс (базовый)', pro: '2. Усиленный (контр-удар)', expert: '3. Эксперт / Реанимация (все 75)' };
   const stageNames = { all: 'Все разделы', pretrial: '1. Досудебная', court: '2. Идет суд', enforcement: '3. Арест / Пристав ФССП', revive: '4. Реанимация' };
   if (statusEl) {
     statusEl.textContent = `Активный фильтр: ${stageNames[currentStage] || currentStage} · ${levelNames[level] || level} → доступно форм в списке: ${visibleCount}`;
@@ -3899,10 +4388,10 @@ runDeadlineCalc();
   window.openToolTab = function(tabId, btn) {
     if (typeof origOpenToolTab === 'function') origOpenToolTab(tabId, btn);
     const map = {
+      'tab-sectors': 'sb-spheres',
       'tab-analyzer': 'sb-analyzer',
       'tab-calc': 'sb-calc',
-      'tab-builder': 'sb-builder',
-      'tab-traps': 'sb-traps'
+      'tab-builder': 'sb-builder'
     };
     document.querySelectorAll('.sticky-btn').forEach(el => el.classList.remove('is-active'));
     const sb = document.getElementById(map[tabId]);
@@ -4229,7 +4718,7 @@ window.runStartGuideSearchRU = function() {
       actions: [
         { label: '🛑 №12 Иск + Обеспечение (1 дн.)', fn: "openTemplate('pozov_tsvk')" },
         { label: '⚡ №23 Запрос информации', fn: "openTemplate('zapyt_pub_info')" },
-        { label: '🚪 У двери / Отключили', fn: "window.location.href='door-ru.html'" }
+        { label: '🚪 У двери / Отключили', fn: "window.location.href='door-ru.html?from=beta'" }
       ]
     };
   } else if (/отправил|направил|жду|letter_sent|без движения/.test(combined)) {
@@ -4348,247 +4837,37 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script>
-(function() {
-  function initRuShieldClean() {
-    document.querySelectorAll('a, button, span').forEach(function(el) {
-      var t = (el.textContent || '').trim();
-      var h = el.getAttribute ? (el.getAttribute('href') || '') : '';
-      if (t.indexOf('UA (Україна)') !== -1 || t.indexOf('RU (РФ)') !== -1 || h === 'index.html') {
-        var box = el.parentElement;
-        if (box && box.children.length <= 2 && box.tagName === 'DIV') {
-          box.remove();
-        } else {
-          el.remove();
-        }
-      }
-    });
-
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    var node;
-    while ((node = walker.nextNode())) {
-      var tag = node.parentElement ? node.parentElement.tagName : '';
-      if (tag === 'SCRIPT' || tag === 'STYLE') continue;
-      var v = node.nodeValue.replace(/реестр должников/gi, '___KEEP_RD___')
-        .replace(/Должника|должника/g, 'потребителя (лица, которому предъявлено требование)')
-        .replace(/Должнику|должнику/g, 'потребителю')
-        .replace(/Должником|должником/g, 'потребителем')
-        .replace(/Должник/g, 'Потребитель (Заявитель)')
-        .replace(/должник/g, 'потребитель (заявитель)')
-        .replace(/___KEEP_RD___/g, 'реестр должников')
-        .replace(/ПРОШУ:/g, 'ПОТРЕБИТЕЛЬ (ЗАЯВИТЕЛЬ) ТРЕБУЕТ:')
-        .replace(/Прошу:/g, 'Потребитель (Заявитель) требует:')
-        .replace(/просит/gi, 'требует')
-        .replace(/просим/gi, 'требуем');
-      if (v !== node.nodeValue) node.nodeValue = v;
-    }
-
-    var fedLink = null;
-    document.querySelectorAll('a').forEach(function(a) {
-      if ((a.textContent || '').indexOf('Федресурс') !== -1) fedLink = a;
-    });
-    if (fedLink && fedLink.parentNode && !document.getElementById('topRuLawyers')) {
-      var aLaw = document.createElement('a');
-      aLaw.id = 'topRuLawyers';
-      aLaw.href = 'https://minjust.ru';
-      aLaw.target = '_blank';
-      aLaw.rel = 'noopener';
-      aLaw.className = fedLink.className;
-      aLaw.style.cssText = fedLink.style.cssText;
-      aLaw.textContent = '⚖ Реестр адвокатов РФ';
-      fedLink.parentNode.appendChild(aLaw);
-
-      var aCbr = document.createElement('a');
-      aCbr.id = 'topRuCbr';
-      aCbr.href = 'https://cbr.ru';
-      aCbr.target = '_blank';
-      aCbr.rel = 'noopener';
-      aCbr.className = fedLink.className;
-      aCbr.style.cssText = fedLink.style.cssText;
-      aCbr.textContent = '🏦 Реестры МФО / ПКО ЦБ РФ';
-      fedLink.parentNode.appendChild(aCbr);
-    }
-
-    if (!document.getElementById('ruIntelHub')) {
-      var analyzeBtn = null;
-      document.querySelectorAll('button').forEach(function(b) {
-        if ((b.textContent || '').indexOf('Проанализировать документы') !== -1) analyzeBtn = b;
-      });
-      var anchor = analyzeBtn ? analyzeBtn.parentNode : null;
-
-      if (anchor && anchor.parentNode) {
-        var box = document.createElement('div');
-        box.id = 'ruIntelHub';
-        box.style.cssText = 'margin:14px 0; background:#eff6ff; border:2px solid #2563eb; border-radius:12px; padding:12px 14px; font-size:0.85rem; color:#1e3a8a;';
-
-        var title = document.createElement('div');
-        title.style.cssText = 'font-weight:700; font-size:0.95rem; margin-bottom:8px; color:#1d4ed8;';
-        title.textContent = '🕵️ Разведка оппонента (РФ): представитель, судья, лицензии ЦБ РФ и сбор дел';
-        box.appendChild(title);
-
-        var linksWrap = document.createElement('div');
-        linksWrap.style.cssText = 'display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;';
-
-        var regs = [
-          { text: '⚖ Реестр адвокатов Минюста РФ', url: 'https://minjust.ru' },
-          { text: '🏦 Реестры МФО / ПКО / Банков ЦБ РФ', url: 'https://cbr.ru' },
-          { text: '📜 Банк судебных решений (поиск дел)', url: 'https://sudrf.ru' },
-          { text: '📑 Картотека арбитражных дел', url: 'https://arbitr.ru' },
-          { text: '🏢 ЕГРЮЛ ФНС (директор / ликвидация)', url: 'https://nalog.ru' }
-        ];
-
-        regs.forEach(function(r) {
-          var a = document.createElement('a');
-          a.href = r.url;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.textContent = r.text;
-          a.style.cssText = 'background:#fff; border:1px solid #60a5fa; color:#1d4ed8; padding:6px 10px; border-radius:7px; text-decoration:none; font-size:0.8rem; font-weight:600;';
-          linksWrap.appendChild(a);
-        });
-        box.appendChild(linksWrap);
-
-        var btnAdd = document.createElement('button');
-        btnAdd.type = 'button';
-        btnAdd.textContent = '➕ Вставить в конструктор: «Конвейер» представителя (ст. 100 ГПК) + Лицензия ЦБ РФ и сбор дел';
-        btnAdd.style.cssText = 'background:#1e40af; color:#fff; border:none; border-radius:8px; padding:9px 12px; font-size:0.81rem; font-weight:600; cursor:pointer; width:100%; text-align:left;';
-        btnAdd.onclick = function() {
-          var facts = document.getElementById('f_facts');
-          if (!facts) {
-            document.querySelectorAll('textarea').forEach(function(ta) { facts = ta; });
-          }
-          if (!facts) { alert('Перейдите во вкладку «Заявления» — поле обстоятельств не найдено.'); return; }
-          var txt = '4. Несоразмерность судебных расходов и «конвейерный» характер иска (ст. 100 ГПК РФ, п. 11–13 Постановления Пленума ВС РФ от 21.01.2016 № 1): Представитель истца осуществляет массовое представление интересов по однотипным шаблонам в сотнях аналогичных дел. Иск не содержит индивидуального правового анализа, отсутствуют платежные поручения о фактической оплате услуг представителя, что исключает взыскание заявленных расходов с Потребителя.\n5. Проверка правосубъектности, реестра ЦБ РФ и судебной практики по аналогичным делам истца: Истцом не подтверждено нахождение в государственном реестре МФО / ПКО ЦБ РФ и наличие первичных бухгалтерских документов (ст. 9 ФЗ № 402-ФЗ), в связи с отсутствием которых суды массово отказывают данному истцу в аналогичных спорах.';
-          if (facts.value.indexOf('4. Несоразмерность судебных расходов') === -1) {
-            facts.value = facts.value.trim() ? facts.value.trim() + '\n\n' + txt : txt;
-            if (typeof window.generateDoc === 'function') window.generateDoc();
-            alert('✅ Аргумент против расходов представителя и проверка ЦБ РФ добавлены в конструктор!');
-          } else {
-            alert('Этот блок уже добавлен.');
-          }
-        };
-        box.appendChild(btnAdd);
-        anchor.parentNode.insertBefore(box, anchor.nextSibling);
-      }
-    }
-
-    document.querySelectorAll('button, a').forEach(function(btn) {
-      var lbl = (btn.textContent || '').trim();
-      if (lbl.indexOf('В «Избранное»') !== -1 || lbl.indexOf('В чат') !== -1) {
-        var clone = btn.cloneNode(true);
-        if (btn.parentNode) btn.parentNode.replaceChild(clone, btn);
-        clone.onclick = function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          var preview = document.querySelector('#docPreview, #outputDoc, .doc-output, textarea[readonly]') || document.getElementById('f_facts');
-          var text = preview ? (preview.value || preview.innerText || '').trim() : '';
-          if (!text) { alert('Сначала заполните реквизиты и сформируйте документ.'); return; }
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          alert('📋 Полный текст документа скопирован в буфер обмена!\n\nСейчас откроется Telegram — перейдите в «Избранное» или чат и нажмите «Вставить».');
-          window.open('https://t.me', '_blank', 'noopener');
-        };
-      }
-    });
+window.insertRuIntelToDoc = function() {
+  const checked = Array.from(document.querySelectorAll('.ru-intel-chk:checked')).map(el => el.value);
+  if (!checked.length) {
+    showToast('Отметьте хотя бы одно нарушение оппонента выше!');
+    return;
   }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initRuShieldClean);
-  else initRuShieldClean();
-})();
-</script>
-<script>
-(function() {
-  const inputEl = document.getElementById('sgKeywordInput');
-  const roleEl = document.getElementById('sgRoleQuiz');
-  const detailEl = document.getElementById('sgDetailQuiz');
-  const resBox = document.getElementById('sgResultBox');
-  if (!roleEl || !detailEl || !resBox) return;
-
-  const btnHint = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Подсказать маршрут'));
-  const btnClear = btnHint ? btnHint.nextElementSibling : null;
-
-  const DICT = [
-    { keys: ['арест', 'карт', 'блок', 'заблок', 'снял', 'списа', 'пристав', 'фссп', 'производств', 'исполнительн', 'надпис', 'нотариус', 'прожиточн', 'пм', 'зарплат', 'пенси', 'социал'], role: 'money_taken', detail: '', title: 'Арест карты / Списание / Пристав (ФССП)', steps: '1. Проверьте банк данных ФССП (fssp.gov.ru) и Госуслуги.<br>2. Подайте Форму №16 (сохранение прожиточного минимума по ст. 69 ФЗ-229 или снятие ареста со спецсчёта).<br>3. Для прекращения/отмены взыскания — Форма №17 + Форма №20 (поворот исполнения, 0 руб. госпошлины).' },
-    { keys: ['отключ', 'свет', 'электр', 'энерго', 'газ', 'облгаз', 'вод', 'водоканал', 'отоплен', 'тепло', 'жкх', 'ук', 'тсж', 'пломб', 'магнит', 'счетчик', 'счётчик', 'поверк', 'восстанов', 'протест', '354'], role: 'claim_to_me', detail: 'cutoff', title: 'Отключение ЖКХ / Пломба / Счётчик / ПП РФ №354', steps: '1. Фиксируйте всё на видео и подписывайте акт только с пометкой «С актом не согласен, под протестом».<br>2. Подайте Форму №12 (обеспечение иска / запрет отключения в день подачи, 0 руб. госпошлины).<br>3. Подайте претензию о незаконном отключении и восстановлении (ПП РФ №354) — Форма №14 + запрос полномочий (Форма №23).' },
-    { keys: ['долг', 'кредит', 'мфо', 'микрозайм', 'банк', 'коллектор', 'цесси', 'уступк', 'факторинг', 'ипотек', 'выселен', 'жиль', 'пен', 'процент', 'сверк', 'первичк', '230'], role: 'claim_to_me', detail: 'debt_old', title: 'Кредит / Долг / Коллекторы (ФЗ-230) / Ипотека', steps: '1. Не платите «символические 100 руб.» и не подписывайте акты сверки (это прерывает срок исковой давности).<br>2. Потребуйте первичные документы, выписку и договор цессии — Форма №34 + Форма №15.<br>3. В суде заявляйте пропуск срока давности 3 года (Форма №2) и защиту единственного жилья (ст. 446 ГПК РФ).' },
-    { keys: ['повестк', 'не получ', 'неизвещ', 'определен', 'заочн', 'приказ', 'судебный приказ', 'отмен'], role: 'letter_recv', detail: 'no_notice', title: 'Повестка / Судебный приказ / Заочное решение', steps: '1. На судебный приказ — возражения за 10 дней (Форма №1, отменяется безусловно, 0 руб.).<br>2. Не получали повестку — закажите ознакомление с делом и скан конверта (Форма №32).<br>3. Подайте заявление об отмене заочного решения за 7 дней (Форма №6) или апелляцию с восстановлением срока (Форма №10).' },
-    { keys: ['апелляц', 'обжалован', 'решен', 'кассац', 'проиграл', 'восстанов', 'срок', 'поворот'], role: 'lost_court', detail: 'appeal_stop', title: 'Обжалование решения / Апелляция / Восстановление срока', steps: '1. Получите мотивированное решение и материалы дела (Форма №32).<br>2. Подайте апелляционную жалобу с ходатайством о восстановлении срока (Форма №10).<br>3. Если деньги уже списали — подайте заявление о повороте исполнения решения суда (Форма №20, ст. 443 ГПК РФ).' },
-    { keys: ['штраф', 'постановлен', 'гибдд', 'полиц', 'пдд', 'админ', 'коап', 'полномоч', 'доверен', 'ордер', 'подпис', 'эцп', 'укэп', 'жалоб', 'запрос'], role: 'claim_from_me', detail: '', title: 'Штраф / Проверка полномочий / Жалоба или Запрос', steps: '1. Проверьте УКЭП и полномочия подписанта (доверенность, ордер, реестр) — Форма №31.<br>2. Подайте запрос о предоставлении информации и первичных доказательств — Форма №23.<br>3. Для обжалования постановления о штрафе (10 дней, ст. 30.3 КоАП РФ, госпошлина 0 руб.) — жалоба по Форме №9.' }
-  ];
-
-  const ROLE_MAP = {
-    'claim_to_me': { title: 'Досудебная претензия / Требование к вам', steps: '1. Не платите «символические 100 руб.» и не подписывайте акты сверки.<br>2. Направьте требование заверенной выписки и первичных документов — Форма №34.<br>3. Направьте мотивированное возражение на претензию — Форма №15.' },
-    'claim_from_me': { title: 'Иск потребителя / Запрос от вас', steps: '1. Иск потребителя (0 руб. госпошлины до 1 млн руб.) — Форма №12.<br>2. Запрос информации / первичных доказательств — Форма №23.<br>3. Жалоба на бездействие или нарушение прав — Форма №25.' },
-    'letter_recv': { title: 'Получено письмо / Повестка / Определение / Приказ', steps: '1. Если это судебный приказ — подайте возражения за 10 дней (Форма №1).<br>2. Если иск или определение — ознакомьтесь с делом (Форма №32) и подайте возражения (Форма №3).<br>3. Заявите о пропуске исковой давности 3 года — Форма №2.' },
-    'letter_sent': { title: 'Отправили документ / Жалобу — ждём реакции', steps: '1. Отследите вручение по ШПИ Почты России или в ГАС «Правосудие».<br>2. Если вышел срок ответа (10 дней по ЗоЗПП / 30 дней по ФЗ-59) — фиксируйте нарушение.<br>3. Подайте жалобу в надзорный орган или иск в суд — Форма №25.' },
-    'lost_court': { title: 'Проиграли суд / Истёк срок / Заочное решение', steps: '1. Закажите ознакомление со всеми материалами дела (Форма №32).<br>2. Подайте заявление об отмене заочного решения за 7 дней (Форма №6) или апелляцию (Форма №10).<br>3. Приостановите взыскание у пристава — Форма №17.' },
-    'money_taken': DICT[0]
+  const argsMap = {
+    no_diploma: 'Ненадлежащее представительство (ч. 2 ст. 49, ст. 53, 54, абз. 4 ст. 222 ГПК РФ): представитель истца не подтвердил наличие высшего юридического образования и специальных полномочий в доверенности, что влечет оставление заявления без рассмотрения.',
+    no_license: 'Отсутствие правосубъектности / исключение из реестров (ФЗ-353, ФЗ-230): истцом не подтверждено нахождение в государственном реестре МФО ЦБ РФ либо в реестре ПКО ФССП России на момент уступки права требования и обращения в суд.',
+    conveyor: '«Конвейерный» характер иска и неразумность судебных расходов (ст. 100 ГПК РФ, п. 11–13 ПП ВС РФ № 1 от 21.01.2016): иск является типовым шаблоном, отсутствуют первичные платежные поручения о фактической оплате услуг представителя, заявленные расходы подлежат отклонению.',
+    no_primary: 'Дефект подписи и отсутствие первичных доказательств (ч. 2, 7 ст. 71 ГПК РФ, ст. 9 ФЗ-402, ГОСТ Р 7.0.97-2016): представленные копии не заверены надлежащим образом, не подтверждены полномочия подписанта по ЕГРЮЛ и отсутствуют первичные бухгалтерские документы.'
   };
-
-  const DETAIL_ADDONS = {
-    'no_notice': '<br><strong>+ Уточнение (Не получали повестку):</strong> Приложите отчёт об отслеживании ШПИ Почты России и фото конверта из дела — это безусловное основание для восстановления срока (Форма №6 / №10).',
-    'cutoff': '<br><strong>+ Уточнение (Отключение / ЖКХ):</strong> Подайте заявление об обеспечении иска (запрет отключения) в день подачи иска (Форма №12) и претензию по ПП РФ №354 (Форма №14).',
-    'debt_old': '<br><strong>+ Уточнение (Старый долг / Счётчик / Представитель):</strong> Заявите исковую давность 3 года (Форма №2) и возражения против «конвейерных» расходов представителя (Форма №21).',
-    'appeal_stop': '<br><strong>+ Уточнение (Апелляция + Остановка взыскания):</strong> Вместе с апелляцией (Форма №10) подайте приставу ходатайство о приостановлении ИП (Форма №17).'
-  };
-
-  function renderBox(title, stepsHtml, detailVal) {
-    const extra = detailVal && DETAIL_ADDONS[detailVal] ? DETAIL_ADDONS[detailVal] : '';
-    resBox.innerHTML = `<div style="font-weight:800; color:#0f172a; margin-bottom:6px;">🧭 Маршрут: ${title}</div><div style="font-size:0.9rem; line-height:1.45; color:#1e293b;">${stepsHtml}${extra}</div>`;
-    resBox.style.display = 'block';
+  const combined = checked.map(k => argsMap[k]).filter(Boolean).join('\n\n');
+  const prev = document.getElementById('ruIntelPreview');
+  if (prev) {
+    prev.textContent = combined;
+    prev.style.display = 'block';
   }
-
-  function applySearch() {
-    const q = (inputEl ? inputEl.value : '').trim().toLowerCase();
-    if (!q) {
-      if (roleEl.value) {
-        const base = ROLE_MAP[roleEl.value];
-        if (base) renderBox(base.title, base.steps, detailEl.value);
-      } else {
-        resBox.style.display = 'none';
-      }
-      return;
-    }
-    const found = DICT.find(item => item.keys.some(k => q.includes(k)));
-    if (found) {
-      roleEl.value = found.role;
-      if (found.detail) detailEl.value = found.detail;
-      renderBox(found.title, found.steps, detailEl.value);
+  const factsEl = document.getElementById('f_facts');
+  if (factsEl) {
+    const toAdd = checked.map(k => argsMap[k]).filter(t => t && !factsEl.value.includes(t.slice(0, 35)));
+    if (toAdd.length) {
+      factsEl.value = factsEl.value.trim() ? (factsEl.value.trim() + '\n\n' + toAdd.join('\n\n')) : toAdd.join('\n\n');
+      generateDoc();
+      showToast('Найденные аргументы добавлены в Конструктор заявлений!');
     } else {
-      renderBox(`Поиск по запросу «${inputEl.value}»`, '1. Проверьте полномочия и первичные документы — Форма №34 / №31.<br>2. Направьте запрос доказательств — Форма №23.<br>3. Выберите точную ситуацию в списке «Кто инициатор» ниже.', detailEl.value);
+      showToast('Выбранные аргументы уже добавлены в Конструктор!');
     }
   }
-
-  window.runStartQuiz = function() {
-    const r = roleEl.value;
-    const d = detailEl.value;
-    if (!r && !d) { resBox.style.display = 'none'; return; }
-    const base = ROLE_MAP[r] || { title: 'Выбранное уточнение', steps: '1. Ознакомьтесь с материалами дела (Форма №32).<br>2. Подготовьте нужное заявление в конструкторе ниже.' };
-    renderBox(base.title, base.steps, d);
-  };
-
-  roleEl.onchange = window.runStartQuiz;
-  detailEl.onchange = window.runStartQuiz;
-
-  if (inputEl) {
-    inputEl.addEventListener('input', applySearch);
-    inputEl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applySearch(); } });
-  }
-  if (btnHint) btnHint.onclick = function(e) { e.preventDefault(); applySearch(); };
-  if (btnClear) {
-    btnClear.onclick = function(e) {
-      e.preventDefault();
-      if (inputEl) inputEl.value = '';
-      roleEl.value = '';
-      detailEl.value = '';
-      resBox.style.display = 'none';
-    };
-  }
-})();
- </script>
+};
+</script>
 
 <script>
 /* === BETA-RU: FONT SCALE, SIMPLE MODE, EMERGENCY TRIAGE, PLAN B, SEARCH, ICS, DOOR-RU BRIDGE === */
@@ -4621,7 +4900,7 @@ function simpleGoBranch(brId) {
 function simpleGoSector(secId) {
   openBranch('br-tools', document.getElementById('btn-br-tools'), true);
   openToolTab('tab-sectors', document.getElementById('btn-tab-sectors'));
-  const map = { 'sec-bank': 1, 'sec-zkp': 2, 'sec-pdr': 3, 'sec-mortgage': 4 };
+  const map = { 'sec-bank': 1, 'sec-zkp': 2, 'sec-pdr': 3, 'sec-mortgage': 4, 'sec-life': 5, 'sec-rights': 6, 'sec-everyday': 7, 'sec-lawyer': 8, 'sec-recovery': 9 };
   const btn = document.querySelector('#tab-sectors .sub-btn:nth-child(' + (map[secId] || 1) + ')');
   if (btn) openSub('sectorBox', secId, btn);
   setTimeout(() => { const el = document.getElementById(secId); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
@@ -4697,6 +4976,11 @@ function openSpheresModal() {
     <button type="button" class="triage-opt-btn red" onclick="closePrompter(); window.location.href='door-ru.html?from=beta'">🚪 4. ЖКХ у двери / Отключили свет, газ, воду</button>
     <button type="button" class="triage-opt-btn" onclick="closePrompter(); quickScenario('fine')">🚗 5. Штраф ГИБДД / КоАП РФ (10 дней, 0 руб.)</button>
     <button type="button" class="triage-opt-btn" onclick="closePrompter(); simpleGoSector('sec-mortgage')">🏠 6. Ипотека, Залог авто, ст. 1102 ГК РФ</button>
+    <button type="button" class="triage-opt-btn" onclick="closePrompter(); simpleGoSector('sec-life')">🏥 7. Медицина (ОМС), Работа (ТК РФ), Школа</button>
+    <button type="button" class="triage-opt-btn" onclick="closePrompter(); simpleGoSector('sec-rights')">🎁 8. Льготы, Ветеран труда, СФР, Соцзащита</button>
+    <button type="button" class="triage-opt-btn" onclick="closePrompter(); simpleGoSector('sec-everyday')">📜 9. Наследство, Залив, Возврат товара, Чарджбэк</button>
+    <button type="button" class="triage-opt-btn" onclick="closePrompter(); simpleGoSector('sec-lawyer')">🛡️ 10. Сам себе юрист (Оферта, Планшет, Моральный вред)</button>
+    <button type="button" class="triage-opt-btn" onclick="closePrompter(); simpleGoSector('sec-recovery')">⚓ 11. Якорь Спокойствия (Стабилизация при стрессе)</button>
   `;
   modal.classList.add('open');
 }
@@ -4771,6 +5055,166 @@ window.openPrompter = function(mode) {
     }
   } catch(e) {}
 })();
+
+// === НОВЫЕ ФУНКЦИИ: КАЛЬКУЛЯТОРЫ (НК РФ / СТ. 395 ГК), ДЕТЕКТОР ДОГОВОРОВ, Ф.107, ПОДСКАЗКИ, РЕГИОНЫ, ЯКОРЬ ===
+function calcCourtFeeRF() {
+  const type = document.getElementById('feeType')?.value || 'consumer';
+  const sum = parseFloat(document.getElementById('feeAmount')?.value || '0') || 0;
+  const box = document.getElementById('feeResultBox');
+  if (!box) return;
+  let fee = 0, note = '';
+  if (type === 'consumer') {
+    if (sum <= 1000000) { fee = 0; note = '0 руб. — освобождение потребителей до 1 млн руб. (пп. 4 п. 2, п. 3 ст. 333.36 НК РФ).'; }
+    else { fee = 25000 + (sum - 1000000) * 0.01; note = 'Сверх 1 млн руб. пошлина уплачивается с суммы превышения.'; }
+  } else if (type === 'civil_prop') {
+    if (sum <= 100000) fee = 4000;
+    else if (sum <= 300000) fee = 4000 + (sum - 100000) * 0.03;
+    else if (sum <= 500000) fee = 10000 + (sum - 300000) * 0.025;
+    else if (sum <= 1000000) fee = 15000 + (sum - 500000) * 0.02;
+    else if (sum <= 3000000) fee = 25000 + (sum - 1000000) * 0.01;
+    else fee = Math.min(900000, 45000 + (sum - 3000000) * 0.007);
+    note = 'Актуальная шкала пп. 1 п. 1 ст. 333.19 НК РФ.';
+  } else if (type === 'civil_nonprop' || type === 'kas_nonprop' || type === 'appeal_civil') {
+    fee = 3000; note = 'Фиксированная ставка для граждан (ст. 333.19 НК РФ; для потребителя до 1 млн — 0 руб.).';
+  } else if (type === 'cassation_civil') {
+    fee = 5000; note = 'Кассационная жалоба гражданина в КСОЮ (для потребителя до 1 млн — 0 руб.).';
+  } else {
+    fee = 0; note = 'Госпошлина не уплачивается (0 руб.).';
+  }
+  box.innerHTML = `💰 <strong>Расчетная госпошлина: ${Math.round(fee).toLocaleString('ru-RU')} руб.</strong><br><span style="font-size:0.82rem;">${note}</span>`;
+}
+
+function calcArt395RF() {
+  const sum = parseFloat(document.getElementById('c395Sum')?.value || '0') || 0;
+  const f = document.getElementById('c395From')?.value;
+  const t = document.getElementById('c395To')?.value;
+  const rate = parseFloat(document.getElementById('c395Rate')?.value || '21') || 0;
+  const box = document.getElementById('c395ResultBox');
+  if (!box) return;
+  if (!sum || !f || !t) { box.style.display = 'none'; return; }
+  const days = Math.max(0, Math.round((new Date(t + 'T00:00:00') - new Date(f + 'T00:00:00')) / 86400000));
+  const res = sum * (rate / 100) * (days / 365);
+  box.style.display = 'block';
+  box.style.background = '#f5f3ff'; box.style.color = '#4c1d95';
+  box.innerHTML = `🧮 <strong>Просрочка: ${days} дн.</strong> · Ставка: ${rate}%<br>Проценты по ст. 395 ГК РФ: <strong>${res.toFixed(2)} руб.</strong>` + (days > 1095 ? '<br>🔴 <strong>Внимание:</strong> период превышает 3 года (1095 дн.) — заявляйте исковую давность (ст. 196 ГК РФ)!' : '');
+}
+
+function runDetector500() {
+  const txt = (document.getElementById('azText')?.value || '').toLowerCase();
+  const box = document.getElementById('detector500Result');
+  if (!box) return;
+  if (txt.length < 15) { showToast('Сначала загрузите фото/PDF договора или вставьте текст ниже!'); return; }
+  const traps = [
+    { rx: /односторонн[а-яё]*\s+(изменен|повышен|порядк)/, msg: '1. Одностороннее изменение условий/тарифов — ничтожно для потребителя (ст. 310 ГК РФ, ст. 16 ЗоЗПП).' },
+    { rx: /безакцептн|без\s+дополнительного\s+соглас|списывать\s+со\s+всех\s+счет/, msg: '2. Безакцептное списание со всех счетов — ущемляет права потребителя (ст. 16 ЗоЗПП).' },
+    { rx: /договорн[а-яё]*\s+подсудност|по\s+месту\s+нахождения\s+банк|в\s+суде\s+по\s+месту/, msg: '3. Навязанная договорная подсудность — ничтожна (ст. 17 ЗоЗПП: право выбора суда у потребителя).' },
+    { rx: /страхован|страхов[а-яё]*\s+прем|финансовая\s+защита|смс-информирован/, msg: '4. Навязанная страховка / допуслуга — подлежит отказу в течение 30 дней (период охлаждения, Форма №38).' },
+    { rx: /услови[а-яё]*\s+и\s+правил|размещен[а-яё]*\s+на\s+сайт|публичн[а-яё]*\s+оферт/, msg: '5. Отсылка на неподписанные «Условия и правила» на сайте (ст. 428 ГК РФ, Форма №58).' },
+    { rx: /автоматическ[а-яё]*\s+пролонгац|считается\s+продлен/, msg: '6. Автопролонгация без явного согласия — молчание не является акцептом (п. 2 ст. 438 ГК РФ).' },
+    { rx: /передач[а-яё]*\s+третьим\s+лиц|уступк[а-яё]*\s+прав|коллектор/, msg: '7. Согласие на передачу ПД третьим лицам / коллекторам — отзывается Формой №36 (ст. 9 ФЗ-152).' },
+    { rx: /неустойк|штраф|пен[яи]\s+\d/, msg: '8. Повышенные штрафы и пени — снижаются по ст. 333 ГК РФ, а по займам до 1 года лимит 130% (ФЗ-353).' },
+    { rx: /биометр|фотографирован|видеофиксац/, msg: '9. Сбор биометрии / фото — строго доброволен (ФЗ-572, Форма №60).' },
+    { rx: /исполнительн[а-яё]*\s+надпис[а-яё]*\s+нотариус/, msg: '10. Условие об исполнительной надписи нотариуса — риск внесудебного взыскания!' }
+  ];
+  const hits = traps.filter(t => t.rx.test(txt));
+  box.style.display = 'block';
+  box.innerHTML = hits.length
+    ? `<div style="font-weight:800; color:#991b1b; margin-bottom:6px;">🚨 Найдено ловушек в договоре: ${hits.length} из 10</div>` + hits.map(h => `<div class="d500-hit">${h.msg}</div>`).join('')
+    : '<div class="d500-hit" style="border-color:#86efac; background:#f0fdf4; color:#166534;">✅ Явных типовых ловушек по ключевым словам не найдено. Проверьте цифры, проценты и приложения вручную.</div>';
+}
+
+function openF107Modal() {
+  const modal = document.getElementById('prompterModal');
+  const rec = document.getElementById('f_court').value || '[Наименование суда / органа]';
+  const addr = document.getElementById('f_court_addr').value || '[Адрес получателя]';
+  const pib = document.getElementById('f_pib').value || '[Ваше ФИО]';
+  const docTitle = document.getElementById('docType').selectedOptions[0]?.text || 'Заявление';
+  document.getElementById('modalTitle').textContent = '✉️ Опись вложения (Форма 107 Почты России)';
+  document.getElementById('modalBody').innerHTML = `
+    <div style="font-size:0.86rem; line-height:1.45;">
+      <p style="margin-top:0;"><strong>Кому:</strong> ${esc(rec)} (${esc(addr)})<br><strong>От кого:</strong> ${esc(pib)}</p>
+      <table class="f107-tbl">
+        <thead><tr><th>№</th><th>Наименование документа</th><th>Кол-во</th><th>Ценность</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>${esc(docTitle)}</td><td>1</td><td>1,00 руб.</td></tr>
+          <tr><td>2</td><td>Приложения согласно перечню в заявлении</td><td>1 компл.</td><td>1,00 руб.</td></tr>
+        </tbody>
+      </table>
+      <div class="alert warn" style="font-size:0.82rem;">💡 <strong>Совет:</strong> попросите на почте наклейку с трек-номером (РПО/ШПИ) ДО заклеивания конверта, впишите номер РПО внутрь заявления и сфотографируйте лист.</div>
+    </div>`;
+  modal.classList.add('open');
+}
+
+function showFieldTip(key) {
+  const tips = {
+    rnokpp: 'ИНН (12 цифр) и СНИЛС (11 цифр) есть в приложении Госуслуги (раздел «Документы»).',
+    court: 'Иски до 50 000 руб. (потребителя — до 100 000 руб.) и судебные приказы — Мировой судья. Свыше — Районный суд. Жалоба на пристава — Районный суд по месту ОСП.',
+    case_no: 'Указан в шапке повестки, определения суда или на сайте суда / ГАС «Правосудие».',
+    vp_info: 'Номер ИП (вида 12345/26/77001-ИП) указан на fssp.gov.ru и в Госуслугах. Номер счета в банке (20 цифр) — в реквизитах карты в приложении банка.'
+  };
+  showToast(tips[key] || 'Заполните данные из ваших документов.');
+}
+
+const RF_REGIONS = {
+  moscow: { name: 'г. Москва', gzhi: 'Мосжилинспекция: +7 (495) 681-77-80', rpn: 'Роспотребнадзор Москвы: +7 (495) 785-37-41', edds: 'Единая справочная: +7 (495) 777-77-77' },
+  spb: { name: 'г. Санкт-Петербург', gzhi: 'ГЖИ СПб: +7 (812) 576-07-01', rpn: 'Роспотребнадзор СПб: +7 (812) 764-42-38', edds: 'Дежурная служба: +7 (812) 576-41-11' },
+  tula: { name: 'г. Тула', gzhi: 'ГЖИ Тульской обл.: +7 (4872) 24-51-60', rpn: 'Роспотребнадзор: +7 (4872) 37-30-77', edds: 'ЕДДС Тулы: +7 (4872) 47-20-34' },
+  chelyabinsk: { name: 'г. Челябинск', gzhi: 'ГУ ГЖИ области: +7 (351) 727-78-88', rpn: 'Роспотребнадзор: +7 (351) 263-64-90', edds: 'ЕДДС Челябинска: +7 (351) 263-34-44' },
+  smolensk: { name: 'г. Смоленск', gzhi: 'ГУ ГЖИ области: +7 (4812) 20-55-88', rpn: 'Роспотребнадзор: +7 (4812) 38-25-10', edds: 'ЕДДС Смоленска: +7 (4812) 21-52-80' },
+  zelenograd: { name: 'г. Зеленоград (ЗелАО)', gzhi: 'Инспекция ЗелАО (МЖИ): +7 (495) 957-98-56', rpn: 'Роспотребнадзор ЗелАО: +7 (499) 735-65-39', edds: 'Единая справочная: +7 (495) 777-77-77' },
+  ekb: { name: 'г. Екатеринбург', gzhi: 'Департамент ГЖСН: +7 (343) 312-00-32', rpn: 'Роспотребнадзор: +7 (343) 374-13-79', edds: 'ЕДДС: +7 (343) 222-30-05' },
+  novosibirsk: { name: 'г. Новосибирск', gzhi: 'ГЖИ области: +7 (383) 303-44-69', rpn: 'Роспотребнадзор: +7 (383) 220-26-78', edds: 'ЕДДС (051): +7 (383) 218-00-51' },
+  kazan: { name: 'г. Казань', gzhi: 'ГЖИ РТ: +7 (843) 222-04-00', rpn: 'Роспотребнадзор: +7 (843) 238-98-54', edds: 'Открытая Казань: +7 (843) 236-41-23' }
+};
+
+function renderRegionContactsRF(key) {
+  const grid = document.getElementById('regionInfoGridRF');
+  const d = RF_REGIONS[key] || RF_REGIONS.moscow;
+  if (!grid) return;
+  grid.innerHTML = `
+    <div class="region-info-item"><strong>🏢 Жилищная инспекция:</strong><br>${d.gzhi}</div>
+    <div class="region-info-item"><strong>🛡️ Роспотребнадзор:</strong><br>${d.rpn}</div>
+    <div class="region-info-item"><strong>🏛️ Администрация / ЕДДС:</strong><br>${d.edds}</div>
+  `;
+}
+
+// Якорь Спокойствия (таймер дыхания 4-4-6 + выгрузка)
+let _breathInterval = null;
+function toggleBreathTimer() {
+  const btn = document.getElementById('btnBreathToggle');
+  const ph = document.getElementById('breathPhase');
+  const sc = document.getElementById('breathSec');
+  const cr = document.getElementById('breathCircle');
+  if (_breathInterval) {
+    clearInterval(_breathInterval); _breathInterval = null;
+    if (btn) btn.textContent = '▶️ Запустить 60-сек дыхание';
+    if (ph) ph.textContent = 'Готов'; if (sc) sc.textContent = '—';
+    if (cr) cr.style.transform = 'scale(1)';
+    return;
+  }
+  const phases = [{ name: 'Вдох', sec: 4, scale: 1.18 }, { name: 'Пауза', sec: 4, scale: 1.18 }, { name: 'Выдох', sec: 6, scale: 0.92 }];
+  let pIdx = 0, left = phases[0].sec, total = 60;
+  if (btn) btn.textContent = '⏹️ Остановить';
+  const tick = () => {
+    if (total <= 0) { toggleBreathTimer(); showToast('Отлично! 60 секунд дыхания завершено.'); return; }
+    const cur = phases[pIdx];
+    if (ph) ph.textContent = cur.name;
+    if (sc) sc.textContent = left + ' с';
+    if (cr) cr.style.transform = `scale(${cur.scale})`;
+    left--; total--;
+    if (left <= 0) { pIdx = (pIdx + 1) % phases.length; left = phases[pIdx].sec; }
+  };
+  tick();
+  _breathInterval = setInterval(tick, 1000);
+}
+function showColdWaterTip() { showToast('❄️ Умойте лицо прохладной водой на 20–30 сек — рефлекс ныряльщика мгновенно замедляет пульс.'); }
+function burnMindNote() { const ta = document.getElementById('burnNoteArea'); if (ta) ta.value = ''; showToast('🔥 Запись очищена и нигде не сохранена.'); }
+
+// Init new widgets
+calcCourtFeeRF();
+renderRegionContactsRF('moscow');
+const jBox = document.getElementById('jurisHintBox');
+if (jBox) jBox.innerHTML = '💡 <strong>Подсудность РФ:</strong> иски потребителя — по вашему месту жительства (ст. 17 ЗоЗПП). До 100 тыс. руб. — Мировой судья, свыше — Районный суд.';
 </script>
 </body>
 </html>
