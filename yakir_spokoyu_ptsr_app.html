@@ -2,781 +2,417 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0b1215">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>⚓ ЯКІР СПОКОЮ — Тактична стабілізація та відновлення</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚓ Якір Спокою — Тактична стабілізація та відновлення</title>
   <style>
     :root {
-      --bg: #0b1215;
-      --surface: #131f24;
-      --surface-2: #1a2a31;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #e6f0f2;
-      --muted: #93a8ae;
-      --accent: #38bdf8;
-      --calm: #2dd4bf;
-      --warm: #fbbf24;
-      --danger: #f87171;
-      --radius: 16px;
+      --bg: #121417;
+      --surface: #1b1e24;
+      --surface-2: #22262e;
+      --border: #2c313c;
+      --text: #eceef2;
+      --muted: #98a0b0;
+      --accent: #e09f3e;
+      --accent-soft: rgba(224, 159, 62, 0.14);
+      --calm: #38bdf8;
+      --calm-soft: rgba(56, 189, 248, 0.14);
+      --ok: #4ade80;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 84px;
+      padding: 12px 12px 84px;
     }
+    body.big-ui { font-size: 1.16rem; }
+    .wrap { max-width: 740px; margin: 0 auto; }
 
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* Верхня плашка */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      background: rgba(11, 18, 21, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 0.4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #fff;
-    }
-
-    .sos-pill {
-      background: rgba(248, 113, 113, 0.16);
-      color: #fecaca;
-      border: 1px solid rgba(248, 113, 113, 0.4);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* Дисклеймер */
-    .disclaimer-box {
-      background: rgba(56, 189, 248, 0.07);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-    .disclaimer-box strong { color: var(--text); }
-
-    /* Екрани */
-    .tab-view { display: none; animation: fadeIn 0.22s ease; }
-    .tab-view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
+    /* ЄДИНА НАВІГАЦІЯ ЕКОСИСТЕМИ (4 ФАЙЛИ) */
+    .eco-nav {
+      display: flex; flex-wrap: wrap; gap: 6px;
       margin-bottom: 14px;
     }
-
-    h2 { margin: 0 0 8px 0; font-size: 19px; color: #fff; }
-    h3 { margin: 0 0 8px 0; font-size: 16px; color: #fff; }
-    p { margin: 0 0 10px 0; color: var(--muted); font-size: 14.5px; }
-
-    /* Велика тактична кнопка */
-    .btn-primary {
-      width: 100%;
-      padding: 15px 18px;
-      border: none;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      background: linear-gradient(135deg, #0284c7, #0d9488);
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(13, 148, 136, 0.25);
-      transition: transform 0.15s ease;
+    .eco-pill {
+      text-decoration: none; color: var(--text);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 99px;
+      font-size: 0.85em; font-weight: 600; cursor: pointer;
     }
-    .btn-primary:active { transform: scale(0.98); }
-
-    .btn-secondary {
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-secondary.active-mode {
-      border-color: var(--calm);
-      background: rgba(45, 212, 191, 0.15);
-      color: #99f6e4;
+    .eco-pill:hover { border-color: var(--accent); }
+    .eco-pill.current {
+      border-color: var(--calm); background: var(--calm-soft); color: var(--calm);
     }
 
-    /* Дихальне коло */
-    .breath-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 10px;
-      text-align: center;
+    .header-box {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+    }
+    h1 { margin: 0; font-size: 1.45em; }
+    .sos-badge {
+      background: rgba(239, 68, 68, 0.15); color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 6px 12px; border-radius: 99px;
+      text-decoration: none; font-weight: 700; font-size: 0.88em;
+    }
+    .disclaimer {
+      background: var(--surface); border-left: 3px solid var(--calm);
+      padding: 10px 14px; border-radius: 8px; font-size: 0.88em;
+      color: var(--muted); margin-bottom: 16px;
     }
 
+    section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 16px; margin-bottom: 16px;
+    }
+    h2 { margin: 0 0 8px; font-size: 1.25em; }
+    h3 { margin: 14px 0 6px; font-size: 1.02em; color: var(--accent); }
+    p { margin: 0 0 10px; color: var(--muted); }
+
+    .btn {
+      display: inline-block; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); padding: 12px 16px;
+      border-radius: 12px; font-weight: 600; cursor: pointer;
+      font-size: 0.95em; text-align: center; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.active { border-color: var(--calm); background: var(--calm-soft); color: var(--calm); }
+    .btn-accent {
+      background: var(--accent); color: #121417; border: none; font-weight: 700;
+    }
+    .btn-block { display: block; width: 100%; margin-top: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Дихання */
     .breath-circle {
-      width: 185px;
-      height: 185px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(45,212,191,0.32) 0%, rgba(56,189,248,0.12) 70%, transparent 100%);
-      border: 2px solid rgba(45, 212, 191, 0.55);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: transform 4s ease-in-out, border-color 0.5s ease, box-shadow 1s ease;
-      box-shadow: 0 0 35px rgba(45, 212, 191, 0.15);
-      margin-bottom: 18px;
+      width: 140px; height: 140px; border-radius: 50%;
+      margin: 16px auto; border: 3px solid var(--calm);
+      background: var(--calm-soft);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; font-weight: 700; font-size: 1.05em;
+      transition: transform 1s ease-in-out;
     }
-    .breath-circle.inhale {
-      transform: scale(1.26);
-      border-color: #38bdf8;
-      box-shadow: 0 0 50px rgba(56, 189, 248, 0.35);
-    }
-    .breath-circle.hold {
-      transform: scale(1.26);
-      border-color: #fbbf24;
-    }
-    .breath-circle.exhale {
-      transform: scale(0.88);
-      border-color: #2dd4bf;
-      transition: transform 6s ease-in-out;
-    }
-
-    .breath-phase { font-size: 20px; font-weight: 800; color: #fff; }
-    .breath-sec { font-size: 28px; font-weight: 800; color: var(--calm); margin-top: 2px; }
 
     /* Заземлення 5-4-3-2-1 */
-    .ground-step {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-    }
-    .ground-num {
-      font-size: 36px;
-      font-weight: 900;
-      color: var(--accent);
-      line-height: 1.1;
-    }
-    .ground-dots {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin: 14px 0;
+    .ground-steps {
+      display: flex; justify-content: space-between; gap: 8px; margin: 12px 0;
     }
     .g-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
-      background: transparent;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      flex: 1; height: 46px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); font-weight: 700; font-size: 1.1em; cursor: pointer;
     }
     .g-dot.done {
-      background: var(--calm);
-      border-color: var(--calm);
-      transform: scale(1.1);
+      background: var(--calm-soft); border-color: var(--calm); color: var(--calm);
     }
 
-    /* Аудіо генератор */
-    .sound-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    .sound-btn {
-      padding: 14px 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .sound-btn.playing {
-      border-color: var(--calm);
-      background: rgba(45, 212, 191, 0.16);
-      color: #99f6e4;
+    /* Звук */
+    input[type="range"] { width: 100%; accent-color: var(--calm); height: 28px; }
+
+    /* Вивантаження думок */
+    textarea {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; font-family: inherit; font-size: 1em; margin: 8px 0;
     }
 
-    /* Щоденник "Спалити думки" */
-    textarea.burn-area {
-      width: 100%;
-      min-height: 115px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      color: var(--text);
-      font-size: 15px;
-      font-family: inherit;
-      resize: vertical;
-      margin-bottom: 10px;
-      transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s ease;
+    /* Мікро-перемоги */
+    .check-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 11px 12px; border-radius: 12px; margin-bottom: 8px; cursor: pointer;
     }
-    textarea.burn-area.burning {
-      opacity: 0;
-      filter: blur(8px);
-      transform: scale(0.95);
-    }
+    .check-row input { width: 20px; height: 20px; accent-color: var(--ok); margin-top: 2px; }
 
-    /* Чек-лист дня */
-    .task-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      background: var(--surface-2);
-      border-radius: 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-    .task-item.checked {
-      border-color: rgba(45, 212, 191, 0.35);
-      opacity: 0.78;
-    }
-    .task-item input {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--calm);
-    }
-
-    /* Промпт-бокс для ШІ */
+    /* Промпти */
     .prompt-box {
-      background: #080e11;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
-      color: #bae6fd;
-      margin-bottom: 10px;
-      white-space: pre-wrap;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; font-size: 0.9em;
+      color: var(--text); margin-bottom: 8px;
     }
 
-    /* Контакти */
-    .helpline-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 14px;
-      background: var(--surface-2);
-      border-radius: 12px;
-      margin-bottom: 8px;
-      border: 1px solid var(--border);
-    }
-    .call-btn {
-      background: var(--calm);
-      color: #042f2e;
-      font-weight: 800;
-      padding: 8px 14px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 14px;
-      white-space: nowrap;
-    }
+    /* Пам'ятка близьким */
+    .fam-list { padding-left: 18px; margin: 8px 0 0; color: var(--text); }
+    .fam-list li { margin-bottom: 8px; }
 
-    /* Нижня навігація (як у мобільному додатку) */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(11, 18, 21, 0.96);
-      backdrop-filter: blur(12px);
+    /* Нижня панель швидкої навігації */
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(18, 20, 23, 0.95); backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 4px 10px;
-      z-index: 60;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px; z-index: 50;
     }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 11.5px;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 10px;
+    .bottom-bar a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.78em; font-weight: 600; text-align: center;
+      padding: 6px 2px; border-radius: 8px;
     }
-    .nav-btn span.ico { font-size: 20px; }
-    .nav-btn.active { color: var(--calm); }
+    .bottom-bar a:hover, .bottom-bar a.active { color: var(--accent); }
   </style>
 </head>
 <body>
+  <div class="wrap">
+    <!-- Навігація між усіма 4 файлами -->
+    <nav class="eco-nav" aria-label="Навігація розділів">
+      <a href="tochka_opory.html" class="eco-pill">🛡 Єдиний Щит</a>
+      <span class="eco-pill current">⚓ Якір Спокою</span>
+      <a href="maysternya_tvortsya.html" class="eco-pill">🔥 Майстерня</a>
+      <a href="pryklady_opory.html" class="eco-pill">✨ Приклади</a>
+      <button type="button" class="eco-pill" id="bigBtn">👁 1 рука</button>
+    </nav>
 
-  <div class="topbar">
-    <div class="brand">⚓ ЯКІР СПОКОЮ</div>
-    <a href="tel:7333" class="sos-pill">📞 7333 • Допомога 24/7</a>
-  </div>
-
-  <div class="container">
-    <div class="disclaimer-box">
-      <strong>Інструмент самодопомоги та стабілізації.</strong> Не є медичною чи юридичною консультацією і не замінює лікаря. Усі записи зберігаються <strong>виключно у пам'яті вашого телефону</strong> (повна анонімність та робота без інтернету).
+    <div class="header-box">
+      <h1>⚓ ЯКІР СПОКОЮ</h1>
+      <a href="tel:7333" class="sos-badge">📞 7333 • 24/7</a>
     </div>
 
-    <!-- ==================== ВКЛАДКА 1: СТАБІЛІЗАЦІЯ ТУТ І ЗАРАЗ ==================== -->
-    <section id="tab-calm" class="tab-view active">
-      <div class="card">
-        <h2>🫁 Скидання напруги за 60 секунд</h2>
-        <p>Коли серце калатає, накриває флешбек або лють — не намагайтеся «передумати» це. Спочатку заспокойте тіло подовженим видихом.</p>
+    <div class="disclaimer">
+      <strong>Інструмент самодопомоги та стабілізації.</strong> Не замінює консультацію лікаря. Усі записи зберігаються виключно у пам'яті вашого телефону та працюють без інтернету.
+    </div>
 
-        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-          <button type="button" class="btn-secondary active-mode" id="mode-phys" onclick="setBreathMode('phys')">Фізіологічний зітх (4-2-6)</button>
-          <button type="button" class="btn-secondary" id="mode-box" onclick="setBreathMode('box')">Квадрат (4-4-4-4)</button>
-        </div>
+    <!-- 1. ДИХАННЯ -->
+    <section id="sec-now">
+      <h2>🫁 Скидання напруги за 60 секунд</h2>
+      <p>Коли серце калатає або накриває хвиля напруги — спочатку заспокойте тіло подовженим видихом.</p>
 
-        <div class="breath-stage">
-          <div class="breath-circle" id="breathCircle">
-            <div class="breath-phase" id="breathPhase">Готові?</div>
-            <div class="breath-sec" id="breathSec">Старт</div>
-          </div>
-          <button type="button" class="btn-primary" id="breathToggleBtn" onclick="toggleBreathing()">▶ Запустити дихання</button>
-        </div>
+      <div class="grid-2">
+        <button type="button" class="btn active b-mode" data-mode="sigh">Фізіологічний зітх (4-2-6)</button>
+        <button type="button" class="btn b-mode" data-mode="box">Квадрат (4-4-4-4)</button>
       </div>
 
-      <div class="card">
-        <h2>🧭 Заземлення «5 — 4 — 3 — 2 — 1»</h2>
-        <p>Повертає мозок із минулих подій у безпечну реальність цієї кімнати. Натискайте на кружечки, знаходячи речі навколо:</p>
+      <div class="breath-circle" id="breathCircle">Готові?</div>
+      <button type="button" class="btn btn-block" id="breathStartBtn">▶ Запустити дихання</button>
 
-        <div class="ground-step" id="groundBox">
-          <div class="ground-num" id="groundCount">5</div>
-          <div style="font-size:17px; font-weight:700; color:#fff; margin-top:4px;" id="groundTitle">Знайдіть очима 5 предметів навколо</div>
-          <div style="font-size:13px; color:var(--muted);" id="groundHint">Назвіть їх про себе (стіл, вікно, лампа, чашка, двері)</div>
-          <div class="ground-dots" id="groundDots"></div>
-          <button type="button" class="btn-secondary" onclick="resetGrounding()">↺ Почати спочатку</button>
-        </div>
+      <h3 style="margin-top:20px;">🧭 Заземлення «5 — 4 — 3 — 2 — 1»</h3>
+      <p id="groundHint">Натисніть «5»: знайдіть очима 5 предметів навколо і назвіть їх про себе.</p>
+      <div class="ground-steps">
+        <button type="button" class="g-dot" data-step="5">5</button>
+        <button type="button" class="g-dot" data-step="4">4</button>
+        <button type="button" class="g-dot" data-step="3">3</button>
+        <button type="button" class="g-dot" data-step="2">2</button>
+        <button type="button" class="g-dot" data-step="1">1</button>
       </div>
+      <button type="button" class="btn" id="groundReset" style="font-size:0.86em; padding:8px 12px;">↺ Почати спочатку</button>
 
-      <div class="card">
-        <h2>❄️ Швидке гальмування адреналіну (30 секунд)</h2>
-        <p style="margin-bottom:0;">Якщо накриває паніка або тремор: вмийте обличчя <strong>крижаною водою</strong> або прикладіть щось холодне до перенісся та шиї на 20–30 секунд. Це вмикає природний «пірнальний рефлекс» і миттєво сповільнює пульс.</p>
-      </div>
+      <h3 style="margin-top:20px;">❄ Швидке гальмування адреналіну (30 секунд)</h3>
+      <p>Вмийте обличчя <strong>крижаною водою</strong> або прикладіть щось холодне до перенісся та шиї на 20–30 секунд — це вмикає природний «пірнальний рефлекс» і миттєво сповільнює пульс.</p>
     </section>
 
-    <!-- ==================== ВКЛАДКА 2: НІЧ І ТИША ==================== -->
-    <section id="tab-night" class="tab-view">
-      <div class="card">
-        <h2>🌧 Фоновий звук для сну (Генератор у телефоні)</h2>
-        <p>Працює повністю офлайн без завантаження файлів. Маскує різкі нічні звуки та знижує гіперпильність.</p>
-        <div class="sound-grid">
-          <button type="button" class="sound-btn" id="snd-brown" onclick="toggleNoise('brown', this)">🌊 Глибокий гул (Brown)</button>
-          <button type="button" class="sound-btn" id="snd-pink" onclick="toggleNoise('pink', this)">🌧 Рівний дощ (Pink)</button>
-        </div>
-        <div style="margin-top:12px; display:flex; align-items:center; gap:10px;">
-          <span style="font-size:13px; color:var(--muted);">Гучність:</span>
-          <input type="range" id="noiseVol" min="0.02" max="0.4" step="0.02" value="0.14" style="flex:1;" oninput="updateNoiseVol(this.value)">
-        </div>
+    <!-- 2. НІЧ / ТИША -->
+    <section id="sec-night">
+      <h2>🌧 Фоновий звук для сну (Офлайн)</h2>
+      <p>Генерується прямо в телефоні без інтернету. Маскує різкі нічні звуки та знижує гіперпильність.</p>
+
+      <div class="grid-2">
+        <button type="button" class="btn sound-btn" data-type="brown">🌊 Глибокий гул (Brown)</button>
+        <button type="button" class="btn sound-btn" data-type="pink">🌧 Рівний дощ (Pink)</button>
       </div>
 
-      <div class="card">
-        <h2>🔥 Вивантажити голову і «спалити» думки</h2>
-        <p>Надиктуйте голосом (через мікрофон на клавіатурі) або напишіть усе, що тисне зсередини. Ніхто цього не побачить. Натисніть «Спалити», щоб відпустити.</p>
-        <textarea class="burn-area" id="burnInput" placeholder="Випишіть злість, тривогу, спогад або думки перед сном..."></textarea>
-        <div style="display:flex; gap:10px;">
-          <button type="button" class="btn-primary" style="background:linear-gradient(135deg,#ea580c,#dc2626);" onclick="burnThoughts()">🔥 Спалити запис</button>
-        </div>
-      </div>
+      <label style="display:block; margin-top:12px; font-size:0.9em; color:var(--muted);">
+        Гучність: <strong id="volVal" style="color:var(--calm);">0.14</strong>
+      </label>
+      <input type="range" id="volRange" min="0.02" max="0.4" step="0.02" value="0.14">
+
+      <h3 style="margin-top:18px;">🔥 Вивантажити голову і «спалити» думки</h3>
+      <p>Надиктуйте голосом або напишіть усе, що тисне зсередини. Нікуди не передається.</p>
+      <textarea id="burnInput" rows="3" placeholder="Випиши думки сюди..."></textarea>
+      <button type="button" class="btn" id="burnBtn">🔥 Спалити запис</button>
     </section>
 
-    <!-- ==================== ВКЛАДКА 3: ТОЧКА ОПОРИ (МІКРО-КРОКИ + ШІ) ==================== -->
-    <section id="tab-grow" class="tab-view">
-      <div class="card">
-        <h2>🎯 Мікро-перемоги дня (Повернення контролю)</h2>
-        <p>Не намагайтеся вирішити все одразу. Оберіть 2–3 прості дії на сьогодні, щоб повернути відчуття опори:</p>
-        <div id="dailyTasks">
-          <label class="task-item"><input type="checkbox" onchange="saveTasks()"><span>Випити склянку чистої води та поїсти теплої їжі</span></label>
-          <label class="task-item"><input type="checkbox" onchange="saveTasks()"><span>Вийти на свіже повітря / денне світло хоча б на 10 хвилин</span></label>
-          <label class="task-item"><input type="checkbox" onchange="saveTasks()"><span>Зробити 1 цикл дихання або заземлення замість алкоголю</span></label>
-          <label class="task-item"><input type="checkbox" onchange="saveTasks()"><span>Створити або протестувати 1 ідею за допомогою ШІ зі смартфона</span></label>
-        </div>
+    <!-- 3. ТОЧКА ОПОРИ -->
+    <section id="sec-opora">
+      <h2>🎯 Мікро-перемоги дня та ШІ-Майстерня</h2>
+      <p>Оберіть 2–3 прості дії на сьогодні, щоб повернути відчуття контролю:</p>
+
+      <label class="check-row"><input type="checkbox" class="day-chk" data-k="w1"> <span>Випити склянку чистої води та поїсти теплої їжі</span></label>
+      <label class="check-row"><input type="checkbox" class="day-chk" data-k="w2"> <span>Вийти на свіже повітря або денне світло хоча б на 10 хвилин</span></label>
+      <label class="check-row"><input type="checkbox" class="day-chk" data-k="w3"> <span>Зробити 1 цикл дихання або заземлення замість алкоголю</span></label>
+      <label class="check-row"><input type="checkbox" class="day-chk" data-k="w4"> <span>Створити або протестувати 1 ідею за допомогою ШІ зі смартфона</span></label>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <a href="maysternya_tvortsya.html" class="btn btn-accent">🔥 Відкрити Майстерню Творця</a>
+        <a href="pryklady_opory.html" class="btn">✨ Подивитися живі приклади</a>
       </div>
 
-      <div class="card">
-        <h2>⚡ ШІ-Майстерня в палаті (1 рука + голос)</h2>
-        <p>Навіть лежачи у шпиталі, ви можете голосом створювати корисні веб-додатки, боти та сервіси. Скопіюйте готовий промпт нижче та вставте у будь-який безкоштовний ШІ:</p>
+      <h3 style="margin-top:18px;">⚡ Швидкі промпти для ШІ в палаті</h3>
+      <div class="prompt-box" id="p1Text">Ти — старший інженер-розробник. Створи для мене готовий, працюючий веб-додаток в одному HTML-файлі (HTML + CSS + JS) з темним сучасним дизайном, адаптованим під смартфон. Тема додатку: [ВКАЖІТЬ ВАШУ ІДЕЮ: наприклад, розумний калькулятор витрат авто / трекер відновлення після травми / довідник для побратимів]. Зроби інтерфейс простим, з великими кнопками і збереженням даних у localStorage.</div>
+      <button type="button" class="btn copy-p" data-target="p1Text">📋 Скопіювати промпт 1</button>
 
-        <h3>Промпт 1: Створити власний корисний інструмент</h3>
-        <div class="prompt-box" id="p1">Ти — старший інженер-розробник. Створи для мене готовий, працюючий веб-додаток в одному HTML-файлі (HTML + CSS + JS) з темним сучасним дизайном, адаптованим під смартфон. Тема додатку: [ВКАЖІТЬ ВАШУ ІДЕЮ: наприклад, розумний калькулятор витрат авто / трекер відновлення після травми / довідник для побратимів]. Зроби інтерфейс простим, з великими кнопками і збереженням даних у localStorage.</div>
-        <button type="button" class="btn-secondary" onclick="copyPrompt('p1', this)">📋 Скопіювати промпт 1</button>
-
-        <h3 style="margin-top:16px;">Промпт 2: Запуск продукту та заробіток без вкладень</h3>
-        <div class="prompt-box" id="p2">Я ветеран, працюю зі смартфона за допомогою ШІ. Запропонуй 5 реалістичних цифрових мікро-продуктів або сервісів для українського ринку (авто, волонтерство, побут, малий бізнес), які можна зібрати безкоштовно на GitHub Pages або Google Apps Script за 3 дні, і розпиши покроковий план перших продажів.</div>
-        <button type="button" class="btn-secondary" onclick="copyPrompt('p2', this)">📋 Скопіювати промпт 2</button>
-      </div>
+      <div class="prompt-box" id="p2Text" style="margin-top:12px;">Я ветеран, працюю зі смартфона за допомогою ШІ. Запропонуй 5 реалістичних цифрових мікро-продуктів або сервісів для українського ринку (авто, волонтерство, побут, малий бізнес), які можна зібрати безкоштовно на GitHub Pages або Google Apps Script за 3 дні, і розпиши покроковий план перших продажів.</div>
+      <button type="button" class="btn copy-p" data-target="p2Text">📋 Скопіювати промпт 2</button>
+      <p id="copyNote" style="color:var(--ok); font-size:0.9em; margin-top:6px; min-height:1.2em;"></p>
     </section>
 
-    <!-- ==================== ВКЛАДКА 4: ДЛЯ СІМ'Ї ТА ДОПОМОГА 24/7 ==================== -->
-    <section id="tab-family" class="tab-view">
-      <div class="card">
-        <h2>🤝 Пам'ятка для дружини, матері та близьких</h2>
-        <p>ПТСР — це не «поганий характер», а перевантажена нервова система, яка досі захищається від небезпеки.</p>
-        <ul style="padding-left:18px; color:var(--text); font-size:14px;">
-          <li style="margin-bottom:8px;"><strong>Чого НЕ казати:</strong> <em>«Візьми себе в руки», «Війна вже позаду, забудь», «Ти став зовсім іншим»</em> — це викликає почуття провини та закритість.</li>
-          <li style="margin-bottom:8px;"><strong>Що казати замість цього:</strong> <em>«Я поруч», «Ти в безпеці, ми вдома», «Давай просто подихаємо або вип'ємо чаю, я не буду тиснути»</em>.</li>
-          <li style="margin-bottom:8px;"><strong>Правило простору:</strong> не підходьте різко зі спини, не вмикайте раптово яскраве світло чи гучні звуки вночі, попереджайте про гостей заздалегідь.</li>
-        </ul>
-      </div>
+    <!-- 4. СІМ'Я / SOS -->
+    <section id="sec-sos">
+      <h2>🤝 Пам'ятка для дружини, матері та близьких</h2>
+      <p>ПТСР — це не «поганий характер», а перевантажена нервова система, яка досі захищається від небезпеки.</p>
+      <ul class="fam-list">
+        <li><strong>Чого НЕ казати:</strong> <em>«Візьми себе в руки», «Війна вже позаду, забудь», «Ти став зовсім іншим»</em> — це викликає почуття провини та закритість.</li>
+        <li><strong>Що казати замість цього:</strong> <em>«Я поруч», «Ти в безпеці, ми вдома», «Давай просто подихаємо або вип'ємо чаю, я не буду тиснути»</em>.</li>
+        <li><strong>Правило простору:</strong> не підходьте різко зі спини, не вмикайте раптово яскраве світло чи гучні звуки вночі, попереджайте про гостей заздалегідь.</li>
+      </ul>
 
-      <div class="card">
-        <h2>📞 Безкоштовна анонімна підтримка 24/7</h2>
-        <div class="helpline-card">
-          <div>
-            <div style="font-weight:700; color:#fff;">Лінія підтримки ветеранів (УВФ)</div>
-            <div style="font-size:12.5px; color:var(--muted);">Цілодобово, безоплатно, конфіденційно</div>
-          </div>
-          <a href="tel:0800332029" class="call-btn">0 800 33 20 29</a>
-        </div>
-
-        <div class="helpline-card">
-          <div>
-            <div style="font-weight:700; color:#fff;">Lifeline Ukraine (кризова лінія)</div>
-            <div style="font-size:12.5px; color:var(--muted);">24/7 підтримка у гострому стані</div>
-          </div>
-          <a href="tel:7333" class="call-btn">7333</a>
-        </div>
-
-        <div class="helpline-card">
-          <div>
-            <div style="font-weight:700; color:#fff;">НСЗУ: Безкоштовний психолог</div>
-            <div style="font-size:12.5px; color:var(--muted);">Програма «Ти як?» через сімейного лікаря</div>
-          </div>
-          <a href="tel:1677" class="call-btn">16-77</a>
-        </div>
+      <h3 style="margin-top:18px;">📞 Безкоштовна анонімна підтримка 24/7</h3>
+      <div class="grid-2">
+        <a href="tel:0800332029" class="btn">📞 0 800 33 20 29 (УВФ)</a>
+        <a href="tel:7333" class="btn">📞 7333 (Lifeline 24/7)</a>
+        <a href="tel:1677" class="btn">📞 16-77 (НСЗУ «Ти як?»)</a>
+        <a href="tochka_opory.html" class="btn">🛡 На головну Щита</a>
       </div>
     </section>
   </div>
 
-  <!-- НИЖНЯ НАВІГАЦІЯ -->
-  <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" onclick="switchTab('calm', this)">
-      <span class="ico">🫁</span><span>Зараз</span>
-    </button>
-    <button type="button" class="nav-btn" onclick="switchTab('night', this)">
-      <span class="ico">🌙</span><span>Ніч / Тиша</span>
-    </button>
-    <button type="button" class="nav-btn" onclick="switchTab('grow', this)">
-      <span class="ico">⚡</span><span>Точка Опори</span>
-    </button>
-    <button type="button" class="nav-btn" onclick="switchTab('family', this)">
-      <span class="ico">🤝</span><span>Сім'я / SOS</span>
-    </button>
-  </nav>
+  <div class="bottom-bar">
+    <a href="#sec-now">🫁 Зараз</a>
+    <a href="#sec-night">🌙 Ніч / Тиша</a>
+    <a href="maysternya_tvortsya.html">🔥 Майстерня</a>
+    <a href="tochka_opory.html">🛡 Єдиний Щит</a>
+  </div>
 
   <script>
-    // 1. ПЕРЕМИКАННЯ ВКЛАДОК
-    function switchTab(tabId, btn) {
-      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById('tab-' + tabId).classList.add('active');
-      if (btn) btn.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    (function() {
+      // Режим однієї руки
+      document.getElementById('bigBtn').addEventListener('click', () => {
+        document.body.classList.toggle('big-ui');
+      });
 
-    // 2. ТАКТИЧНИЙ ДИХАЛЬНИЙ ТРЕНАЖЕР З ВІБРАЦІЄЮ
-    let breathMode = 'phys'; // 'phys' (4-2-6) або 'box' (4-4-4-4)
-    let breathRunning = false;
-    let breathTimer = null;
-
-    function setBreathMode(mode) {
-      breathMode = mode;
-      document.getElementById('mode-phys').classList.toggle('active-mode', mode === 'phys');
-      document.getElementById('mode-box').classList.toggle('active-mode', mode === 'box');
-      if (breathRunning) {
-        stopBreathing();
-        startBreathing();
-      }
-    }
-
-    function vibrateSafe(ms) {
-      if (navigator.vibrate) {
-        try { navigator.vibrate(ms); } catch (e) {}
-      }
-    }
-
-    function toggleBreathing() {
-      if (breathRunning) stopBreathing();
-      else startBreathing();
-    }
-
-    function stopBreathing() {
-      breathRunning = false;
-      clearInterval(breathTimer);
+      // Дихання
+      let bMode = 'sigh';
+      let bTimer = null;
       const circle = document.getElementById('breathCircle');
-      circle.className = 'breath-circle';
-      document.getElementById('breathPhase').textContent = 'Готові?';
-      document.getElementById('breathSec').textContent = 'Старт';
-      document.getElementById('breathToggleBtn').textContent = '▶ Запустити дихання';
-    }
+      const startBtn = document.getElementById('breathStartBtn');
 
-    function startBreathing() {
-      breathRunning = true;
-      document.getElementById('breathToggleBtn').textContent = '⏹ Зупинити';
-      const steps = breathMode === 'phys'
-        ? [
-            { name: 'Вдих носом', sec: 4, cls: 'inhale', vib: 60 },
-            { name: 'Коротка пауза', sec: 2, cls: 'hold', vib: 30 },
-            { name: 'Повільний видих', sec: 6, cls: 'exhale', vib: 90 }
-          ]
-        : [
-            { name: 'Вдих', sec: 4, cls: 'inhale', vib: 60 },
-            { name: 'Затримка', sec: 4, cls: 'hold', vib: 30 },
-            { name: 'Видих', sec: 4, cls: 'exhale', vib: 60 },
-            { name: 'Пауза', sec: 4, cls: '', vib: 30 }
-          ];
+      document.querySelectorAll('.b-mode').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.b-mode').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          bMode = btn.dataset.mode;
+        });
+      });
 
-      let stepIdx = 0;
-      let left = steps[0].sec;
-
-      function applyStep() {
-        const st = steps[stepIdx];
-        const circle = document.getElementById('breathCircle');
-        circle.className = 'breath-circle ' + st.cls;
-        document.getElementById('breathPhase').textContent = st.name;
-        document.getElementById('breathSec').textContent = left;
-        vibrateSafe(st.vib);
+      function stopBreath() {
+        clearTimeout(bTimer);
+        bTimer = null;
+        circle.textContent = 'Готові?';
+        circle.style.transform = 'scale(1)';
+        startBtn.textContent = '▶ Запустити дихання';
       }
 
-      applyStep();
-      breathTimer = setInterval(() => {
-        left--;
-        if (left <= 0) {
-          stepIdx = (stepIdx + 1) % steps.length;
-          left = steps[stepIdx].sec;
-          applyStep();
-        } else {
-          document.getElementById('breathSec').textContent = left;
+      startBtn.addEventListener('click', () => {
+        if (bTimer) { stopBreath(); return; }
+        startBtn.textContent = '⏹ Зупинити';
+        const steps = bMode === 'sigh'
+          ? [{ t: 'Вдих (4 с)', s: 1.25, d: 4000 }, { t: 'Пауза (2 с)', s: 1.25, d: 2000 }, { t: 'Повільний видих (6 с)', s: 0.9, d: 6000 }]
+          : [{ t: 'Вдих (4 с)', s: 1.25, d: 4000 }, { t: 'Затримка (4 с)', s: 1.25, d: 4000 }, { t: 'Видих (4 с)', s: 0.9, d: 4000 }, { t: 'Пауза (4 с)', s: 0.9, d: 4000 }];
+        let idx = 0;
+        function runStep() {
+          const cur = steps[idx];
+          circle.textContent = cur.t;
+          circle.style.transform = `scale(${cur.s})`;
+          idx = (idx + 1) % steps.length;
+          bTimer = setTimeout(runStep, cur.d);
         }
-      }, 1000);
-    }
+        runStep();
+      });
 
-    // 3. ІНТЕРАКТИВНЕ ЗАЗЕМЛЕННЯ 5-4-3-2-1
-    const groundSteps = [
-      { n: 5, title: 'Знайдіть очима 5 предметів навколо', hint: 'Подивіться на них і натисніть 5 кружечків нижче' },
-      { n: 4, title: 'Торкніться 4 речей навколо себе', hint: 'Тканина одягу, поверхня столу, стіна, прохолодна чашка' },
-      { n: 3, title: 'Прислухайтеся до 3 звуків', hint: 'Дихання, гул холодильника, шум за вікном' },
-      { n: 2, title: 'Відчуйте 2 запахи', hint: 'Повітря в кімнаті, запах чаю, мила чи одягу' },
-      { n: 1, title: 'Зробіть 1 глибокий повільний видих', hint: 'Ви тут і зараз. Ви у безпеці.' }
-    ];
-    let gIndex = 0;
-    let gDone = 0;
+      // Заземлення 5-4-3-2-1
+      const HINTS = {
+        5: '5 речей: знайдіть очима 5 предметів навколо і назвіть їх про себе.',
+        4: '4 відчуття: торкніться 4 різних поверхонь (тканина, стіл, холодна чашка, долоня).',
+        3: '3 звуки: прислухайтеся і виділіть 3 окремі звуки навколо.',
+        2: '2 запахи: відчуйте 2 запахи поруч або зробіть спокійний вдих.',
+        1: '1 опора: відчуйте стопами підлогу або спиною опору. Ви в безпеці.'
+      };
+      document.querySelectorAll('.g-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          dot.classList.add('done');
+          document.getElementById('groundHint').textContent = HINTS[dot.dataset.step];
+        });
+      });
+      document.getElementById('groundReset').addEventListener('click', () => {
+        document.querySelectorAll('.g-dot').forEach(d => d.classList.remove('done'));
+        document.getElementById('groundHint').textContent = HINTS[5];
+      });
 
-    function renderGrounding() {
-      const box = document.getElementById('groundBox');
-      if (gIndex >= groundSteps.length) {
-        document.getElementById('groundCount').textContent = '✓';
-        document.getElementById('groundTitle').textContent = 'Ви повернулися в момент «тут і зараз»';
-        document.getElementById('groundHint').textContent = 'Пульс поступово вирівнюється. Ви контролюєте ситуацію.';
-        document.getElementById('groundDots').innerHTML = '';
-        return;
+      // Офлайн генератор шуму (Web Audio API)
+      let audioCtx = null, noiseNode = null, gainNode = null, activeNoise = null;
+      const volRange = document.getElementById('volRange');
+      volRange.addEventListener('input', () => {
+        document.getElementById('volVal').textContent = volRange.value;
+        if (gainNode) gainNode.gain.value = Number(volRange.value);
+      });
+
+      function stopNoise() {
+        if (noiseNode) { try { noiseNode.stop(); noiseNode.disconnect(); } catch(e){} noiseNode = null; }
+        activeNoise = null;
+        document.querySelectorAll('.sound-btn').forEach(b => b.classList.remove('active'));
       }
-      const cur = groundSteps[gIndex];
-      document.getElementById('groundCount').textContent = cur.n;
-      document.getElementById('groundTitle').textContent = cur.title;
-      document.getElementById('groundHint').textContent = cur.hint;
 
-      const dotsWrap = document.getElementById('groundDots');
-      dotsWrap.innerHTML = '';
-      for (let i = 0; i < cur.n; i++) {
-        const d = document.createElement('button');
-        d.type = 'button';
-        d.className = 'g-dot' + (i < gDone ? ' done' : '');
-        d.onclick = () => {
-          if (i >= gDone) {
-            gDone++;
-            vibrateSafe(35);
-            if (gDone >= cur.n) {
-              setTimeout(() => {
-                gIndex++;
-                gDone = 0;
-                renderGrounding();
-              }, 260);
-            } else {
-              renderGrounding();
-            }
-          }
-        };
-        dotsWrap.appendChild(d);
-      }
-    }
-
-    function resetGrounding() {
-      gIndex = 0;
-      gDone = 0;
-      renderGrounding();
-    }
-
-    // 4. ВБУДОВАНИЙ АУДІО-ГЕНЕРАТОР БІЛОГО/КОРИЧНЕВОГО ШУМУ (WEB AUDIO API — 100% ОФЛАЙН)
-    let audioCtx = null;
-    let noiseNode = null;
-    let gainNode = null;
-    let activeNoiseType = null;
-
-    function toggleNoise(type, btn) {
-      if (activeNoiseType === type) {
-        stopNoise();
-        return;
-      }
-      stopNoise();
-      try {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const bufferSize = 2 * audioCtx.sampleRate;
-        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const output = noiseBuffer.getChannelData(0);
-
-        if (type === 'brown') {
+      document.querySelectorAll('.sound-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.dataset.type;
+          if (activeNoise === type) { stopNoise(); return; }
+          stopNoise();
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const bufferSize = audioCtx.sampleRate * 2;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
           let lastOut = 0.0;
           for (let i = 0; i < bufferSize; i++) {
             const white = Math.random() * 2 - 1;
-            output[i] = (lastOut + (0.02 * white)) / 1.02;
-            lastOut = output[i];
-            output[i] *= 3.5;
+            if (type === 'brown') {
+              data[i] = (lastOut + (0.02 * white)) / 1.02;
+              lastOut = data[i];
+              data[i] *= 3.5;
+            } else {
+              data[i] = white * 0.4;
+            }
           }
-        } else {
-          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-          for (let i = 0; i < bufferSize; i++) {
-            const white = Math.random() * 2 - 1;
-            b0 = 0.99886 * b0 + white * 0.0555179;
-            b1 = 0.99332 * b1 + white * 0.0750759;
-            b2 = 0.96900 * b2 + white * 0.1538520;
-            b3 = 0.86650 * b3 + white * 0.3104856;
-            b4 = 0.55000 * b4 + white * 0.5329522;
-            b5 = -0.7616 * b5 - white * 0.0168980;
-            output[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
-            output[i] *= 0.05;
-            b6 = white * 0.115926;
-          }
-        }
-
-        noiseNode = audioCtx.createBufferSource();
-        noiseNode.buffer = noiseBuffer;
-        noiseNode.loop = true;
-
-        gainNode = audioCtx.createGain();
-        gainNode.gain.value = parseFloat(document.getElementById('noiseVol').value || 0.14);
-
-        noiseNode.connect(gainNode);
-        gainNode.connect(audioCtx.destination);
-        noiseNode.start(0);
-
-        activeNoiseType = type;
-        btn.classList.add('playing');
-      } catch (e) {}
-    }
-
-    function stopNoise() {
-      document.querySelectorAll('.sound-btn').forEach(b => b.classList.remove('playing'));
-      if (noiseNode) { try { noiseNode.stop(); } catch (e) {} noiseNode = null; }
-      if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
-      activeNoiseType = null;
-    }
-
-    function updateNoiseVol(val) {
-      if (gainNode) gainNode.gain.value = parseFloat(val);
-    }
-
-    // 5. "СПАЛИТИ ДУМКИ"
-    function burnThoughts() {
-      const area = document.getElementById('burnInput');
-      if (!area.value.trim()) return;
-      area.classList.add('burning');
-      vibrateSafe([40, 40, 80]);
-      setTimeout(() => {
-        area.value = '';
-        area.classList.remove('burning');
-        area.placeholder = 'Запис спалено. Стало трохи легше дихати.';
-      }, 850);
-    }
-
-    // 6. ЗБЕРЕЖЕННЯ МІКРО-ЗАВДАНЬ У LOCALSTORAGE
-    function saveTasks() {
-      const items = document.querySelectorAll('#dailyTasks .task-item');
-      const state = [];
-      items.forEach(item => {
-        const cb = item.querySelector('input');
-        item.classList.toggle('checked', cb.checked);
-        state.push(cb.checked);
-      });
-      localStorage.setItem('yakir_tasks', JSON.stringify(state));
-    }
-
-    function loadTasks() {
-      try {
-        const state = JSON.parse(localStorage.getItem('yakir_tasks') || '[]');
-        const items = document.querySelectorAll('#dailyTasks .task-item');
-        items.forEach((item, idx) => {
-          const cb = item.querySelector('input');
-          cb.checked = !!state[idx];
-          item.classList.toggle('checked', cb.checked);
+          noiseNode = audioCtx.createBufferSource();
+          noiseNode.buffer = buffer;
+          noiseNode.loop = true;
+          gainNode = audioCtx.createGain();
+          gainNode.gain.value = Number(volRange.value);
+          noiseNode.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+          noiseNode.start();
+          activeNoise = type;
+          btn.classList.add('active');
         });
-      } catch (e) {}
-    }
-
-    // 7. КОПІЮВАННЯ ПРОМПТІВ
-    function copyPrompt(id, btn) {
-      const txt = document.getElementById(id).textContent;
-      navigator.clipboard.writeText(txt).then(() => {
-        const old = btn.textContent;
-        btn.textContent = '✓ Скопійовано! Вставте у ШІ';
-        setTimeout(() => btn.textContent = old, 2200);
       });
-    }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      renderGrounding();
-      loadTasks();
-    });
+      // Спалити думки
+      document.getElementById('burnBtn').addEventListener('click', () => {
+        const inp = document.getElementById('burnInput');
+        inp.value = '';
+        inp.placeholder = '🔥 Запис спалено. Можна видихнути.';
+      });
+
+      // Мікро-перемоги (localStorage)
+      document.querySelectorAll('.day-chk').forEach(chk => {
+        const key = 'yakir_chk_' + chk.dataset.k;
+        chk.checked = localStorage.getItem(key) === '1';
+        chk.addEventListener('change', () => {
+          localStorage.setItem(key, chk.checked ? '1' : '0');
+        });
+      });
+
+      // Копіювання промптів
+      document.querySelectorAll('.copy-p').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const txt = document.getElementById(btn.dataset.target).textContent;
+          try {
+            await navigator.clipboard.writeText(txt);
+            document.getElementById('copyNote').textContent = '✅ Промпт скопійовано!';
+          } catch(e) {}
+        });
+      });
+    })();
   </script>
 </body>
 </html>
