@@ -1991,7 +1991,47 @@
           <button type="button" class="btn btn-purple" style="flex:1; min-width:170px;" onclick="copyAiAuditPrompt()">🤖 Промпт для ШІ-аудиту</button>
           <button type="button" class="btn btn-outline" onclick="clearAnalyzer()">🗑️ Очистити</button>
         </div>
+<!-- ПІДКАЗКА ДЛЯ НОВАЧКІВ: ЯК КОРИСТУВАТИСЯ ШІ НА ТЕЛЕФОНІ -->
+        <details class="fold-card" style="border-color:#a78bfa; margin-top:10px; margin-bottom:0;">
+          <summary style="background:#f5f3ff; color:#5b21b6; font-size:0.88rem;">🤖 Вперше користуєтесь ШІ? Покрокова інструкція для телефону + готові фрази</summary>
+          <div class="fold-body" style="font-size:0.85rem; line-height:1.5;">
+            <div class="alert warn" style="margin-top:0; font-size:0.82rem;">
+              <strong>🔒 Правило безпеки:</strong> перед тим як показувати документ ШІ, <b>закрийте (замалюйте на фото або видаліть із тексту)</b> ваші ПІБ, паспорт, РНОКПП, адресу та номер картки. Для перевірки пасток ШІ потрібен лише сам текст умов чи позову.
+            </div>
 
+            <p style="margin:6px 0 4px;"><strong>Крок 1. Де відкрити ШІ (безоплатно):</strong></p>
+            <ul style="margin:0 0 8px 18px; padding:0;">
+              <li><b>У багатьох телефонах ШІ вже є:</b> на Android це зазвичай <b>Google Gemini</b> (можна відкрити застосунок або сайт <a class="inline-ext-link" href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> у браузері).</li>
+              <li><b>Або будь-який інший ШІ:</b> відкрийте у браузері <a class="inline-ext-link" href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> чи встановіть застосунок із Google Play / App Store.</li>
+            </ul>
+
+            <p style="margin:6px 0 4px;"><strong>Крок 2. Як дати готове завдання (3 дії):</strong></p>
+            <ol style="margin:0 0 8px 18px; padding:0;">
+              <li>Натисніть вище кнопку <b>«🤖 Промпт для ШІ-аудиту»</b> — готове завдання автоматично скопіюється.</li>
+              <li>Відкрийте чат із ШІ, натисніть на поле вводу → <b>«Вставити»</b>.</li>
+              <li>Додайте фото чи PDF документа (іконка <b>«+»</b> або скріпка) і натисніть <b>«Надіслати»</b>.</li>
+            </ol>
+
+            <p style="margin:6px 0 6px;"><strong>Крок 3. Що писати ШІ далі (натисніть, щоб скопіювати підказку):</strong></p>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button type="button" class="btn btn-sm btn-outline" style="justify-content:flex-start; text-align:left; font-weight:600; height:auto; padding:7px 10px;" onclick="fallbackCopy('Поясни це простими словами, без складних юридичних термінів: що саме мені загрожує і на що звернути увагу в першу чергу?','Фразу 1 скопійовано!')">
+                📋 1. «Поясни простими словами, без складних термінів — що мені загрожує?»
+              </button>
+              <button type="button" class="btn btn-sm btn-outline" style="justify-content:flex-start; text-align:left; font-weight:600; height:auto; padding:7px 10px;" onclick="fallbackCopy('Знайди в цьому документі всі приховані пастки: односторонню зміну умов, безакцептне списання, приховані штрафи, комісії або порушення строків.','Фразу 2 скопійовано!')">
+                📋 2. «Знайди приховані пастки: штрафи, односторонні зміни, списання...»
+              </button>
+              <button type="button" class="btn btn-sm btn-outline" style="justify-content:flex-start; text-align:left; font-weight:600; height:auto; padding:7px 10px;" onclick="fallbackCopy('Склади короткий список запитань (5–7 пунктів), які я маю письмово поставити цій установі перед тим, як щось підписувати або платити.','Фразу 3 скопійовано!')">
+                📋 3. «Склади список запитань, які варто поставити установі письмово»
+              </button>
+              <button type="button" class="btn btn-sm btn-outline" style="justify-content:flex-start; text-align:left; font-weight:600; height:auto; padding:7px 10px;" onclick="fallbackCopy('Напиши сухо і без емоцій проєкт письмового заперечення на ці вимоги з посиланням на норми законодавства України (ЦК / ЦПК / ЗУ Про захист прав споживачів).','Фразу 4 скопійовано!')">
+                📋 4. «Напиши сухо проєкт письмового заперечення за законами України»
+              </button>
+            </div>
+            <div style="margin-top:8px; font-size:0.79rem; color:#475569;">
+              ⚠️ <b>Пам’ятайте:</b> ШІ — це помічник для швидкого розбору, але він може помилятися в номерах статей. Завжди перевіряйте ключові норми перед подачею документа.
+            </div>
+          </div>
+        </details>
         <!-- РЕЗУЛЬТАТИ АНАЛІЗУ -->
         <div id="azOutput" class="az-out">
           <div id="azSummaryCard" class="flow-step" style="margin-top:12px;"></div>
