@@ -168,6 +168,16 @@
       border-radius: 9px; padding: 7px 10px; font-size: 0.84em; cursor: pointer; font-family: inherit;
     }
     .followup-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .followup-chip.copied {
+      border-color: #4ade80; color: #4ade80; background: rgba(74, 222, 128, 0.14);
+    }
+    .mini-toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #1b1e24; color: #4ade80; border: 1px solid #4ade80;
+      padding: 10px 16px; border-radius: 99px; font-size: 0.88em; font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45); z-index: 999; display: none;
+      max-width: 92vw; text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -270,14 +280,11 @@
         </div>
 
         <div class="ai-grid">
-          <div class="ai-col">
-            <button type="button" class="sec-btn" id="openGeminiAppBtn">✨ Відкрити додаток Gemini</button>
-            <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="web-fallback">або у браузері ↗</a>
-          </div>
-          <div class="ai-col">
-            <button type="button" class="sec-btn" id="openChatGptAppBtn">💬 Відкрити додаток ChatGPT</button>
-            <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="web-fallback">або у браузері ↗</a>
-          </div>
+          <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="sec-btn" id="openGeminiAppBtn">✨ Відкрити Gemini ↗</a>
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="sec-btn" id="openChatGptAppBtn">💬 Відкрити ChatGPT ↗</a>
+        </div>
+        <div style="text-align:center; font-size:0.78em; color:var(--muted); margin-top:-4px;">
+          Відкриється одразу в додатку (якщо він встановлений) або у браузері, а завдання вже буде скопійовано.
         </div>
       </div>
 
@@ -303,6 +310,8 @@
       </div>
     </details>
   </div>
+
+  <div id="miniToast" class="mini-toast" aria-live="polite"></div>
 
   <script>
     (function() {
@@ -413,28 +422,13 @@
         counterBadge.textContent = `Створено: ${createdCount}`;
       }
 
-      // Відкриття додатку на Android через intent:// (з автоматичним фолбеком у браузер), на iOS — Universal Link
-      async function openAiApp(kind) {
-        const promptText = buildPromptText();
-        await copyTextSafe(promptText);
+      // Копіюємо завдання при натисканні на посилання; сам перехід відбувається нативно (Android App Links / iOS Universal Links відкривають додаток, якщо він встановлений)
+      function prepAiOpen(kind) {
+        copyTextSafe(buildPromptText());
         bumpCounter();
-        const isAndroid = /android/i.test(navigator.userAgent || '');
-
-        if (kind === 'gemini') {
-          statusText.textContent = '✅ Завдання скопійовано! Відкриваю Gemini — просто натисни «Вставити».';
-          if (isAndroid) {
-            window.location.href = 'intent://gemini.google.com/app#Intent;scheme=https;package=com.google.android.apps.bard;S.browser_fallback_url=https%3A%2F%2Fgemini.google.com%2Fapp;end';
-          } else {
-            window.location.href = 'https://gemini.google.com/app';
-          }
-        } else {
-          statusText.textContent = '✅ Завдання скопійовано! Відкриваю ChatGPT — просто натисни «Вставити».';
-          if (isAndroid) {
-            window.location.href = 'intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end';
-          } else {
-            window.location.href = 'https://chatgpt.com/';
-          }
-        }
+        statusText.textContent = kind === 'gemini'
+          ? '✅ Завдання скопійовано! У Gemini просто натисни «Вставити».'
+          : '✅ Завдання скопійовано! У ChatGPT просто натисни «Вставити».';
       }
 
       const savedPrefill = localStorage.getItem('to_prefill_template');
@@ -546,13 +540,33 @@
         });
       }
 
-      document.getElementById('openGeminiAppBtn').addEventListener('click', () => openAiApp('gemini'));
-      document.getElementById('openChatGptAppBtn').addEventListener('click', () => openAiApp('chatgpt'));
+      document.getElementById('openGeminiAppBtn').addEventListener('click', () => prepAiOpen('gemini'));
+      document.getElementById('openChatGptAppBtn').addEventListener('click', () => prepAiOpen('chatgpt'));
+
+      const miniToast = document.getElementById('miniToast');
+      let toastTimer = null;
+      function showMiniToast(msg) {
+        if (!miniToast) return;
+        miniToast.textContent = msg;
+        miniToast.style.display = 'block';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { miniToast.style.display = 'none'; }, 2400);
+      }
 
       document.querySelectorAll('.followup-chip').forEach(btn => {
+        const origLabel = btn.textContent;
         btn.addEventListener('click', async () => {
           const ok = await copyTextSafe(btn.dataset.fp);
-          if (ok) statusText.textContent = '📋 Фразу скопійовано — встав її у свій чат із Gemini або ChatGPT.';
+          if (ok) {
+            statusText.textContent = '📋 Фразу скопійовано — встав її у свій чат із Gemini або ChatGPT.';
+            btn.classList.add('copied');
+            btn.textContent = '✅ Скопійовано!';
+            showMiniToast('✅ Фразу скопійовано — встав у чат із ШІ');
+            setTimeout(() => {
+              btn.classList.remove('copied');
+              btn.textContent = origLabel;
+            }, 1800);
+          }
         });
       });
     })();
