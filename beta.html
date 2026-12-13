@@ -1174,7 +1174,7 @@
             <select id="sgRoleQuiz" onchange="runStartGuideSearch()">
               <option value="">-- Оберіть ситуацію --</option>
               <option value="claim_to_me">Претензія / позов / наказ ДО МЕНЕ</option>
-              <option value="claim_from_me">Я подаю позов / скаргу / запит ВІД СЕБЕ</option>
+              <option value="claim_from_me">Особа подає позов / скаргу / запит самостійно</option>
               <option value="letter_recv">Отримав лист / повістку / ухвалу</option>
               <option value="letter_sent">Відправив документ / скаргу — чекаю реакції</option>
               <option value="lost_court">Програли суд / сплив строк / заочне</option>
@@ -1240,7 +1240,7 @@
           <li style="margin-bottom:6px;"><strong>Шлях 2 — Вступ доньки/сина як Третьої особи на стороні відповідача (ст. 53 ЦПК, Форма №33):</strong> якщо спір стосується житла/ЖКГ, де ви є співвласником або зареєстровані. <b>Фінансовий ризик для вас = 0 грн</b> (суд не має права стягнути нічого з третьої особи — ч. 1 ст. 13 ЦПК), але ви отримуєте <b>100% прав сторони</b>: подаєте докази, заявляєте 3-річну давність (діє як заява відповідача!), б’єте по доказах опонента та подаєте апеляцію, поки мати спокійно залишається вдома під захистом Форми №21!</li>
           <li style="margin-bottom:6px;"><strong>Шлях 3 — Представництво у малозначній справі БЕЗ нотаріуса (ч. 2 ст. 60, ст. 62 ЦПК, ст. 245 ЦК):</strong> 90% спорів (борги до 30 ПМ ≈ 99 840 грн, спори споживачів — до 100 ПМ) є малозначними, адвокат не потрібен. Ризик для представника = 0 грн. Повноваження оформлюються безоплатно:
             <br>• <i>Письмово (Форма №68):</i> посвідчує сільська/селищна рада (ч. 4 ст. 245 ЦК), головний лікар стаціонару (ч. 3 ст. 245 ЦК), відділ кадрів за місцем роботи або центр БПД (якщо низька пенсія / інвалідність — ч. 2 ст. 62 ЦПК).
-            <br>• <i>Усно по відеоконференції (ч. 6 ст. 62 ЦПК):</i> мати 1 раз підключається з дому (Форма №7) і заявляє в протокол: «Уповноважую доньку [ПІБ] бути моїм представником з усіма правами відповідача».</li>
+            <br>• <i>Усно по відеоконференції (ч. 6 ст. 62 ЦПК):</i> мати 1 раз підключається з дому (Форма №7) і заявляє в протокол: «Заявник уповноважує доньку [ПІБ] бути представником з усіма правами відповідача».</li>
           <li><strong>Шлях 4 — Звернення за немічних батьків (ст. 56 ЦПК + ст. 172 СК):</strong> подання заяви на захист батьків, які за станом здоров’я не можуть звернутися самі (з меддовідками).</li>
         </ol>
         <div class="alert success" style="margin-bottom:8px;">
@@ -2094,12 +2094,11 @@
           </label>
         </div>
 
-        <div class="tg-box">
-          <strong>✈️ Надіслати документ у Telegram (у «Збережене» / на друк):</strong>
+        <div class="tg-box" style="background:#f0fdfa; border-color:#5eead4;">
+          <strong>📤 Поділитися документом напряму в додаток (Telegram / Viber / Друк):</strong>
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
-            <input type="text" id="tgTarget" placeholder="@username отримувача..." style="flex:1; min-width:180px;" oninput="saveAll()">
-            <button type="button" class="btn btn-tg btn-sm" onclick="sendToTgAccount()">📩 У чат</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="sendToTgSaved()">⭐ У «Збережене»</button>
+            <button type="button" class="btn btn-accent btn-sm" style="flex:1;" onclick="shareDocNative()">📤 Поділитися в додаток (Telegram / Viber)</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyDoc()">📋 Копіювати текст</button>
           </div>
         </div>
 
@@ -2381,8 +2380,8 @@
               </div>
 
               <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
-                <button type="button" id="nvRoleRel" class="btn btn-danger" style="flex:1; min-width:210px;" onclick="nvSelectRole('relative')">👩 Я — Дружина / Партнерка / Мати / Близька людина (Дію ззовні)</button>
-                <button type="button" id="nvRoleSelf" class="btn btn-primary" style="flex:1; min-width:210px;" onclick="nvSelectRole('self')">🪖 Я — Військовослужбовець / Ветеран (Дію сам)</button>
+                <button type="button" id="nvRoleRel" class="btn btn-danger" style="flex:1; min-width:210px;" onclick="nvSelectRole('relative')">👩 Близька людина (Дружина / Партнерка / Мати — дії ззовні)</button>
+                <button type="button" id="nvRoleSelf" class="btn btn-primary" style="flex:1; min-width:210px;" onclick="nvSelectRole('self')">🪖 Військовослужбовець / Ветеран (самостійні дії)</button>
               </div>
 
               <div id="nvDynamicArea" style="background:#fff; border:1.5px solid #cbd5e1; border-radius:12px; padding:13px;">
@@ -2437,7 +2436,7 @@
                 • <strong>Приховане зменшення зарплати (ст. 9, 32, 103 КЗпП, ч. 2 ст. 3 ЗУ № 2136-IX):</strong> навіть у воєнний стан роботодавець зобов’язаний <b>письмово повідомити про точний новий розмір оплати ДО запровадження змін</b>. Будь-які умови, що погіршують права працівника, недійсні (ст. 9 КЗпП).<br>
                 • <strong>✍️ Формула «Підпис із застереженням»</strong> (якщо тиснуть підписати заяву/наказ, де приховані умови — допишіть від руки ПЕРЕД підписом і сфотографуйте!):
                 <div class="copy-quote-box">
-                  <span id="workCaveatQuote">«Ознайомлений(а). Підпис ставиться виключно за умови збереження поточного розміру заробітної плати, посадового окладу, доплат за вищу категорію/стаж та всіх істотних умов праці. У разі будь-якого погіршення умов праці або зменшення оплати цей підпис вважати моєю категоричною НЕЗГОДОЮ (ст. 9, 32 КЗпП України). [Дата, підпис]»</span>
+                  <span id="workCaveatQuote">«Ознайомлений(а). Підпис ставиться виключно за умови збереження поточного розміру заробітної плати, посадового окладу, доплат за вищу категорію/стаж та всіх істотних умов праці. У разі будь-якого погіршення умов праці або зменшення оплати цей підпис вважати категоричною НЕЗГОДОЮ працівника (ст. 9, 32 КЗпП України). [Дата, підпис]»</span>
                   <div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-accent" onclick="fallbackCopy(document.getElementById('workCaveatQuote').textContent,'Формулу застереження скопійовано!')">📋 Скопіювати формулу</button></div>
                 </div>
               </div>
@@ -2672,7 +2671,7 @@
               <div style="font-size:0.89rem;">
                 • <strong>Мовчання НЕ є згодою (ч. 2 ст. 642 ЦК):</strong> фрази банків/ЖКГ «якщо не заперечили до 1 числа — погодились» юридично нікчемні.<br>
                 • <strong>Зустрічна оферта (ст. 646 ЦК):</strong> змінили хоча б 1 пункт через Протокол розбіжностей або застереження — ви відхилили їхні умови і висунули свої.<br>
-                • <strong>Оплата під протестом (ст. 231, 642, 1212 ЦК):</strong> якщо змушені заплатити під загрозою відключення взимку — впишіть у призначення платежу: <em>«Вимушений платіж під протестом (ст. 231 ЦК) за [місяць]. Борг не визнаю, не є акцептом»</em> і надішліть Форму №59.<br>
+                • <strong>Оплата під протестом (ст. 231, 642, 1212 ЦК):</strong> якщо змушені заплатити під загрозою відключення взимку — впишіть у призначення платежу: <em>«Вимушений платіж під протестом (ст. 231 ЦК) за [місяць]. Борг споживачем не визнається, платіж не є акцептом»</em> і надішліть Форму №59.<br>
                 • <strong>Золотий архів:</strong> завжди 2 ідентичні примірники; зберігайте PDF публічної оферти на день підписання (сайт можуть змінити заднім числом) і PDF-квитанції з банку (термочеки вицвітають за 3 місяці).
               </div>
               <div class="btn-row">
@@ -2692,7 +2691,7 @@
                 4. <strong>Первинний документ із застереженням (банк / декларація з сімейним лікарем):</strong> перед підписом Анкети банку чи Декларації з лікарем подайте у 2 примірниках <b>Форму №67</b> (застереження про збереження паперової комунікації, заборону передачі даних третім особам і невизнання непідписаних 500-стор. правил).<br>
                 <div class="copy-quote-box">
                   <strong>✍️ Коротка формула на бланку банку / декларації перед підписом:</strong><br>
-                  <span id="bank500Caveat">«Підписано виключно на умовах, викладених на цьому аркуші. Непідписані "Умови та правила" (500 стор.) та умови на екрані планшета мені на папері не вручалися і мною не узгоджені (ВП ВС № 342/180/17). На односторонню зміну тарифів, страхування, безакцептне списання, надмірну біометрію та передачу даних третім особам НЕ ПОГОДЖУЮСЬ (ст. 32 Конституції, ст. 18 ЗУ № 1023-XII, ст. 8 ЄКПЛ). [Дата, підпис]»</span>
+                  <span id="bank500Caveat">«Підписано виключно на умовах, викладених на цьому аркуші. Непідписані "Умови та правила" (500 стор.) та умови на екрані планшета споживачеві на папері не вручалися і споживачем не узгоджені (ВП ВС № 342/180/17). На односторонню зміну тарифів, страхування, безакцептне списання, надмірну біометрію та передачу даних третім особам споживач НЕ ПОГОДЖУЄТЬСЯ (ст. 32 Конституції, ст. 18 ЗУ № 1023-XII, ст. 8 ЄКПЛ). [Дата, підпис]»</span>
                   <div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-accent" onclick="fallbackCopy(document.getElementById('bank500Caveat').textContent,'Формулу застереження скопійовано!')">📋 Скопіювати формулу</button></div>
                 </div>
               </div>
@@ -2815,7 +2814,7 @@
                 <summary style="background:#eff6ff; color:#1e3a8a;">💛 4. Навігатор для близьких (дружини, матері, дітей): як бути поруч і не нашкодити</summary>
                 <div class="fold-body" style="font-size:0.86rem; line-height:1.5;">
                   • <b>Стоп-фрази (ніколи не кажіть):</b> «забудь уже», «візьми себе в руки», «іншим ще гірше», «ти змінився».<br>
-                  • <b>При спалаху гніву або заціпенінні:</b> не підходьте різко ззаду, не вмикайте раптово яскраве світло, не сперечайтесь і не хапайте за руки; дайте фізичний простір, говоріть тихим рівним голосом короткими фразами: <i>«Я поруч. Ти вдома. Я нікуди не йду»</i>.<br>
+                  • <b>При спалаху гніву або заціпенінні:</b> не підходьте різко ззаду, не вмикайте раптово яскраве світло, не сперечайтесь і не хапайте за руки; дайте фізичний простір, говоріть тихим рівним голосом короткими фразами: <i>«Близька людина поруч. Людина вдома, у безпеці»</i>.<br>
                   • <b>Безоплатна професійна підтримка (24/7):</b> УВФ <a class="inline-ext-link" href="tel:0800332029">0 800 33 20 29</a> · Lifeline <a class="inline-ext-link" href="tel:7333">7333</a> · Програма «Ти як?» (психолог через сімейного лікаря НСЗУ — <a class="inline-ext-link" href="tel:1677">16-77</a>).
                 </div>
               </details>
@@ -3226,22 +3225,7 @@
 </div>
 
 
-  <!-- СКРИНЬКА ПОБАЖАНЬ ДЛЯ РОЗРОБНИКА -->
-  <details class="fold-card" id="wishboxCard" style="border-color:#6d28d9; margin-top:14px;">
-    <summary style="background:#f5f3ff; color:#5b21b6;">📬 Скринька побажань: чого вам не вистачило на сайті? (Для розробника)</summary>
-    <div class="fold-body" style="font-size:0.86rem; line-height:1.5;">
-      <p style="margin-top:0; color:#475569;">Не знайшли потрібної форми, ситуації чи підказки? Запишіть це сюди. Оскільки сайт працює <b>100% локально без серверів</b> (для вашої приватності), ви можете зберегти побажання в окремий файл <code>pobazhannia.txt</code> або надіслати розробнику в 1 клік.</p>
-      <textarea id="wishInput" style="min-height:72px;" placeholder="Напишіть, якої форми, алгоритму чи функції вам не вистачило..."></textarea>
-      <div class="btn-row" style="margin-top:8px;">
-        <button type="button" class="btn btn-sm btn-purple" onclick="addWishItem()">➕ Додати в список побажань</button>
-        <button type="button" class="btn btn-sm btn-accent" onclick="downloadWishesFile()">💾 Зберегти у файл (.txt) для розробника</button>
-        <button type="button" class="btn btn-sm btn-outline" onclick="copyWishesText()">📋 Скопіювати все</button>
-      </div>
-      <div id="wishListBox" style="margin-top:10px;"></div>
-    </div>
-  </details>
-
-<footer>
+  <footer>
   <div><strong>Судовий Щит</strong> — 100% дистанційний навігатор (ЦПК, КАС, ЗАП, ЗУ «Про ВП», ЗУ № 2939-VI, ДСТУ 4163:2020).</div>
   <div style="margin-top:6px;">
     <button type="button" onclick="clearAllData()" style="background:none; border:none; color:var(--danger); text-decoration:underline; cursor:pointer; font-weight:600;">🗑️ Очистити всі введені дані з браузера</button>
@@ -3933,7 +3917,7 @@ function buildDocModel() {
         `5. Заявник заявляє клопотання про повну відмову або зменшення витрат Позивача на адвоката як неспівмірних, недоведених (шаблонний позов, відсутність реального акта/оплати, наявність штатного юрвідділу).`
       ]},
       { h: 'V. Письмове опитування Позивача як свідка (ст. 93 ЦПК)', p: [
-        `6. Ставлю керівнику ${otherName} запитання під кримінальну відповідальність: 1) Чи наявний оригінал договору з підписом Відповідача? 2) Яким первинним документом підтверджено передачу ${amount}? 3) Якою платіжною інструкцією підтверджено оплату цесії (за наявності)?`
+        `6. Відповідач ставить керівнику ${otherName} запитання під кримінальну відповідальність: 1) Чи наявний оригінал договору з підписом Відповідача? 2) Яким первинним документом підтверджено передачу ${amount}? 3) Якою платіжною інструкцією підтверджено оплату цесії (за наявності)?`
       ]}
     ];
     costCalc = 'Попередній розрахунок витрат Відповідача (ст. 134 ЦПК): 0,00 грн.';
@@ -4992,7 +4976,7 @@ function buildDocModel() {
     feeLine = 'Проста письмова форма (без нотаріуса) або підписання через КЕП (Дія.Підпис) · ст. 6, 627, 639, 1000 ЦК України';
     title = 'ДОГОВІР ДОРУЧЕННЯ ТА ВЗАЄМНОГО ПРЕДСТАВНИЦТВА ІНТЕРЕСІВ';
     subtitle = 'між повнолітніми дієздатними громадянами (подружжям / партнерами) у порядку ст. 6, 627, 639, 1000–1010 ЦК України';
-    intro = `Ми, ${pibUp} (РНОКПП: ${rnokpp}; адреса: ${addrCorr}; далі — Сторона 1) та ${otherName} (${otherMeta}; далі — Сторона 2), діючи вільно, добровільно та на засадах юридичної рівності (ст. 6, 627 ЦК України), уклали цей Договір про наступне:`;
+    intro = `Сторони: ${pibUp} (РНОКПП: ${rnokpp}; адреса: ${addrCorr}; далі — Сторона 1) та ${otherName} (${otherMeta}; далі — Сторона 2), діючи вільно, добровільно та на засадах юридичної рівності (ст. 6, 627 ЦК України), уклали цей Договір про наступне:`;
     sections = [{ h: 'І. Предмет договору та обсяг взаємного представництва (ст. 285, 1000 ЦК України)', p: [
       `1. Кожна зі Сторін уповноважує іншу Сторону представляти її права та законні інтереси у відносинах із медичними закладами (доступ до медичної таємниці за ст. 285 ЦК, контроль лікування), житлово-комунальними службами, банками, органами місцевого самоврядування, правозахисними органами та центром БПД у разі неможливості Сторони діяти самостійно.`,
       `2. Цей Договір набирає чинності з моменту підписання Сторонами на папері (у 2 автентичних примірниках) або шляхом накладення кваліфікованого електронного підпису (КЕП / Дія.Підпис, що прирівнюється до власноручного підпису за ЗУ «Про електронні довірчі послуги»). Додаткові умови (сімейні витрати, зберігання документів): ${facts}.`
@@ -5329,7 +5313,7 @@ function openPrompter(mode) {
     body.innerHTML = `<div style="font-size:0.9rem; line-height:1.52;">
       <div class="alert success" style="margin-top:0;"><strong>Золоте правило спокою:</strong> У вас завжди є 2 варіанти — або заяву прийняли (План А), або ви спокійно вмикаєте План Б. Не сваріться і не доводьте нічого на підвищених тонах!</div>
       <ol style="margin:6px 0 10px 18px; padding:0;">
-        <li style="margin-bottom:6px;"><strong>Спокійна фраза:</strong> <em>«Я вас почув(ла). Будь ласка, напишіть цю відмову письмово прямо на моїй заяві — із посадою, ПІБ і нормою закону (ст. 7, 15 ЗУ «Про звернення громадян»)».</em></li>
+        <li style="margin-bottom:6px;"><strong>Спокійна фраза:</strong> <em>«Заявник почув позицію установи. Прохання викласти цю відмову письмово прямо на примірнику заяви — із посадою, ПІБ і нормою закону (ст. 7, 15 ЗУ «Про звернення громадян»)».</em></li>
         <li style="margin-bottom:6px;"><strong>Керівник + 1 тихе фото:</strong> попросіть покликати керівника відділення. Поки чекаєте — сфотографуйте табличку кабінету (телефон сам збереже дату, час і місце візиту).</li>
         <li style="margin-bottom:6px;"><strong>Дзвінок на гарячу лінію прямо на місці:</strong> не виходячи з кабінету, наберіть лінію нижче і спокійно скажіть: <em>«Я [ПІБ], перебуваю у відділенні [Назва, адреса]. Працівник усно відмовляється прийняти заяву / видати письмову відмову. Зафіксуйте звернення і назвіть номер заявки».</em></li>
         <li><strong>Спокійний вихід:</strong> якщо все одно не прийняли — просто вийдіть і надішліть цю заяву <b>Укрпоштою з описом Ф.107</b> (вписавши номер РПО всередину листа) або подайте <b>Форму №54</b> «згори».</li>
@@ -5340,42 +5324,42 @@ function openPrompter(mode) {
         <details class="fold-card" style="margin:0; border-color:#93c5fd;">
           <summary style="padding:9px 12px; font-size:0.86rem; background:#eff6ff;">🇺🇦 1545 (Урядова — ЖКГ, соцзахист, школи, ЦНАП, 24/7)</summary>
           <div class="fold-body" style="padding:10px 12px; font-size:0.84rem;">
-            <div style="background:#f8fafc; padding:8px; border-radius:8px; border-left:4px solid #0f766e; margin-bottom:8px;">«Доброго дня. Я [ПІБ], адреса [місто, вул.]. Перебуваю у [назва установи]. Працівник усно відмовляється прийняти мою письмову заяву та надати письмову відмову (ст. 7, 15 ЗУ «Про звернення громадян»). Прошу зареєструвати скаргу без пересилання порушнику і назвати номер заявки».</div>
+            <div style="background:#f8fafc; padding:8px; border-radius:8px; border-left:4px solid #0f766e; margin-bottom:8px;">«Доброго дня. Заявник [ПІБ], адреса [місто, вул.], перебуває у [назва установи]. Працівник усно відмовляється прийняти письмову заяву та надати письмову відмову (ст. 7, 15 ЗУ «Про звернення громадян»). Заявник вимагає зареєструвати скаргу без пересилання порушнику і назвати номер заявки».</div>
             <a class="btn btn-sm btn-primary" href="tel:1545">📞 Подзвонити 1545</a>
           </div>
         </details>
         <details class="fold-card" style="margin:0; border-color:#93c5fd;">
           <summary style="padding:9px 12px; font-size:0.86rem; background:#eff6ff;">🏥 16-77 (НСЗУ — лікарні, вимагання грошей, безоплатні ліки)</summary>
           <div class="fold-body" style="padding:10px 12px; font-size:0.84rem;">
-            <div style="background:#f8fafc; padding:8px; border-radius:8px; border-left:4px solid #0f766e; margin-bottom:8px;">«Доброго дня. Я [ПІБ], пацієнт/представник у лікарні [назва, місто]. Мені відмовляють у безоплатному обстеженні/ліках за Програмою медгарантій НСЗУ або вимагають благодійний внесок. Прошу зафіксувати скаргу і повідомити номер».</div>
+            <div style="background:#f8fafc; padding:8px; border-radius:8px; border-left:4px solid #0f766e; margin-bottom:8px;">«Доброго дня. Пацієнт (представник) [ПІБ] перебуває у лікарні [назва, місто]. Пацієнту відмовляють у безоплатному обстеженні/ліках за Програмою медгарантій НСЗУ або вимагають благодійний внесок. Заявник вимагає зафіксувати скаргу і повідомити номер».</div>
             <a class="btn btn-sm btn-accent" href="tel:1677">📞 Подзвонити 16-77</a>
           </div>
         </details>
         <details class="fold-card" style="margin:0; border-color:#93c5fd;">
           <summary style="padding:9px 12px; font-size:0.86rem; background:#eff6ff;">🏦 0 800 505 240 (НБУ — банки, планшет, рахунки, страховки)</summary>
           <div class="fold-body" style="padding:10px 12px; font-size:0.84rem;">
-            <div style="background:#f8fafc; padding:8px; border-radius:8px; border-left:4px solid #0f766e; margin-bottom:8px;">«Доброго дня. Я [ПІБ], перебуваю у відділенні банку [назва, адреса]. Мені відмовляються надати паперовий примірник договору до підписання / нав’язують страховку / не приймають письмову заяву (ст. 15 ЗУ № 1023-XII). Прошу зареєструвати звернення та назвати номер».</div>
+            <div style="background:#f8fafc; padding:8px; border-radius:8px; border-left:4px solid #0f766e; margin-bottom:8px;">«Доброго дня. Споживач [ПІБ] перебуває у відділенні банку [назва, адреса]. Споживачу відмовляються надати паперовий примірник договору до підписання / нав’язують страховку / не приймають письмову заяву (ст. 15 ЗУ № 1023-XII). Споживач вимагає зареєструвати звернення та назвати номер».</div>
             <a class="btn btn-sm btn-primary" href="tel:0800505240">📞 Подзвонити 0 800 505 240</a>
           </div>
         </details>
         <details class="fold-card" style="margin:0; border-color:#93c5fd;">
           <summary style="padding:9px 12px; font-size:0.86rem; background:#eff6ff;">👴 0 800 503 753 (ПФУ — пенсії, перерахунок, субсидії)</summary>
           <div class="fold-body" style="padding:10px 12px; font-size:0.84rem;">
-            <div style="background:#f8fafc; padding:8px; border-radius:8px; border-left:4px solid #0f766e; margin-bottom:8px;">«Доброго дня. Я [ПІБ]. У сервісному центрі ПФУ [місто] відмовляються прийняти мою заяву на перерахунок / надати розрахунок пенсії (ст. 40, 42 ЗУ № 1058-IV). Прошу зафіксувати звернення і назвати номер».</div>
+            <div style="background:#f8fafc; padding:8px; border-radius:8px; border-left:4px solid #0f766e; margin-bottom:8px;">«Доброго дня. Заявник [ПІБ] повідомляє: у сервісному центрі ПФУ [місто] відмовляються прийняти заяву на перерахунок / надати розрахунок пенсії (ст. 40, 42 ЗУ № 1058-IV). Заявник вимагає зафіксувати звернення і назвати номер».</div>
             <a class="btn btn-sm btn-primary" href="tel:0800503753">📞 Подзвонити 0 800 503 753</a>
           </div>
         </details>
         <details class="fold-card" style="margin:0; border-color:#93c5fd;">
           <summary style="padding:9px 12px; font-size:0.86rem; background:#eff6ff;">📮 0 800 300 545 (Укрпошта — відмова у Ф.107 / номері РПО)</summary>
           <div class="fold-body" style="padding:10px 12px; font-size:0.84rem;">
-            <div style="background:#f8fafc; padding:8px; border-radius:8px; border-left:4px solid #0f766e; margin-bottom:8px;">«Доброго дня. Я [ПІБ], відділення Укрпошти [індекс/адреса]. Оператор відмовляється прийняти цінний лист із описом вкладення Ф.107 (Постанова КМУ № 270). Прошу зафіксувати скаргу і назвати номер».</div>
+            <div style="background:#f8fafc; padding:8px; border-radius:8px; border-left:4px solid #0f766e; margin-bottom:8px;">«Доброго дня. Споживач [ПІБ] перебуває у відділенні Укрпошти [індекс/адреса]. Оператор відмовляється прийняти цінний лист із описом вкладення Ф.107 (Постанова КМУ № 270). Споживач вимагає зафіксувати скаргу і назвати номер».</div>
             <a class="btn btn-sm btn-primary" href="tel:0800300545">📞 Подзвонити 0 800 300 545</a>
           </div>
         </details>
         <details class="fold-card" style="margin:0; border-color:#93c5fd;">
           <summary style="padding:9px 12px; font-size:0.86rem; background:#eff6ff;">⚖️ 0 800 50 17 20 (Омбудсмен — права людини / дитини)</summary>
           <div class="fold-body" style="padding:10px 12px; font-size:0.84rem;">
-            <div style="background:#f8fafc; padding:8px; border-radius:8px; border-left:4px solid #0f766e; margin-bottom:8px;">«Доброго дня. Я [ПІБ], повідомляю про порушення конституційних прав людини з боку [назва органу/установи, місто]. Прошу зареєструвати звернення та надати номер».</div>
+            <div style="background:#f8fafc; padding:8px; border-radius:8px; border-left:4px solid #0f766e; margin-bottom:8px;">«Доброго дня. Заявник [ПІБ] повідомляє про порушення конституційних прав людини з боку [назва органу/установи, місто]. Заявник вимагає зареєструвати звернення та надати номер».</div>
             <a class="btn btn-sm btn-danger" href="tel:0800501720">📞 Подзвонити 0 800 50 17 20</a>
           </div>
         </details>
@@ -7382,31 +7366,18 @@ var regList = [
   </details>
 
   <!-- 2. ПЕРЕХОПЛЮВАЧ ЧУЖИХ БЛАНКІВ + ФОТО OCR -->
-  <details class="card" id="blankInterceptorBlock" style="margin:0; padding:12px 14px; border:1.5px solid #c4b5fd; border-left:5px solid #7c3aed; border-radius:12px; background:#fff;">
+  <details class="card" id="freeFormPrincipleBlock" style="margin:0; padding:12px 14px; border:1.5px solid #c4b5fd; border-left:5px solid #6d28d9; border-radius:12px; background:#fff;">
     <summary style="font-weight:800; font-size:0.96rem; color:#5b21b6; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
-      <span>🔄 Перехоплювач чужих бланків + Фото OCR («Ми вашу форму не приймаємо»)</span>
-      <span style="font-size:0.74rem; color:#6d28d9; background:#f3e8ff; padding:2px 8px; border-radius:6px;">ДСТУ 4163:2020</span>
+      <span>🛡️ Чужий бланк — лише орієнтир, а не наказ (Вільна форма · ДСТУ 4163:2020)</span>
+      <span style="font-size:0.74rem; color:#6d28d9; background:#f3e8ff; padding:2px 8px; border-radius:6px;">ст. 5, 7 ЗУ</span>
     </summary>
-    <div style="margin-top:12px; border-top:1px solid #f1f5f9; padding-top:10px;">
-      <p style="font-size:0.85rem; margin:0 0 10px 0; color:#475569; line-height:1.45;">
-        Якщо банк, ЖЕК чи магазин нав’язує свій бланк із кабальними приписками — сфотографуйте його або вставте текст. Інструмент виріже пастки та створить <b>Дзеркальну Вимогу</b> (ст. 1, 19, 20 ЦК, ст. 5, 7 ЗУ «Про звернення громадян»).
-      </p>
-      <label style="display:block; text-align:center; padding:9px; background:#f8fafc; border:1px dashed #7c3aed; border-radius:8px; color:#5b21b6; font-weight:700; font-size:0.86rem; cursor:pointer; margin-bottom:8px;">
-        📷 Сфотографувати / вибрати фото бланка (OCR)
-        <input type="file" accept="image/*" style="display:none;" onchange="window.scanUaBlankPhoto(this)">
-      </label>
-      <div id="uaBlankOcrStatus" style="display:none; font-size:0.82rem; color:#6d28d9; margin-bottom:8px; font-weight:600;"></div>
-      <input type="text" id="uaIntOrg" placeholder="Назва юрособи, ЄДРПОУ та адреса з ЄДР (напр.: ТОВ «...», ЄДРПОУ 12345678)" style="width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:8px; font-size:0.86rem;">
-      <textarea id="uaIntText" rows="3" placeholder="Вставте текст з бланка установи або суть вашої вимоги..." style="width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:8px; font-size:0.86rem; font-family:inherit;"></textarea>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" onclick="window.runUaInt()" style="flex:1 1 200px; padding:10px; background:#7c3aed; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem;">⚡ Перетворити на Дзеркальну Вимогу</button>
-        <button type="button" id="uaIntCopyBtn" onclick="window.copyUaField('uaIntResult')" style="display:none; flex:1 1 130px; padding:10px; background:#0f766e; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem;">📋 Скопіювати</button>
-      </div>
-      <textarea id="uaIntResult" rows="10" style="display:none; width:100%; box-sizing:border-box; margin-top:10px; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.83rem; background:#f8fafc; color:#0f172a; line-height:1.45;"></textarea>
+    <div style="margin-top:12px; border-top:1px solid #f1f5f9; padding-top:10px; font-size:0.86rem; color:#334155; line-height:1.52;">
+      <p style="margin:0 0 8px;"><b>Принцип юридичної рівності:</b> одягання чужої форми (бланка банку, ЖЕК, держоргану з прихованими приписками) на себе рівноцінно позиції підлеглого. Використовуйте чужі шаблони <b>виключно як орієнтир</b> (щоб побачити, які реквізити вони очікують), а саму заяву завжди подавайте <b>у власній вільній формі</b> у 2 примірниках.</p>
+      <p style="margin:0 0 8px;">За <b>ст. 5, 7 ЗУ «Про звернення громадян»</b> та <b>ст. 1, 19, 20 ЦК України</b> установа <b>не має права відмовити</b> у прийнятті заяви у вільній формі, якщо в ній зазначено ПІБ заявника, адресу, суть вимоги, дату та підпис.</p>
+      <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('vidmova_pysm_51')">📄 №51 Вимога письмової відмови (якщо кажуть «ми вашу форму не приймаємо»)</button>
     </div>
   </details>
 
-  <!-- 3. ПРОТОКОЛ ЮРИДИЧНОЇ РІВНОСТІ: БАНКИ, АКРЕДИТИВ, ЕСКРОУ, ЧАРДЖБЕК, СЕКРЕТИ ЮРИСТІВ -->
   <details class="card" id="mirrorBureaucracyBlock" style="margin:0; padding:12px 14px; border:1.5px solid #99f6e4; border-left:5px solid #0f766e; border-radius:12px; background:#fff;">
     <summary style="font-weight:800; font-size:0.96rem; color:#115e59; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
       <span>🛡 Протокол юридичної рівності: Банки (IBAN), Акредитив, Ескроу, Чарджбек та Секрети юристів</span>
@@ -9543,79 +9514,77 @@ window.runDetector500 = function() {
     if (el) el.textContent = bSleepWords[bWordIdx];
   };
 
-  // 3. Скринька побажань (localStorage + експорт pobazhannia.txt для розробника)
-  const WISH_KEY = 'sud_shchyt_wishes_v1';
-  function getWishes() { try { return JSON.parse(localStorage.getItem(WISH_KEY) || '[]'); } catch(e) { return []; } }
-  function saveWishes(arr) { try { localStorage.setItem(WISH_KEY, JSON.stringify(arr)); } catch(e) {} }
+})();
+</script>
 
-  function renderWishes() {
-    const box = document.getElementById('wishListBox');
-    if (!box) return;
-    const arr = getWishes();
-    if (!arr.length) {
-      box.innerHTML = '<div style="font-size:0.8rem; color:#64748b;">Список побажань поки порожній.</div>';
-      return;
+
+<style>
+  @media (max-width: 640px) {
+    .doc-sheet-wrap { padding: 4px !important; }
+    .doc-sheet {
+      padding: 12px 10px !important;
+      max-width: 100% !important;
+      font-size: 10.5pt !important;
+      line-height: 1.38 !important;
     }
-    box.innerHTML = arr.map((w, i) => `
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; padding:7px 9px; background:#fff; border:1px solid #ddd6fe; border-radius:8px; margin-bottom:6px; font-size:0.83rem;">
-        <div><strong>${i+1}.</strong> [${esc(w.date)}] ${esc(w.text)}</div>
-        <button type="button" onclick="removeWishItem(${w.id})" style="background:none; border:none; color:#b91c1c; font-weight:800; cursor:pointer;">✕</button>
-      </div>`).join('');
+  }
+</style>
+<script>
+/* === V10: NATIVE SHARE (TELEGRAM APP) + ЗБЕРЕЖЕННЯ ПОЗИЦІЇ ПІСЛЯ WORD / ДРУКУ === */
+(function() {
+  // 1. Native Web Share API (відкриває додаток Telegram/Viber напряму, без браузера)
+  window.shareDocNative = function() {
+    const el = document.getElementById('printArea');
+    const txt = el ? el.innerText.trim() : '';
+    if (!txt) { showToast('Документ порожній.'); return; }
+    if (navigator.share) {
+      navigator.share({ title: 'Документ (Судовий Щит)', text: txt })
+        .then(() => showToast('✅ Відправлено в додаток!'))
+        .catch(() => {});
+    } else {
+      fallbackCopy(txt, '📋 Текст скопійовано! Відкрийте додаток Telegram і натисніть «Вставити».');
+    }
+  };
+
+  // 2. Збереження позиції прокрутки перед Друком / Word і повернення назад без стрибка вгору
+  function saveScrollAnchor() {
+    try { sessionStorage.setItem('sz_saved_scroll_y', String(window.scrollY || 0)); } catch(e) {}
+  }
+  function restoreScrollAnchor() {
+    try {
+      const y = parseInt(sessionStorage.getItem('sz_saved_scroll_y') || '', 10);
+      if (!isNaN(y) && y > 0) {
+        setTimeout(() => window.scrollTo({ top: y, behavior: 'instant' }), 60);
+      }
+    } catch(e) {}
   }
 
-  window.addWishItem = function() {
-    const inp = document.getElementById('wishInput');
-    if (!inp) return;
-    const txt = inp.value.trim();
-    if (!txt) { showToast('Напишіть ваше побажання у поле вище.'); return; }
-    const arr = getWishes();
-    arr.push({ id: Date.now(), date: new Date().toLocaleDateString('uk-UA'), text: txt });
-    saveWishes(arr);
-    inp.value = '';
-    renderWishes();
-    showToast('📬 Побажання збережено! Можете завантажити файл (.txt) для розробника.');
+  const _origPrint = window.print;
+  window.print = function() {
+    saveScrollAnchor();
+    _origPrint.call(window);
   };
+  window.addEventListener('afterprint', restoreScrollAnchor);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') restoreScrollAnchor();
+  });
 
-  window.removeWishItem = function(id) {
-    saveWishes(getWishes().filter(x => x.id !== id));
-    renderWishes();
-  };
-
-  window.downloadWishesFile = function() {
-    const arr = getWishes();
-    const curInp = (document.getElementById('wishInput')?.value || '').trim();
-    if (curInp) {
-      arr.push({ id: Date.now(), date: new Date().toLocaleDateString('uk-UA'), text: curInp });
-      saveWishes(arr);
-      document.getElementById('wishInput').value = '';
-      renderWishes();
-    }
-    if (!arr.length) { showToast('Спочатку додайте хоча б одне побажання.'); return; }
-    const content = 'СКРИНЬКА ПОБАЖАНЬ (СУДОВИЙ ЩИТ)
-Дата вивантаження: ' + new Date().toLocaleString('uk-UA') + '
-
-' +
-      arr.map((w, i) => `${i+1}. [${w.date}] ${w.text}`).join('
-
-');
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `pobazhannia_${new Date().toISOString().slice(0,10)}.txt`;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    showToast('💾 Файл pobazhannia.txt збережено для розробника!');
-  };
-
-  window.copyWishesText = function() {
-    const arr = getWishes();
-    if (!arr.length) { showToast('Список побажань порожній.'); return; }
-    const txt = 'Побажання до Судового Щита:
-' + arr.map((w, i) => `${i+1}. [${w.date}] ${w.text}`).join('
-');
-    fallbackCopy(txt, '📋 Побажання скопійовано! Можете вставити в повідомлення розробнику.');
-  };
-
-  renderWishes();
+  const _origWord = window.downloadDocWord;
+  if (typeof _origWord === 'function') {
+    window.downloadDocWord = function() {
+      saveScrollAnchor();
+      _origWord();
+      restoreScrollAnchor();
+    };
+  }
+  const _origTxt = window.downloadTxt;
+  if (typeof _origTxt === 'function') {
+    window.downloadTxt = function() {
+      saveScrollAnchor();
+      _origTxt();
+      restoreScrollAnchor();
+    };
+  }
 })();
 </script>
 

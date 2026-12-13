@@ -195,18 +195,7 @@
       </div>
     </button>
 
-    <!-- Скринька побажань -->
-    <div class="card" style="margin-top:14px; border-color:#6d28d9;">
-      <div class="card-title">📬 Скринька побажань (для розробника)</div>
-      <p style="font-size:13px;">Чого вам не вистачило? Запишіть і збережіть файл <code>pobazhannia.txt</code> (100% приватно, без серверів):</p>
-      <textarea id="hubWishInput" class="voice-field" style="min-height:64px;" placeholder="Напишіть або надиктуйте голосом, що додати..."></textarea>
-      <div class="btn-row">
-        <button type="button" class="btn btn-purple" onclick="addHubWish()">➕ Зберегти</button>
-        <button type="button" class="btn btn-success" onclick="downloadHubWishes()">💾 Файл (.txt)</button>
-      </div>
-      <div id="hubWishList" style="margin-top:8px; font-size:13px; color:#cbd5e1;"></div>
     </div>
-  </div>
 
   <!-- ЕКРАН 1: ЯКІР СПОКОЮ -->
   <div id="scr-calm" class="screen">
@@ -520,40 +509,7 @@
     saveMissions();
   })();
 
-  // 7. Скринька побажань
-  const HUB_WISH_KEY = 'tochka_opory_wishes_v1';
-  function getHubWishes() { try { return JSON.parse(localStorage.getItem(HUB_WISH_KEY) || '[]'); } catch(e) { return []; } }
-  function renderHubWishes() {
-    const box = document.getElementById('hubWishList');
-    const arr = getHubWishes();
-    box.innerHTML = arr.length ? arr.map((w, i) => `<div>${i+1}. [${w.date}] ${w.text}</div>`).join('') : '';
-  }
-  function addHubWish() {
-    const inp = document.getElementById('hubWishInput');
-    const txt = (inp.value || '').trim();
-    if (!txt) { showToast('Напишіть побажання у поле вище.'); return; }
-    const arr = getHubWishes();
-    arr.push({ date: new Date().toLocaleDateString('uk-UA'), text: txt });
-    try { localStorage.setItem(HUB_WISH_KEY, JSON.stringify(arr)); } catch(e) {}
-    inp.value = '';
-    renderHubWishes();
-    showToast('📬 Збережено! Натисніть «Файл (.txt)», щоб вивантажити розробнику.');
-  }
-  function downloadHubWishes() {
-    const arr = getHubWishes();
-    const cur = (document.getElementById('hubWishInput').value || '').trim();
-    if (cur) { arr.push({ date: new Date().toLocaleDateString('uk-UA'), text: cur }); document.getElementById('hubWishInput').value = ''; }
-    if (!arr.length) { showToast('Спочатку додайте побажання.'); return; }
-    const content = 'СКРИНЬКА ПОБАЖАНЬ (ТОЧКА ОПОРИ)\n\n' + arr.map((w, i) => `${i+1}. [${w.date}] ${w.text}`).join('\n');
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = `pobazhannia_opora_${new Date().toISOString().slice(0,10)}.txt`;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    showToast('💾 Файл побажань збережено!');
-  }
-
   renderInputs();
-  renderHubWishes();
 </script>
 </body>
 </html>
