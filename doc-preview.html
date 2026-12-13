@@ -1,1 +1,256 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📄 Попередній перегляд, редактор і друк (А4 · ДСТУ 4163:2020)</title>
+<style>
+  :root { --primary: #1e3a8a; --accent: #0f766e; --purple: #6d28d9; --bg: #cbd5e1; --bar: #0f172a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: #0f172a; padding-bottom: 40px; }
+  .toolbar { position: sticky; top: 0; z-index: 100; background: var(--bar); color: #fff; padding: 10px 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+  .toolbar-inner { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+  .tb-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .tb-title { font-weight: 800; font-size: 0.95rem; color: #f8fafc; }
+  .tb-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn { min-height: 38px; padding: 7px 12px; border-radius: 8px; border: none; font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-family: inherit; text-decoration: none; }
+  .btn-back { background: #334155; color: #fff; }
+  .btn-share { background: #0f766e; color: #fff; }
+  .btn-tg { background: #0284c7; color: #fff; }
+  .btn-viber { background: #7360f2; color: #fff; }
+  .btn-mail { background: #d97706; color: #fff; }
+  .btn-print { background: #2563eb; color: #fff; }
+  .btn-doc { background: #fff; color: #0f172a; }
+  .btn-save { background: #16a34a; color: #fff; }
+  .btn-reset { background: #475569; color: #e2e8f0; }
+  .btn-guide { background: #7c3aed; color: #fff; }
+  .edit-banner { max-width: 794px; margin: 12px auto 0; padding: 9px 13px; background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 10px; font-size: 0.82rem; color: #1e3a8a; line-height: 1.42; }
+  .sheet-stage { padding: 14px 8px; display: flex; justify-content: center; align-items: flex-start; overflow: hidden; }
+  .a4-sheet { background: #fff; color: #000; width: 794px; min-width: 794px; max-width: 794px; min-height: 1123px; padding: 56px 38px 56px 85px; font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.4; box-shadow: 0 8px 28px rgba(15,23,42,0.22); border-radius: 2px; transform-origin: top center; outline: none; }
+  .a4-sheet:focus { box-shadow: 0 0 0 3px #3b82f6, 0 8px 28px rgba(15,23,42,0.22); }
+  .doc-canon-tbl, .doc-header-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 10.5pt; line-height: 1.32; }
+  .doc-canon-tbl td, .doc-header-table td { vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }
+  .doc-title { text-align: center; font-weight: bold; font-size: 13.5pt; text-transform: uppercase; margin: 12pt 0 4pt; letter-spacing: 0.02em; }
+  .doc-subtitle { text-align: center; font-weight: bold; font-size: 11.5pt; margin: 0 0 12pt; }
+  .doc-sec { font-weight: bold; font-size: 12pt; margin: 10pt 0 5pt; text-indent: 12.5mm; }
+  .doc-p { text-align: justify; margin: 0 0 6pt; text-indent: 12.5mm; }
+  .doc-p.no-indent { text-indent: 0; }
+  .doc-ask-title { font-weight: bold; text-align: center; margin: 12pt 0 6pt; text-transform: uppercase; }
+  .doc-list { margin: 4pt 0 8pt; padding-left: 18pt; }
+  .doc-list li { text-align: justify; margin-bottom: 4pt; }
+  .doc-sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; font-size: 12pt; }
+  .doc-sign-table td { border: none; vertical-align: bottom; padding: 4pt 0; }
+  .doc-sign-table td:last-child { text-align: right; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #4ade80; border: 1px solid #4ade80; padding: 10px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; z-index: 9999; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.35); text-align: center; max-width: 92vw; }
+  .modal-bg { position: fixed; inset: 0; z-index: 500; background: rgba(15,23,42,0.75); display: none; align-items: center; justify-content: center; padding: 14px; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: #fff; color: #0f172a; border-radius: 14px; max-width: 600px; width: 100%; padding: 16px; max-height: 86vh; overflow-y: auto; }
+  @media print {
+    @page { size: A4; margin: 20mm 10mm 20mm 30mm; }
+    body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+    .toolbar, .edit-banner, .toast, .modal-bg { display: none !important; }
+    .sheet-stage { padding: 0 !important; margin: 0 !important; height: auto !important; overflow: visible !important; display: block !important; }
+    .a4-sheet { width: 100% !important; min-width: 0 !important; max-width: 100% !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; transform: none !important; border: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="tb-top">
+      <div class="tb-title">📄 Попередній перегляд, редактор і друк (А4 · ДСТУ 4163:2020)</div>
+      <button type="button" class="btn btn-back" onclick="goBack()">← Назад до Конструктора</button>
+    </div>
+    <div class="tb-btns">
+      <button type="button" class="btn btn-share" onclick="shareDocFile()">📤 Файлом (Усі додатки)</button>
+      <button type="button" class="btn btn-tg" onclick="sendViaTelegram()">✈️ Telegram</button>
+      <button type="button" class="btn btn-viber" onclick="sendViaViber()">💜 Viber</button>
+      <button type="button" class="btn btn-mail" onclick="sendViaMail()">📧 Пошта</button>
+      <button type="button" class="btn btn-print" onclick="window.print()">🖨️ Друк / PDF</button>
+      <button type="button" class="btn btn-doc" onclick="downloadCurrentDoc()">📄 .DOC</button>
+      <button type="button" class="btn btn-save" onclick="saveEdits()">💾 Зберегти правки</button>
+      <button type="button" class="btn btn-reset" onclick="resetEdits()">↺ Скинути</button>
+      <button type="button" class="btn btn-guide" onclick="openGuide()">🏪 Для друкарні</button>
+    </div>
+  </div>
+</div>
 
+<div class="edit-banner">✏️ <strong>Можна редагувати прямо на аркуші!</strong> Натисніть на будь-який рядок документа нижче, внесіть правки й натисніть <b>«💾 Зберегти правки»</b>. Для відправки прикріпленого файлу <code>.DOC</code> у Telegram/Viber/Пошту на смартфоні натисніть <b>«📤 Файлом»</b> або скористайтесь кнопками <b>Telegram / Viber / Пошта</b> (вони також завантажують файл <code>.DOC</code>).</div>
+
+<div class="sheet-stage" id="sheetStage">
+  <div id="a4Sheet" class="a4-sheet" contenteditable="true" spellcheck="true"></div>
+</div>
+
+<div id="guideModal" class="modal-bg" onclick="if(event.target===this) closeGuide()">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:#1e3a8a;">🏪 Інструкція для друкарні / копіцентру (ДСТУ 4163:2020)</h3>
+    <div style="font-size:0.88rem; line-height:1.5;"><ol style="padding-left:18px;"><li><b>Формат:</b> А4 (210 × 297 мм), книжкова орієнтація, чорно-білий друк.</li><li><b>Поля:</b> ліве — <b>30 мм</b> (для підшивання), праве — <b>10 мм</b>, верх/низ — <b>20 мм</b>.</li><li><b>Шрифт:</b> Times New Roman, 12–14 pt.</li><li><b>Шапка (КРИТИЧНО):</b> 2 рівні колонки на одному рівні — <b>зліва Заявник</b>, <b>справа Суд / Орган</b>.</li><li><b>Кількість:</b> роздрукувати у <b>2 однакових примірниках</b>.</li></ol></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+      <button type="button" class="btn btn-print" onclick="downloadGuideDoc()">📄 Завантажити інструкцію (.DOC)</button>
+      <button type="button" class="btn btn-back" onclick="closeGuide()">✓ Закрити</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORE_KEY = 'sz_doc_preview_payload_uk';
+const EDIT_KEY = 'sz_doc_preview_edited_uk';
+let payload = { html: '', filename: 'Zayava_A4.doc', backUrl: 'index.html', docKey: '' };
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.style.display = 'none', 3200);
+}
+
+function loadDocument() {
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) payload = Object.assign(payload, JSON.parse(raw)); } catch (e) {}
+  let editedHtml = null;
+  try {
+    const edRaw = localStorage.getItem(EDIT_KEY);
+    if (edRaw) {
+      const ed = JSON.parse(edRaw);
+      if (ed && ed.docKey === payload.docKey && ed.html) editedHtml = ed.html;
+    }
+  } catch (e) {}
+  document.getElementById('a4Sheet').innerHTML = editedHtml || payload.html || `<p>Документ ще не передано з Конструктора. Поверніться назад і натисніть «Попередній перегляд».</p>`;
+  scaleSheet();
+}
+
+function scaleSheet() {
+  const stage = document.getElementById('sheetStage');
+  const sheet = document.getElementById('a4Sheet');
+  if (!stage || !sheet) return;
+  const availW = Math.max(280, window.innerWidth - 16);
+  if (availW < 794) {
+    const scale = availW / 794;
+    sheet.style.transform = 'scale(' + scale.toFixed(4) + ')';
+    stage.style.height = Math.ceil(sheet.offsetHeight * scale + 28) + 'px';
+  } else {
+    sheet.style.transform = '';
+    stage.style.height = '';
+  }
+}
+
+function saveEdits() {
+  try {
+    localStorage.setItem(EDIT_KEY, JSON.stringify({ docKey: payload.docKey, html: document.getElementById('a4Sheet').innerHTML, ts: Date.now() }));
+    showToast('✅ Правки збережено! Тепер можна друкувати або надсилати файл.');
+  } catch (e) {}
+}
+
+function resetEdits() {
+  try { localStorage.removeItem(EDIT_KEY); } catch (e) {}
+  document.getElementById('a4Sheet').innerHTML = payload.html || `<p>Документ ще не передано з Конструктора. Поверніться назад і натисніть «Попередній перегляд».</p>`;
+  scaleSheet();
+  showToast('↺ Повернуто початковий варіант із Конструктора.');
+}
+
+function getSheetPlainText() {
+  const el = document.getElementById('a4Sheet');
+  return (el ? el.innerText : '').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function buildWordBlob() {
+  const inner = document.getElementById('a4Sheet').innerHTML;
+  const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>@page Section1{size:210mm 297mm;margin:20mm 10mm 20mm 30mm;}div.Section1{page:Section1;font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4;color:#000;}.doc-canon-tbl,.doc-header-table{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:14pt;font-size:10.5pt;line-height:1.32;}.doc-canon-tbl td,.doc-header-table td{vertical-align:top;word-wrap:break-word;}.doc-title{text-align:center;font-weight:bold;font-size:13.5pt;text-transform:uppercase;margin:12pt 0 4pt;}.doc-subtitle{text-align:center;font-weight:bold;font-size:11.5pt;margin:0 0 12pt;}.doc-sec{font-weight:bold;font-size:12pt;margin:10pt 0 5pt;text-indent:12.5mm;}.doc-p{text-align:justify;margin:0 0 6pt;text-indent:12.5mm;}.doc-p.no-indent{text-indent:0;}.doc-ask-title{font-weight:bold;text-align:center;margin:12pt 0 6pt;text-transform:uppercase;}.doc-list{margin:4pt 0 8pt;padding-left:18pt;}.doc-list li{text-align:justify;margin-bottom:4pt;}.doc-sign-table{width:100%;border-collapse:collapse;margin-top:18pt;font-size:12pt;}.doc-sign-table td{border:none;vertical-align:bottom;padding:4pt 0;}.doc-sign-table td:last-child{text-align:right;}</style></head><body><div class="Section1">${inner}</div></body></html>`;
+  return new Blob(['\uFEFF', wordHtml], { type: 'application/msword' });
+}
+
+function downloadCurrentDoc() {
+  const blob = buildWordBlob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = payload.filename || 'Zayava_A4.doc';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  showToast('📄 Файл .DOC завантажено!');
+}
+
+async function copyPlainForApp(msg) {
+  const txt = getSheetPlainText();
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(txt);
+      showToast(msg);
+      return;
+    }
+  } catch (e) {}
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  showToast(msg);
+}
+
+async function shareDocFile() {
+  const blob = buildWordBlob();
+  const fname = payload.filename || 'Zayava_A4.doc';
+  const file = new File([blob], fname, { type: 'application/msword' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: fname }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  downloadCurrentDoc();
+  showToast('📄 Файл .DOC завантажено — прикріпіть його у чат або пошту!');
+}
+
+async function sendViaTelegram() {
+  downloadCurrentDoc();
+  const txt = getSheetPlainText();
+  await copyPlainForApp('📄 Файл .DOC завантажено, текст скопійовано — відкриваю Telegram!');
+  setTimeout(() => {
+    window.open('https://t.me/share/url?url=' + encodeURIComponent(' ') + '&text=' + encodeURIComponent(txt.slice(0, 3200)), '_blank', 'noopener');
+  }, 250);
+}
+
+async function sendViaViber() {
+  downloadCurrentDoc();
+  const txt = getSheetPlainText();
+  await copyPlainForApp('📄 Файл .DOC завантажено, текст скопійовано — відкриваю Viber!');
+  setTimeout(() => {
+    window.location.href = 'viber://forward?text=' + encodeURIComponent(txt.slice(0, 3200));
+  }, 250);
+}
+
+function sendViaMail() {
+  downloadCurrentDoc();
+  const txt = getSheetPlainText();
+  const subj = (payload.filename || 'Документ').replace(/\.doc$/i, '').replace(/_/g, ' ');
+  showToast('📄 Файл .DOC завантажено — прикріпіть його до листа, що відкривається!');
+  setTimeout(() => {
+    window.location.href = 'mailto:?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(txt.slice(0, 4000));
+  }, 250);
+}
+
+function openGuide() { document.getElementById('guideModal').classList.add('open'); }
+function closeGuide() { document.getElementById('guideModal').classList.remove('open'); }
+function downloadGuideDoc() {
+  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>@page Section1{size:210mm 297mm;margin:20mm 15mm 20mm 20mm;}div.Section1{page:Section1;font-family:"Times New Roman",serif;font-size:13pt;line-height:1.45;}</style></head><body><div class="Section1"><h3>🏪 Інструкція для друкарні / копіцентру (ДСТУ 4163:2020)</h3><ol style="padding-left:18px;"><li><b>Формат:</b> А4 (210 × 297 мм), книжкова орієнтація, чорно-білий друк.</li><li><b>Поля:</b> ліве — <b>30 мм</b> (для підшивання), праве — <b>10 мм</b>, верх/низ — <b>20 мм</b>.</li><li><b>Шрифт:</b> Times New Roman, 12–14 pt.</li><li><b>Шапка (КРИТИЧНО):</b> 2 рівні колонки на одному рівні — <b>зліва Заявник</b>, <b>справа Суд / Орган</b>.</li><li><b>Кількість:</b> роздрукувати у <b>2 однакових примірниках</b>.</li></ol></div></body></html>`;
+  const blob = new Blob(['\uFEFF', html], { type: 'application/msword' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Instruktsiya_dlya_drukarni_DSTU.doc';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+
+function goBack() {
+  try {
+    const savedOrigin = sessionStorage.getItem('sz_main_page');
+    if (savedOrigin && (!payload.backUrl || payload.backUrl === 'beta.html' || payload.backUrl === 'index.html')) {
+      window.location.href = savedOrigin;
+      return;
+    }
+  } catch (e) {}
+  window.location.href = payload.backUrl || 'index.html';
+}
+
+document.getElementById('a4Sheet').addEventListener('input', () => setTimeout(scaleSheet, 60));
+window.addEventListener('resize', () => setTimeout(scaleSheet, 60));
+loadDocument();
+</script>
+</body>
+</html>
