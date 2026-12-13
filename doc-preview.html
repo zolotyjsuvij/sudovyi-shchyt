@@ -16,6 +16,9 @@
   .btn { min-height: 38px; padding: 7px 12px; border-radius: 8px; border: none; font-weight: 700; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-family: inherit; text-decoration: none; }
   .btn-back { background: #334155; color: #fff; }
   .btn-share { background: #0f766e; color: #fff; }
+  .btn-tg { background: #0284c7; color: #fff; }
+  .btn-viber { background: #7360f2; color: #fff; }
+  .btn-mail { background: #d97706; color: #fff; }
   .btn-print { background: #2563eb; color: #fff; }
   .btn-doc { background: #fff; color: #0f172a; }
   .btn-save { background: #16a34a; color: #fff; }
@@ -59,9 +62,12 @@
       <button type="button" class="btn btn-back" onclick="goBack()">← Назад до Конструктора</button>
     </div>
     <div class="tb-btns">
-      <button type="button" class="btn btn-share" onclick="shareDocFile()">📤 Надіслати файл (.DOC) у чат</button>
+      <button type="button" class="btn btn-share" onclick="shareDocFile()">📤 Файлом (Усі додатки)</button>
+      <button type="button" class="btn btn-tg" onclick="sendViaTelegram()">✈️ Telegram</button>
+      <button type="button" class="btn btn-viber" onclick="sendViaViber()">💜 Viber</button>
+      <button type="button" class="btn btn-mail" onclick="sendViaMail()">📧 Пошта</button>
       <button type="button" class="btn btn-print" onclick="window.print()">🖨️ Друк / PDF</button>
-      <button type="button" class="btn btn-doc" onclick="downloadCurrentDoc()">📄 Завантажити .DOC</button>
+      <button type="button" class="btn btn-doc" onclick="downloadCurrentDoc()">📄 .DOC</button>
       <button type="button" class="btn btn-save" onclick="saveEdits()">💾 Зберегти правки</button>
       <button type="button" class="btn btn-reset" onclick="resetEdits()">↺ Скинути</button>
       <button type="button" class="btn btn-guide" onclick="openGuide()">🏪 Для друкарні</button>
@@ -69,7 +75,7 @@
   </div>
 </div>
 
-<div class="edit-banner">✏️ <strong>Можна редагувати прямо на аркуші!</strong> Натисніть на будь-який рядок документа нижче, внесіть правки й натисніть <b>«💾 Зберегти правки»</b>. Шапка зафіксована у 2 рівні колонки (зліва — Заявник, справа — Суд / Орган) і не з’їде при друці, у PDF чи Word.</div>
+<div class="edit-banner">✏️ <strong>Можна редагувати прямо на аркуші!</strong> Натисніть на будь-який рядок документа нижче, внесіть правки й натисніть <b>«💾 Зберегти правки»</b>. Для відправки прикріпленого файлу <code>.DOC</code> у Telegram/Viber/Пошту на смартфоні натисніть <b>«📤 Файлом»</b> або скористайтесь кнопками <b>Telegram / Viber / Пошта</b> (вони також завантажують файл <code>.DOC</code>).</div>
 
 <div class="sheet-stage" id="sheetStage">
   <div id="a4Sheet" class="a4-sheet" contenteditable="true" spellcheck="true"></div>
@@ -91,14 +97,14 @@
 <script>
 const STORE_KEY = 'sz_doc_preview_payload_uk';
 const EDIT_KEY = 'sz_doc_preview_edited_uk';
-let payload = { html: '', filename: 'Zayava_A4.doc', backUrl: 'beta.html', docKey: '' };
+let payload = { html: '', filename: 'Zayava_A4.doc', backUrl: 'index.html', docKey: '' };
 
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.style.display = 'block';
   clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.style.display = 'none', 2800);
+  window._tt = setTimeout(() => t.style.display = 'none', 3200);
 }
 
 function loadDocument() {
@@ -144,9 +150,111 @@ function resetEdits() {
   showToast('↺ Повернуто початковий варіант із Конструктора.');
 }
 
+function getSheetPlainText() {
+  const el = document.getElementById('a4Sheet');
+  return (el ? el.innerText : '').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 function buildWordBlob() {
   const inner = document.getElementById('a4Sheet').innerHTML;
   const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>@page Section1{size:210mm 297mm;margin:20mm 10mm 20mm 30mm;}div.Section1{page:Section1;font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4;color:#000;}.doc-canon-tbl,.doc-header-table{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:14pt;font-size:10.5pt;line-height:1.32;}.doc-canon-tbl td,.doc-header-table td{vertical-align:top;word-wrap:break-word;}.doc-title{text-align:center;font-weight:bold;font-size:13.5pt;text-transform:uppercase;margin:12pt 0 4pt;}.doc-subtitle{text-align:center;font-weight:bold;font-size:11.5pt;margin:0 0 12pt;}.doc-sec{font-weight:bold;font-size:12pt;margin:10pt 0 5pt;text-indent:12.5mm;}.doc-p{text-align:justify;margin:0 0 6pt;text-indent:12.5mm;}.doc-p.no-indent{text-indent:0;}.doc-ask-title{font-weight:bold;text-align:center;margin:12pt 0 6pt;text-transform:uppercase;}.doc-list{margin:4pt 0 8pt;padding-left:18pt;}.doc-list li{text-align:justify;margin-bottom:4pt;}.doc-sign-table{width:100%;border-collapse:collapse;margin-top:18pt;font-size:12pt;}.doc-sign-table td{border:none;vertical-align:bottom;padding:4pt 0;}.doc-sign-table td:last-child{text-align:right;}</style></head><body><div class="Section1">${inner}</div></body></html>`;
+  return new Blob(['\uFEFF', wordHtml], { type: 'application/msword' });
+}
+
+function downloadCurrentDoc() {
+  const blob = buildWordBlob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = payload.filename || 'Zayava_A4.doc';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  showToast('📄 Файл .DOC завантажено!');
+}
+
+async function copyPlainForApp(msg) {
+  const txt = getSheetPlainText();
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(txt);
+      showToast(msg);
+      return;
+    }
+  } catch (e) {}
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  showToast(msg);
+}
+
+async function shareDocFile() {
+  const blob = buildWordBlob();
+  const fname = payload.filename || 'Zayava_A4.doc';
+  const file = new File([blob], fname, { type: 'application/msword' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: fname }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  downloadCurrentDoc();
+  showToast('📄 Файл .DOC завантажено — прикріпіть його у чат або пошту!');
+}
+
+async function sendViaTelegram() {
+  downloadCurrentDoc();
+  const txt = getSheetPlainText();
+  await copyPlainForApp('📄 Файл .DOC завантажено, текст скопійовано — відкриваю Telegram!');
+  setTimeout(() => {
+    window.open('https://t.me/share/url?url=' + encodeURIComponent(' ') + '&text=' + encodeURIComponent(txt.slice(0, 3200)), '_blank', 'noopener');
+  }, 250);
+}
+
+async function sendViaViber() {
+  downloadCurrentDoc();
+  const txt = getSheetPlainText();
+  await copyPlainForApp('📄 Файл .DOC завантажено, текст скопійовано — відкриваю Viber!');
+  setTimeout(() => {
+    window.location.href = 'viber://forward?text=' + encodeURIComponent(txt.slice(0, 3200));
+  }, 250);
+}
+
+function sendViaMail() {
+  downloadCurrentDoc();
+  const txt = getSheetPlainText();
+  const subj = (payload.filename || 'Документ').replace(/\.doc$/i, '').replace(/_/g, ' ');
+  showToast('📄 Файл .DOC завантажено — прикріпіть його до листа, що відкривається!');
+  setTimeout(() => {
+    window.location.href = 'mailto:?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(txt.slice(0, 4000));
+  }, 250);
+}
+
+function openGuide() { document.getElementById('guideModal').classList.add('open'); }
+function closeGuide() { document.getElementById('guideModal').classList.remove('open'); }
+function downloadGuideDoc() {
+  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>@page Section1{size:210mm 297mm;margin:20mm 15mm 20mm 20mm;}div.Section1{page:Section1;font-family:"Times New Roman",serif;font-size:13pt;line-height:1.45;}</style></head><body><div class="Section1"><h3>🏪 Інструкція для друкарні / копіцентру (ДСТУ 4163:2020)</h3><ol style="padding-left:18px;"><li><b>Формат:</b> А4 (210 × 297 мм), книжкова орієнтація, чорно-білий друк.</li><li><b>Поля:</b> ліве — <b>30 мм</b> (для підшивання), праве — <b>10 мм</b>, верх/низ — <b>20 мм</b>.</li><li><b>Шрифт:</b> Times New Roman, 12–14 pt.</li><li><b>Шапка (КРИТИЧНО):</b> 2 рівні колонки на одному рівні — <b>зліва Заявник</b>, <b>справа Суд / Орган</b>.</li><li><b>Кількість:</b> роздрукувати у <b>2 однакових примірниках</b>.</li></ol></div></body></html>`;
+  const blob = new Blob(['\uFEFF', html], { type: 'application/msword' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Instruktsiya_dlya_drukarni_DSTU.doc';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+
+function goBack() {
+  try {
+    const savedOrigin = sessionStorage.getItem('sz_main_page');
+    if (savedOrigin && (!payload.backUrl || payload.backUrl === 'beta.html' || payload.backUrl === 'index.html')) {
+      window.location.href = savedOrigin;
+      return;
+    }
+  } catch (e) {}
+  window.location.href = payload.backUrl || 'index.html';
+}
+
+document.getElementById('a4Sheet').addEventListener('input', () => setTimeout(scaleSheet, 60));
+window.addEventListener('resize', () => setTimeout(scaleSheet, 60));
+loadDocument();
+</script>
+</body>
+</html>
+d;border-collapse:collapse;margin-bottom:14pt;font-size:10.5pt;line-height:1.32;}.doc-canon-tbl td,.doc-header-table td{vertical-align:top;word-wrap:break-word;}.doc-title{text-align:center;font-weight:bold;font-size:13.5pt;text-transform:uppercase;margin:12pt 0 4pt;}.doc-subtitle{text-align:center;font-weight:bold;font-size:11.5pt;margin:0 0 12pt;}.doc-sec{font-weight:bold;font-size:12pt;margin:10pt 0 5pt;text-indent:12.5mm;}.doc-p{text-align:justify;margin:0 0 6pt;text-indent:12.5mm;}.doc-p.no-indent{text-indent:0;}.doc-ask-title{font-weight:bold;text-align:center;margin:12pt 0 6pt;text-transform:uppercase;}.doc-list{margin:4pt 0 8pt;padding-left:18pt;}.doc-list li{text-align:justify;margin-bottom:4pt;}.doc-sign-table{width:100%;border-collapse:collapse;margin-top:18pt;font-size:12pt;}.doc-sign-table td{border:none;vertical-align:bottom;padding:4pt 0;}.doc-sign-table td:last-child{text-align:right;}</style></head><body><div class="Section1">${inner}</div></body></html>`;
   return new Blob(['\uFEFF', wordHtml], { type: 'application/msword' });
 }
 
