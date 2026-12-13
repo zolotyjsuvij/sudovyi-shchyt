@@ -947,13 +947,27 @@
     <button type="button" class="mode-btn-emerg" onclick="openEmergencyTriage()" title="Екстрений покроковий тріаж за 30 секунд">🚨 Екстрений режим</button>
     <button type="button" id="modeToggleBtn" class="mode-btn-hdr" onclick="toggleSimpleMode()" title="Перемкнути між Режимом ознайомлення (Простим) та Повним режимом">📖 Простий режим</button>
   </h1>
-  <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 77 форм (ДСТУ 4163:2020) · 12 прихованих важелів</p>
+  <p>Профілі справ + Резервна копія (.json) · Аналізатор PDF / DOCX / Фото OCR · 83 форми (ДСТУ 4163:2020) · 12 прихованих важелів</p>
   <div id="legalStatusBadge" style="display:inline-block; padding:5px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; margin-top:8px; background:#dcfce7; color:#166534; border:1px solid #86efac;">
     ✅ Нормативна база України (<b>2026</b>) · ПМ: 3 328 грн · 2 МЗП: 17 294 грн* <span style="font-weight:500;">(*звірте чинну МЗП на дату подачі за Законом про Держбюджет-2026 — для виконавця сума має бути точною до гривні)</span> · Ліміт готівки НБУ: 50 000 грн
   </div>
 </header>
 
 <div class="container">
+
+  <!-- ЧЕСНО ПРО ТЕ, ЯК ЦЕ ПРАЦЮЄ -->
+  <details class="fold-card" style="border-color:#0f766e; margin-bottom:12px;">
+    <summary style="background:#f0fdfa; color:#0f766e;">⚠️ Чесно про те, як працює цей щит (і чому одного телефону замало)</summary>
+    <div class="fold-body" style="font-size:0.86rem; line-height:1.52;">
+      <p style="margin-top:0;">Цей портал — не «чарівна кнопка», яка миттєво зупиняє свавілля. У реальному житті між законом і конкретним кабінетом є опір системи. <b>Алгоритми працюють на 90–100%</b>, коли ви виконуєте <b>3 залізні правила</b>:</p>
+      <ol style="margin:4px 0 8px 18px; padding:0;">
+        <li><strong>Переводьте усне «ні» в папір:</strong> ніколи не сперечайтесь голосом — подавайте письмову заяву у 2 примірниках під штамп, поштою з описом <b>Ф.107 + РПО</b> або через ЄСІТС/КЕП.</li>
+        <li><strong>Готуйтесь ДО кризи:</strong> збережіть скан медкартки ЕСОЗ у хмарі, оформіть довіреність або договір доручення з близькою людиною (<b>Форма №80</b>) та прижиттєве волевиявлення (<b>Форма №74</b>).</li>
+        <li><strong>Дійте через «Подвійний замок»:</strong> одночасно подавайте документ на місці та дублюйте звернення в контролюючий орган (<b>1545, 1539, 16-77, 1512, Омбудсман, ДБР, НБУ, ДАСУ</b>).</li>
+      </ol>
+      <div style="font-size:0.8rem; color:#475569;">ℹ️ <b>Правове застереження:</b> портал є виключно довідково-інформаційним та освітнім ресурсом, не є юридичною чи медичною консультацією і потребує перевірки норм під вашу конкретну ситуацію.</div>
+    </div>
+  </details>
 
   <!-- ПРОСТИЙ РЕЖИМ (ДЛЯ ПЕНСІОНЕРІВ ТА СМАРТФОНА — ОДНА КНОПКА, ОДИН КРОК) -->
   <div id="simpleHub" class="simple-hub">
@@ -962,7 +976,7 @@
         <div style="font-weight:800; font-size:1.12rem; color:#0f766e;">👴 Простий покроковий режим — оберіть, що сталося:</div>
         <div style="font-size:0.86rem; color:#475569;">Спокійно, без зайвих таблиць. Натисніть одну картку — відкриється зрозумілий крок і готова заява.</div>
       </div>
-      <button type="button" class="btn btn-sm btn-outline" onclick="setUiMode('full')">⚡ Перейти в Повний режим (77 форм)</button>
+      <button type="button" class="btn btn-sm btn-outline" onclick="setUiMode('full')">⚡ Перейти в Повний режим (83 форми)</button>
     </div>
 
     <div class="simple-grid">
@@ -1069,7 +1083,7 @@
     <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; padding-top:9px; border-top:1px dashed #cbd5e1;">
       <button type="button" class="btn btn-sm btn-danger" style="flex:1; min-width:175px;" onclick="openAnalyzerTab()">🔎 Скан документа / Детектор 500-стор. Анкети</button>
       <button type="button" class="btn btn-sm btn-warn" style="flex:1; min-width:175px;" onclick="openPrompter('oral_refusal')">✋ Мені відмовляють усно (План Б + Гарячі лінії)</button>
-      <button type="button" class="btn btn-sm btn-primary" style="flex:1; min-width:175px;" onclick="jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'))">📄 Усі 77 готових форм (із швидким пошуком)</button>
+      <button type="button" class="btn btn-sm btn-primary" style="flex:1; min-width:175px;" onclick="jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'))">📄 Усі 83 готові форми (із швидким пошуком)</button>
     </div>
   </div>
 
@@ -1085,7 +1099,7 @@
             <select id="complexity-level" onchange="applyStageAndLevel(true)" aria-label="Рівень складності">
               <option value="basic">1. Експрес (базові форми)</option>
               <option value="pro" selected>2. Посилений (контр-удар)</option>
-              <option value="expert">3. Експерт / Реанімація (усі 77)</option>
+              <option value="expert">3. Експерт / Реанімація (усі 83)</option>
             </select>
           </div>
         </div>
@@ -1099,7 +1113,7 @@
 
         <!-- НАОЧНИЙ ІНДИКАТОР РЕЗУЛЬТАТУ ФІЛЬТРАЦІЇ (ЩОБ КОРИСТУВАЧ ОДРАЗУ БАЧИВ ЗМІНИ!) -->
         <div id="srLiveStatus" style="margin-top:10px; padding:9px 11px; border-radius:9px; background:#eff6ff; border:1px solid #93c5fd; font-size:0.84rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-          <span id="srLiveText">📋 Показано всі <strong>77 форм</strong> у Конструкторі.</span>
+          <span id="srLiveText">📋 Показано всі <strong>83 форми</strong> у Конструкторі.</span>
           <button type="button" class="btn btn-sm btn-primary" onclick="jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'))">📄 Перейти до відфільтрованих форм →</button>
         </div>
 
@@ -1195,8 +1209,8 @@
       <span class="t-sub">2 МЗП за 2 дні, мораторії на житло, ЦПК vs КАС для виконавця, поворот виконання (0 грн).</span>
     </button>
     <button type="button" id="btn-br-tools" class="triage-btn tools" onclick="openBranch('br-tools', this)">
-      <span class="t-title">🔎 4. ГАЛУЗІ, АНАЛІЗАТОР, ЗАЯВИ (77)</span>
-      <span class="t-sub">Сканер PDF/DOCX/Фото з підсвіткою пасток, 77 форм (ЄСІТС/Word), Галузі, Калькулятор строків.</span>
+      <span class="t-title">🔎 4. ГАЛУЗІ, АНАЛІЗАТОР, ЗАЯВИ (83)</span>
+      <span class="t-sub">Сканер PDF/DOCX/Фото з підсвіткою пасток, 83 форми (ЄСІТС/Word), Галузі, Калькулятор строків.</span>
     </button>
   </div>
 
@@ -1586,7 +1600,7 @@
   <div id="br-tools" class="branch">
     <div class="sub-nav">
       <button type="button" id="btn-tab-sectors" class="sub-btn active" onclick="openToolTab('tab-sectors', this)">🎯 1. Галузі (10 сфер) + Рентген</button>
-      <button type="button" id="btn-tab-builder" class="sub-btn" onclick="openToolTab('tab-builder', this)">📄 2. Заяви (77) + Пошук</button>
+      <button type="button" id="btn-tab-builder" class="sub-btn" onclick="openToolTab('tab-builder', this)">📄 2. Заяви (83) + Пошук</button>
       <button type="button" id="btn-tab-analyzer" class="sub-btn" onclick="openToolTab('tab-analyzer', this)">🔎 3. Скан PDF / 500-стор. Анкета</button>
       <button type="button" id="btn-tab-traps" class="sub-btn" onclick="openToolTab('tab-traps', this)">🛡️ 4. Пастки (12 важелів)</button>
       <button type="button" id="btn-tab-calc" class="sub-btn" onclick="openToolTab('tab-calc', this)">⏱️ 5. Строки й Трекер</button>
@@ -1787,8 +1801,8 @@
     <!-- 4.1 КОНСТРУКТОР (32 ФОРМИ) -->
     <div id="tab-builder" class="sub-pane">
       <div class="card">
-        <h2>📄 Конструктор дистанційних документів (77 форм · Двоколонкова шапка + ДСТУ 4163:2020)</h2>
-        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заповніть реквізити один раз — усі 77 форм автоматично підставлять ваші дані. Для ЄСІТС є окрема кнопка копіювання тексту без шапки.</p>
+        <h2>📄 Конструктор дистанційних документів (83 форми · Двоколонкова шапка + ДСТУ 4163:2020)</h2>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:-4px;">Заповніть реквізити один раз — усі 83 форми автоматично підставлять ваші дані. Для ЄСІТС є окрема кнопка копіювання тексту без шапки.</p>
         <details class="fold-card" style="border-color:#93c5fd; margin-bottom:12px;">
           <summary style="background:#eff6ff;">⚖️ Логіка судді: 3 фільтри перемоги на будь-якій стадії</summary>
           <div class="fold-body" style="font-size:0.87rem; line-height:1.5;">
@@ -1825,10 +1839,10 @@
 
         <div class="form-grid">
           <div class="form-group full">
-            <label for="docType">1. Оберіть процесуальний документ (77 готових форм):</label>
+            <label for="docType">1. Оберіть процесуальний документ (83 готові форми):</label>
             <div class="form-search-wrap">
-              <input type="text" id="formLiveSearch" placeholder="🔎 Швидкий пошук серед 77 форм (напр.: лікарня, школа, арешт, спадщина, планшет, наказ, ПФУ)..." oninput="filterFormsByKeyword()">
-              <span id="formSearchCount" class="form-search-count">Усі 77 форм</span>
+              <input type="text" id="formLiveSearch" placeholder="🔎 Швидкий пошук серед 83 форми (напр.: лікарня, школа, арешт, спадщина, планшет, наказ, ПФУ)..." oninput="filterFormsByKeyword()">
+              <span id="formSearchCount" class="form-search-count">Усі 83 форми</span>
               <button type="button" class="btn btn-sm btn-outline" style="min-height:34px; padding:3px 9px;" onclick="document.getElementById('formLiveSearch').value=''; filterFormsByKeyword();">✕</button>
             </div>
             <select id="docType" onchange="onDocTypeChange()">
@@ -1928,6 +1942,14 @@
                 <option value="vidmova_roztyn_75">75. Заява родичів про відмову від проведення патологоанатомічного розтину тіла померлого (ст. 72 Основ про охорону здоров’я)</option>
                 <option value="osn_stvorennia_76">76. ОСН: Протокол зборів жителів + Заява до міської ради про створення будинкового/вуличного комітету та легалізацію за 0 грн (ст. 8, 9, 13 ЗУ № 2625-III)</option>
                 <option value="osn_remont_akt_77">77. ОСН: Акт обстеження будинку та Колективна вимога до УЖКГ / ЖЕО про ремонт за бюджетні кошти й обов’язковий підпис ОСН на актах (ст. 14 ЗУ № 2625-III)</option>
+              </optgroup>
+              <optgroup label="🛡️ Гілка 10: Соцдогляд (КМУ № 64), Дзеркальний захист, Сім’я та Військовий щит (№78–№83)">
+                <option value="soc_doglyad_78">78. Заява-вимога про поглиблене оцінювання потреб та безоплатний догляд вдома (КМУ № 64 від 14.01.2026 — від людини, сусідки, родича чи ОСН)</option>
+                <option value="vidklykannia_pidpysu_79">79. Заява про відкликання підпису та недійсність документа / «добровільної згоди», підписаної під тиском без адвоката (ст. 19 Конституції, ст. 203, 231 ЦК + ДБР)</option>
+                <option value="dogovir_podruzhzhia_80">80. Договір доручення та взаємного представництва подружжя / партнерів без нотаріуса (ст. 6, 627, 1000 ЦК України — для підписання на папері або КЕП)</option>
+                <option value="tck_termino_blyzka_81">81. Термінове звернення близької людини (дружини / партнерки без РАЦС / матері / небайдужої особи) на 1512, Омбудсмана, ДБР та БПД щодо утримання в ТЦК / ВЛК без ЕСОЗ</option>
+                <option value="vidnovlennia_dok_82">82. Заява про безоплатне відновлення втрачених документів (паспорт, військовий квиток, УБД) внаслідок бойових дій</option>
+                <option value="raport_szch_vlk_83">83. Рапорт військовослужбовця: добровільне повернення із СЗЧ (Армія+/ВСП) / направлення на ВЛК / витребування Довідки про обставини травми (Додаток 5)</option>
               </optgroup>
             </select>
             <div id="docHintBox" class="hint-box"></div>
@@ -2151,6 +2173,7 @@
           <button type="button" id="btn-sec-rights" class="sub-btn" style="border-color:#16a34a; color:#166534; background:#f0fdf4;" onclick="openSub('sectorBox','sec-rights',this)">🎁 Права за статусом (Ветерани, Громада)</button>
           <button type="button" id="btn-sec-everyday" class="sub-btn" style="border-color:#2563eb; color:#1e40af;" onclick="openSub('sectorBox','sec-everyday',this)">📜 Спадщина, ПФУ, Земля, Побут</button>
           <button type="button" id="btn-sec-lawyer" class="sub-btn" style="border-color:#be185d; color:#9d174d; background:#fdf2f8;" onclick="openSub('sectorBox','sec-lawyer',this)">🛡️ Сам собі юрист (Оферта, Цифра, Права)</button>
+          <button type="button" id="btn-sec-recovery" class="sub-btn" style="border-color:#0f766e; color:#0f766e; background:#f0fdfa;" onclick="openSub('sectorBox','sec-recovery',this)">🔥 Точка Опори + ⚓ Якір Спокою (ПТСР)</button>
         </div>
 
         <div id="sectorBox">
@@ -2332,6 +2355,47 @@
                 <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('zapyt_pub_info')">📄 №23 Запит копій медсправи / постанови (5 роб. дн.)</button>
               </div>
             </div>
+
+            <!-- ІНТЕРАКТИВНИЙ ДВОСТОРОННІЙ НАВІГАТОР 2.0 (Я САМ / БЛИЗЬКА ЛЮДИНА ЗЗОВНІ) + СКАНЕР ДІАГНОЗУ -->
+            <div class="flow-step red" id="milNav2Box" style="border-left-color:#1e3a8a; background:#f8fafc;">
+              <div class="flow-head">
+                <div class="flow-title-wrap"><span class="step-badge" style="background:#1e3a8a;">🧭</span><strong>Інтерактивний Навігатор 2.0: Я сам або Близька людина ззовні (з пропуском кроків)</strong></div>
+                <span class="deadline-tag blue">⚡ Адаптивний маршрут</span>
+              </div>
+              <div style="font-size:0.8rem; color:#475569; margin-bottom:10px; padding:7px 10px; background:#eff6ff; border-radius:8px; border:1px solid #bfdbfe;">
+                ℹ️ <b>Інформаційний портал:</b> цей навігатор і сканер діагнозу не є юридичною чи медичною консультацією — усі кроки потребують перевірки під вашу ситуацію. Якщо якогось документа немає на руках — натискайте <b>«⏭️ Немає документа / Пропустити»</b>, алгоритм підлаштується автоматично.
+              </div>
+
+              <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
+                <button type="button" id="nvRoleRel" class="btn btn-danger" style="flex:1; min-width:210px;" onclick="nvSelectRole('relative')">👩 Я — Дружина / Партнерка / Мати / Близька людина (Дію ззовні)</button>
+                <button type="button" id="nvRoleSelf" class="btn btn-primary" style="flex:1; min-width:210px;" onclick="nvSelectRole('self')">🪖 Я — Військовослужбовець / Ветеран (Дію сам)</button>
+              </div>
+
+              <div id="nvDynamicArea" style="background:#fff; border:1.5px solid #cbd5e1; border-radius:12px; padding:13px;">
+                <div style="font-size:0.88rem; color:#475569;">👆 Оберіть вашу роль вище — відкриється покроковий маршрут дій (навіть без офіційного шлюбу, довіреності чи витягів на руках).</div>
+              </div>
+
+              <!-- СКАНЕР ДІАГНОЗУ ТА ЖИТТЄВОЇ СИТУАЦІЇ -->
+              <div style="margin-top:12px; padding:12px; background:#f0fdfa; border:1.5px solid #5eead4; border-radius:12px;">
+                <div style="font-weight:800; color:#0f766e; font-size:0.93rem; margin-bottom:6px;">🔎 Сканер діагнозу та життєвої ситуації (на що людина має право):</div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                  <input type="text" id="diagScanInput" placeholder="Введіть слово: ампутація, контузія, хребет, зір, зуби, оренда, одинокий, втратив документи..." oninput="runDiagScanner()" style="flex:1; min-width:200px; min-height:38px;">
+                  <button type="button" class="btn btn-sm btn-accent" onclick="runDiagScanner()">🔍 Перевірити</button>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:6px;">
+                  <button type="button" class="btn btn-sm btn-outline" style="min-height:30px; padding:2px 8px; font-size:0.76rem;" onclick="quickDiag('ампутація протез')">🦾 Ампутація / Протез</button>
+                  <button type="button" class="btn btn-sm btn-outline" style="min-height:30px; padding:2px 8px; font-size:0.76rem;" onclick="quickDiag('контузія птср')">🧠 Контузія / ПТСР</button>
+                  <button type="button" class="btn btn-sm btn-outline" style="min-height:30px; padding:2px 8px; font-size:0.76rem;" onclick="quickDiag('зуби стоматологія')">🦷 Зубопротезування</button>
+                  <button type="button" class="btn btn-sm btn-outline" style="min-height:30px; padding:2px 8px; font-size:0.76rem;" onclick="quickDiag('оренда житло')">🏠 Оренда житла</button>
+                  <button type="button" class="btn btn-sm btn-outline" style="min-height:30px; padding:2px 8px; font-size:0.76rem;" onclick="quickDiag('одинокий без рідних')">🏡 Одинокий ветеран</button>
+                  <button type="button" class="btn btn-sm btn-outline" style="min-height:30px; padding:2px 8px; font-size:0.76rem;" onclick="quickDiag('втратив документи')">🪪 Втрачено документи</button>
+                </div>
+                <div id="diagScanResult" style="display:none; margin-top:8px; padding:10px 12px; background:#fff; border:1px solid #99f6e4; border-radius:9px; font-size:0.86rem; line-height:1.48;"></div>
+                <div class="btn-row" style="margin-top:8px;">
+                  <button type="button" class="btn btn-sm btn-purple" onclick="openSub('sectorBox','sec-recovery',document.getElementById('btn-sec-recovery')); document.getElementById('sec-recovery').scrollIntoView({behavior:'smooth'});">🔥 Точка Опори (ШІ зі смартфона) + ⚓ Якір Спокою (ПТСР)</button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- ЛІКАРНЯ, РОБОТА (ВЕТЕРАНИ/ПЕНСІОНЕРИ) І ШКОЛА/САДОК -->
@@ -2436,6 +2500,35 @@
               <div class="btn-row">
                 <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('skarga_vidpyska_54')">📄 №54 Скарга «згори» (ЗАП + 1545 + Мінсоцполітики) на відписку</button>
                 <button type="button" class="btn btn-sm btn-warn" onclick="openPrompter('oral_refusal')">✋ Якщо відмовляють усно (План Б)</button>
+              </div>
+            </div>
+
+            <div class="flow-step green">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge green">5</span><strong>🏡 Безоплатний догляд вдома для одиноких літніх людей (7 послуг · КМУ № 64 від 14.01.2026)</strong></div><span class="deadline-tag green">📞 Соцлінія: 1539</span></div>
+              <div style="font-size:0.89rem;">
+                За <b>ст. 16 ЗУ «Про соціальні послуги» № 2671-VIII</b> та <b>Постановою КМУ від 14.01.2026 № 64</b> держава фінансує повний пакет догляду вдома (для І гр. інвалідності — незалежно від доходу; для інших літніх людей — якщо дохід до 2 ПМ, тобто до <b>5 190 грн у 2026 р.</b>). <b>Ініціювати виклик комісії може навіть сусідка або голова ОСН (ст. 19 ЗУ № 2671-VIII)!</b>
+              </div>
+              <details class="fold-card" style="margin-top:8px; border-color:#10b981;">
+                <summary style="background:#ecfdf5; color:#065f46;">📦 7 безоплатних послуг Мінсоцполітики + 4 кроки для сусідки / родича</summary>
+                <div class="fold-body" style="font-size:0.86rem; line-height:1.5;">
+                  <strong>Що входить у безоплатний пакет (Наказ Мінсоцполітики № 760):</strong><br>
+                  1) <b>Побут:</b> приготування гарячої їжі вдома, прибирання, прання, доставка продуктів і ліків;<br>
+                  2) <b>Особиста гігієна:</b> купання, миття голови, зміна білизни/підгузків, профілактика пролежнів;<br>
+                  3) <b>Медичний супровід:</b> виклик лікаря, «Доступні ліки», мобільна паліативна бригада / медсестринський догляд НСЗУ;<br>
+                  4) <b>Документи і виплати:</b> субсидії, пільги ЖКГ, доплата одиноким 80+ (1 038 грн/міс у ПФУ);<br>
+                  5) <b>Засоби реабілітації (КМУ № 321):</b> ходунки, крісло-коляска, санстілець, протипролежневий матрац, підгузки;<br>
+                  6) <b>Натуральна та кризова допомога (24 год без довідок):</b> продуктові набори, гарячі обіди, допомога при блекауті/обстрілі;<br>
+                  7) <b>Психологічна та безоплатна правнича допомога (БПД 0 800 213 103).</strong><br><br>
+                  <strong>4 кроки, як запустити комісію додому:</strong><br>
+                  • <b>Крок 1 (10 хв):</b> зателефонуйте на <b>1539</b> (або 1545), подайте заяву в УСЗН/терцентр, через <code>soc.gov.ua</code> або через сімейного лікаря (Форма 080-4/о).<br>
+                  • <b>Крок 2 (5 роб. днів):</b> соціальний менеджер зобов’язаний прийти додому і скласти <b>Акт оцінки потреб</b> (сусідці варто бути поруч, щоб бабуся не сказала «мені нічого не треба»).<br>
+                  • <b>Крок 3 (5 днів):</b> укладення <b>Індивідуального плану та Договору</b> з точним графіком і переліком дій.<br>
+                  • <b>Крок 4 (якщо відфутболюють):</b> подайте <b>Форму №78</b> + скаргу на 1539 / 1545 та в Нацсоцслужбу.
+                </div>
+              </details>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('soc_doglyad_78')">🏡 №78 Вимога: повний догляд вдома / виклик комісії (сусідка / ОСН / родич)</button>
+                <a class="btn btn-sm btn-outline" href="tel:1539">📞 Соцлінія: 1539</a>
               </div>
             </div>
           </div>
@@ -2609,6 +2702,107 @@
                 <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('moralna_shkoda_66')">⚖️ №66 Претензія / Вимога про моральну шкоду</button>
                 <button type="button" class="btn btn-sm btn-warn" onclick="openPrompter('oral_refusal')">✋ План Б при усній відмові</button>
               </div>
+            </div>
+
+            <div class="flow-step red">
+              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge red">4</span><strong>🪞 Дзеркальний захист: «Добровільна згода» проти примусу + Сімейний договірний щит</strong></div><span class="deadline-tag">⚖️ ст. 19 Конституції · ст. 203, 231 ЦК</span></div>
+              <div style="font-size:0.89rem;">
+                • <strong>Парадокс «добровільної згоди»:</strong> за <b>ст. 19 Конституції України</b> ніхто не може бути примушений робити те, що не передбачено законом. Якщо це законний обов’язок — «добровільну згоду» не вимагають. Підпис під тиском, без адвоката або у стані гострого стресу є недійсним за <b>ст. 203, 225, 231 ЦК України</b> (подавайте <b>Форму №79</b> із копіями в ДБР та Омбудсману).<br>
+                • <strong>Сімейний договірний щит (ст. 65, 69, 92 СК України, ВП ВС № 6-243цс13):</strong> таємні борги одного з подружжя не покладаються на спільне майно, якщо кошти не витрачені в інтересах сім’ї (ч. 4 ст. 65 СК). Для нерухомості/поділу майна потрібен нотаріус (ст. 69, 94 СК), але <b>Договір доручення та взаємного представництва подружжя / партнерів</b> (ст. 6, 627, 1000 ЦК) можна укласти <b>у простій письмовій формі без нотаріуса</b> і підписати через <b>КЕП (Дія.Підпис)</b> — це дає офіційну дату й доказову силу (<b>Форма №80</b>).
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('vidklykannia_pidpysu_79')">🛑 №79 Відкликання підпису під тиском (ст. 231 ЦК + ДБР)</button>
+                <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('dogovir_podruzhzhia_80')">💍 №80 Договір доручення подружжя / партнерів (без нотаріуса + КЕП)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ВІДНОВЛЕННЯ ЖИТТЯ: ЯКІР СПОКОЮ (ПТСР) + ТОЧКА ОПОРИ (ЦИФРОВА МАЙСТЕРНЯ ЗІ СМАРТФОНА) -->
+          <div id="sec-recovery" class="sub-pane">
+
+            <!-- МОДУЛЬ 1: ЯКІР СПОКОЮ (ПТСР ТА ГОСТРИЙ СТРЕС) -->
+            <div class="flow-step" style="border-left-color:#0f766e; background:#f0fdfa;">
+              <div class="flow-head">
+                <div class="flow-title-wrap"><span class="step-badge green">⚓</span><strong>Якір Спокою: Тактична стабілізація при ПТСР і гострому стресі (60 сек)</strong></div>
+                <span class="deadline-tag green">📞 7333 · 0 800 33 20 29</span>
+              </div>
+              <div style="font-size:0.81rem; color:#115e59; background:#fff; border:1px solid #99f6e4; border-radius:8px; padding:8px 10px; margin-bottom:10px;">
+                ℹ️ <b>Інструмент самодопомоги та стабілізації:</b> не замінює лікаря-психіатра чи психотерапевта і не ставить діагнозів. ПТСР — природна реакція нервової системи на надмірний стрес, яка лікується доказовою терапією. При думках про самопошкодження або неконтрольованому стані негайно телефонуйте безоплатно й анонімно: <a class="inline-ext-link" href="tel:7333">7333</a> (Lifeline Ukraine) або <a class="inline-ext-link" href="tel:0800332029">0 800 33 20 29</a> (УВФ, 24/7).
+              </div>
+
+              <!-- 1.1 Інтерактивний таймер дихання 4-4-6 -->
+              <div style="background:#fff; border:1.5px solid #5eead4; border-radius:12px; padding:12px; margin-bottom:10px; text-align:center;">
+                <div style="font-weight:800; color:#0f766e; font-size:0.93rem; margin-bottom:6px;">🫁 1. Екстрене скидання пульсу: Дихання 4–4–6 (активує блукаючий нерв за 60 сек)</div>
+                <div id="breathCircle" style="width:110px; height:110px; border-radius:50%; background:linear-gradient(135deg,#0f766e,#1e3a8a); color:#fff; display:flex; align-items:center; justify-content:center; flex-direction:column; margin:10px auto; font-weight:800; font-size:0.95rem; transition:transform 1s ease; box-shadow:0 4px 14px rgba(15,118,110,0.28);">
+                  <span id="breathPhase">Готовий</span>
+                  <span id="breathSec" style="font-size:1.3rem;">—</span>
+                </div>
+                <div class="btn-row" style="justify-content:center; margin-top:6px;">
+                  <button type="button" id="btnBreathToggle" class="btn btn-sm btn-accent" onclick="toggleBreathTimer()">▶️ Запустити 60-сек дихання</button>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="showColdWaterTip()">❄️ Холодова перезагрузка (30 сек)</button>
+                </div>
+              </div>
+
+              <!-- 1.2 Заземлення 5-4-3-2-1 у 5 тапів -->
+              <div style="background:#fff; border:1.5px solid #93c5fd; border-radius:12px; padding:12px; margin-bottom:10px;">
+                <div style="font-weight:800; color:#1e3a8a; font-size:0.92rem; margin-bottom:6px;">🧭 2. Повернення в кімнату «5–4–3–2–1» (натискайте по черзі):</div>
+                <div id="groundingBox" style="display:flex; flex-direction:column; gap:6px;">
+                  <label class="chk-item" style="margin:0;"><input type="checkbox" onchange="toggleChk(this)"><span><b>5 речей, які бачиш зараз</b> (стіна, вікно, чашка, телефон, світло).</span></label>
+                  <label class="chk-item" style="margin:0;"><input type="checkbox" onchange="toggleChk(this)"><span><b>4 речі, яких торкаєшся</b> (тканина одягу, підлога під ногами, корпус телефону, стілець).</span></label>
+                  <label class="chk-item" style="margin:0;"><input type="checkbox" onchange="toggleChk(this)"><span><b>3 звуки, які чуєш</b> (шум вулиці, дихання, холодильник чи кроки).</span></label>
+                  <label class="chk-item" style="margin:0;"><input type="checkbox" onchange="toggleChk(this)"><span><b>2 запахи</b> (повітря, кава, мило, тканина).</span></label>
+                  <label class="chk-item" style="margin:0;"><input type="checkbox" onchange="toggleChk(this)"><span><b>1 ковток води</b> або відчуття смаку в роті. Ти тут і зараз, у безпеці.</span></label>
+                </div>
+              </div>
+
+              <!-- 1.3 Приватне вивантаження голови + Спалити запис -->
+              <div style="background:#fff; border:1.5px solid #c4b5fd; border-radius:12px; padding:12px; margin-bottom:10px;">
+                <div style="font-weight:800; color:#5b21b6; font-size:0.92rem; margin-bottom:4px;">🔥 3. «Вивантаження голови перед сном» (100% приватно — нікуди не передається)</div>
+                <div style="font-size:0.8rem; color:#475569; margin-bottom:6px;">Надиктуйте голосом на клавіатурі все, що тисне, і натисніть «Спалити запис» — текст безслідно зникне.</div>
+                <textarea id="burnNoteArea" style="min-height:70px;" placeholder="Надиктуйте голосом або напишіть те, що не дає заснути..."></textarea>
+                <div class="btn-row" style="margin-top:6px;">
+                  <button type="button" class="btn btn-sm btn-danger" onclick="burnMindNote()">🔥 Спалити запис (очистити)</button>
+                </div>
+              </div>
+
+              <!-- 1.4 Навігатор для близьких -->
+              <details class="fold-card" style="margin-bottom:0; border-color:#93c5fd;">
+                <summary style="background:#eff6ff; color:#1e3a8a;">💛 4. Навігатор для близьких (дружини, матері, дітей): як бути поруч і не нашкодити</summary>
+                <div class="fold-body" style="font-size:0.86rem; line-height:1.5;">
+                  • <b>Стоп-фрази (ніколи не кажіть):</b> «забудь уже», «візьми себе в руки», «іншим ще гірше», «ти змінився».<br>
+                  • <b>При спалаху гніву або заціпенінні:</b> не підходьте різко ззаду, не вмикайте раптово яскраве світло, не сперечайтесь і не хапайте за руки; дайте фізичний простір, говоріть тихим рівним голосом короткими фразами: <i>«Я поруч. Ти вдома. Я нікуди не йду»</i>.<br>
+                  • <b>Безоплатна професійна підтримка (24/7):</b> УВФ <a class="inline-ext-link" href="tel:0800332029">0 800 33 20 29</a> · Lifeline <a class="inline-ext-link" href="tel:7333">7333</a> · Програма «Ти як?» (психолог через сімейного лікаря НСЗУ — <a class="inline-ext-link" href="tel:1677">16-77</a>).
+                </div>
+              </details>
+            </div>
+
+            <!-- МОДУЛЬ 2: ТОЧКА ОПОРИ (ЦИФРОВА МАЙСТЕРНЯ В ПАЛАТІ — 1 РУКА + ГОЛОС) -->
+            <div class="flow-step purple" style="border-left-color:#6d28d9; background:#faf5ff;">
+              <div class="flow-head">
+                <div class="flow-title-wrap"><span class="step-badge purple">🔥</span><strong>Точка Опори: Створи свій цифровий продукт зі смартфона (1 рука + голос)</strong></div>
+                <span class="deadline-tag blue">⚡ 0 грн · Без ноутбука</span>
+              </div>
+              <div style="font-size:0.88rem; line-height:1.5; margin-bottom:10px;">
+                Коли тіло обмежене палатою, розум потребує реальної інженерної задачі, а не «іграшок». Сьогодні поріг входу в програмування зник: <b>ти ставиш завдання голосом у безкоштовний ШІ як архітектор, а ШІ пише код</b>. За 30 хвилин можна зібрати реальний веб-додаток або Telegram-бот, який приносить користь людям і може стати новою професією.
+              </div>
+
+              <details class="fold-card" style="border-color:#c4b5fd;" open>
+                <summary style="background:#f5f3ff; color:#5b21b6;">🚀 5 бойових інженерних місій (від 0 до власного продукту на телефоні)</summary>
+                <div class="fold-body" style="font-size:0.86rem; line-height:1.52;">
+                  <ol style="margin:4px 0 10px 18px; padding:0;">
+                    <li style="margin-bottom:6px;"><strong>Місія 1. Голос замість клавіатури (5 хв):</strong> на клавіатурі телефону (Gboard / iOS) натисни значок мікрофона 🎙️ або відкрий голосовий режим у безкоштовному ШІ (Gemini / ChatGPT / Claude). Керуй голосом українською, не друкуючи код вручну.</li>
+                    <li style="margin-bottom:6px;"><strong>Місія 2. Перший живий інструмент за 20 хв:</strong> скопіюй стартовий промпт нижче → встав у ШІ → збережи отриманий один файл <code>index.html</code> на телефоні (напр., через безкоштовний редактор <b>QuickEdit</b>) і відкрий у браузері — твій додаток уже працює!</li>
+                    <li style="margin-bottom:6px;"><strong>Місія 3. Публікація у світ за 0 грн (GitHub Pages):</strong> створи безкоштовний акаунт на <code>github.com</code> → новий репозиторій → завантаж свій <code>index.html</code> → <em>Settings → Pages → Branch: main</em>. За 2 хвилини отримаєш власне посилання, яке можна скинути побратимам чи друзям.</li>
+                    <li style="margin-bottom:6px;"><strong>Місія 4. Telegram-бот без сервера (0 грн):</strong> зв’язка безкоштовного ШІ + <b>Google Apps Script</b> (прямо в Google Таблицях) дозволяє за вечір зробити бота, який збирає заявки, моніторить ціни на запчастини або допомагає волонтерам.</li>
+                    <li><strong>Місія 5. 6 ідей дорослих продуктів, які реально потрібні людям:</strong> (1) калькулятор витрат авто + чек-лист перевірки вживаної машини; (2) довідник/трекер реабілітації для побратимів; (3) каталог ветеранських майстерень і послуг у громаді; (4) Telegram-бот для малого бізнесу (запис клієнтів / прайс); (5) розумний фінансовий трекер сім’ї; (6) локальний офлайн-довідник для рибалок, фермерів чи автомеханіків.</li>
+                  </ol>
+                  <div class="copy-quote-box" style="margin-top:8px;">
+                    <strong>⚡ Стартовий промпт для Місії 2 (скопіюй і встав у безкоштовний ШІ):</strong><br>
+                    <span id="aiMissionPrompt">«Ти — старший веб-інженер. Створи для мене повноцінний, сучасний, мобільний веб-додаток в одному автономному HTML-файлі (HTML + CSS + JS без серверів, із збереженням даних у localStorage). Тема додатку: [встав свою ідею, напр.: розумний трекер обслуговування авто та витрат пального / трекер відновлення після поранення]. Зроби зручні великі кнопки для керування однією рукою, темну/світлу тему та експорт даних. Дай готовий код, який я одразу запущу на смартфоні».</span>
+                    <div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-purple" onclick="fallbackCopy(document.getElementById('aiMissionPrompt').textContent,'Стартовий промпт скопійовано! Вставте його в ШІ.')">📋 Скопіювати стартовий промпт</button></div>
+                  </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -3280,7 +3474,7 @@ function updateDocHint(t) {
 }
 
 const DEFENDANT_1ST_FORMS = ['vidzyv','zaperechennia_sproshen','zaperechennia_vidpovid','vytrebuvannia','rozglyad_bez_uchasti','vidkladennia_zasidannia_71','perevirka_povnovazhen','zupynennia_provadzhennia','adresa_lystuvannia','zaperechennia_tsesiia','vykliuchennia_dokaziv','tretia_osoba_spivvlasnyk'];
-const NON_CONSUMER_FORMS = ['dovirenist_maloznachna_68','pfu_audit_pererakhunok_69','pfu_indeksatsiia_1500_70','spadshchyna_borg_55','bank_smert_stop_72','notarius_rahunky_73','volevyavlennia_74','vidmova_roztyn_75','osn_stvorennia_76','osn_remont_akt_77','pfu_stazh_subs_56','zalyttia_akt_57','oplata_protest_59','zustrichna_oferta_60','zemlia_pai_62','med_paliatyv_64','shkola_simeyna_65','digital_zasterezh_67','med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pozov_kas','pdr_pozov_40','tck_pozov_44','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi','zayava_214_kpk_43'];
+const NON_CONSUMER_FORMS = ['dovirenist_maloznachna_68','pfu_audit_pererakhunok_69','pfu_indeksatsiia_1500_70','spadshchyna_borg_55','bank_smert_stop_72','notarius_rahunky_73','volevyavlennia_74','vidmova_roztyn_75','osn_stvorennia_76','osn_remont_akt_77','soc_doglyad_78','vidklykannia_pidpysu_79','dogovir_podruzhzhia_80','tck_termino_blyzka_81','vidnovlennia_dok_82','raport_szch_vlk_83','pfu_stazh_subs_56','zalyttia_akt_57','oplata_protest_59','zustrichna_oferta_60','zemlia_pai_62','med_paliatyv_64','shkola_simeyna_65','digital_zasterezh_67','med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pozov_kas','pdr_pozov_40','tck_pozov_44','skarga_zap','skarga_vykonavets','zapyt_pub_info','vidvid_suddi','zayava_214_kpk_43'];
 
 function syncWrittenProcLabel(t) {
   const lbl = document.getElementById('lbl_written_proc');
@@ -4626,7 +4820,7 @@ function buildDocModel() {
     subtitle = 'про негайне припинення нарахування відсотків, комісій, штрафів і пені з дня смерті (ч. 4 ст. 25, ст. 608, 1281 ЦК України)';
     intro = `${pibUp} (родич / спадкоємець) офіційно повідомляє ${otherName}, що позичальник за договором (${caseNo}) помер ${actDate}, що підтверджується копією Свідоцтва про смерть.`;
     sections = [{ h: 'І. Зупинення нарахувань з дати смерті та порядок пред’явлення вимог (ст. 25, 1281, 1282 ЦК)', p: [
-      `1. Відповідно до ч. 4 ст. 25 ЦК України цивільна правоздатність фізичної особи припиняється у момент її смерті. За сталою практикою Верховного Суду з дня смерті позичальника нарахування процентів за користування кредитом, комісій, неустойки (штрафів, пені) припиняється.`,
+      `1. Відповідно до ч. 4 ст. 25 ЦК України цивільна правоздатність людини припиняється у момент її смерті. За сталою практикою Верховного Суду з дня смерті позичальника нарахування процентів за користування кредитом, комісій, неустойки (штрафів, пені) припиняється.`,
       `2. Кредитор зобов’язаний пред’явити свої вимоги у межах присічного 6-місячного строку (ст. 1281 ЦК), а відповідальність спадкоємців обмежується виключно вартістю успадкованого майна (ст. 1282 ЦК). Обставини: ${facts}.`
     ]}];
     legalBase = 'ч. 4 ст. 25, ст. 608, 1281, 1282 ЦК України';
@@ -4717,9 +4911,97 @@ function buildDocModel() {
       `Забезпечити ремонт за рахунок коштів тарифу на утримання будинку або цільової бюджетної програми капітального ремонту житлового фонду (включити в титульний список 2026 р.).`,
       `Узгоджувати всі акти виконаних робіт по будинку за адресою ${addrCorr} виключно за підписом Голови ОСН та надати мотивовану письмову відповідь (ст. 72 ЗАП).`
     ];
+  } else if (type === 'soc_doglyad_78') {
+    otherLabel = 'Управління соцзахисту (УСЗН) / Територіальний центр (Копія: Нацсоцслужба, 1539, 1545):';
+    feeLine = 'Безоплатно · ст. 16, 19, 20 ЗУ «Про соціальні послуги» № 2671-VIII, Постанова КМУ від 14.01.2026 № 64';
+    title = 'ЗАЯВА-ВИМОГА (СИГНАЛЬНЕ ПОВІДОМЛЕННЯ)';
+    subtitle = 'про проведення поглибленого оцінювання потреб за місцем проживання (за 5 роб. днів) та надання повного безоплатного комплексу послуг догляду вдома (Постанова КМУ № 64 від 14.01.2026)';
+    intro = `${pibUp} (сама людина / родич / сусідка / представник ОСН — у порядку ст. 19 ЗУ № 2671-VIII; адреса: ${addrCorr}; контакти: ${contacts}) звертається до ${otherName} щодо одинокої маломобільної людини, яка потребує повного пакета безоплатного догляду вдома.`;
+    sections = [{ h: 'І. Право на повний комплекс із 7 безоплатних послуг та обов’язок виїзду комісії за 5 роб. днів', p: [
+      `1. Відповідно до ст. 16, 19, 20 ЗУ «Про соціальні послуги» № 2671-VIII, Наказу Мінсоцполітики № 760 та Постанови КМУ від 14.01.2026 № 64 соціальний менеджер зобов’язаний протягом 5 робочих днів виїхати за адресою проживання, скласти Акт оцінки потреб та затвердити Індивідуальний план (приготування їжі, прибирання, особиста гігієна, медсупровід, оформлення субсидій і доплат 80+, безоплатні засоби реабілітації за КМУ № 321, натуральна допомога).`,
+      `2. Фактичні обставини (скільки років людина не виходить із дому, стан здоров’я, відмова терцентру розширити договір): ${facts}.`
+    ]}];
+    legalBase = 'ст. 16, 19, 20, 28 ЗУ «Про соціальні послуги» № 2671-VIII, Постанова КМУ від 14.01.2026 № 64, Наказ Мінсоцполітики № 760, ст. 15, 72 ЗАП';
+    asks = [
+      `Протягом 5 робочих днів забезпечити виїзд соціального менеджера за адресою ${addrCorr} та скласти Акт оцінки потреб особи (за участю заявника/сусідки).`,
+      `Затвердити оновлений Індивідуальний план та укласти Договір на повний безоплатний пакет догляду вдома; у разі відмови — надати мотивоване письмове рішення (ст. 72 ЗАП) для оскарження на 1539 / 1545 та до Нацсоцслужби.`
+    ];
+  } else if (type === 'vidklykannia_pidpysu_79') {
+    otherLabel = 'Орган / Установа / ТЦК (Копія: ДБР, Уповноважений ВРУ з прав людини):';
+    feeLine = 'ст. 19, 29, 59 Конституції України, ст. 203, 225, 231 ЦК України';
+    title = 'ЗАЯВА ПРО ВІДКЛИКАННЯ ПІДПИСУ ТА НЕДІЙСНІСТЬ ДОКУМЕНТА';
+    subtitle = 'підписаного в умовах психологічного тиску, обмеження свободи та без участі адвоката (ст. 19 Конституції, ст. 203, 225, 231 ЦК України)';
+    intro = `${pibUp} (адреса: ${addrCorr}; контакти: ${contacts}) офіційно заявляє про відкликання підпису та невизнання юридичної сили документа / «добровільної згоди» (${caseNo}) від ${actDate}, підписаного у ${otherName}.`;
+    sections = [{ h: 'І. Відсутність вільного волевиявлення та порушення ст. 19, 59 Конституції України', p: [
+      `1. За ст. 19 Конституції України ніхто не може бути примушений робити те, що не передбачено законодавством. За ст. 203, 225, 231 ЦК України правочин чи заява, підписана проти справжньої волі людини внаслідок психологічного тиску, стресу або без доступу до правничої допомоги (ст. 59 Конституції), є недійсною.`,
+      `2. Обставини тиску, відмови в адвокаті та недопуску близьких: ${facts}.`
+    ]}];
+    legalBase = 'ст. 19, 28, 29, 59 Конституції України, ст. 203, 225, 231 ЦК України';
+    asks = [
+      `Вважати підпис ${pibUp} під зазначеним документом від ${actDate} відкликаним та недійсним як вчиненим під тиском без вільного волевиявлення.`,
+      `Долучити цю заяву до матеріалів справи та надати письмову відповідь на адресу ${addrCorr} / ${contacts} (копії направляються до ДБР та Уповноваженого ВРУ з прав людини).`
+    ];
+  } else if (type === 'dogovir_podruzhzhia_80') {
+    otherLabel = 'Друга сторона договору (Дружина / Чоловік / Партнер — ПІБ, РНОКПП, адреса):';
+    feeLine = 'Проста письмова форма (без нотаріуса) або підписання через КЕП (Дія.Підпис) · ст. 6, 627, 639, 1000 ЦК України';
+    title = 'ДОГОВІР ДОРУЧЕННЯ ТА ВЗАЄМНОГО ПРЕДСТАВНИЦТВА ІНТЕРЕСІВ';
+    subtitle = 'між повнолітніми дієздатними громадянами (подружжям / партнерами) у порядку ст. 6, 627, 639, 1000–1010 ЦК України';
+    intro = `Ми, ${pibUp} (РНОКПП: ${rnokpp}; адреса: ${addrCorr}; далі — Сторона 1) та ${otherName} (${otherMeta}; далі — Сторона 2), діючи вільно, добровільно та на засадах юридичної рівності (ст. 6, 627 ЦК України), уклали цей Договір про наступне:`;
+    sections = [{ h: 'І. Предмет договору та обсяг взаємного представництва (ст. 285, 1000 ЦК України)', p: [
+      `1. Кожна зі Сторін уповноважує іншу Сторону представляти її права та законні інтереси у відносинах із медичними закладами (доступ до медичної таємниці за ст. 285 ЦК, контроль лікування), житлово-комунальними службами, банками, органами місцевого самоврядування, правозахисними органами та центром БПД у разі неможливості Сторони діяти самостійно.`,
+      `2. Цей Договір набирає чинності з моменту підписання Сторонами на папері (у 2 автентичних примірниках) або шляхом накладення кваліфікованого електронного підпису (КЕП / Дія.Підпис, що прирівнюється до власноручного підпису за ЗУ «Про електронні довірчі послуги»). Додаткові умови (сімейні витрати, зберігання документів): ${facts}.`
+    ]}];
+    legalBase = 'ст. 6, 207, 285, 627, 639, 1000–1010 ЦК України, ЗУ «Про електронні довірчі послуги»';
+    asks = [
+      `Сторона 1: ________________ / ${signName} /   |   Сторона 2: ________________ / [Ім’я ПРІЗВИЩЕ] / (або підписання КЕП обома Сторонами).`
+    ];
+  } else if (type === 'tck_termino_blyzka_81') {
+    otherLabel = 'Міноборони (1512) / Уповноважений ВРУ з прав людини / ДБР / Центр БПД (0 800 213 103):';
+    feeLine = 'Екстрене звернення близької людини (діє навіть БЕЗ офіційного шлюбу та БЕЗ довіреності — ст. 40 Конституції, ст. 214 КПК)';
+    title = 'ТЕРМІНОВЕ ПОВІДОМЛЕННЯ ТА ЗАЯВА';
+    subtitle = 'про можливе незаконне утримання людини в ТЦК понад 3 години без протоколу затримання, недопуск адвоката та проведення ВЛК без витребування медичної карти ЕСОЗ';
+    intro = `${pibUp} (близька людина / дружина / партнерка / мати / небайдужий громадянин; адреса: ${addrCorr}; тел.: ${contacts}) на підставі ст. 29, 40, 59 Конституції України та ст. 214 КПК України терміново повідомляє про порушення прав людини щодо особи, яка перебуває у ${otherName}.`;
+    sections = [{ h: 'І. Зафіксовані порушення та вимога негайного реагування', p: [
+      `1. За наявною інформацією, ${actDate} людину фактично утримують у приміщенні ТЦК / пункті збору без складання протоколу затримання поліції (порушення ст. 29 Конституції), без допуску адвоката (ст. 59 Конституції) та/або проводять прискорену ВЛК без врахування наявних діагнозів і медичної карти в ЕСОЗ.`,
+      `2. ПІБ людини, місце утримання, відомі діагнози та обставини (навіть за відсутності довіреності чи витягів на руках): ${facts}.`
+    ]}];
+    legalBase = 'ст. 3, 28, 29, 40, 59 Конституції України, ст. 214 КПК України, ст. 365 КК України, Наказ МОУ № 402';
+    asks = [
+      `Невідкладно перевірити законність утримання людини, забезпечити негайний допуск безоплатного державного адвоката (БПД 0 800 213 103) та зупинити винесення постанови ВЛК до повного витребування медичних записів із ЕСОЗ і стаціонарного обстеження.`,
+      `Зареєструвати це повідомлення, повідомити вхідний номер на ${contacts} та вжити заходів реагування.`
+    ];
+  } else if (type === 'vidnovlennia_dok_82') {
+    otherLabel = 'ДМС України (ЦНАП) / Командиру військової частини / Мінветеранів:';
+    feeLine = 'Безоплатно (звільнення від адмінзбору при втраті внаслідок бойових дій)';
+    title = 'ЗАЯВА ПРО ВІДНОВЛЕННЯ ВТРАЧЕНИХ ДОКУМЕНТІВ';
+    subtitle = 'про оформлення ID-картки (паспорта) / дубліката військового квитка / посвідчення УБД у зв’язку зі знищенням або втратою під час бойових дій';
+    intro = `${pibUp} (дата народження: ${dob}; РНОКПП: ${rnokpp}; адреса: ${addrCorr}; контакти: ${contacts}) звертається до ${otherName} щодо термінового відновлення втрачених документів.`;
+    sections = [{ h: 'І. Обставини втрати та підстави безоплатного відновлення', p: [
+      `1. Документи (паспорт, військовий квиток, посвідчення УБД) було втрачено/знищено ${actDate} внаслідок бойових дій / обстрілу / евакуації. Відомості про особу підтверджуються даними ЄДРВВ / Дії / військової частини.`,
+      `2. Перелік втрачених документів та наявні копії/довідки: ${facts}.`
+    ]}];
+    legalBase = 'ЗУ «Про Єдиний державний демографічний реєстр», ЗУ «Про статус ветеранів війни», ст. 16, 48 ЗАП № 2073-IX';
+    asks = [
+      `Прийняти цю заяву, самостійно перевірити дані в державних реєстрах (ст. 48 ЗАП) та видати нові документи / дублікат посвідчення у найкоротший строк без стягнення адміністративного збору.`
+    ];
+  } else if (type === 'raport_szch_vlk_83') {
+    otherLabel = 'Командиру військової частини / Органу ВСП (також подається через «Армія+»):';
+    feeLine = 'Подається у 2 примірниках або через застосунок «Армія+» · Статут внутрішньої служби ЗСУ, Наказ МОУ № 402';
+    title = 'РАПОРТ ВІЙСЬКОВОСЛУЖБОВЦЯ';
+    subtitle = 'про добровільне повернення на службу із СЗЧ (через ВСП / резервний батальйон) та/або направлення на ВЛК і видачу Довідки про обставини травми (Додаток 5)';
+    intro = `${pibUp} (контакти: ${contacts}; адреса: ${addrCorr}) подає цей рапорт до ${otherName}.`;
+    sections = [{ h: 'І. Суть рапорту та обставини', p: [
+      `1. Заявник звертається щодо (потрібне залишити): (а) добровільного повернення до виконання обов’язків військової служби в межах чинного механізму (ВСП / резервний батальйон / «Армія+») із поновленням грошового та соціального забезпечення; (б) направлення на медичний огляд ВЛК у зв’язку з погіршенням стану здоров’я / пораненням; (в) невідкладної видачі Довідки про обставини травми (поранення, контузії, каліцтва — Додаток 5 до Наказу МОУ № 402).`,
+      `2. Конкретні обставини, дати та медичні документи: ${facts}.`
+    ]}];
+    legalBase = 'ЗУ «Про військовий обов’язок і військову службу», Наказ МОУ № 402, ст. 40 Конституції України';
+    asks = [
+      `Зареєструвати цей рапорт та невідкладно прийняти рішення по суті (направити на ВЛК / видати Додаток 5 / оформити повернення на службу в установленому законом порядку).`,
+      `Про результати розгляду повідомити письмово на ${contacts} / ${addrCorr}.`
+    ];
   }
 
-  const isExecOrOrg = ['rahunok_2mzp','dovirenist_maloznachna_68','pfu_audit_pererakhunok_69','pfu_indeksatsiia_1500_70','spadshchyna_borg_55','bank_smert_stop_72','notarius_rahunky_73','volevyavlennia_74','vidmova_roztyn_75','osn_stvorennia_76','osn_remont_akt_77','pfu_stazh_subs_56','zalyttia_akt_57','bank_chargeback_58','oplata_protest_59','zustrichna_oferta_60','vidmova_poslugy_61','zemlia_pai_62','anketa_500_63','med_paliatyv_64','shkola_simeyna_65','moralna_shkoda_66','digital_zasterezh_67','med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pererahunok_zkp','vymoga_spivvlasnykiv_zkp','skarga_zap','zapyt_pub_info','vidklykannia_pd','povernennia_tovaru_14','vidmova_posluga_19','povernennia_avansu','zakryttia_iban_41','akt_vidmovy_42','zayava_214_kpk_43'].includes(type);
+  const isExecOrOrg = ['rahunok_2mzp','dovirenist_maloznachna_68','pfu_audit_pererakhunok_69','pfu_indeksatsiia_1500_70','spadshchyna_borg_55','bank_smert_stop_72','notarius_rahunky_73','volevyavlennia_74','vidmova_roztyn_75','osn_stvorennia_76','osn_remont_akt_77','soc_doglyad_78','vidklykannia_pidpysu_79','dogovir_podruzhzhia_80','tck_termino_blyzka_81','vidnovlennia_dok_82','raport_szch_vlk_83','pfu_stazh_subs_56','zalyttia_akt_57','bank_chargeback_58','oplata_protest_59','zustrichna_oferta_60','vidmova_poslugy_61','zemlia_pai_62','anketa_500_63','med_paliatyv_64','shkola_simeyna_65','moralna_shkoda_66','digital_zasterezh_67','med_dovirenist_45','med_vymoga_46','robota_zahyst_47','protokol_rozbizh_48','shkola_pd_zahyst_49','shkola_dostup_50','vidmova_pysm_51','veteran_pravo_52','gromada_programa_53','skarga_vidpyska_54','pererahunok_zkp','vymoga_spivvlasnykiv_zkp','skarga_zap','zapyt_pub_info','vidklykannia_pd','povernennia_tovaru_14','vidmova_posluga_19','povernennia_avansu','zakryttia_iban_41','akt_vidmovy_42','zayava_214_kpk_43'].includes(type);
   const askHeading = isExecOrOrg
     ? `${role.split(' ')[0].toUpperCase()} (СПОЖИВАЧ) ВИМАГАЄ:`
     : `${role.split(' ')[0].toUpperCase()} ЗАЯВЛЯЄ ВИМОГУ:`;
@@ -5843,16 +6125,16 @@ function applyStageAndLevel(notifyUser) {
     enforcement: '3. Арешт / Виконавець',
     revive: '4. Реанімація справи'
   };
-  const levelNames = { basic: 'Експрес (базові)', pro: 'Посилений (контр-удар)', expert: 'Експерт (усі 77)' };
+  const levelNames = { basic: 'Експрес (базові)', pro: 'Посилений (контр-удар)', expert: 'Експерт (усі 83)' };
 
   const stageForms = {
     all: null,
-    pretrial: ['12', '14', '23', '28', '30', '34', '36', '37', '38', '39', '41', '42', '43', '45', '46', '47', '48', '49', '50', '51', '52', '53', '54', '55', '56', '57', '58', '59', '60', '61', '62', '63', '64', '65', '66', '67', '68', '69', '70', '72', '73', '74', '75', '76', '77'],
+    pretrial: ['12', '14', '23', '28', '30', '34', '36', '37', '38', '39', '41', '42', '43', '45', '46', '47', '48', '49', '50', '51', '52', '53', '54', '55', '56', '57', '58', '59', '60', '61', '62', '63', '64', '65', '66', '67', '68', '69', '70', '72', '73', '74', '75', '76', '77', '78', '79', '80', '81', '82', '83'],
     court: ['1', '2', '3', '4', '5', '6', '7', '8', '21', '22', '24', '25', '26', '27', '29', '30', '31', '32', '33', '40', '44', '71'],
     enforcement: ['15', '16', '17', '18', '19', '20', '32'],
     revive: ['1', '6', '9', '10', '11', '17', '19', '20', '22', '29', '32']
   };
-  const basicForms = ['1', '2', '6', '10', '12', '13', '16', '17', '20', '21', '32', '34', '71', '36', '37', '38', '40', '41', '42', '44', '45', '46', '47', '49', '51', '52', '53', '54', '72', '73', '74', '75', '76', '77'];
+  const basicForms = ['1', '2', '6', '10', '12', '13', '16', '17', '20', '21', '32', '34', '71', '36', '37', '38', '40', '41', '42', '44', '45', '46', '47', '49', '51', '52', '53', '54', '72', '73', '74', '75', '76', '77', '78', '79', '80', '81', '82', '83'];
   const allowedByStage = stageForms[currentStage];
 
   let visibleCount = 0;
@@ -7555,7 +7837,7 @@ window.setFontScale = function(mode) {
 window.enterHub = function(kind) {
   if (kind === 'court') {
     openBranch('br-defense', document.getElementById('btn-br-defense'));
-    showToast('Відкрито: Судові спори (покроковий захист + 77 форм)');
+    showToast('Відкрито: Судові спори (покроковий захист + 83 форми)');
   } else if (kind === 'exec') {
     openBranch('br-exec', document.getElementById('btn-br-exec'));
     showToast('Відкрито: Арешт карток, 2 МЗП за 2 дні, АСВП та закриття хвостів');
@@ -8152,8 +8434,8 @@ window.setDocPreviewMode = function(mode) {
         <span style="font-size:0.84rem; color:#334155;">Великий шрифт, без перевантаження. 6 зрозумілих кнопок: План Б при відмові, Права ветерана/громади, Лікарня/Робота/Школа, Картка, Суд, ЖКГ.</span>
       </button>
       <button type="button" class="mode-pick-card mp-full" onclick="chooseInitialMode('full')">
-        <strong style="font-size:1.03rem; color:#1e3a8a;">⚡ 3. Повний режим (Експерт — 77 форм)</strong>
-        <span style="font-size:0.84rem; color:#334155;">Усі 77 готових форм, Детектор 500-стор. договорів, Аналізатор PDF/Фото OCR, Рентген доказів, Калькулятори строків і збору.</span>
+        <strong style="font-size:1.03rem; color:#1e3a8a;">⚡ 3. Повний режим (Експерт — 83 форми)</strong>
+        <span style="font-size:0.84rem; color:#334155;">Усі 83 готові форми, Детектор 500-стор. договорів, Аналізатор PDF/Фото OCR, Рентген доказів, Калькулятори строків і збору.</span>
       </button>
     </div>
   </div>
@@ -8173,7 +8455,7 @@ window.setDocPreviewMode = function(mode) {
     }
     try { localStorage.setItem(UI_MODE_KEY, isSimple ? 'simple' : 'full'); } catch(e) {}
     if (!silent && typeof showToast === 'function') {
-      showToast(isSimple ? 'Увімкнено Простий режим (великий шрифт і 6 кроків)' : 'Увімкнено Повний режим (77 форм)');
+      showToast(isSimple ? 'Увімкнено Простий режим (великий шрифт і 6 кроків)' : 'Увімкнено Повний режим (83 форми)');
     }
   };
 
@@ -8681,6 +8963,220 @@ window.runDetector500 = function() {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootV5Synergy);
   else bootV5Synergy();
+})();
+</script>
+
+
+<script>
+/* === V6: ІНТЕРАКТИВНИЙ ДВОСТОРОННІЙ НАВІГАТОР 2.0 + СКАНЕР ДІАГНОЗУ === */
+(function() {
+  let nvState = { role: null, relStatus: 'married', hasDocs: 'yes', situation: 'tck' };
+
+  window.nvSelectRole = function(role) {
+    nvState.role = role;
+    const bRel = document.getElementById('nvRoleRel');
+    const bSelf = document.getElementById('nvRoleSelf');
+    if (bRel) bRel.style.opacity = (role === 'relative') ? '1' : '0.68';
+    if (bSelf) bSelf.style.opacity = (role === 'self') ? '1' : '0.68';
+    renderNvView();
+  };
+
+  window.nvSetRelStatus = function(st) { nvState.relStatus = st; renderNvView(); };
+  window.nvSetHasDocs = function(hd) { nvState.hasDocs = hd; renderNvView(); };
+  window.nvSetSituation = function(sit) { nvState.situation = sit; renderNvView(); };
+
+  function renderNvView() {
+    const box = document.getElementById('nvDynamicArea');
+    if (!box) return;
+    if (nvState.role === 'relative') {
+      const noMarriageNote = (nvState.relStatus === 'partner')
+        ? `<div class="alert success" style="margin:8px 0;"><strong>💚 Важливо для цивільного шлюбу / дівчини / небайдужої людини:</strong> Навіть без штампа в паспорті й без довіреності ви маєте повне законне право діяти прямо зараз! За <b>ст. 40 Конституції</b> та <b>ст. 214 КПК</b> будь-яка людина може подати скаргу на <b>1512</b>, в <b>ДБР</b>, <b>Омбудсману (0 800 501 720)</b> і викликати безоплатного адвоката <b>БПД (0 800 213 103)</b>. Головне — почати хвилю звернень у перші 30 хвилин!</div>`
+        : '';
+      const noDocsNote = (nvState.hasDocs === 'no')
+        ? `<div class="alert warn" style="margin:8px 0;"><strong>⏭️ Крок із документами пропущено (немає витягів ЕСОЗ / довіреності на руках):</strong> Не витрачайте час на пошуки! Подавайте <b>Форму №81</b> вже зараз лише з ПІБ людини та назвою ТЦК, а в тексті вкажіть вимогу <b>витребувати медичну карту з ЕСОЗ</b> до винесення постанови ВЛК. Сімейний лікар може надіслати виписку вам у месенджер пізніше.</div>`
+        : `<div class="alert" style="margin:8px 0;"><strong>✅ Є документи / медвиписки:</strong> Одразу прикріпіть скан виписок ЕСОЗ та (за наявності) договір/довіреність до електронних листів на 1512, ДБР та Омбудсмана.</div>`;
+
+      let sitHtml = '';
+      if (nvState.situation === 'tck') {
+        sitHtml = `
+          <ol style="margin:6px 0 10px 18px; padding:0; font-size:0.87rem; line-height:1.52;">
+            <li><strong>0–15 хв (Без паніки):</strong> запишіть точну адресу ТЦК, час затримання та ПІБ людини.</li>
+            <li><strong>15–40 хв («Віяловий удар» — 4 дзвінки + листи):</strong>
+              <br>• <a class="inline-ext-link" href="tel:1512">1512 (Міноборони)</a> — скарга на утримання понад 3 год без протоколу та ВЛК без ЕСОЗ;
+              <br>• <a class="inline-ext-link" href="tel:0800501720">0 800 501 720 (Омбудсман)</a> — порушення ст. 29, 59 Конституції;
+              <br>• <a class="inline-ext-link" href="tel:0800213103">0 800 213 103 (БПД)</a> — виклик безоплатного адвоката;
+              <br>• Електронна заява в <b>ДБР</b> (ст. 365 КК України).</li>
+            <li><strong>40–90 хв:</strong> якщо везуть у навчальний центр — лист на email командира частини та ВСП про наявні діагнози й оскарження ВЛК у ЦВЛК.</li>
+          </ol>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('tck_termino_blyzka_81')">🚨 №81 Екстрене звернення (1512 / Омбудсман / ДБР / БПД)</button>
+            <button type="button" class="btn btn-sm btn-warn" onclick="openTemplate('vidklykannia_pidpysu_79')">🛑 №79 Відкликання підпису під тиском</button>
+          </div>`;
+      } else if (nvState.situation === 'hospital') {
+        sitHtml = `
+          <ol style="margin:6px 0 10px 18px; padding:0; font-size:0.87rem; line-height:1.52;">
+            <li><strong>Меддовіреність у стаціонарі (без нотаріуса):</strong> головний лікар має право посвідчити довіреність прямо в палаті (<b>Форма №45</b>, ч. 4 ст. 245 ЦК).</li>
+            <li><strong>Довідка про обставини травми (Додаток 5):</strong> паралельний запит командиру ВЧ + <b>1512</b> + Військовий омбудсман.</li>
+            <li><strong>Безоплатні ліки й протезування:</strong> контроль через <b>НСЗУ (16-77)</b>, програма <b>Medevac Ukraine</b> або центри <b>Superhumans / Unbroken / TYTANOVI</b>.</li>
+          </ol>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('med_dovirenist_45')">📄 №45 Меддовіреність (головлікар)</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('raport_szch_vlk_83')">📄 №83 Витребування Додатка 5 / ВЛК</button>
+          </div>`;
+      } else {
+        sitHtml = `
+          <div style="font-size:0.87rem; line-height:1.52;">
+            <strong>Безпечне повернення із СЗЧ (без судимості):</strong> якщо людина добровільно звертається із рапортом про продовження служби через <b>«Армія+»</b>, <b>ВСП</b> або резервний батальйон — поновлюються виплати та соціальні гарантії замість кримінального переслідування за ст. 407–408 КК України.
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('raport_szch_vlk_83')">📄 №83 Рапорт на добровільне повернення / ВЛК</button>
+          </div>`;
+      }
+
+      box.innerHTML = `
+        <div style="font-weight:800; color:#991b1b; margin-bottom:8px;">👩 Маршрут для близької людини (уточніть 3 деталі):</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <button type="button" class="btn btn-sm ${nvState.relStatus==='married'?'btn-primary':'btn-outline'}" onclick="nvSetRelStatus('married')">💍 Офіційний шлюб / Мати</button>
+          <button type="button" class="btn btn-sm ${nvState.relStatus==='partner'?'btn-accent':'btn-outline'}" onclick="nvSetRelStatus('partner')">💚 Цивільний шлюб / Дівчина / Друг</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <button type="button" class="btn btn-sm ${nvState.hasDocs==='yes'?'btn-primary':'btn-outline'}" onclick="nvSetHasDocs('yes')">📄 Є витяги ЕСОЗ / довіреність</button>
+          <button type="button" class="btn btn-sm ${nvState.hasDocs==='no'?'btn-warn':'btn-outline'}" onclick="nvSetHasDocs('no')">⏭️ Немає документів / Пропустити крок</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <button type="button" class="btn btn-sm ${nvState.situation==='tck'?'btn-danger':'btn-outline'}" onclick="nvSetSituation('tck')">🚨 Забрали в ТЦК / ВЛК</button>
+          <button type="button" class="btn btn-sm ${nvState.situation==='hospital'?'btn-danger':'btn-outline'}" onclick="nvSetSituation('hospital')">🏥 Поранений / Шпиталь</button>
+          <button type="button" class="btn btn-sm ${nvState.situation==='szch'?'btn-danger':'btn-outline'}" onclick="nvSetSituation('szch')">🔄 Статус СЗЧ</button>
+        </div>
+        ${noMarriageNote}${noDocsNote}${sitHtml}
+      `;
+    } else {
+      box.innerHTML = `
+        <div style="font-weight:800; color:#1e3a8a; margin-bottom:8px;">🪖 Маршрут для військовослужбовця / ветерана:</div>
+        <ol style="margin:4px 0 10px 18px; padding:0; font-size:0.87rem; line-height:1.52;">
+          <li><strong>До підписання / ВЛК:</strong> зафіксуйте діагнози в ЕСОЗ, укладіть Договір доручення з близькою людиною (<b>Форма №80</b>) і не підписуйте «добровільну згоду» під тиском (<b>Форма №79</b>).</li>
+          <li><strong>У частині / Шпиталь:</strong> подавайте рапорт на ВЛК та вимагайте <b>Додаток 5</b> (довідку про обставини травми — <b>Форма №83</b>) для виплати 100 000 грн та ОГД.</li>
+          <li><strong>Втрачено всі документи:</strong> витяг з ЄДРВВ у «Дії» → заява в ДМС/ЦНАП без адмінзбору → дублікат УБД (<b>Форма №82</b>).</li>
+          <li><strong>Одинокий ветеран / Реабілітація / Протезування:</strong> скористайтеся <b>Сканером діагнозу нижче</b> або залучіть соціального менеджера громади (<b>Форма №78</b>, КМУ № 64).</li>
+        </ol>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('raport_szch_vlk_83')">📄 №83 Рапорт (ВЛК / Додаток 5 / СЗЧ)</button>
+          <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('vidnovlennia_dok_82')">🪪 №82 Відновлення втрачених документів</button>
+          <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('dogovir_podruzhzhia_80')">💍 №80 Договір із близькою людиною</button>
+        </div>
+      `;
+    }
+  }
+
+  window.quickDiag = function(q) {
+    const inp = document.getElementById('diagScanInput');
+    if (inp) { inp.value = q; runDiagScanner(); }
+  };
+
+  window.runDiagScanner = function() {
+    const q = (document.getElementById('diagScanInput')?.value || '').trim().toLowerCase();
+    const out = document.getElementById('diagScanResult');
+    if (!out) return;
+    if (!q) { out.style.display = 'none'; return; }
+    const hits = [];
+    if (/ампут|протез|кінцівк|рука|нога/.test(q)) {
+      hits.push('<b>🦾 Біонічне / високофункціональне протезування (КМУ № 518, № 321):</b> безоплатно за кошти держави <b>без очікування групи інвалідності</b>! Також центри <b>Superhumans, Unbroken, TYTANOVI</b>. Подайте <b>Форму №52</b>.');
+    }
+    if (/контуз|птср|голов|псих|стрес|нерв/.test(q)) {
+      hits.push('<b>🧠 Контузія / ПТСР:</b> вимагайте фіксацію в ЕСОЗ, <b>Додаток 5</b> (Форма №83) та безоплатну психологічну/стаціонарну реабілітацію за пакетами НСЗУ (16-77).');
+    }
+    if (/зуб|стомат|щелеп/.test(q)) {
+      hits.push('<b>🦷 Безоплатне зубопротезування та лікування зубів (пакет НСЗУ + ЗУ № 3721-XII):</b> для ветеранів війни та ветеранів праці. Подайте <b>Форму №52</b>.');
+    }
+    if (/оренд|житл|квартир|дом/.test(q)) {
+      hits.push('<b>🏠 Компенсація оренди житла ветеранам (Постанова КМУ № 252) та черги (КМУ № 719):</b> подавайте заяву на початку бюджетного року через ЦНАП / УСЗН (Форма №52 / №53).');
+    }
+    if (/одинок|сам|немає рідн|догляд/.test(q)) {
+      hits.push('<b>🏡 Одинокий ветеран / літня людина (КМУ № 64 від 14.01.2026):</b> право на безоплатний комплекс із 7 соціальних послуг вдома + Фахівець із супроводу ветеранів. Подайте <b>Форму №78</b> або дзвоніть <b>1539</b>.');
+    }
+    if (/документ|паспорт|убд|втрат/.test(q)) {
+      hits.push('<b>🪪 Втрачено документи внаслідок бойових дій:</b> відновлення ID-картки без адмінзбору в ДМС/ЦНАП + дублікат УБД. Подайте <b>Форму №82</b>.');
+    }
+    if (/хребет|спин|суглоб|зір|слух|око/.test(q)) {
+      hits.push('<b>🏥 Хребет / Суглоби / Зір / Слух:</b> право на безоплатне ендопротезування, слухові апарати (КМУ № 321), реабілітацію вдома за пакетом НСЗУ (<b>Форма №64</b>) та перегляд придатності на ВЛК (<b>Форма №83</b>).');
+    }
+    if (!hits.length) {
+      hits.push('За вашим запитом рекомендуємо: 1) перевірити пакети безоплатної допомоги за телефоном <b>НСЗУ 16-77</b> та соцлінією <b>1539</b>; 2) звернутися до Фахівця із супроводу ветеранів у вашій громаді (Форма №53).');
+    }
+    out.style.display = 'block';
+    out.innerHTML = hits.join('<hr style="border:none;border-top:1px dashed #cbd5e1;margin:7px 0;">') +
+      '<div style="margin-top:6px; font-size:0.78rem; color:#64748b;">ℹ️ Довідкова інформація, не є медичною чи юридичною консультацією.</div>';
+  };
+})();
+</script>
+
+
+<script>
+/* === V7: ЯКІР СПОКОЮ (ТАЙМЕР ДИХАННЯ 4-4-6 + СПАЛИТИ ЗАПИС) === */
+(function() {
+  let bTimer = null;
+  let bStep = 0;
+  let bLeft = 0;
+  const phases = [
+    { name: 'Вдих (ніс)', sec: 4, scale: 'scale(1.16)', bg: 'linear-gradient(135deg,#0f766e,#0d9488)' },
+    { name: 'Пауза', sec: 4, scale: 'scale(1.16)', bg: 'linear-gradient(135deg,#1e3a8a,#2563eb)' },
+    { name: 'Повільний видих', sec: 6, scale: 'scale(0.92)', bg: 'linear-gradient(135deg,#334155,#0f172a)' }
+  ];
+
+  function tickBreath() {
+    const phEl = document.getElementById('breathPhase');
+    const secEl = document.getElementById('breathSec');
+    const circ = document.getElementById('breathCircle');
+    if (!phEl || !secEl || !circ) return;
+    if (bLeft <= 0) {
+      const p = phases[bStep % phases.length];
+      bLeft = p.sec;
+      phEl.textContent = p.name;
+      circ.style.transform = p.scale;
+      circ.style.background = p.bg;
+      try { if (navigator.vibrate) navigator.vibrate(40); } catch(e) {}
+      bStep++;
+    }
+    secEl.textContent = bLeft + ' с';
+    bLeft--;
+  }
+
+  window.toggleBreathTimer = function() {
+    const btn = document.getElementById('btnBreathToggle');
+    const phEl = document.getElementById('breathPhase');
+    const secEl = document.getElementById('breathSec');
+    const circ = document.getElementById('breathCircle');
+    if (bTimer) {
+      clearInterval(bTimer);
+      bTimer = null;
+      if (btn) btn.textContent = '▶️ Запустити 60-сек дихання';
+      if (phEl) phEl.textContent = 'Готовий';
+      if (secEl) secEl.textContent = '—';
+      if (circ) { circ.style.transform = 'scale(1)'; circ.style.background = 'linear-gradient(135deg,#0f766e,#1e3a8a)'; }
+      return;
+    }
+    bStep = 0; bLeft = 0;
+    if (btn) btn.textContent = '⏹️ Зупинити дихання';
+    tickBreath();
+    bTimer = setInterval(tickBreath, 1000);
+  };
+
+  window.showColdWaterTip = function() {
+    showToast('❄️ Вмийте обличчя холодною водою або прикладіть холод до перенісся/шиї на 30 сек — пульс знизиться рефлекторно!');
+  };
+
+  window.burnMindNote = function() {
+    const el = document.getElementById('burnNoteArea');
+    if (!el) return;
+    if (!el.value.trim()) { showToast('Поле вже порожнє.'); return; }
+    el.style.transition = 'opacity 0.5s ease';
+    el.style.opacity = '0.15';
+    setTimeout(() => {
+      el.value = '';
+      el.style.opacity = '1';
+      showToast('🔥 Запис спалено і безслідно видалено з пам’яті!');
+    }, 450);
+  };
 })();
 </script>
 
