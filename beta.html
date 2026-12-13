@@ -1183,7 +1183,7 @@
       </button>
       <button type="button" class="hub-card c-door" onclick="goSphere('zkp')">
         <strong>💡 4. ЖКГ, Світло, Газ, Двері</strong>
-        <span>Співвласники, померлий власник, «Стоп-кран» за 2 дні, <a href="door.html" onclick="goDoorModule(event, this)" onclick="event.stopPropagation();" style="color:#991b1b;font-weight:700;">біля дверей →</a></span>
+        <span>Співвласники, померлий власник, «Стоп-кран» за 2 дні, <a href="door.html" onclick="goDoorModule(event, this)" onclick="event.stopPropagation(); goDoorModule(event, this)" style="color:#991b1b;font-weight:700;">біля дверей →</a></span>
       </button>
       <button type="button" class="hub-card c-med" onclick="goSphere('med')">
         <strong>🏥 5. Лікарня та НСЗУ</strong>
@@ -2516,7 +2516,7 @@
                 1. <strong>Сплив строків (ч. 7 ст. 38 КУпАП):</strong> штраф накладається лише протягом <strong>3 місяців</strong> з дня виявлення, але не пізніше <strong>1 року</strong> з дня вчинення.<br>
                 2. <strong>Примітка до ст. 210 КУпАП:</strong> відповідальність НЕ настає за неповідомлення даних, які ТЦК міг сам отримати з державних реєстрів (демографічний, ДПС, ДРАЦС, МВС).<br>
                 3. <strong>Неналежне оповіщення та розгляд без вас (ст. 268, 278 КУпАП):</strong> ТЦК зобов’язаний довести належне вручення повістки/виклику на розгляд справи; розгляд без повідомлення — безумовна підстава для скасування.<br>
-                4. <strong>Подвійне стягнення / помилка у «Резерв+»:</strong> після скасування постанови судом надішліть рішення виконавцю (закриття ВП і зняття арешту) та в ТЦК (зняття позначки про порушення).
+                4. <strong>Подвійне стягнення / Подвійне стягнення / помилка в реєстрі:</strong> після скасування постанови судом надішліть рішення виконавцю (закриття ВП і зняття арешту) та в ТЦК (зняття позначки про порушення).
               </div>
               <div class="btn-row">
                 <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('tck_pozov_44')">📄 №44 Адмінпозов на постанову ТЦК (10 днів)</button>
@@ -8808,7 +8808,7 @@ window.openSpheresModal = function() {
       <button type="button" class="btn btn-sm btn-danger" onclick="goSphere('lawyer')">🛡️ 10. Сам собі юрист / Цифра</button>
     </div>
     <div class="btn-row" style="margin-top:10px; border-top:1px dashed #cbd5e1; padding-top:10px;">
-      <a class="btn btn-sm btn-danger" style="flex:1;" href="door.html" onclick="goDoorModule(event, this)">🚪 Екстрено: Біля дверей</a>
+      <a class="btn btn-sm btn-danger" style="flex:1;" href="door.html" onclick="event.stopPropagation(); goDoorModule(event, this)">🚪 Екстрено: Біля дверей</a>
       <button type="button" class="btn btn-sm btn-outline" style="flex:1;" onclick="closePrompter(); window.scrollTo({top:0,behavior:'smooth'});">⬆️ На самий початок</button>
     </div>`;
   modal.classList.add('open');
