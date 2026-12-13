@@ -14,6 +14,7 @@
       --muted: #98a0b0;
       --accent: #e09f3e;
       --accent-soft: rgba(224, 159, 62, 0.14);
+      --teal: #2dd4bf;
       --danger: #e05252;
     }
     * { box-sizing: border-box; }
@@ -36,7 +37,7 @@
       color: var(--text); text-decoration: none;
       background: var(--surface); border: 1px solid var(--border);
       padding: 8px 13px; border-radius: 99px; font-size: 0.88em; font-weight: 600;
-      cursor: pointer;
+      cursor: pointer; font-family: inherit;
     }
     .nav-pill:hover { border-color: var(--accent); }
     .nav-pill.active { border-color: var(--accent); color: var(--accent); }
@@ -44,18 +45,19 @@
       background: var(--accent-soft); color: var(--accent);
       padding: 7px 12px; border-radius: 99px; font-size: 0.85em; font-weight: 600;
     }
-    .hero { margin-bottom: 18px; }
+    .hero { margin-bottom: 16px; }
     .hero h1 { margin: 0 0 6px; font-size: 1.5em; font-weight: 700; }
     .hero p { margin: 0; color: var(--muted); font-size: 0.95em; }
+
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 10px; margin-bottom: 18px;
+      gap: 10px; margin-bottom: 16px;
     }
     body.is-big .grid { grid-template-columns: 1fr; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
       color: var(--text); border-radius: 14px; padding: 13px;
-      text-align: left; cursor: pointer;
+      text-align: left; cursor: pointer; font-family: inherit;
       display: flex; flex-direction: column; gap: 4px;
     }
     .card:hover { background: var(--surface-hover); }
@@ -66,15 +68,17 @@
 
     .tags-box {
       background: var(--surface); border: 1px dashed var(--border);
-      border-radius: 14px; padding: 12px; margin-bottom: 18px;
+      border-radius: 14px; padding: 12px; margin-bottom: 16px;
       display: flex; flex-wrap: wrap; gap: 8px;
     }
     .tags-box[hidden] { display: none; }
     .tags-hint { width: 100%; font-size: 0.85em; color: var(--muted); }
     .tag-btn {
       background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      padding: 9px 12px; border-radius: 10px; cursor: pointer; font-size: 0.88em;
+      padding: 9px 12px; border-radius: 10px; cursor: pointer; font-size: 0.88em; font-family: inherit;
     }
+    .tag-btn:hover { border-color: var(--accent); }
+
     .studio {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 16px;
@@ -85,7 +89,7 @@
     }
     .demo-btn {
       background: none; border: none; color: var(--accent);
-      cursor: pointer; font-size: 0.92em; padding: 4px 0; text-decoration: underline;
+      cursor: pointer; font-size: 0.92em; padding: 4px 0; text-decoration: underline; font-family: inherit;
     }
     textarea, input[type="text"] {
       width: 100%; background: var(--bg); color: var(--text);
@@ -97,26 +101,73 @@
     .mic-btn {
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      padding: 11px 16px; border-radius: 12px; cursor: pointer; font-weight: 600;
+      padding: 11px 16px; border-radius: 12px; cursor: pointer; font-weight: 600; font-family: inherit;
     }
     .mic-btn.recording {
       border-color: var(--danger); color: #ff8f8f; background: rgba(224, 82, 82, 0.14);
     }
     .clear-btn {
-      background: none; border: none; color: var(--muted); cursor: pointer; padding: 8px;
+      background: none; border: none; color: var(--muted); cursor: pointer; padding: 8px; font-family: inherit;
     }
-    .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+
+    .mentor-toggle {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-top: 14px; padding: 11px 12px; border-radius: 12px;
+      background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.3);
+      cursor: pointer; font-size: 0.88em;
+    }
+    .mentor-toggle input { width: 19px; height: 19px; margin-top: 2px; flex-shrink: 0; accent-color: var(--teal); }
+    .mentor-toggle small { display: block; color: var(--muted); font-size: 0.85em; margin-top: 2px; }
+
+    .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .primary-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .primary-btn {
       width: 100%; background: var(--accent); color: #121417; border: none;
-      padding: 15px; border-radius: 12px; font-size: 1.05em; font-weight: 700; cursor: pointer;
+      padding: 15px; border-radius: 12px; font-size: 1.03em; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .share-btn {
+      width: 100%; background: rgba(45, 212, 191, 0.14); color: var(--teal);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      padding: 12px; border-radius: 12px; font-size: 0.95em; font-weight: 700;
+      cursor: pointer; font-family: inherit;
     }
     .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ai-col { display: flex; flex-direction: column; gap: 5px; }
     .sec-btn {
-      display: block; text-align: center; background: var(--bg); color: var(--text);
-      border: 1px solid var(--border); padding: 12px; border-radius: 12px;
-      text-decoration: none; font-weight: 600; font-size: 0.94em;
+      display: block; width: 100%; text-align: center; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); padding: 12px 10px; border-radius: 12px;
+      text-decoration: none; font-weight: 600; font-size: 0.92em; cursor: pointer; font-family: inherit;
+    }
+    .sec-btn:hover { border-color: var(--accent); }
+    .web-fallback {
+      text-align: center; font-size: 0.78em; color: var(--muted); text-decoration: underline;
     }
     .status { margin: 10px 0 0; color: var(--accent); font-size: 0.92em; min-height: 1.3em; }
+
+    details.guide-box {
+      margin-top: 16px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+    }
+    details.guide-box summary {
+      padding: 12px 14px; font-weight: 700; font-size: 0.92em; cursor: pointer;
+      color: var(--text); list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    details.guide-box summary::-webkit-details-marker { display: none; }
+    details.guide-box summary::after { content: '▾'; color: var(--muted); }
+    details.guide-box[open] summary::after { content: '▴'; }
+    .guide-body {
+      padding: 0 14px 14px; border-top: 1px dashed var(--border);
+      font-size: 0.88em; color: var(--muted);
+    }
+    .guide-body ol { margin: 10px 0 12px 18px; padding: 0; }
+    .guide-body li { margin-bottom: 5px; color: var(--text); }
+    .followup-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .followup-chip {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 7px 10px; font-size: 0.84em; cursor: pointer; font-family: inherit;
+    }
+    .followup-chip:hover { border-color: var(--accent); color: var(--accent); }
   </style>
 </head>
 <body>
@@ -130,7 +181,7 @@
 
     <header class="hero">
       <h1>🔥 Майстерня Творця</h1>
-      <p>Надиктуй голосом або відредагуй готовий шаблон — і отримай завдання для створення власної сторінки за 2 хвилини.</p>
+      <p>Надиктуй голосом або обери шаблон — і отримай готовий стартовий промпт, щоб створити власний міні-додаток у Gemini або ChatGPT за 2 хвилини.</p>
     </header>
 
     <section class="grid" id="scenariosGrid">
@@ -204,16 +255,53 @@
       </div>
       <input type="text" id="detailInput" placeholder="Наприклад: для сина Максима, 8 років / або щоб працювало без інтернету">
 
+      <label class="mentor-toggle">
+        <input type="checkbox" id="mentorModeChk" checked>
+        <span>
+          <strong>🧭 Режим ШІ-ментора (рекомендовано новачкам)</strong>
+          <small>Сам Gemini або ChatGPT після видачі коду просто пояснить у 3 кроках, як відкрити файл на телефоні, і підкаже 3 ідеї, як його покращити.</small>
+        </span>
+      </label>
+
       <div class="actions">
-        <button type="button" class="primary-btn" id="copyBtn">📋 Скопіювати завдання для ШІ</button>
+        <div class="primary-row">
+          <button type="button" class="primary-btn" id="copyBtn">📋 1. Скопіювати завдання для ШІ</button>
+          <button type="button" class="share-btn" id="shareAppBtn">📤 Надіслати прямо в додаток (Gemini / ChatGPT)</button>
+        </div>
+
         <div class="ai-grid">
-          <a href="https://gemini.google.com" target="_blank" rel="noopener" class="sec-btn">Відкрити Gemini ↗</a>
-          <a href="https://chatgpt.com" target="_blank" rel="noopener" class="sec-btn">Відкрити ChatGPT ↗</a>
+          <div class="ai-col">
+            <button type="button" class="sec-btn" id="openGeminiAppBtn">✨ Відкрити додаток Gemini</button>
+            <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="web-fallback">або у браузері ↗</a>
+          </div>
+          <div class="ai-col">
+            <button type="button" class="sec-btn" id="openChatGptAppBtn">💬 Відкрити додаток ChatGPT</button>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="web-fallback">або у браузері ↗</a>
+          </div>
         </div>
       </div>
 
       <p class="status" id="statusText" aria-live="polite"></p>
     </main>
+
+    <details class="guide-box">
+      <summary>💡 Як продовжити діалог із ШІ (3 кроки + фрази для допрацювання)</summary>
+      <div class="guide-body">
+        <ol>
+          <li>Натисни <b>«Скопіювати завдання»</b> (або <b>«Надіслати прямо в додаток»</b>).</li>
+          <li>Відкрий <b>додаток Gemini</b> чи <b>ChatGPT</b> — там уся історія твого проєкту автоматично збережеться в пам'яті.</li>
+          <li>Встав текст і надішли. Якщо захочеш щось змінити — просто скопіюй одну з фраз нижче й надішли у той самий чат:</li>
+        </ol>
+        <div style="font-weight:600; color:var(--text); margin-bottom:4px;">🔧 Швидкі фрази для допрацювання (натисни — скопіюється):</div>
+        <div class="followup-grid">
+          <button type="button" class="followup-chip" data-fp="Зроби шрифт більшим і контрастнішим, щоб зручно читати з телефону однією рукою.">🔍 Більший шрифт</button>
+          <button type="button" class="followup-chip" data-fp="Додай автоматичне збереження всіх введених даних у пам'ять телефону (localStorage), щоб нічого не зникало.">💾 Збереження даних</button>
+          <button type="button" class="followup-chip" data-fp="Поясни максимально просто у 3 кроках, як мені зберегти цей код на смартфоні і відкрити як готову сторінку.">📱 Як зберегти на телефон</button>
+          <button type="button" class="followup-chip" data-fp="Додай кнопку «Поділитися», щоб можна було надіслати результат рідним або побратиму в месенджер.">📤 Кнопка «Поділитися»</button>
+          <button type="button" class="followup-chip" data-fp="Прибери зайві елементи, зроби інтерфейс ще простішим і спокійнішим.">✨ Спростити вигляд</button>
+        </div>
+      </div>
+    </details>
   </div>
 
   <script>
@@ -264,6 +352,7 @@
       let activeId = 'brother';
       const ideaInput = document.getElementById('ideaInput');
       const detailInput = document.getElementById('detailInput');
+      const mentorModeChk = document.getElementById('mentorModeChk');
       const quickTags = document.getElementById('quickTags');
       const statusText = document.getElementById('statusText');
       const counterBadge = document.getElementById('counterBadge');
@@ -280,7 +369,74 @@
         quickTags.hidden = id !== 'family';
       }
 
-      // Перевірка, чи прийшов користувач із кнопки «Взяти цей шаблон за основу»
+      function buildPromptText() {
+        const current = SCENARIOS[activeId];
+        const idea = ideaInput.value.trim() || current.demoIdea;
+        const detail = detailInput.value.trim() || current.demoDetail;
+        const mentorAdd = mentorModeChk && mentorModeChk.checked
+          ? `
+5. РЕЖИМ МЕНТОРА: після того як видаси повний код, напиши коротко (3 прості кроки без складних термінів), як зберегти й відкрити цей файл на смартфоні, і запропонуй 3 ідеї, що можна ще додати у наступному повідомленні.`
+          : '';
+
+        return `Створи ${current.role} у вигляді одного автономного HTML-файлу (HTML + CSS + JS усередині, без зовнішніх бібліотек).
+
+Вхідні дані від автора:
+- Суть та зміст: ${idea}
+- Додаткові побажання: ${detail}
+
+Вимоги до результату:
+1. Мова інтерфейсу — жива, природна українська, з повагою та гідністю, без пафосу й жалю.
+2. Дизайн — спокійний, стриманий, адаптований під екран смартфона та керування однією рукою (великі зручні кнопки, контрастний шрифт).
+3. Додай легку інтерактивність (чекбокси, підрахунки або перемикачі), щоб сторінкою було приємно користуватися.
+4. Видай одразу повний готовий код файлу index.html, щоб його можна було зберегти й відкрити в браузері.${mentorAdd}`;
+      }
+
+      async function copyTextSafe(txt) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(txt);
+            return true;
+          }
+        } catch (e) {}
+        const ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function bumpCounter() {
+        createdCount += 1;
+        try { localStorage.setItem('to_creator_count', String(createdCount)); } catch (e) {}
+        counterBadge.textContent = `Створено: ${createdCount}`;
+      }
+
+      // Відкриття додатку на Android через intent:// (з автоматичним фолбеком у браузер), на iOS — Universal Link
+      async function openAiApp(kind) {
+        const promptText = buildPromptText();
+        await copyTextSafe(promptText);
+        bumpCounter();
+        const isAndroid = /android/i.test(navigator.userAgent || '');
+
+        if (kind === 'gemini') {
+          statusText.textContent = '✅ Завдання скопійовано! Відкриваю Gemini — просто натисни «Вставити».';
+          if (isAndroid) {
+            window.location.href = 'intent://gemini.google.com/app#Intent;scheme=https;package=com.google.android.apps.bard;S.browser_fallback_url=https%3A%2F%2Fgemini.google.com%2Fapp;end';
+          } else {
+            window.location.href = 'https://gemini.google.com/app';
+          }
+        } else {
+          statusText.textContent = '✅ Завдання скопійовано! Відкриваю ChatGPT — просто натисни «Вставити».';
+          if (isAndroid) {
+            window.location.href = 'intent://chatgpt.com/#Intent;scheme=https;package=com.openai.chatgpt;S.browser_fallback_url=https%3A%2F%2Fchatgpt.com%2F;end';
+          } else {
+            window.location.href = 'https://chatgpt.com/';
+          }
+        }
+      }
+
       const savedPrefill = localStorage.getItem('to_prefill_template');
       if (savedPrefill) {
         try {
@@ -366,31 +522,38 @@
       }
 
       document.getElementById('copyBtn').addEventListener('click', async () => {
-        const current = SCENARIOS[activeId];
-        const idea = ideaInput.value.trim() || current.demoIdea;
-        const detail = detailInput.value.trim() || current.demoDetail;
-
-        const promptText = `Створи ${current.role} у вигляді одного автономного HTML-файлу (HTML + CSS + JS усередині, без зовнішніх бібліотек).
-
-Вхідні дані від автора:
-- Суть та зміст: ${idea}
-- Додаткові побажання: ${detail}
-
-Вимоги до результату:
-1. Мова інтерфейсу — жива, природна українська, з повагою та гідністю, без пафосу й жалю.
-2. Дизайн — спокійний, стриманий, адаптований під екран смартфона та керування однією рукою (великі зручні кнопки, контрастний шрифт).
-3. Додай легку інтерактивність (чекбокси, підрахунки або перемикачі), щоб сторінкою було приємно користуватися.
-4. Видай одразу повний готовий код файлу index.html, щоб його можна було зберегти й відкрити в браузері.`;
-
-        try {
-          await navigator.clipboard.writeText(promptText);
-          createdCount += 1;
-          localStorage.setItem('to_creator_count', count = createdCount);
-          counterBadge.textContent = `Створено: ${createdCount}`;
-          statusText.textContent = '✅ Завдання скопійовано! Відкрий Gemini або ChatGPT нижче та натисни «Вставити».';
-        } catch (e) {
+        const ok = await copyTextSafe(buildPromptText());
+        if (ok) {
+          bumpCounter();
+          statusText.textContent = '✅ Завдання скопійовано! Відкрий додаток Gemini або ChatGPT нижче та натисни «Вставити».';
+        } else {
           statusText.textContent = '⚠️ Не вдалося скопіювати автоматично.';
         }
+      });
+
+      const shareAppBtn = document.getElementById('shareAppBtn');
+      if (!navigator.share) {
+        shareAppBtn.style.display = 'none';
+      } else {
+        shareAppBtn.addEventListener('click', async () => {
+          const txt = buildPromptText();
+          await copyTextSafe(txt);
+          try {
+            await navigator.share({ title: 'Завдання для ШІ (Майстерня Творця)', text: txt });
+            bumpCounter();
+            statusText.textContent = '✅ Надіслано! Продовжуй діалог у вибраному додатку.';
+          } catch (e) {}
+        });
+      }
+
+      document.getElementById('openGeminiAppBtn').addEventListener('click', () => openAiApp('gemini'));
+      document.getElementById('openChatGptAppBtn').addEventListener('click', () => openAiApp('chatgpt'));
+
+      document.querySelectorAll('.followup-chip').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const ok = await copyTextSafe(btn.dataset.fp);
+          if (ok) statusText.textContent = '📋 Фразу скопійовано — встав її у свій чат із Gemini або ChatGPT.';
+        });
       });
     })();
   </script>

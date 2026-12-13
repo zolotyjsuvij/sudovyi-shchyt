@@ -954,6 +954,8 @@
     transform-origin: top center;
     box-sizing: border-box;
   }
+  .doc-canon-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 10.5pt; line-height: 1.32; }
+  .doc-canon-tbl td { vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }
   .doc-corner-tbl {
     width: 100%;
     table-layout: fixed;
@@ -973,6 +975,40 @@
   .doc-corner-tbl td.corner-body { width: 58%; text-align: left; }
   .doc-corner-block { margin-bottom: 8pt; }
 
+
+  /* === КОМПАКТНА ПАНЕЛЬ ШВИДКОГО ДОСТУПУ В ШАПЦІ (СПОКІЙНИЙ ЗАХИСТ · ЯКІР СПОКОЮ · ТОЧКА ОПОРИ) === */
+  .hdr-quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .hdr-q-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.2);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .hdr-q-pill:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.45);
+    color: #ffffff;
+  }
+
 </style>
 </head>
 <body>
@@ -991,6 +1027,11 @@
   <div id="legalStatusBadge" style="display:inline-block; padding:5px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; margin-top:8px; background:#dcfce7; color:#166534; border:1px solid #86efac;">
     ✅ Нормативна база України (<b>2026</b>) · ПМ: 3 328 грн · 2 МЗП: 17 294 грн* <span style="font-weight:500;">(*звірте чинну МЗП на дату подачі за Законом про Держбюджет-2026 — для виконавця сума має бути точною до гривні)</span> · Ліміт готівки НБУ: 50 000 грн
   </div>
+  <nav class="hdr-quick-nav" aria-label="Швидкий доступ до модулів підтримки">
+    <a class="hdr-q-pill" href="door.html" onclick="goDoorModule(event, this)">🚪 Спокійний Захист</a>
+    <button type="button" class="hdr-q-pill" onclick="openAnchorCalm()">⚓ Якір Спокою</button>
+    <a class="hdr-q-pill" href="tochka_opory.html" target="_blank" rel="noopener">🔥 Точка Опори ↗</a>
+  </nav>
 </header>
 
 <div class="container">
@@ -2222,6 +2263,10 @@
           <button type="button" class="btn btn-outline" onclick="downloadDocWord()">📄 .DOC (Word)</button>
           <button type="button" class="btn btn-outline" onclick="downloadTxt()">📝 .TXT</button>
           <button type="button" class="btn btn-outline" onclick="sendEmail()">📧 Email</button>
+          <button type="button" class="btn btn-purple" onclick="openPrintShopGuide()">🏪 Інструкція для друкарні</button>
+        </div>
+        <div style="margin-top:8px; padding:8px 11px; border-radius:8px; background:#eff6ff; border:1px solid #93c5fd; font-size:0.8rem; color:#1e3a8a; line-height:1.42;">
+          <strong>👀 Перевірка шапки перед друком / відправкою (ДСТУ 4163:2020):</strong> переконайтеся, що шапка розташована у 2 рівні колонки — <b>зліва: той, хто пише (Заявник)</b>, <b>справа: кому адресується (Суд / Орган)</b>. За можливості перевірте вигляд документа на комп’ютері або натисніть <b>«🏪 Інструкція для друкарні»</b>, щоб показати чи передати готову пам’ятку працівнику копіцентру.
         </div>
 
         <div class="planb-banner">
@@ -5150,31 +5195,28 @@ function generateDoc() {
   const attHtml = m.attLines.length ? `<p class="doc-p no-indent" style="margin-top:10pt;"><strong>Додатки (дистанційно через ЄСІТС / поштою з Ф.107):</strong></p><ol class="doc-list">${m.attLines.map(a => `<li>${esc(a)}</li>`).join('')}</ol>` : '';
 
   document.getElementById('printArea').innerHTML = `
-    <table class="doc-corner-tbl">
+    <table class="doc-canon-tbl" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; border-collapse:collapse; table-layout:fixed; margin-bottom:14pt;">
+      <colgroup><col style="width:48%;"><col style="width:4%;"><col style="width:48%;"></colgroup>
       <tr>
-        <td class="corner-spacer"></td>
-        <td class="corner-body">
-          <div class="doc-corner-block">
-            <strong>До ${esc(m.court)}</strong><br>
-            ${esc(m.courtAddr)}
-          </div>
-          <div class="doc-corner-block">
-            <strong>${esc(m.role)}:</strong><br>
-            <strong>${esc(m.pibUp)}</strong><br>
-            Дата народження: ${esc(m.dob)}<br>
-            РНОКПП / УНЗР: ${esc(m.rnokpp)}<br>
-            Паспорт: ${esc(m.pass)}<br>
-            Адреса для кореспонденції: ${esc(m.addrCorr)}${addrRegHtml}<br>
-            Контакти: ${esc(m.contacts)}<br>
-            Електронний кабінет ЄСІТС: ${esc(m.ecab)}
-          </div>
-          <div class="doc-corner-block">
-            <strong>${esc(m.otherLabel)}</strong><br>
-            ${esc(m.otherName)}<br>
-            ${esc(m.otherMeta)}${firstCourtHtml}<br>
-            <strong>${esc(m.caseNo)}</strong><br>
-            ${esc(m.feeLine)}
-          </div>
+        <td width="48%" valign="top" style="width:48%; vertical-align:top; text-align:left; padding:0 6pt 0 0; border:none; word-wrap:break-word;">
+          <strong>${esc(m.role)}:</strong><br>
+          <strong>${esc(m.pibUp)}</strong><br>
+          Дата народження: ${esc(m.dob)}<br>
+          РНОКПП / УНЗР: ${esc(m.rnokpp)}<br>
+          Паспорт: ${esc(m.pass)}<br>
+          Адреса для кореспонденції: ${esc(m.addrCorr)}${addrRegHtml}<br>
+          Контакти: ${esc(m.contacts)}<br>
+          Електронний кабінет ЄСІТС: ${esc(m.ecab)}
+        </td>
+        <td width="4%" valign="top" style="width:4%; border:none; padding:0;">&nbsp;</td>
+        <td width="48%" valign="top" style="width:48%; vertical-align:top; text-align:left; padding:0 0 0 8pt; border:none; border-left:1px solid #cbd5e1; word-wrap:break-word;">
+          <strong>До ${esc(m.court)}</strong><br>
+          ${esc(m.courtAddr)}<br><br>
+          <strong>${esc(m.otherLabel)}</strong><br>
+          ${esc(m.otherName)}<br>
+          ${esc(m.otherMeta)}${firstCourtHtml}<br>
+          <strong>${esc(m.caseNo)}</strong><br>
+          ${esc(m.feeLine)}
         </td>
       </tr>
     </table>
@@ -5235,6 +5277,8 @@ function downloadDocWord() {
   const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>
 @page Section1 { size: 210mm 297mm; margin: 20mm 10mm 20mm 30mm; }
 div.Section1 { page: Section1; font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.4; color: #000; }
+.doc-canon-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 10.5pt; line-height: 1.32; }
+.doc-canon-tbl td { vertical-align: top; word-wrap: break-word; }
 .doc-corner-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 11pt; line-height: 1.32; }
 .doc-corner-tbl td { border: none; padding: 0; vertical-align: top; }
 .doc-corner-tbl td.corner-spacer { width: 42%; }
@@ -9684,7 +9728,9 @@ function printCleanDoc() {
     titleTxt.replace(/</g, '&lt;') + '</title><style>' +
     '@page { size: A4; margin: 20mm 10mm 20mm 30mm; }' +
     'html, body { margin: 0; padding: 0; background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.4; }' +
-    '.doc-corner-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 11pt; line-height: 1.32; }' +
+    '.doc-canon-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 10.5pt; line-height: 1.32; }
+.doc-canon-tbl td { vertical-align: top; word-wrap: break-word; }
+.doc-corner-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 11pt; line-height: 1.32; }' +
     '.doc-corner-tbl td { border: none; padding: 0; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }' +
     '.doc-corner-tbl td.corner-spacer { width: 42%; }' +
     '.doc-corner-tbl td.corner-body { width: 58%; text-align: left; }' +
@@ -9773,6 +9819,76 @@ function fitA4SheetToMobile() {
   }
   window.addEventListener('resize', () => setTimeout(fitA4SheetToMobile, 80));
 })();
+
+function openPrintShopGuide() {
+  const modal = document.getElementById('prompterModal');
+  if (!modal) return;
+  document.getElementById('modalTitle').textContent = '🏪 Інструкція для друкарні / копіцентру (ДСТУ 4163:2020)';
+  document.getElementById('modalBody').innerHTML = `
+    <div style="font-size:0.88rem; line-height:1.5;">
+      <p style="margin-top:0;">Покажіть цей екран працівнику копіцентру або завантажте окремий супровідний файл-інструкцію (.doc / .txt), щоб документ роздрукували ідеально рівно:</p>
+      <div style="background:#f8fafc; border:1.5px solid #93c5fd; border-radius:10px; padding:11px 13px; margin-bottom:10px;">
+        <strong>ПАМ’ЯТКА ДЛЯ ДРУКУ ОФІЦІЙНОГО ДОКУМЕНТА (ДСТУ 4163:2020):</strong>
+        <ol style="margin:6px 0 0 18px; padding:0;">
+          <li><b>Формат паперу:</b> А4 (210 × 297 мм), орієнтація книжкова, друк чорно-білий.</li>
+          <li><b>Поля сторінки:</b> ліве — <b>30 мм</b> (для підшивання в справу), праве — <b>10 мм</b>, верхнє та нижнє — <b>20 мм</b>.</li>
+          <li><b>Шрифт:</b> Times New Roman, 12–14 pt, інтервал 1,15–1,5.</li>
+          <li><b>Шапка документа (КРИТИЧНО):</b> має бути у <b>2 рівні колонки (50% / 50%)</b> на одному рівні: <b>ЗЛІВА — Заявник (хто пише)</b>, <b>СПРАВА — Адресат (Суд / Орган / Інша сторона)</b>. Перевірте, щоб колонки не з’їхали одна під одну.</li>
+          <li><b>Кількість примірників:</b> друкувати у <b>2 однакових примірниках</b> (№1 — для подання, №2 — для заявника під штамп вхідного номера).</li>
+        </ol>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sm btn-primary" onclick="downloadPrintShopGuideDoc()">📄 Завантажити інструкцію (.DOC) для друкарні</button>
+        <button type="button" class="btn btn-sm btn-accent" onclick="copyPrintShopGuide()">📋 Скопіювати текст інструкції</button>
+      </div>
+    </div>`;
+  modal.classList.add('open');
+}
+
+function getPrintShopGuideText() {
+  return `ІНСТРУКЦІЯ ДЛЯ ДРУКАРНІ / КОПІЦЕНТРУ (ДСТУ 4163:2020)
+
+Просимо перевірити оформлення файлу заяви перед друком:
+1. Формат паперу: А4 (210 x 297 мм), книжкова орієнтація, чорно-білий друк.
+2. Поля сторінки: ліве — 30 мм (для підшивання), праве — 10 мм, верхнє та нижнє — 20 мм.
+3. Шрифт: Times New Roman, 12–14 pt, вирівнювання основного тексту — по ширині, абзацний відступ — 1,25 см.
+4. ШАПКА ДОКУМЕНТА (перевірити обов'язково!):
+   - ЗЛІВА (48% ширини) — реквізити Заявника (хто пише).
+   - СПРАВА (48% ширини) — реквізити Адресата (Суд / Орган / Інша сторона / № справи).
+   - Обидві колонки мають стояти поруч на одному горизонтальному рівні (не одна під одною).
+5. Підпис і дата внизу: дата зліва, рядок підпису та Ім'я ПРІЗВИЩЕ справа.
+6. Кількість: роздрукувати у 2 однакових примірниках.`;
+}
+
+function copyPrintShopGuide() {
+  if (typeof fallbackCopy === 'function') fallbackCopy(getPrintShopGuideText(), 'Інструкцію для друкарні скопійовано!');
+}
+
+function downloadPrintShopGuideDoc() {
+  const txt = getPrintShopGuideText().replace(/\n/g, '<br>');
+  const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>@page Section1{size:210mm 297mm;margin:20mm 15mm 20mm 20mm;}div.Section1{page:Section1;font-family:"Times New Roman",serif;font-size:13pt;line-height:1.45;color:#000;}</style></head><body><div class="Section1">${txt}</div></body></html>`;
+  const blob = new Blob(['\uFEFF', wordHtml], { type: 'application/msword' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Instruktsiya_dlya_drukarni_DSTU.doc';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  if (typeof showToast === 'function') showToast('Інструкцію для друкарні (.DOC) завантажено!');
+}
+
+
+function openAnchorCalm() {
+  openBranch('br-tools', document.getElementById('btn-br-tools'), true);
+  openToolTab('tab-sectors', document.getElementById('btn-tab-sectors'));
+  const btn = document.getElementById('btn-sec-recovery');
+  openSub('sectorBox', 'sec-recovery', btn);
+  setTimeout(() => {
+    const el = document.getElementById('sec-recovery');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+}
+
 </script>
 
 </body>
