@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вітрина Живих Проєктів — Точка Опори</title>
+  <style>
+    :root {
+      --bg: #121417;
+      --surface: #1b1e24;
+      --surface-2: #22262e;
+      --border: #2c313c;
+      --text: #eceef2;
+      --muted: #98a0b0;
+      --accent: #e09f3e;
+      --accent-soft: rgba(224, 159, 62, 0.14);
+      --ok: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 14px 12px 64px;
+    }
+    body.big-ui { font-size: 1.16rem; }
+    .container { max-width: 760px; margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+    }
+    .nav-pill {
+      color: var(--text); text-decoration: none;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 99px; font-size: 0.9em; font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-pill:hover { border-color: var(--accent); }
+    .nav-pill.accent {
+      background: var(--accent); color: #121417; border-color: var(--accent);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5em; }
+    .lead { margin: 0 0 18px; color: var(--muted); font-size: 0.96em; }
+
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 8px; margin-bottom: 18px;
+    }
+    body.big-ui .cat-grid { grid-template-columns: 1fr 1fr; }
+    .cat-btn {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 10px; cursor: pointer; text-align: left;
+      display: flex; flex-direction: column; gap: 2px; transition: 0.15s;
+    }
+    .cat-btn:hover { background: var(--surface-2); }
+    .cat-btn.active {
+      border-color: var(--accent); background: var(--accent-soft);
+    }
+    .cat-btn strong { font-size: 0.93em; }
+    .cat-btn small { font-size: 0.78em; color: var(--muted); }
+
+    .panel {
+      display: none; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; padding: 18px 16px;
+    }
+    .panel.active { display: block; }
+    .panel-tag {
+      display: inline-block; background: var(--accent-soft); color: var(--accent);
+      font-size: 0.8em; font-weight: 600; padding: 3px 10px; border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    h2 { margin: 0 0 6px; font-size: 1.25em; }
+    .sub { color: var(--muted); font-size: 0.92em; margin: 0 0 16px; }
+
+    label { display: block; font-size: 0.9em; margin: 12px 0 6px; color: var(--muted); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; }
+    .val-tag { color: var(--accent); font-weight: 700; }
+
+    .card-box {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; margin-top: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 480px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .metric strong { display: block; font-size: 1.25em; color: var(--accent); }
+    .metric span { font-size: 0.84em; color: var(--muted); }
+
+    .btn-act {
+      display: inline-block; width: 100%; text-align: center;
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); padding: 12px 14px;
+      border-radius: 10px; margin-top: 8px; cursor: pointer;
+      font-size: 0.95em; font-weight: 600;
+    }
+    .btn-act:hover { border-color: var(--accent); }
+    .btn-act.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .btn-act.ok { border-color: var(--ok); color: var(--ok); }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 12px; border-radius: 12px; margin-bottom: 8px; cursor: pointer;
+      color: var(--text);
+    }
+    .check-item input { width: 20px; height: 20px; accent-color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+
+    .letter-view {
+      background: var(--bg); border-left: 3px solid var(--accent);
+      padding: 14px; border-radius: 8px; margin-top: 12px;
+      font-size: 0.96em;
+    }
+
+    .use-template-btn {
+      display: block; width: 100%; text-align: center;
+      background: var(--accent); color: #121417; border: none;
+      padding: 14px; border-radius: 12px; margin-top: 18px;
+      font-weight: 700; font-size: 1em; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="tochka_opory.html" class="nav-pill">← Єдиний Щит</a>
+      <button type="button" class="nav-pill" id="bigBtn">👁 1 рука / Шрифт</button>
+      <a href="maysternya_tvortsya.html" class="nav-pill accent">🔥 Майстерня</a>
+    </div>
+
+    <h1>✨ Вітрина Живих Проєктів</h1>
+    <p class="lead">Поклацай приклади нижче. Якщо якийсь відгукнувся — натисни <strong>«Взяти цей шаблон за основу»</strong>, щоб переробити його під себе в Майстерні Творця.</p>
+
+    <div class="cat-grid" id="catGrid">
+      <button type="button" class="cat-btn active" data-tab="humor">
+        <strong>🔥 Мангал на взвод</strong>
+        <small>Гумор та компанія</small>
+      </button>
+      <button type="button" class="cat-btn" data-tab="capsule">
+        <strong>⏳ Капсула часу</strong>
+        <small>Листи дитині в майбутнє</small>
+      </button>
+      <button type="button" class="cat-btn" data-tab="craft">
+        <strong>🛠 Майстерня / Авто</strong>
+        <small>Експертиза та ремесло</small>
+      </button>
+      <button type="button" class="cat-btn" data-tab="fishing">
+        <strong>🎣 Тиха риболовля</strong>
+        <small>Перезавантаження і спокій</small>
+      </button>
+      <button type="button" class="cat-btn" data-tab="quest">
+        <strong>👶 Квест від тата</strong>
+        <small>Гра з дитиною на відстані</small>
+      </button>
+      <button type="button" class="cat-btn" data-tab="garage">
+        <strong>💡 Справа з гаража</strong>
+        <small>План власного доходу</small>
+      </button>
+      <button type="button" class="cat-btn" data-tab="family">
+        <strong>💛 Без зайвих слів</strong>
+        <small>Повідомлення рідним</small>
+      </button>
+      <button type="button" class="cat-btn" data-tab="brother">
+        <strong>🤝 Шпаргалка ВЛК</strong>
+        <small>Допомога побратиму</small>
+      </button>
+    </div>
+
+    <!-- 1. ШАШЛИК -->
+    <div class="panel active" id="tab-humor">
+      <span class="panel-tag">Для настрою в палаті</span>
+      <h2>Калькулятор ідеального шашлику</h2>
+      <p class="sub">Розрахунок м'яса, цибулі, вугілля та соусу на компанію.</p>
+
+      <label>Скільки людей за столом: <span class="val-tag" id="bbqPeopleVal">6 осіб</span></label>
+      <input type="range" id="bbqPeople" min="2" max="25" value="6">
+
+      <label>Рівень апетиту:</label>
+      <div class="grid-3">
+        <button type="button" class="btn-act bbq-mode" data-mult="0.35">Спокійний (350 г)</button>
+        <button type="button" class="btn-act bbq-mode selected" data-mult="0.5">Після шпиталю (500 г)</button>
+        <button type="button" class="btn-act bbq-mode" data-mult="0.7">Вовчий (700 г)</button>
+      </div>
+
+      <div class="card-box">
+        <div class="grid-2">
+          <div class="metric"><strong id="bbqMeat">3.0 кг</strong><span>Свіжого м'яса (ошийок)</span></div>
+          <div class="metric"><strong id="bbqOnion">1.2 кг</strong><span>Цибулі для маринаду</span></div>
+          <div class="metric"><strong id="bbqWood">1 мішок</strong><span>Вугілля або сухих дров</span></div>
+          <div class="metric"><strong id="bbqSauce">0.6 л</strong><span>Томатного соусу</span></div>
+        </div>
+      </div>
+
+      <button type="button" class="use-template-btn" data-scenario="humor"
+        data-idea="Хочу зробити свій фірмовий калькулятор шашлику або польової кухні з моїм улюбленим рецептом маринаду."
+        data-detail="Додати таймер перевертання шампурів та дружні поради від шефа.">
+        ✨ Взяти цей шаблон за основу
+      </button>
+    </div>
+
+    <!-- 2. КАПСУЛА ЧАСУ -->
+    <div class="panel" id="tab-capsule">
+      <span class="panel-tag">Сенс і батьківство</span>
+      <h2>Сімейна капсула часу</h2>
+      <p class="sub">Три листи з твоїми правилами життя, які дитина відкриє у важливі роки.</p>
+
+      <div class="grid-3">
+        <button type="button" class="btn-act cap-btn selected" data-age="10">🎈 На 10 років</button>
+        <button type="button" class="btn-act cap-btn" data-age="14">🧭 На 14 років</button>
+        <button type="button" class="btn-act cap-btn" data-age="18">🦅 На 18 років</button>
+      </div>
+
+      <div class="letter-view" id="capsuleLetter"></div>
+
+      <button type="button" class="use-template-btn" data-scenario="capsule"
+        data-idea="Сімейна капсула часу з моїми листами для дитини на 10, 14 та 18 років про дружбу, вибір справи та підтримку родини."
+        data-detail="Вписати ім'я дитини та теплі сімейні спогади.">
+        ✨ Взяти цей шаблон за основу
+      </button>
+    </div>
+
+    <!-- 3. АВТО / РЕМЕСЛО -->
+    <div class="panel" id="tab-craft">
+      <span class="panel-tag">Професійна гордість</span>
+      <h2>Чек-лист автомеханіка: огляд авто перед купівлею</h2>
+      <p class="sub">Перетвори власну професію на зручний мобільний довідник.</p>
+
+      <label class="check-item"><input type="checkbox" class="car-chk"> <span><strong>Холодний запуск:</strong> двигун працює рівно без сизого диму та стукоту.</span></label>
+      <label class="check-item"><input type="checkbox" class="car-chk"> <span><strong>Болти крил і капота:</strong> заводська фарба на гранях не зірвана.</span></label>
+      <label class="check-item"><input type="checkbox" class="car-chk"> <span><strong>Рідини під капотом:</strong> у бачку немає масляних плям чи запаху вихлопу.</span></label>
+      <label class="check-item"><input type="checkbox" class="car-chk"> <span><strong>Коробка передач:</strong> плавне перемикання без поштовхів.</span></label>
+
+      <p id="carStatus" style="color:var(--accent); font-weight:600; margin-top:10px;">Перевірено пунктів: 0 із 4</p>
+
+      <button type="button" class="use-template-btn" data-scenario="craft"
+        data-idea="Хочу створити покроковий чек-лист та калькулятор зі своєї професії для новачків."
+        data-detail="Зрозумілою мовою, з головними секретами досвідченого майстра.">
+        ✨ Взяти цей шаблон за основу
+      </button>
+    </div>
+
+    <!-- 4. ТИХА РИБОЛОВЛЯ -->
+    <div class="panel" id="tab-fishing">
+      <span class="panel-tag">Спокій без тиску</span>
+      <h2>Ранковий берег: підбір снасті та прикормки</h2>
+      <p class="sub">Спокійний планувальник виїзду на воду, коли хочеться тиші й поплавка.</p>
+
+      <label>Кого плануємо ловити:</label>
+      <div class="grid-3">
+        <button type="button" class="btn-act fish-btn selected" data-fish="karas">Карась / Линок</button>
+        <button type="button" class="btn-act fish-btn" data-fish="korop">Короп / Сазан</button>
+        <button type="button" class="btn-act fish-btn" data-fish="shchuka">Щука / Окунь</button>
+      </div>
+
+      <div class="card-box" id="fishAdvice"></div>
+
+      <button type="button" class="use-template-btn" data-scenario="plan30"
+        data-idea="Мій особистий гід для ранкової риболовлі: список снастей, наживок та улюблених місць для відпочинку біля води."
+        data-detail="Спокійний інтерфейс без поспіху, із чек-листом зборів рюкзака.">
+        ✨ Взяти цей шаблон за основу
+      </button>
+    </div>
+
+    <!-- 5. КВЕСТ ДИТИНІ -->
+    <div class="panel" id="tab-quest">
+      <span class="panel-tag">Теплий контакт із дитиною</span>
+      <h2>Домашній квест «Скарб від тата»</h2>
+      <p class="sub">Надішли таке посилання дитині в месенджер — нехай пройде твої загадки вдома.</p>
+
+      <div class="card-box">
+        <strong>Крок 1. Загадка на кухні:</strong>
+        <p style="margin:6px 0; color:var(--muted);">«Я стою на кухні, всередині в мене зима навіть у липні. Де шукати записку?»</p>
+        <button type="button" class="btn-act q-opt" data-ok="0">Під подушкою</button>
+        <button type="button" class="btn-act q-opt" data-ok="1">На дверцятах холодильника</button>
+      </div>
+
+      <div class="card-box">
+        <strong>Крок 2. Головний секрет сили:</strong>
+        <p style="margin:6px 0; color:var(--muted);">«Що допомагає подолати будь-яку складну задачу?»</p>
+        <button type="button" class="btn-act q-opt" data-ok="1">Спокій і крок за кроком</button>
+        <button type="button" class="btn-act q-opt" data-ok="0">Поспіх без плану</button>
+      </div>
+
+      <p id="questMsg" style="color:var(--ok); font-weight:600; min-height:1.4em; margin-top:10px;"></p>
+
+      <button type="button" class="use-template-btn" data-scenario="kid"
+        data-idea="Домашній квест пошуку скарбів із 5 загадок по квартирі, де в кінці дитину чекає маленький сюрприз від тата."
+        data-detail="Іменне привітання у фіналі та теплі підказки на кожному кроці.">
+        ✨ Взяти цей шаблон за основу
+      </button>
+    </div>
+
+    <!-- 6. СПРАВА З ГАРАЖА -->
+    <div class="panel" id="tab-garage">
+      <span class="panel-tag">Погляд у майбутнє</span>
+      <h2>Калькулятор міні-майстерні</h2>
+      <p class="sub">Прикинь, скільки може приносити спокійна робота руками у власному темпі.</p>
+
+      <label>Замовлень на тиждень: <span class="val-tag" id="ordVal">12 замовлень</span></label>
+      <input type="range" id="ordRange" min="5" max="40" value="12">
+
+      <label>Середній чек за роботу: <span class="val-tag" id="priceVal">350 грн</span></label>
+      <input type="range" id="priceRange" min="150" max="1000" step="50" value="350">
+
+      <div class="card-box">
+        <div class="grid-2">
+          <div class="metric"><strong id="weekInc">4 200 грн</strong><span>Виручка за тиждень</span></div>
+          <div class="metric"><strong id="monthInc">16 800 грн</strong><span>Орієнтовно за місяць</span></div>
+        </div>
+      </div>
+
+      <button type="button" class="use-template-btn" data-scenario="garage"
+        data-idea="Калькулятор запуску власної невеликої майстерні: список стартового інструменту, витрати та окупність."
+        data-detail="Без складних формул, для поступового старту у своєму темпі.">
+        ✨ Взяти цей шаблон за основу
+      </button>
+    </div>
+
+    <!-- 7. ПЕРЕКЛАДАЧ ДЛЯ РІДНИХ -->
+    <div class="panel" id="tab-family">
+      <span class="panel-tag">Коли бракує слів</span>
+      <h2>Листівка-пояснення для близьких</h2>
+      <p class="sub">Натисни на стан, щоб побачити, як спокійно й з гідністю передати його родині.</p>
+
+      <div class="grid-3">
+        <button type="button" class="btn-act fam-btn selected" data-msg="silence">🤫 Потрібна тиша</button>
+        <button type="button" class="btn-act fam-btn" data-msg="noise">⚡ Реакція на шум</button>
+        <button type="button" class="btn-act fam-btn" data-msg="visit">🏡 Про візит</button>
+      </div>
+
+      <div class="letter-view" id="famText"></div>
+
+      <button type="button" class="use-template-btn" data-scenario="family"
+        data-idea="Особиста спокійна листівка для моєї родини, яка пояснює мій теперішній ритм, потребу в тиші та як мене найкраще підтримати."
+        data-detail="Теплий тон із гідністю, з кнопкою «Обіймаю, я поруч».">
+        ✨ Взяти цей шаблон за основу
+      </button>
+    </div>
+
+    <!-- 8. ПАМ'ЯТКА ПОБРАТИМУ -->
+    <div class="panel" id="tab-brother">
+      <span class="panel-tag">Підтримка своїх</span>
+      <h2>Шпаргалка побратиму на ВЛК</h2>
+      <p class="sub">Передай свій досвід тим, хто тільки потрапив у палату.</p>
+
+      <label class="check-item"><input type="checkbox" class="v-chk"> <span>Зробити 2 копії паспорта, ІПН та УБД заздалегідь.</span></label>
+      <label class="check-item"><input type="checkbox" class="v-chk"> <span>Перевірити мокрі печатки на всіх виписках зі шпиталю.</span></label>
+      <label class="check-item"><input type="checkbox" class="v-chk"> <span>Сфотографувати кожен папірець в окрему папку на телефоні.</span></label>
+      <label class="check-item"><input type="checkbox" class="v-chk"> <span>Записати всі скарги на здоров'я на аркуші перед оглядом.</span></label>
+
+      <p id="chkProgress" style="color:var(--accent); font-weight:600; margin-top:10px;">Відмічено: 0 із 4</p>
+
+      <button type="button" class="use-template-btn" data-scenario="brother"
+        data-idea="Коротка практична пам'ятка для побратимів у шпиталі: які документи зібрати, на що звернути увагу на ВЛК та контакти підтримки."
+        data-detail="З великими чекбоксами, щоб зручно відмічати однією рукою.">
+        ✨ Взяти цей шаблон за основу
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      document.getElementById('bigBtn').addEventListener('click', () => {
+        document.body.classList.toggle('big-ui');
+      });
+
+      document.querySelectorAll('#catGrid .cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#catGrid .cat-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        });
+      });
+
+      // Перенесення шаблону у Майстерню Творця
+      document.querySelectorAll('.use-template-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const payload = {
+            scenario: btn.dataset.scenario,
+            idea: btn.dataset.idea,
+            detail: btn.dataset.detail
+          };
+          localStorage.setItem('to_prefill_template', JSON.stringify(payload));
+          window.location.href = 'maysternya_tvortsya.html';
+        });
+      });
+
+      // 1. Шашлик
+      const bbqPeople = document.getElementById('bbqPeople');
+      let bbqMult = 0.5;
+      function updateBbq() {
+        const p = Number(bbqPeople.value);
+        document.getElementById('bbqPeopleVal').textContent = p + ' осіб';
+        const meat = (p * bbqMult).toFixed(1);
+        document.getElementById('bbqMeat').textContent = meat + ' кг';
+        document.getElementById('bbqOnion').textContent = (meat * 0.4).toFixed(1) + ' кг';
+        document.getElementById('bbqWood').textContent = p <= 8 ? '1 мішок (3 кг)' : '2 мішки (6 кг)';
+        document.getElementById('bbqSauce').textContent = (p * 0.1).toFixed(1) + ' л';
+      }
+      bbqPeople.addEventListener('input', updateBbq);
+      document.querySelectorAll('.bbq-mode').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.bbq-mode').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected');
+          bbqMult = Number(b.dataset.mult);
+          updateBbq();
+        });
+      });
+      updateBbq();
+
+      // 2. Капсула часу
+      const LETTERS = {
+        10: '«Тобі вже десять! Найголовніше зараз — не бійся помилятися, коли вчишся чомусь новому. Кожен майстер колись тримав інструмент уперше. Я завжди на твоєму боці.»',
+        14: '«У чотирнадцять здається, що весь світ вимагає від тебе швидких рішень. Не поспішай. Обирай друзів за вчинками, а не за гучними словами, і завжди бережи свою гідність.»',
+        18: '«Ти доросла людина. Пам’ятай: ти маєш право на власний шлях, на помилки і на паузу, коли важко. Двері нашого дому завжди відкриті для тебе. Пишаюся тобою.»'
+      };
+      const capBox = document.getElementById('capsuleLetter');
+      capBox.textContent = LETTERS[10];
+      document.querySelectorAll('.cap-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.cap-btn').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected');
+          capBox.textContent = LETTERS[b.dataset.age];
+        });
+      });
+
+      // 3. Авто
+      const carChks = document.querySelectorAll('.car-chk');
+      carChks.forEach(c => {
+        c.addEventListener('change', () => {
+          const done = Array.from(carChks).filter(x => x.checked).length;
+          document.getElementById('carStatus').textContent = `Перевірено пунктів: ${done} із ${carChks.length}`;
+        });
+      });
+
+      // 4. Риболовля
+      const FISH = {
+        karas: '<strong>Снасть:</strong> легка махова вудка 5 м, поплавок 1.5 г, гачок №12.<br><strong>Наживка:</strong> часниковий пуфік, черв’як або мастирка. Найкращий кльов — на світанку в тихому вікні біля очерету.',
+        korop: '<strong>Снасть:</strong> фідер або коропове вудлище, волосінь 0.28 мм, флет-годівниця.<br><strong>Наживка:</strong> кукурудза, бойли (слива або полуниця). Головне — тиша на березі й терпіння.',
+        shchuka: '<strong>Снасть:</strong> спінінг із тестом 5–20 г, сталевий або флюорокарбоновий повідець.<br><strong>Приманка:</strong> силіконова рибка 3–4 дюйми або коливалка. Проводка повільна, з паузами біля дна.'
+      };
+      const fishBox = document.getElementById('fishAdvice');
+      fishBox.innerHTML = FISH.karas;
+      document.querySelectorAll('.fish-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.fish-btn').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected');
+          fishBox.innerHTML = FISH[b.dataset.fish];
+        });
+      });
+
+      // 5. Квест
+      let solved = 0;
+      document.querySelectorAll('.q-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.ok === '1') {
+            if (!btn.classList.contains('ok')) {
+              btn.classList.add('ok');
+              solved++;
+            }
+            document.getElementById('questMsg').textContent = solved >= 2
+              ? '🏆 Квест пройдено! Ти молодець, пишаюся тобою!'
+              : '✅ Вірно! Відповідай на наступне питання.';
+          } else {
+            document.getElementById('questMsg').textContent = '🤔 Спробуй інший варіант — ти поруч!';
+          }
+        });
+      });
+
+      // 6. Гараж
+      const ordR = document.getElementById('ordRange');
+      const priceR = document.getElementById('priceRange');
+      function updateBiz() {
+        const o = Number(ordR.value);
+        const p = Number(priceR.value);
+        document.getElementById('ordVal').textContent = o + ' замовлень';
+        document.getElementById('priceVal').textContent = p + ' грн';
+        const w = o * p;
+        document.getElementById('weekInc').textContent = w.toLocaleString('uk-UA') + ' грн';
+        document.getElementById('monthInc').textContent = (w * 4).toLocaleString('uk-UA') + ' грн';
+      }
+      ordR.addEventListener('input', updateBiz);
+      priceR.addEventListener('input', updateBiz);
+      updateBiz();
+
+      // 7. Рідні
+      const FAM = {
+        silence: '«Рідні, сьогодні мені потрібно трохи побути в тиші, щоб відновити сили. Це не означає, що щось сталось чи я ображений — я вас дуже люблю, просто зараз відпочиваю.»',
+        noise: '«Якщо я різко реагую на грюкіт дверей чи гучний звук — не лякайтеся і не ображайтесь. Це просто звичка нервової системи, вона поступово заспокоїться.»',
+        visit: '«Буду радий вас бачити! Прошу лише про одне: без сліз і важких розпитувань про лікування. Розкажіть краще, що нового вдома і як ваші справи.»'
+      };
+      const famBox = document.getElementById('famText');
+      famBox.textContent = FAM.silence;
+      document.querySelectorAll('.fam-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('.fam-btn').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected');
+          famBox.textContent = FAM[b.dataset.msg];
+        });
+      });
+
+      // 8. ВЛК
+      const vChks = document.querySelectorAll('.v-chk');
+      vChks.forEach(c => {
+        c.addEventListener('change', () => {
+          const done = Array.from(vChks).filter(x => x.checked).length;
+          document.getElementById('chkProgress').textContent = `Відмічено: ${done} із ${vChks.length}`;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

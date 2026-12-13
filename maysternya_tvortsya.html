@@ -19,336 +19,160 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
       padding: 14px 12px 48px;
-      transition: font-size 0.2s ease;
     }
-    body.is-big {
-      font-size: 1.18rem;
-    }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
+    body.is-big { font-size: 1.18rem; }
+    .container { max-width: 720px; margin: 0 auto; }
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
     }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text);
-      text-decoration: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 99px;
-      font-size: 0.9em;
-      font-weight: 600;
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--text); text-decoration: none;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 8px 13px; border-radius: 99px; font-size: 0.88em; font-weight: 600;
+      cursor: pointer;
     }
-    .back-link:hover { border-color: var(--accent); }
-    .top-tools {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .nav-pill:hover { border-color: var(--accent); }
+    .nav-pill.active { border-color: var(--accent); color: var(--accent); }
     .badge {
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 7px 12px;
-      border-radius: 99px;
-      font-size: 0.86em;
-      font-weight: 600;
+      background: var(--accent-soft); color: var(--accent);
+      padding: 7px 12px; border-radius: 99px; font-size: 0.85em; font-weight: 600;
     }
-    .chip-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 99px;
-      font-size: 0.86em;
-      cursor: pointer;
-    }
-    .chip-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .hero {
-      margin-bottom: 20px;
-    }
-    .hero h1 {
-      margin: 0 0 6px;
-      font-size: 1.55em;
-      font-weight: 700;
-    }
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.96em;
-    }
+    .hero { margin-bottom: 18px; }
+    .hero h1 { margin: 0 0 6px; font-size: 1.5em; font-weight: 700; }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.95em; }
     .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px; margin-bottom: 18px;
     }
-    body.is-big .grid {
-      grid-template-columns: 1fr;
-    }
+    body.is-big .grid { grid-template-columns: 1fr; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 13px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transition: border-color 0.15s, background 0.15s;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); border-radius: 14px; padding: 13px;
+      text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; gap: 4px;
     }
     .card:hover { background: var(--surface-hover); }
-    .card.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .card-ic { font-size: 1.35em; }
-    .card strong { font-size: 0.96em; }
+    .card.active { border-color: var(--accent); background: var(--accent-soft); }
+    .card-ic { font-size: 1.3em; }
+    .card strong { font-size: 0.95em; }
     .card small { color: var(--muted); font-size: 0.82em; }
 
     .tags-box {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; gap: 8px;
     }
     .tags-box[hidden] { display: none; }
-    .tags-hint {
-      width: 100%;
-      font-size: 0.85em;
-      color: var(--muted);
-    }
+    .tags-hint { width: 100%; font-size: 0.85em; color: var(--muted); }
     .tag-btn {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.88em;
-      text-align: left;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 12px; border-radius: 10px; cursor: pointer; font-size: 0.88em;
     }
-    .tag-btn:hover { border-color: var(--accent); }
-
     .studio {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px;
     }
     .field-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 0.94em;
-      font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 0.94em; font-weight: 600;
     }
     .demo-btn {
-      background: none;
-      border: none;
-      color: var(--accent);
-      cursor: pointer;
-      font-size: 0.92em;
-      padding: 4px 0;
-      text-decoration: underline;
+      background: none; border: none; color: var(--accent);
+      cursor: pointer; font-size: 0.92em; padding: 4px 0; text-decoration: underline;
     }
     textarea, input[type="text"] {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 1em;
-      font-family: inherit;
-      resize: vertical;
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; font-size: 1em; font-family: inherit; resize: vertical;
     }
-    textarea:focus, input[type="text"]:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    .mic-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
+    textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--accent); }
+    .mic-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
     .mic-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 11px 16px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.94em;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 11px 16px; border-radius: 12px; cursor: pointer; font-weight: 600;
     }
     .mic-btn.recording {
-      border-color: var(--danger);
-      color: #ff8f8f;
-      background: rgba(224, 82, 82, 0.14);
+      border-color: var(--danger); color: #ff8f8f; background: rgba(224, 82, 82, 0.14);
     }
     .clear-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 0.88em;
-      padding: 8px;
+      background: none; border: none; color: var(--muted); cursor: pointer; padding: 8px;
     }
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 18px;
-    }
+    .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
     .primary-btn {
-      width: 100%;
-      background: var(--accent);
-      color: #121417;
-      border: none;
-      padding: 15px;
-      border-radius: 12px;
-      font-size: 1.05em;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; background: var(--accent); color: #121417; border: none;
+      padding: 15px; border-radius: 12px; font-size: 1.05em; font-weight: 700; cursor: pointer;
     }
-    .ai-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .sec-btn {
-      display: block;
-      text-align: center;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 12px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.94em;
+      display: block; text-align: center; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); padding: 12px; border-radius: 12px;
+      text-decoration: none; font-weight: 600; font-size: 0.94em;
     }
-    .sec-btn:hover { border-color: var(--accent); }
-    .status {
-      margin: 10px 0 0;
-      color: var(--accent);
-      font-size: 0.92em;
-      min-height: 1.3em;
-    }
-    details {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 0.93em;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    ol {
-      margin: 10px 0 0;
-      padding-left: 20px;
-    }
-    ol li { margin-bottom: 6px; }
-    code {
-      background: var(--bg);
-      padding: 2px 6px;
-      border-radius: 6px;
-      color: var(--accent);
-    }
+    .status { margin: 10px 0 0; color: var(--accent); font-size: 0.92em; min-height: 1.3em; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="topbar">
-      <a href="tochka_opory.html" class="back-link">← До Єдиного Щита</a>
-      <div class="top-tools">
-        <span class="badge" id="counterBadge">Створено: 0</span>
-        <button type="button" class="chip-btn" id="bigModeBtn">👁 1 рука / Великий шрифт</button>
-      </div>
+      <a href="tochka_opory.html" class="nav-pill">← Єдиний Щит</a>
+      <a href="pryklady_opory.html" class="nav-pill">✨ Живі приклади</a>
+      <button type="button" class="nav-pill" id="bigModeBtn">👁 1 рука</button>
+      <span class="badge" id="counterBadge">Створено: 0</span>
     </div>
 
     <header class="hero">
       <h1>🔥 Майстерня Творця</h1>
-      <p>Твій досвід, гумор і голос — єдине, що потрібно, щоб створити корисну річ для рідних, побратимів чи власної справи.</p>
+      <p>Надиктуй голосом або відредагуй готовий шаблон — і отримай завдання для створення власної сторінки за 2 хвилини.</p>
     </header>
 
-    <section class="grid" id="scenariosGrid" aria-label="Обери напрямок">
+    <section class="grid" id="scenariosGrid">
       <button type="button" class="card active" data-id="brother">
         <span class="card-ic">🤝</span>
         <strong>Пам'ятка побратиму</strong>
-        <small>Досвід лікування чи ВЛК для тих, хто щойно прибув</small>
+        <small>Досвід лікування чи ВЛК</small>
       </button>
       <button type="button" class="card" data-id="family">
         <span class="card-ic">💛</span>
         <strong>Перекладач для рідних</strong>
-        <small>Спокійно пояснити свій стан без важких розмов</small>
+        <small>Спокійно пояснити свій стан</small>
       </button>
       <button type="button" class="card" data-id="craft">
         <span class="card-ic">🛠</span>
         <strong>Секрети мого ремесла</strong>
-        <small>Калькулятор або гайд зі своєї мирної професії</small>
+        <small>Калькулятор або гайд майстра</small>
       </button>
       <button type="button" class="card" data-id="kid">
         <span class="card-ic">👶</span>
         <strong>Квест чи казка дитині</strong>
-        <small>Іменна гра на 5 хвилин із твоїми підказками</small>
+        <small>Іменна гра на 5 хвилин</small>
       </button>
       <button type="button" class="card" data-id="capsule">
         <span class="card-ic">⏳</span>
         <strong>Капсула часу</strong>
-        <small>Листи й поради дитині на 10, 14 та 18 років</small>
+        <small>Листи на 10, 14 та 18 років</small>
       </button>
       <button type="button" class="card" data-id="garage">
         <span class="card-ic">💡</span>
         <strong>Справа з гаража</strong>
-        <small>Розрахунок власної майстерні чи міні-бізнесу</small>
+        <small>Розрахунок міні-майстерні</small>
       </button>
       <button type="button" class="card" data-id="plan30">
         <span class="card-ic">🧭</span>
         <strong>Перші 30 днів після</strong>
-        <small>Спокійний план простих радощів після виписки</small>
+        <small>Спокійний план після виписки</small>
       </button>
       <button type="button" class="card" data-id="humor">
         <span class="card-ic">😄</span>
         <strong>Анти-нудьга для палати</strong>
-        <small>Симулятор риболовлі або калькулятор шашлику</small>
+        <small>Шашлик, риболовля, гумор</small>
       </button>
     </section>
 
@@ -361,8 +185,8 @@
 
     <main class="studio">
       <div class="field-header">
-        <label for="ideaInput">1. Про що розповімо?</label>
-        <button type="button" class="demo-btn" id="fillDemoBtn">✨ Підставити живий приклад</button>
+        <label for="ideaInput">1. Суть твого проєкту (можна змінити будь-яке слово):</label>
+        <button type="button" class="demo-btn" id="fillDemoBtn">✨ Підставити приклад</button>
       </div>
 
       <textarea id="ideaInput" rows="4" placeholder="Надиктуй голосом або напиши кількома словами свою ідею..."></textarea>
@@ -376,7 +200,7 @@
       </div>
 
       <div class="field-header" style="margin-top: 16px;">
-        <label for="detailInput">2. Для кого це або яка головна фішка? (необов'язково)</label>
+        <label for="detailInput">2. Деталі або для кого це (необов'язково):</label>
       </div>
       <input type="text" id="detailInput" placeholder="Наприклад: для сина Максима, 8 років / або щоб працювало без інтернету">
 
@@ -390,16 +214,6 @@
 
       <p class="status" id="statusText" aria-live="polite"></p>
     </main>
-
-    <details>
-      <summary>Як перетворити це на власний сайт чи файл за 2 хвилини (0 грн)</summary>
-      <ol>
-        <li><strong>Надиктуй ідею</strong> вище та натисни «Скопіювати завдання для ШІ».</li>
-        <li><strong>Встав у Gemini або ChatGPT</strong> — ШІ одразу напише готовий код сторінки.</li>
-        <li><strong>Найшвидший спосіб:</strong> збережи код у блокноті як <code>proekt.html</code> і перешли в Telegram рідним чи побратиму — відкриється одним дотиком.</li>
-        <li><strong>Постійне посилання:</strong> завантаж файл у свій репозиторій на GitHub Pages.</li>
-      </ol>
-    </details>
   </div>
 
   <script>
@@ -422,8 +236,8 @@
         },
         kid: {
           role: "інтерактивну міні-гру / квест у браузері для дитини від тата",
-          demoIdea: "Домашній квест пошуку скарбів із 5 загадок про космос і динозаврів, де кожна відгадка веде до наступної кімнати.",
-          demoDetail: "Для сина Артема, 7 років. У фіналі — тепле привітання від тата."
+          demoIdea: "Домашній квест пошуку скарбів із 5 загадок по квартирі, де кожна відгадка веде до наступної кімнати.",
+          demoDetail: "У фіналі — тепле привітання від тата."
         },
         capsule: {
           role: "цифрову капсулу часу — сторінку з листами та життєвими порадами дитині на майбутнє",
@@ -432,17 +246,17 @@
         },
         garage: {
           role: "простий бізнес-калькулятор та покроковий план запуску власної невеликої справи",
-          demoIdea: "Хочу відкрити невелику майстерню з ремонту та заточування садового й будівельного інструменту в гаражі.",
-          demoDetail: "Розрахунок стартового набору інструментів, окупності та перших кроків."
+          demoIdea: "Хочу відкрити невелику майстерню з ремонту та заточування інструменту в гаражі.",
+          demoDetail: "Розрахунок стартового набору інструментів та окупності."
         },
         plan30: {
           role: "спокійний інтерактивний трекер перших 30 днів після виписки без перевантаження",
           demoIdea: "Поїхати на ранкову риболовлю, полагодити хвіртку на дачі, сходити з родиною в парк і не поспішати.",
-          demoDetail: "М'який темп, без жорстких дедлайнів, з кнопкою «Зроблено з задоволенням»."
+          demoDetail: "М'який темп, без жорстких дедлайнів."
         },
         humor: {
-          role: "легкий гумористичний симулятор або калькулятор для підняття настрою в палаті",
-          demoIdea: "Калькулятор ідеального шашлику на компанію: скільки брати м'яса, цибулі, дров і соусу залежно від апетиту.",
+          role: "легкий гумористичний калькулятор або симулятор для підняття настрою в палаті",
+          demoIdea: "Калькулятор ідеального шашлику на компанію: скільки брати м'яса, цибулі, дров і соусу.",
           demoDetail: "Із добрим армійським гумором і точними грамами."
         }
       };
@@ -457,12 +271,31 @@
       let createdCount = Number(localStorage.getItem('to_creator_count') || 0);
       counterBadge.textContent = `Створено: ${createdCount}`;
 
+      function selectScenario(id) {
+        if (!SCENARIOS[id]) return;
+        activeId = id;
+        document.querySelectorAll('#scenariosGrid .card').forEach(c => {
+          c.classList.toggle('active', c.dataset.id === id);
+        });
+        quickTags.hidden = id !== 'family';
+      }
+
+      // Перевірка, чи прийшов користувач із кнопки «Взяти цей шаблон за основу»
+      const savedPrefill = localStorage.getItem('to_prefill_template');
+      if (savedPrefill) {
+        try {
+          const data = JSON.parse(savedPrefill);
+          selectScenario(data.scenario);
+          ideaInput.value = data.idea || '';
+          detailInput.value = data.detail || '';
+          statusText.textContent = '✨ Шаблон перенесено! Підправ деталі під себе або одразу копіюй завдання.';
+        } catch (e) {}
+        localStorage.removeItem('to_prefill_template');
+      }
+
       document.querySelectorAll('#scenariosGrid .card').forEach(card => {
         card.addEventListener('click', () => {
-          document.querySelectorAll('#scenariosGrid .card').forEach(c => c.classList.remove('active'));
-          card.classList.add('active');
-          activeId = card.dataset.id;
-          quickTags.hidden = activeId !== 'family';
+          selectScenario(card.dataset.id);
           statusText.textContent = '';
         });
       });
@@ -480,7 +313,7 @@
         const current = SCENARIOS[activeId];
         ideaInput.value = current.demoIdea;
         detailInput.value = current.demoDetail;
-        statusText.textContent = '✨ Приклад підставлено. Зміни під себе або натискай «Скопіювати».';
+        statusText.textContent = '✨ Приклад підставлено.';
       });
 
       document.getElementById('clearBtn').addEventListener('click', () => {
@@ -506,35 +339,27 @@
         let isRecording = false;
 
         micBtn.addEventListener('click', () => {
-          if (!isRecording) {
-            recognition.start();
-          } else {
-            recognition.stop();
-          }
+          if (!isRecording) recognition.start();
+          else recognition.stop();
         });
-
         recognition.onstart = () => {
           isRecording = true;
           micBtn.classList.add('recording');
           micLabel.textContent = 'Слухаю... натисни, щоб зупинити';
         };
-
-        recognition.onresult = (event) => {
-          const transcript = event.results[0][0].transcript;
-          ideaInput.value = (ideaInput.value + ' ' + transcript).trim();
+        recognition.onresult = (e) => {
+          ideaInput.value = (ideaInput.value + ' ' + e.results[0][0].transcript).trim();
         };
-
         recognition.onend = () => {
           isRecording = false;
           micBtn.classList.remove('recording');
           micLabel.textContent = 'Надиктувати голосом';
         };
-
         recognition.onerror = () => {
           isRecording = false;
           micBtn.classList.remove('recording');
           micLabel.textContent = 'Надиктувати голосом';
-          statusText.textContent = 'Мікрофон браузера недоступний — використай мікрофон на клавіатурі телефону.';
+          statusText.textContent = 'Мікрофон браузера недоступний — використай мікрофон на клавіатурі.';
         };
       } else {
         micBtn.style.display = 'none';
@@ -560,11 +385,11 @@
         try {
           await navigator.clipboard.writeText(promptText);
           createdCount += 1;
-          localStorage.setItem('to_creator_count', createdCount);
+          localStorage.setItem('to_creator_count', count = createdCount);
           counterBadge.textContent = `Створено: ${createdCount}`;
           statusText.textContent = '✅ Завдання скопійовано! Відкрий Gemini або ChatGPT нижче та натисни «Вставити».';
         } catch (e) {
-          statusText.textContent = '⚠️ Не вдалося скопіювати автоматично. Перевір дозволи буфера обміну.';
+          statusText.textContent = '⚠️ Не вдалося скопіювати автоматично.';
         }
       });
     })();
