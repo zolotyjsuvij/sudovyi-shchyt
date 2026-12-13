@@ -902,18 +902,6 @@
     background: #fff; border: 2px solid #0f766e; border-left: 6px solid #0f766e;
     border-radius: 12px; padding: 13px; margin: 10px 0; font-size: 0.96rem; font-weight: 600; line-height: 1.5;
   }
-<!-- ВИБІР СПОСОБУ ПОДАЧІ (ВІЛЬНИЙ ВИБІР БЕЗ НАВ'ЯЗУВАННЯ) -->
-<div class="card" id="deliveryMethodBox" style="border:1.5px solid #93c5fd; background:#f8fafc; padding:12px 14px; margin-top:12px;">
-  <div style="font-weight:800; font-size:0.93rem; color:var(--primary); margin-bottom:8px;">
-    🧭 Оберіть зручний для вас спосіб подачі (система підбере алгоритм):
-  </div>
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:7px;">
-    <button type="button" id="dm-post" class="btn btn-sm btn-outline" onclick="setDeliveryMethod('post')">📮 Укрпошта (Ф.107)</button>
-    <button type="button" id="dm-hand" class="btn btn-sm btn-outline" onclick="setDeliveryMethod('hand')">🏛️ Нарочно (Канцелярія)</button>
-    <button type="button" id="dm-ecab" class="btn btn-sm btn-outline" onclick="setDeliveryMethod('ecab')">💻 Електронний кабінет</button>
-  </div>
-  <div id="deliveryAlgoOut" style="margin-top:10px; font-size:0.85rem; line-height:1.5; background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:11px 13px;"></div>
-</div>
   .preflight-box {
     background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 11px;
     padding: 12px 14px; margin-top: 12px;
@@ -2286,6 +2274,18 @@
   <div id="deliveryAlgoOut" style="margin-top:10px; font-size:0.85rem; line-height:1.5; background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:11px 13px;"></div>
 </div>
         <!-- ОБОВ'ЯЗКОВИЙ ЧЕК-ЛИСТ ПЕРЕД ВІДПРАВКОЮ В СУД -->
+        <!-- ВИБІР СПОСОБУ ПОДАЧІ (ВІЛЬНИЙ ВИБІР БЕЗ НАВ'ЯЗУВАННЯ) -->
+<div class="card" id="deliveryMethodBox" style="border:1.5px solid #93c5fd; background:#f8fafc; padding:12px 14px; margin-top:12px; margin-bottom:10px;">
+  <div style="font-weight:800; font-size:0.93rem; color:var(--primary); margin-bottom:8px;">
+    🧭 Оберіть зручний для вас спосіб подачі (система підбере алгоритм):
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:7px;">
+    <button type="button" id="dm-post" class="btn btn-sm btn-primary" onclick="setDeliveryMethod('post')">📮 Укрпошта (Ф.107)</button>
+    <button type="button" id="dm-hand" class="btn btn-sm btn-outline" onclick="setDeliveryMethod('hand')">🏛️ Нарочно (Канцелярія)</button>
+    <button type="button" id="dm-ecab" class="btn btn-sm btn-outline" onclick="setDeliveryMethod('ecab')">💻 Електронний кабінет</button>
+  </div>
+  <div id="deliveryAlgoOut" style="margin-top:10px; font-size:0.85rem; line-height:1.5; background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:11px 13px;"></div>
+</div>
         <div class="preflight-box" id="preflightChecklist">
           <h4>✅ Міні-перевірка ПЕРЕД відправкою в суд (5 речей, через які найчастіше залишають «без руху»):</h4>
           <label class="preflight-chk"><input type="checkbox"><span><strong>1. Інша сторона в ЄСІТС:</strong> якщо подаю через «Електронний суд» — <b>чи додав(ла) я іншу сторону</b> (позивача / відповідача / третю особу) на етапі «Учасники справи»?</span></label>
