@@ -1029,6 +1029,7 @@
   </div>
   <nav class="hdr-quick-nav" aria-label="Швидкий доступ до модулів підтримки">
     <a class="hdr-q-pill" href="door.html" onclick="goDoorModule(event, this)">🚪 Спокійний Захист</a>
+    <a class="hdr-q-pill" href="road-shield.html" onclick="goRoadModule(event, this)">🚗 Дорожній Щит</a>
     <button type="button" class="hdr-q-pill" onclick="openAnchorCalm()">⚓ Якір Спокою</button>
     <a class="hdr-q-pill" href="tochka_opory.html" target="_blank" rel="noopener">🔥 Точка Опори ↗</a>
   </nav>
@@ -1357,7 +1358,7 @@
           <li><strong>Шлях 4 — Звернення за немічних батьків (ст. 56 ЦПК + ст. 172 СК):</strong> подання заяви на захист батьків, які за станом здоров’я не можуть звернутися самі (з меддовідками).</li>
         </ol>
         <div class="alert success" style="margin-bottom:8px;">
-          <strong>🛡️ Фінансовий щит для матері-пенсіонерки:</strong> із пенсії за рішенням суду може утримуватись <b>не більше 20%</b> (ч. 2 ст. 70 ЗУ «Про ВП»), а єдине житло (або частку в ньому) заборонено забирати, якщо борг не перевищує <b>20 МЗП</b> (ч. 9 ст. 48 ЗУ «Про ВП»).
+          <strong>🛡️ Фінансовий щит для матері-пенсіонерки:</strong> із пенсії за рішенням суду може утримуватись <b>не більше 20%</b> (ч. 2 ст. 70 ЗУ «Про ВП»), а єдине житло (або частку в ньому) заборонено забирати, якщо борг не перевищує <b>50 МЗП</b> (ч. 9 ст. 48 ЗУ «Про ВП»).
         </div>
         <div class="btn-row">
           <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('tretia_osoba_spivvlasnyk')">📄 №33 Вступ доньки/сина як Третьої особи (0 грн ризику)</button>
@@ -1637,7 +1638,7 @@
       <div style="font-size:0.9rem;">
         • <strong>2 МЗП щомісяця у воєнний стан</strong> (пп. 1 п. 10² розд. XIII ЗУ «Про ВП»): постанова виконавця за 2 роб. дні.<br>
         • <strong>Спецрахунки та пенсія</strong> (ст. 48, 52, 59, 73, пп. 3 п. 10² розд. XIII, КСУ № 3-р(ІІ)/2023): соцвиплати, допомога дітям/ВПО, лікування, пенсія/стипендія — зняття арешту за 1 роб. день.<br>
-        • <strong>4 щити захисту житла:</strong> (1) єдине житло не забирають при боргу до <strong>20 МЗП</strong> (ч. 9 ст. 48 ЗУ «Про ВП» — у 2026 р. понад 172 940 грн); (2) для військових — повна заборона (п. 10¹³ розд. XIII); (3) <strong>мораторій на іпотечне житло за споживчими кредитами</strong> на час ВС + 30 днів (п. 5² Прикінцевих положень ЗУ «Про іпотеку» та ЗУ про валютну іпотеку); (4) <strong>часткова власність</strong> — без виділення частки в натурі квартиру не виставляють на торги, співвласники мають переважне право викупу (ст. 362 ЦК).
+        • <strong>4 щити захисту житла:</strong> (1) єдине житло не забирають при боргу до <strong>20 МЗП</strong> (ч. 9 ст. 48 ЗУ «Про ВП» — у 2026 р. понад 432 350 грн); (2) для військових — повна заборона (п. 10¹³ розд. XIII); (3) <strong>мораторій на іпотечне житло за споживчими кредитами</strong> на час ВС + 30 днів (п. 5² Прикінцевих положень ЗУ «Про іпотеку» та ЗУ про валютну іпотеку); (4) <strong>часткова власність</strong> — без виділення частки в натурі квартиру не виставляють на торги, співвласники мають переважне право викупу (ст. 362 ЦК).
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('rahunok_2mzp')">📄 №16 Заява на 2 МЗП / Зняття арешту</button>
@@ -9726,7 +9727,7 @@ function printCleanDoc() {
     titleTxt.replace(/</g, '&lt;') + '</title><style>' +
     '@page { size: A4; margin: 20mm 10mm 20mm 30mm; }' +
     'html, body { margin: 0; padding: 0; background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.4; }' +
-    '.doc-canon-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 10.5pt; line-height: 1.32; }
+    '.doc-canon-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 10.5pt; line-height: 1.32; } .doc-canon-tbl td { vertical-align: top; word-wrap: break-word; } .doc-corner-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 11pt; line-height: 1.32; }' +
 .doc-canon-tbl td { vertical-align: top; word-wrap: break-word; }
 .doc-corner-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 11pt; line-height: 1.32; }' +
     '.doc-corner-tbl td { border: none; padding: 0; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }' +
@@ -9931,6 +9932,57 @@ async function shareDocAsFile(lang) {
 }
 
 </script>
+<script>
+(function initModulesBridge() {
+  try {
+    const file = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (file === 'beta.html' || file === 'index.html') {
+      sessionStorage.setItem('sz_main_page', file);
+    }
+  } catch (e) {}
 
+  window.goRoadModule = function(ev) {
+    if (ev) ev.preventDefault();
+    const isBeta = (window.location.pathname || '').toLowerCase().includes('beta.html');
+    window.location.href = isBeta ? 'road-shield.html?from=beta' : 'road-shield.html?from=index';
+  };
+
+  function handleIncomingParams() {
+    try {
+      const p = new URLSearchParams(window.location.search || '');
+      if (p.get('open_builder') === '1') {
+        try { sessionStorage.setItem('sud_shchyt_mode_picked_session_v1', '1'); } catch (e) {}
+        const mp = document.getElementById('modePickerModal');
+        if (mp) mp.classList.remove('open');
+        jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'));
+      }
+      if (p.get('from_road') === '1') {
+        try { sessionStorage.setItem('sud_shchyt_mode_picked_session_v1', '1'); } catch (e) {}
+        const mp = document.getElementById('modePickerModal');
+        if (mp) mp.classList.remove('open');
+        const raw = localStorage.getItem('sz_road_transfer_uk');
+        if (!raw) return;
+        const rd = JSON.parse(raw);
+        const tpl = rd.tpl || p.get('tpl') || 'pdr_pozov_40';
+        openTemplate(tpl);
+        if (rd.caseNo && !document.getElementById('f_case_no').value) document.getElementById('f_case_no').value = rd.caseNo;
+        if (rd.amount && !document.getElementById('f_amount').value) document.getElementById('f_amount').value = rd.amount;
+        if (rd.actDate && !document.getElementById('f_act_date').value) document.getElementById('f_act_date').value = rd.actDate;
+        if (rd.facts) {
+          const el = document.getElementById('f_facts');
+          if (el && !el.value.includes('ПРОТЕСТ')) {
+            el.value = el.value.trim() ? (el.value.trim() + '\n\n' + rd.facts) : rd.facts;
+          }
+        }
+        generateDoc();
+        localStorage.removeItem('sz_road_transfer_uk');
+      }
+    } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', handleIncomingParams);
+  else handleIncomingParams();
+})();
+</script>
 </body>
 </html>
