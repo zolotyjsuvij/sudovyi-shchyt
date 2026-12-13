@@ -902,7 +902,18 @@
     background: #fff; border: 2px solid #0f766e; border-left: 6px solid #0f766e;
     border-radius: 12px; padding: 13px; margin: 10px 0; font-size: 0.96rem; font-weight: 600; line-height: 1.5;
   }
-
+<!-- ВИБІР СПОСОБУ ПОДАЧІ (ВІЛЬНИЙ ВИБІР БЕЗ НАВ'ЯЗУВАННЯ) -->
+<div class="card" id="deliveryMethodBox" style="border:1.5px solid #93c5fd; background:#f8fafc; padding:12px 14px; margin-top:12px;">
+  <div style="font-weight:800; font-size:0.93rem; color:var(--primary); margin-bottom:8px;">
+    🧭 Оберіть зручний для вас спосіб подачі (система підбере алгоритм):
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:7px;">
+    <button type="button" id="dm-post" class="btn btn-sm btn-outline" onclick="setDeliveryMethod('post')">📮 Укрпошта (Ф.107)</button>
+    <button type="button" id="dm-hand" class="btn btn-sm btn-outline" onclick="setDeliveryMethod('hand')">🏛️ Нарочно (Канцелярія)</button>
+    <button type="button" id="dm-ecab" class="btn btn-sm btn-outline" onclick="setDeliveryMethod('ecab')">💻 Електронний кабінет</button>
+  </div>
+  <div id="deliveryAlgoOut" style="margin-top:10px; font-size:0.85rem; line-height:1.5; background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:11px 13px;"></div>
+</div>
   .preflight-box {
     background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 11px;
     padding: 12px 14px; margin-top: 12px;
@@ -1053,7 +1064,53 @@
       <div style="font-size:0.8rem; color:#475569;">ℹ️ <b>Правове застереження:</b> портал є виключно довідково-інформаційним та освітнім ресурсом, не є юридичною чи медичною консультацією і потребує перевірки норм під вашу конкретну ситуацію.</div>
     </div>
   </details>
+<!-- БАЗА ВІДПОВІДАЛЬНОЇ ЛЮДИНИ: ЗВІДКИ БЕРУТЬСЯ ЗОБОВ'ЯЗАННЯ -->
+<details class="fold-card" id="obligationsBaseCard" style="border-color:#1e3a8a; margin-bottom:12px;">
+  <summary style="background:#eff6ff; color:#1e3a8a;">🎓 Коли пожежу погашено: звідки беруться зобов’язання та як уникати проблем у майбутньому</summary>
+  <div class="fold-body" style="font-size:0.86rem; line-height:1.52;">
+    <div class="alert" style="margin-top:0;">
+      <strong>🧭 Від «вогнегасника» до впевненості на все життя:</strong> коли ви впораєтеся з поточною проблемою і «погасите пожежу», найважливіший крок — зрозуміти, <b>звідки вона виникла</b>. Цей інструмент не «чарівна кнопка, щоб не платити» — він містить базові знання, які допоможуть уникати подібних ситуацій у майбутньому та уважно, відповідально ставитися до юридичних дій, що супроводжують людину протягом усього життя (підписів, анкет, оплат, договорів). Конституція, Цивільний кодекс і ЦПК дозволяють навчитися та захистити свої права <b>на будь-якій стадії</b>.
+    </div>
 
+    <p style="margin:8px 0 6px;"><strong>Звідки виникають зобов’язання (ст. 11, 509 ЦК України):</strong></p>
+    <ul style="margin:0 0 10px 18px; padding:0;">
+      <li><strong>Договори та правочини</strong> — коли людина підписала бланк, анкету, згоду на безакцептне списання чи односторонню зміну тарифів.</li>
+      <li><strong>Позадоговірні підстави</strong> — завдання шкоди або отримання коштів без правової підстави.</li>
+      <li><strong>Акти органів державної влади та ОМС</strong> — рішення, ліцензії, ордери, приватизація.</li>
+      <li><strong>Спеціальні юридичні факти</strong> — рішення суду, прийняття спадщини, ділові звичаї, створення юрособи.</li>
+    </ul>
+
+    <p style="margin:8px 0 6px;"><strong>13 базових цивільних зобов’язань (Книга 5 ЦК України):</strong></p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; margin-bottom:10px;">
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:9px 11px;">
+        <strong style="color:#1e3a8a;">📦 Договірні: майно (1–6)</strong><br>
+        1. Купівля-продаж (ст. 655 ЦК)<br>
+        2. Дарування (ст. 717 ЦК)<br>
+        3. Міна / бартер (ст. 715 ЦК)<br>
+        4. Оренда (ст. 759 ЦК)<br>
+        5. Найм житла (ст. 810 ЦК)<br>
+        6. Позика та кредит (ст. 1046, 1054 ЦК)
+      </div>
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:9px 11px;">
+        <strong style="color:#0f766e;">🛠️ Договірні: послуги (7–9)</strong><br>
+        7. Підряд / ремонт (ст. 837 ЦК)<br>
+        8. Перевезення (ст. 908 ЦК)<br>
+        9. Зберігання (ст. 936 ЦК)
+      </div>
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:9px 11px;">
+        <strong style="color:#6d28d9;">⚖️ Позадоговірні (10–13)</strong><br>
+        10. Публічна обіцянка винагороди (ст. 1144 ЦК)<br>
+        11. Публічний конкурс (ст. 1150 ЦК)<br>
+        12. Безпідставне збагачення (ст. 1212 ЦК)<br>
+        13. Завдання шкоди / делікт (ст. 1166 ЦК)
+      </div>
+    </div>
+
+    <div style="background:#f0fdfa; border:1px solid #5eead4; border-radius:9px; padding:9px 11px; font-size:0.84rem; color:#115e59;">
+      <strong>🛡️ Головне правило на майбутнє:</strong> переривайте втягування в невигідний договір ще на етапі анкет і запитань (<em>«У послугах і переговорах не потребую»</em> — ст. 627 ЦК), не передавайте персональні дані без перевірки повноважень контрагента та завжди залишайте собі другий примірник кожного документа.
+    </div>
+  </div>
+</details>
   <!-- ПРОСТИЙ РЕЖИМ (ДЛЯ ПЕНСІОНЕРІВ ТА СМАРТФОНА — ОДНА КНОПКА, ОДИН КРОК) -->
   <div id="simpleHub" class="simple-hub">
     <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
@@ -2216,7 +2273,18 @@
           </div>
         </div>
 
-
+<!-- ВИБІР СПОСОБУ ПОДАЧІ (ВІЛЬНИЙ ВИБІР БЕЗ НАВ'ЯЗУВАННЯ) -->
+<div class="card" id="deliveryMethodBox" style="border:1.5px solid #93c5fd; background:#f8fafc; padding:12px 14px; margin-top:12px; margin-bottom:10px;">
+  <div style="font-weight:800; font-size:0.93rem; color:var(--primary); margin-bottom:8px;">
+    🧭 Оберіть зручний для вас спосіб подачі (система підбере алгоритм):
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:7px;">
+    <button type="button" id="dm-post" class="btn btn-sm btn-primary" onclick="setDeliveryMethod('post')">📮 Укрпошта (Ф.107)</button>
+    <button type="button" id="dm-hand" class="btn btn-sm btn-outline" onclick="setDeliveryMethod('hand')">🏛️ Нарочно (Канцелярія)</button>
+    <button type="button" id="dm-ecab" class="btn btn-sm btn-outline" onclick="setDeliveryMethod('ecab')">💻 Електронний кабінет</button>
+  </div>
+  <div id="deliveryAlgoOut" style="margin-top:10px; font-size:0.85rem; line-height:1.5; background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:11px 13px;"></div>
+</div>
         <!-- ОБОВ'ЯЗКОВИЙ ЧЕК-ЛИСТ ПЕРЕД ВІДПРАВКОЮ В СУД -->
         <div class="preflight-box" id="preflightChecklist">
           <h4>✅ Міні-перевірка ПЕРЕД відправкою в суд (5 речей, через які найчастіше залишають «без руху»):</h4>
@@ -2334,29 +2402,25 @@
 
           <!-- ЖКГ ТА ПОМЕРЛИЙ ВЛАСНИК -->
           <div id="sec-zkp" class="sub-pane">
-            <div class="flow-step red">
-              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge red">1</span><strong>Позов подано на померлого власника → ЗАКРИТТЯ провадження</strong></div><span class="deadline-tag">⚖️ ч. 4 ст. 25 ЦК · п. 7 ч. 1 ст. 255 ЦПК</span></div>
-              <div style="font-size:0.89rem;">
-                • Правоздатність припиняється в момент смерті (ч. 4 ст. 25 ЦК). Померла людина не може бути відповідачем (позиція ВП ВС).<br>
-                • Родич/співвласник подає <strong>Заяву про закриття провадження</strong> (форма №29) + копію свідоцтва про смерть → суд зобов'язаний закрити справу.<br>
-                • <strong>Захист спадкоємців:</strong> відповідають лише в межах вартості спадщини (ст. 1282 ЦК) і лише якщо кредитор пред'явив вимоги за <strong>6 міс. / 1 рік</strong> (ст. 1281 ЦК). Померлий не міг приєднатися до публічного договору після смерті; співвласники відповідають лише пропорційно своїй частці (ст. 360 ЦК).
-              </div>
-              <div class="btn-row">
-                <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('zakryttia_smert')">📄 №29 Заява про закриття провадження (смерть)</button>
-              </div>
-            </div>
-            <div class="flow-step green">
-              <div class="flow-head"><div class="flow-title-wrap"><span class="step-badge green">2</span><strong>Перерахунок до нуля за непроживання 30+ днів / ВПО та аудит лічильників</strong></div><span class="deadline-tag green">💰 п. 6 ч. 1 ст. 7 ЗУ «Про ЖКП»</span></div>
-              <div style="font-size:0.89rem;">
-                • <strong>Непроживання понад 30 днів / ВПО / пошкоджене житло</strong> (Постанови КМУ № 206, № 1405, п. 6 ч. 1 ст. 7 ЗУ «Про ЖКП»): обов'язковий перерахунок до 0 грн за воду, газ, вивіз сміття (крім опалення й утримання будинку).<br>
-                • <strong>Аудит нарахувань:</strong> вимагайте акти звірки показників, свідоцтво про повірку лічильника (прострочена з вини постачальника = нарахування за середнім незаконне), рішення ОМС про тариф.
-              </div>
-              <div class="btn-row">
-                <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('pererahunok_zkp')">📄 №28 Заява про перерахунок ЖКП (30+ днів / ВПО)</button>
-                <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('pozov_tsvk')">📄 №12 «Стоп-кран» від відключення (2 дні)</button>
-              </div>
-            </div>
-
+           <div class="flow-step" style="border-left-color:#1e3a8a; background:#f8fafc;">
+  <div class="flow-head">
+    <div class="flow-title-wrap"><span class="step-badge" style="background:#1e3a8a;">0</span><strong>Відповідальний споживач: платив(ла) роками, а тепер перевіряю — кому, за що і чи законно</strong></div>
+    <span class="deadline-tag blue">⚖️ ст. 7 ЗУ «Про ЖКП» · ст. 613 ЦК</span>
+  </div>
+  <div style="font-size:0.89rem; line-height:1.5;">
+    Коли ви починаєте з’ясовувати умови постачання і вимагати документи, це не «ухилення від оплати», а реалізація вашого законного права на достовірну інформацію. Дійте послідовно у 4 кроки:
+    <ol style="margin:6px 0 8px 18px; padding:0;">
+      <li><strong>Перевірте продавця (повноваження):</strong> чи є в юрособи чинна ліцензія (НКРЕКП / ОДА), відповідні КВЕДи в ЄДР та правова підстава обслуговувати саме ваш будинок.</li>
+      <li><strong>Перевірте товар і межу відповідальності:</strong> запитайте письмово <b>Акт розмежування балансової належності мереж</b>, акти повірки лічильника та завірені первинні бухгалтерські документи (а не роздруківку таблиці без підписів).</li>
+      <li><strong>Перевірте реквізити та рух коштів:</strong> переконайтеся, що платежі зараховуються за цільовим призначенням за конкретний період, а не списуються на чужі рахунки чи старі спірні періоди.</li>
+      <li><strong>Зафіксуйте добросовісність на папері:</strong> надішліть письмову вимогу цінним листом (Ф.107). Якщо у відповідь — відписки або мовчання, ви фіксуєте <b>прострочення кредитора (ст. 613 ЦК України)</b> і підтверджуєте готовність оплачувати виключно документально доведені послуги.</li>
+    </ol>
+  </div>
+  <div class="btn-row">
+    <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('zapyt_pub_info')">📄 №23 Запит (ліцензія, тарифи, баланс мереж)</button>
+    <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('vymoga_spivvlasnykiv_zkp')">📄 №34 Письмова вимога звірки та первинки</button>
+  </div>
+</div>
             <div class="flow-step purple">
               <div class="flow-head">
                 <div class="flow-title-wrap"><span class="step-badge purple">3</span><strong>Спільний захист усіх співвласників БЕЗ розділення рахунку (померлий власник + 5 років оплат + відписки й тиск)</strong></div>
@@ -9975,6 +10039,85 @@ async function shareDocAsFile(lang) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', handleIncomingParams);
   else handleIncomingParams();
 })();
+</script>
+  <script>
+const DELIVERY_ALGOS = {
+  post: {
+    title: '📮 Алгоритм подачі через Укрпошту (Цінний лист + Ф.107)',
+    warning: '',
+    steps: [
+      'Роздрукуйте заяву та копії додатків (на копіях напишіть: «Згідно з оригіналом», дату, підпис) і поставте власний підпис на документі.',
+      'Не заклеюйте конверт заздалегідь: на пошті візьміть наклейку з номером РПО, впишіть його всередину документа та <strong>обов’язково сфотографуйте підписаний документ</strong> (хоча б сторінку з вашим підписом і номером РПО — це фіксує зміст відправлення).',
+      'Відправте <strong>цінним листом з описом вкладення (Ф.107)</strong> та повідомленням про вручення.',
+      'Збережіть фіскальний чек, опис Ф.107 та фото підписаного документа — це ваш залізний доказ подачі в строк (до 24:00 останнього дня).'
+    ],
+    checks: [
+      'Зроблено фото підписаного документа (з вашим підписом та номером РПО)',
+      'Внизу документа є приписка: «Прошу долучити до матеріалів справи №...»',
+      'Копію надіслано іншій стороні (цінним листом із описом Ф.107)'
+    ],
+    hint: '👇 Використовуйте нижче кнопки «🖨️ Друк / PDF» та «✉️ Опис Ф.107 (Укрпошта)».'
+  },
+  hand: {
+    title: '🏛️ Алгоритм подачі нарочно в канцелярію (0 грн за пошту)',
+    warning: '',
+    steps: [
+      'Роздрукуйте <strong>2 ідентичні примірники</strong> (№1 із додатками — для суду/органу; №2 — ваш).',
+      'Передайте у віконце канцелярії (це звичайний прийом документів, а не судове засідання — там немає судді чи опонента).',
+      'Отримайте на своєму примірнику №2 <strong>вхідний штамп, дату, номер і підпис працівника</strong>.',
+      'Якщо усно відмовляються приймати — вимагайте письмову відмову (План Б) або надішліть Укрпоштою.'
+    ],
+    checks: [
+      'Підготовлено рівно 2 ідентичні примірники документа',
+      'Вказано вимогу про розгляд без особистої участі',
+      'На вашому примірнику стоїть чіткий штамп із датою та вхідним номером'
+    ],
+    hint: '👇 Використовуйте нижче «🖨️ Друк / PDF» (2 прим.) або «🏪 Інструкція для друкарні».'
+  },
+  ecab: {
+    title: '💻 Алгоритм подачі через Електронний кабінет (виключно за власним бажанням)',
+    warning: '<div style="background:#fef2f2; border:1.5px solid #fca5a5; border-left:4px solid #dc2626; border-radius:8px; padding:8px 10px; margin-bottom:8px; color:#991b1b; font-size:0.83rem;"><strong>⚠️ ВАЖЛИВЕ ЗАСТЕРЕЖЕННЯ («хід в один бік»):</strong> якщо ви зареєструєте Електронний кабінет (ЄСІТС), <strong>паперовий шлях для вас закривається</strong> — суд припинить надсилати паперові листи поштою, а всі повістки й ухвали вважатимуться врученими в кабінеті (його потрібно перевіряти кожні 3 дні). Для громадян реєстрація добровільна (ч. 6 ст. 14 ЦПК).</div>',
+    steps: [
+      'Натисніть «✂️ Лише текст (без шапки)» та вставте текст у редактор кабінету.',
+      'На етапі «Учасники справи» обов’язково додайте іншу сторону (інакше суд залишить заяву без руху).',
+      'Підпишіть заяву та кожен PDF-додаток власним <strong>КЕП</strong> — для цього можна використати електронний ключ вашого <strong>банку</strong> (наприклад, ПриватБанк чи інший банк), файловий ключ АЦСК або, за бажанням, Дія.Підпис.',
+      'Збережіть електронну квитанцію про доставку документа до суду та іншої сторони.'
+    ],
+    checks: [
+      'Я усвідомлюю, що після реєстрації кабінету паперові листи з суду більше не надходитимуть',
+      'Іншу сторону додано в розділі «Учасники справи»',
+      'Кожен PDF-додаток підписано КЕП (ключем банку, АЦСК або Дія.Підпис)'
+    ],
+    hint: '👇 Використовуйте нижче «✂️ Лише текст (без шапки)» та «👁️ Попередній перегляд для ЄСІТС».'
+  }
+};
+
+function setDeliveryMethod(mode) {
+  try { localStorage.setItem('sud_shchyt_delivery_mode', mode); } catch(e) {}
+  ['post','hand','ecab'].forEach(m => {
+    const b = document.getElementById('dm-' + m);
+    if (!b) return;
+    b.className = 'btn btn-sm ' + (m === mode ? 'btn-primary' : 'btn-outline');
+  });
+  const d = DELIVERY_ALGOS[mode] || DELIVERY_ALGOS.post;
+  const out = document.getElementById('deliveryAlgoOut');
+  if (!out) return;
+  out.innerHTML =
+    `<strong style="color:var(--primary); display:block; margin-bottom:6px;">${d.title}</strong>` +
+    (d.warning || '') +
+    `<ol style="margin:4px 0 8px 18px; padding:0;">${d.steps.map(s => `<li style="margin-bottom:4px;">${s}</li>`).join('')}</ol>` +
+    `<div style="background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:8px 10px; margin-bottom:6px;">` +
+    `<strong style="font-size:0.82rem; color:#92400e;">✅ Чек-лист перед відправкою:</strong>` +
+    d.checks.map(c => `<label class="preflight-chk"><input type="checkbox"><span>${c}</span></label>`).join('') +
+    `</div>` +
+    `<div style="font-size:0.81rem; font-weight:700; color:#0f766e;">${d.hint}</div>`;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var savedMode = 'post';
+  try { savedMode = localStorage.getItem('sud_shchyt_delivery_mode') || 'post'; } catch(e) {}
+  setDeliveryMethod(savedMode);
+});
 </script>
 </body>
 </html>
