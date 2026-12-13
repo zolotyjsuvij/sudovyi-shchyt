@@ -1638,7 +1638,7 @@
       <div style="font-size:0.9rem;">
         • <strong>2 МЗП щомісяця у воєнний стан</strong> (пп. 1 п. 10² розд. XIII ЗУ «Про ВП»): постанова виконавця за 2 роб. дні.<br>
         • <strong>Спецрахунки та пенсія</strong> (ст. 48, 52, 59, 73, пп. 3 п. 10² розд. XIII, КСУ № 3-р(ІІ)/2023): соцвиплати, допомога дітям/ВПО, лікування, пенсія/стипендія — зняття арешту за 1 роб. день.<br>
-        • <strong>4 щити захисту житла:</strong> (1) єдине житло не забирають при боргу до <strong>20 МЗП</strong> (ч. 9 ст. 48 ЗУ «Про ВП» — у 2026 р. понад 432 350 грн); (2) для військових — повна заборона (п. 10¹³ розд. XIII); (3) <strong>мораторій на іпотечне житло за споживчими кредитами</strong> на час ВС + 30 днів (п. 5² Прикінцевих положень ЗУ «Про іпотеку» та ЗУ про валютну іпотеку); (4) <strong>часткова власність</strong> — без виділення частки в натурі квартиру не виставляють на торги, співвласники мають переважне право викупу (ст. 362 ЦК).
+        • <strong>4 щити захисту житла:</strong> (1) єдине житло не забирають при боргу до <strong>50 МЗП</strong> (ч. 9 ст. 48 ЗУ «Про ВП» — у 2026 р. понад 432 350 грн); (2) для військових — повна заборона (п. 10¹³ розд. XIII); (3) <strong>мораторій на іпотечне житло за споживчими кредитами</strong> на час ВС + 30 днів (п. 5² Прикінцевих положень ЗУ «Про іпотеку» та ЗУ про валютну іпотеку); (4) <strong>часткова власність</strong> — без виділення частки в натурі квартиру не виставляють на торги, співвласники мають переважне право викупу (ст. 362 ЦК).
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-sm btn-accent" onclick="openTemplate('rahunok_2mzp')">📄 №16 Заява на 2 МЗП / Зняття арешту</button>
@@ -5344,7 +5344,7 @@ function openPrompter(mode) {
   } else if (mode === 'property') {
     title.textContent = '🛡️ Недоторканне майно та мораторії (Додаток до ЗУ «Про ВП»)';
     body.innerHTML = `<ul style="margin:0 0 0 18px; padding:0; font-size:0.9rem; line-height:1.5;">
-      <li><strong>Єдине житло + земля:</strong> заборонено до <strong>20 МЗП</strong> (ч. 9 ст. 48 ЗУ «Про ВП»); військовим — повна заборона (п. 10¹³ розд. XIII); іпотечне житло за споживчими кредитами — мораторій на час ВС + 30 дн. (п. 5² ЗУ «Про іпотеку»).</li>
+      <li><strong>Єдине житло + земля:</strong> заборонено до <strong>50 МЗП</strong> (ч. 9 ст. 48 ЗУ «Про ВП»); військовим — повна заборона (п. 10¹³ розд. XIII); іпотечне житло за споживчими кредитами — мораторій на час ВС + 30 дн. (п. 5² ЗУ «Про іпотеку»).</li>
       <li><strong>Часткова власність:</strong> без виділення частки в натурі квартиру не виставляють на торги, співвласники мають переважне право викупу (ст. 362 ЦК).</li>
       <li><strong>Одяг, взуття, посуд, постіль, усі дитячі речі, ліки, окуляри.</strong></li>
       <li><strong>Меблі:</strong> по 1 ліжку й стільцю на кожного, 1 стіл, 1 шафа на сім’ю.</li>
@@ -9503,9 +9503,7 @@ window.runDetector500 = function() {
       if (typeof showToast === 'function') showToast('ℹ️ Цей блок уже додано в Конструктор (повторна вставка заблокована).');
       return false;
     }
-    factsEl.value = cur ? (cur + '
-
-' + textToAdd.trim()) : textToAdd.trim();
+    factsEl.value = cur ? (cur + '\n\n' + textToAdd.trim()) : textToAdd.trim();
     if (typeof generateDoc === 'function') generateDoc();
     if (typeof showToast === 'function') showToast(okMsg || '✅ Додано в Конструктор (1 раз)!');
     return true;
@@ -9544,15 +9542,11 @@ window.runDetector500 = function() {
       if (typeof showToast === 'function') showToast('ℹ️ Обрані аргументи вже є в Конструкторі!');
       return;
     }
-    const block = toInsert.join('
-');
-    factsEl.value = cur.trim() ? (cur.trim() + '
-
-' + block) : block;
+    const block = toInsert.join('\n');
+    factsEl.value = cur.trim() ? (cur.trim() + '\n\n' + block) : block;
     if (typeof generateDoc === 'function') generateDoc();
     if (preview) {
-      preview.textContent = '✅ Додано в Конструктор (1 раз):
-' + block;
+      preview.textContent = '✅ Додано в Конструктор (1 раз):\n' + block;
       preview.style.display = 'block';
     }
     if (typeof showToast === 'function') showToast('✅ Додано ' + toInsert.length + ' аргумент(и) у Конструктор!');
@@ -9728,8 +9722,6 @@ function printCleanDoc() {
     '@page { size: A4; margin: 20mm 10mm 20mm 30mm; }' +
     'html, body { margin: 0; padding: 0; background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.4; }' +
     '.doc-canon-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 10.5pt; line-height: 1.32; } .doc-canon-tbl td { vertical-align: top; word-wrap: break-word; } .doc-corner-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 11pt; line-height: 1.32; }' +
-.doc-canon-tbl td { vertical-align: top; word-wrap: break-word; }
-.doc-corner-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 11pt; line-height: 1.32; }' +
     '.doc-corner-tbl td { border: none; padding: 0; vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }' +
     '.doc-corner-tbl td.corner-spacer { width: 42%; }' +
     '.doc-corner-tbl td.corner-body { width: 58%; text-align: left; }' +
