@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дорожный Щит (РФ) — Экстренный и правовой навигатор водителя</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --warn: #b45309;
+    --warn-light: #fffbeb;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    padding-bottom: 84px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 13px 14px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 4px; font-size: 1.2rem; }
+  header p { margin: 0 auto; max-width: 780px; color: #cbd5e1; font-size: 0.82rem; }
+  .top-links {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+    margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.14);
+  }
+  .top-pill {
+    color: #e2e8f0; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px; padding: 4px 10px; font-size: 0.76rem; font-weight: 700; text-decoration: none;
+    cursor: pointer; font-family: inherit;
+  }
+  .top-pill:hover { background: rgba(255,255,255,0.2); }
+  .container { max-width: 980px; margin: 0 auto; padding: 12px; }
+
+  .safety-banner {
+    background: #fefce8; border: 1.5px solid #facc15; border-left: 5px solid #ca8a04;
+    border-radius: 10px; padding: 9px 12px; margin-bottom: 12px; font-size: 0.84rem; color: #713f12;
+  }
+  .auth-note-box {
+    background: #eff6ff; border: 1.5px solid #60a5fa; border-left: 5px solid #1e3a8a;
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.84rem; color: #0f172a;
+  }
+
+  .city-strip {
+    background: #fff; border: 1.5px solid #93c5fd; border-radius: var(--radius);
+    padding: 10px 12px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .city-strip select, .city-strip input {
+    min-height: 40px; padding: 6px 10px; border: 1.5px solid var(--border);
+    border-radius: 8px; font-size: 0.9rem; font-family: inherit;
+  }
+  .city-strip select { flex: 1; min-width: 175px; font-weight: 700; color: var(--primary); }
+
+  .mode-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 9px; margin-bottom: 14px;
+  }
+  .mode-btn {
+    background: #fff; border: 2px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; text-align: left; cursor: pointer; font-family: inherit;
+    display: flex; flex-direction: column; gap: 4px; transition: 0.15s;
+  }
+  .mode-btn .m-t { font-size: 0.98rem; font-weight: 800; }
+  .mode-btn .m-s { font-size: 0.8rem; color: var(--muted); line-height: 1.32; }
+  .mode-btn.emerg { border-color: #fca5a5; }
+  .mode-btn.emerg .m-t { color: var(--danger); }
+  .mode-btn.emerg.active { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .mode-btn.post { border-color: #fcd34d; }
+  .mode-btn.post .m-t { color: var(--warn); }
+  .mode-btn.post.active { background: var(--warn); border-color: var(--warn); color: #fff; }
+  .mode-btn.calm { border-color: #93c5fd; }
+  .mode-btn.calm .m-t { color: var(--primary); }
+  .mode-btn.calm.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .mode-btn.active .m-t, .mode-btn.active .m-s { color: #fff; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; margin-bottom: 13px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .card h2 { margin: 0 0 8px; font-size: 1.1rem; color: var(--primary); }
+  .card h3 { margin: 12px 0 6px; font-size: 0.98rem; color: #0f172a; }
+
+  .step-card {
+    background: #fff; border: 1.5px solid #e2e8f0; border-left: 5px solid var(--danger);
+    border-radius: var(--radius); padding: 13px 14px; margin-bottom: 11px;
+  }
+  .step-card.blue { border-left-color: var(--primary); }
+  .step-card.green { border-left-color: var(--accent); }
+  .step-card.warn { border-left-color: var(--warn); }
+  .step-head { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; font-weight: 800; font-size: 0.98rem; }
+  .badge {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--danger); color: #fff;
+    font-size: 0.85rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .badge.blue { background: var(--primary); }
+  .badge.green { background: var(--accent); }
+  .badge.warn { background: var(--warn); }
+
+  .script-box {
+    background: #f1f5f9; border: 1.5px solid #94a3b8; border-left: 5px solid var(--primary);
+    border-radius: 10px; padding: 11px 13px; margin: 8px 0; font-size: 0.94rem; line-height: 1.5;
+  }
+  .script-tag {
+    display: block; font-size: 0.73rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--primary); margin-bottom: 4px;
+  }
+
+  .formula-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .f-pill {
+    min-height: 38px; padding: 6px 11px; border-radius: 8px; border: 1.5px solid var(--border);
+    background: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px; margin: 8px 0; }
+  .fg { display: flex; flex-direction: column; gap: 4px; }
+  label { font-size: 0.82rem; font-weight: 700; color: var(--text); }
+  input, select, textarea {
+    padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px;
+    font-size: 0.9rem; font-family: inherit; background: #fff; width: 100%;
+  }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn {
+    min-height: 44px; padding: 9px 14px; border-radius: 9px; border: none;
+    font-weight: 700; font-size: 0.86rem; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-warn { background: var(--warn); color: #fff; }
+  .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+
+  .alert {
+    padding: 10px 12px; border-radius: 9px; margin: 8px 0; font-size: 0.88rem;
+    border-left: 4px solid var(--primary); background: var(--primary-light);
+  }
+  .alert.danger { border-left-color: var(--danger); background: var(--danger-light); }
+  .alert.success { border-left-color: var(--accent); background: var(--accent-light); }
+  .alert.warn { border-left-color: var(--warn); background: var(--warn-light); }
+
+  .table-wrap { overflow-x: auto; margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 520px; }
+  th, td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; }
+
+  .sticky-sos {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+    background: rgba(15, 23, 42, 0.96); padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px;
+  }
+  .sticky-sos a, .sticky-sos button {
+    min-height: 44px; border-radius: 9px; border: none; font-weight: 800; font-size: 0.82rem;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    text-decoration: none; cursor: pointer; font-family: inherit;
+  }
+  .s-102 { background: #dc2626; color: #fff; }
+  .s-gibdd { background: #f59e0b; color: #0f172a; }
+  .s-sign { background: #0f766e; color: #fff; }
+
+  .toast {
+    position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #4ade80; border: 1px solid #4ade80;
+    padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+    z-index: 9999; display: none; max-width: 92vw; text-align: center;
+  }
+
+  /* СТАРТОВЫЙ ПЕРЕКЛЮЧАТЕЛЬ ДЛЯ СТРЕССОВОЙ СИТУАЦИИ: ОСТАНОВИЛИ / ПОЛНЫЙ ФУНКЦИОНАЛ */
+  .top-mode-switch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+  }
+  .tms-btn {
+    min-height: 52px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--border);
+    background: #fff; font-weight: 800; font-size: 0.92rem; cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
+  }
+  .tms-btn.tms-stop { border-color: #fca5a5; color: var(--danger); }
+  .tms-btn.tms-stop.active { background: var(--danger); border-color: var(--danger); color: #fff; box-shadow: 0 4px 12px rgba(185,28,28,0.28); }
+  .tms-btn.tms-full { border-color: #93c5fd; color: var(--primary); }
+  .tms-btn.tms-full.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  /* В режиме «Остановили» скрываем лишнее, чтобы не перегружать водителя в стрессе */
+  body.stop-now-mode .safety-banner,
+  body.stop-now-mode .auth-note-box,
+  body.stop-now-mode .mode-grid { display: none !important; }
+
+  @media (max-width: 600px) {
+    .table-wrap { overflow-x: visible; }
+    table { min-width: 0; width: 100%; border: none; }
+    table thead { display: none; }
+    table tbody, table tr, table td { display: block; width: 100%; }
+    table tr {
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 10px;
+      margin-bottom: 10px; padding: 8px 10px;
+    }
+    table td { border: none; border-bottom: 1px dashed #cbd5e1; padding: 6px 2px; font-size: 0.88rem; }
+    table td:last-child { border-bottom: none; }
+    table td::before {
+      content: attr(data-label); display: block; font-size: 0.72rem;
+      font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 2px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🚗 ДОРОЖНЫЙ ЩИТ (РФ) — Правовой навигатор водителя</h1>
+  <p>Приказ МВД № 264, ФЗ «О полиции», осмотр vs досмотр, протокол при несогласии (ч. 2 ст. 28.6 КоАП), защитная подпись + жетон № и обжалование за 10 дней (0 руб.).</p>
+  <div class="top-links">
+    <a id="navCourtShield" class="top-pill" href="ru.html" onclick="goCourtShield(event, '')">⚖️ Судебный Щит (РФ)</a>
+    <a id="navDoorShield" class="top-pill" href="door-ru.html" onclick="goDoorPage(event)">🚪 Спокойная Защита</a>
+    <a id="navPrecShield" class="top-pill" href="precedents-ru.html" onclick="goPrecPage(event)">📚 Прецеденты ВС РФ</a>
+    <a id="navPreviewShield" class="top-pill" href="doc-preview-ru.html">📄 Редактор А4</a>
+  </div>
+</header>
+
+<div class="container">
+  <!-- ДВА РЕЖИМА В НАЧАЛЕ ЭКРАНА -->
+  <div class="top-mode-switch">
+    <button type="button" id="tmsStopBtn" class="tms-btn tms-stop active" onclick="setDriverViewMode('stop')">🚨 ОСТАНОВИЛИ</button>
+    <button type="button" id="tmsFullBtn" class="tms-btn tms-full" onclick="setDriverViewMode('full')">🛡️ Полный функционал</button>
+  </div>
+
+  <div class="safety-banner">
+    🛡️ <strong>Безопасность прежде всего:</strong> не выходите на проезжую часть без световозвращающего жилета (п. 2.3.4 ПДД РФ), включите аварийную сигнализацию и видео-/аудиозапись из салона. Не вступайте в конфликт на дороге — фиксируйте нарушения на видео и в бланке протокола для спокойного обжалования.
+  </div>
+
+  <div class="auth-note-box">
+    🪪 <strong>Полномочия сотрудника ДПС (проверяйте сразу на месте):</strong> при обращении к водителю сотрудник полиции обязан назвать <strong>должность, звание, фамилию</strong>, предъявить по требованию <strong>служебное удостоверение</strong> (в развернутом виде) и сообщить <strong>причину и цель остановки</strong> (ч. 4 ст. 5 ФЗ № 3-ФЗ «О полиции», п. 28, 45 Приказа МВД РФ от 02.05.2023 № 264). Номер нагрудного знака (жетона) должен быть виден и доступен для записи.
+  </div>
+
+  <div class="city-strip">
+    <strong style="font-size:0.86rem; color:var(--primary);">📍 Регион остановки:</strong>
+    <select id="roadCity" onchange="updateRoadRegion(); saveRoadState();">
+      <option value="moscow">г. Москва (УГИБДД ГУ МВД по г. Москве)</option>
+      <option value="mo">Московская область (УГИБДД по МО)</option>
+      <option value="spb">г. Санкт-Петербург и ЛО</option>
+      <option value="tula">г. Тула и Тульская область</option>
+      <option value="chelyabinsk">г. Челябинск и Челябинская обл.</option>
+      <option value="smolensk">г. Смоленск и Смоленская обл.</option>
+      <option value="ekb">г. Екатеринбург и Свердловская обл.</option>
+      <option value="novosibirsk">г. Новосибирск и область</option>
+      <option value="kazan">г. Казань и Республика Татарстан</option>
+      <option value="other">Другой регион РФ (102 / 112 / 8-800-222-74-47)</option>
+    </select>
+    <a id="gibddQuickLink" class="btn btn-warn" style="min-height:40px; padding:6px 11px; font-size:0.82rem;" href="tel:+74956243117">☎️ ДЧ ГИБДД</a>
+  </div>
+
+  <div class="mode-grid">
+    <button type="button" id="btn-m-emerg" class="mode-btn emerg active" onclick="switchRoadMode('m-emerg', this)">
+      <span class="m-t">🚨 1. ЭКСТРЕННЫЙ РЕЖИМ (СЕЙЧАС НА ДОРОГЕ)</span>
+      <span class="m-s">Остановили ДПС, требуют досмотр, грозят штрафом. Короткий скрипт на бумагу + подпись с номером жетона.</span>
+    </button>
+    <button type="button" id="btn-m-post" class="mode-btn post" onclick="switchRoadMode('m-post', this)">
+      <span class="m-t">📩 2. ПОСЛЕ ПОЛУЧЕНИЯ ПОСТАНОВЛЕНИЯ / ШТРАФА</span>
+      <span class="m-s">Калькулятор 10 дней (ст. 30.3 КоАП РФ, 0 руб. госпошлины), перенос в Судебный Щит (Форма №13) и Редактор А4.</span>
+    </button>
+    <button type="button" id="btn-m-calm" class="mode-btn calm" onclick="switchRoadMode('m-calm', this)">
+      <span class="m-t">📘 3. СПРАВОЧНИК В СПОКОЕ (ВСЕ НОРМЫ РФ)</span>
+      <span class="m-s">Приказ МВД № 264, осмотр vs досмотр, алкотестер, протокол vs постановление, камеры ЦАФАП, эвакуация.</span>
+    </button>
+  </div>
+
+  <!-- РЕЖИМ 1 -->
+  <div id="m-emerg" class="panel active">
+
+    <div class="step-card">
+      <div class="step-head"><span class="badge">1</span><span>Остановка автомобиля ДПС: видеозапись + удостоверение, жетон и причина</span></div>
+      <div style="font-size:0.87rem; color:var(--muted);">
+        Включите камеру или диктофон (ст. 29 Конституции РФ, ч. 1 ст. 8 ФЗ «О полиции» — открытая съемка сотрудника ДПС при исполнении разрешена). Попросите представиться, предъявить служебное удостоверение и назвать конкретную причину остановки.
+      </div>
+      <div class="script-box">
+        <span class="script-tag">🗣️ Читать вслух на камеру:</span>
+        <span id="scStop">«Здравствуйте. Водитель ведет открытую видеофиксацию (ст. 29 Конституции РФ, ст. 8 ФЗ "О полиции"). Назовите, пожалуйста, вашу должность, звание, фамилию, номер нагрудного знака, предъявите в развернутом виде служебное удостоверение и сообщите конкретную причину и цель остановки транспортного средства (ч. 4 ст. 5 ФЗ "О полиции", Приказ МВД № 264)».</span>
+        <br><button type="button" class="btn btn-outline" style="min-height:36px; margin-top:7px; font-size:0.8rem;" onclick="copyEl('scStop')">📋 Скопировать фразу</button>
+      </div>
+      <div class="alert">
+        <strong>🪪 Документы водителя (п. 2.1.1 ПДД РФ):</strong> водитель передает для проверки <strong>водительское удостоверение, СТС и полис ОСАГО</strong> (полис ОСАГО может быть электронным — достаточно показать на экране телефона или в распечатке). Требовать документы, не указанные в п. 2.1.1 ПДД РФ, без законных оснований неправомерно. Выходить из автомобиля без законных оснований (п. 52 Приказа МВД № 264 — досмотр, освидетельствование, сверка номеров агрегатов, угроза безопасности) водитель не обязан.
+      </div>
+    </div>
+
+    <div class="step-card warn">
+      <div class="step-head"><span class="badge warn">2</span><span>Запрет постановления на месте при несогласии + Осмотр vs Досмотр (ст. 27.9, 28.6 КоАП РФ)</span></div>
+      <div style="font-size:0.88rem;">
+        • <strong>Не согласны с нарушением? Постановление на месте выносить НЕЛЬЗЯ (ч. 2 ст. 28.6 КоАП РФ):</strong> если водитель оспаривает событие правонарушения или наказание, инспектор <strong>обязан составить протокол</strong> (ст. 28.2 КоАП РФ), внести ваши объяснения/ходатайства (в т.ч. о защитнике по ст. 25.1 КоАП РФ и рассмотрении по месту жительства по ч. 1 ст. 29.5 КоАП РФ) и вручить копию.<br>
+        • <strong>Осмотр vs Досмотр авто (ст. 27.9 КоАП РФ):</strong> визуальный осмотр — только снаружи и через стекла. Если инспектор требует <strong>открыть багажник, бардачок или вещи</strong> — это <strong>досмотр</strong>: он допустим только по <strong>протоколу досмотра</strong> с участием <strong>2 понятых ИЛИ под непрерывную видеозапись</strong>!<br>
+        • <strong>Алкотестер / Медосвидетельствование (ст. 27.12 КоАП РФ):</strong> отстранение и продувка на месте — строго с протоколом, 2 понятыми или видеозаписью, одноразовым мундштуком и действующей поверкой прибора. <strong>Никогда не подписывайте отказ от медосвидетельствования</strong> (ст. 12.26 КоАП РФ — лишение прав на 1,5–2 года + штраф)! При сомнениях соглашайтесь на поездку к врачу в медучреждение.
+      </div>
+      <div class="script-box">
+        <span class="script-tag">🗣️ Если выносят постановление на месте или требуют открыть багажник без протокола:</span>
+        <span id="scOral">«С нарушением не согласен, событие оспариваю. На основании ч. 2 ст. 28.6 и ст. 28.2 КоАП РФ требую составить протокол, разъяснить права по ст. 25.1 КоАП РФ и ст. 51 Конституции РФ, зафиксировать мое ходатайство о защитнике и выдать копию. Открытие багажника является досмотром — требую протокол досмотра и двух понятых либо непрерывную видеозапись по ст. 27.9 КоАП РФ».</span>
+        <br><button type="button" class="btn btn-outline" style="min-height:36px; margin-top:7px; font-size:0.8rem;" onclick="copyEl('scOral')">📋 Скопировать фразу</button>
+      </div>
+    </div>
+
+    <div class="step-card green" id="signFormulaBlock">
+      <div class="step-head"><span class="badge green">3</span><span>Как подписать протокол / постановление: защитная формула + номер жетона</span></div>
+      <div style="font-size:0.87rem; margin-bottom:6px;">
+        <strong>Правила безопасного подписания на бумаге:</strong><br>
+        1) <strong>Не отказывайтесь от подписи молча</strong> — подпишите в графе «Объяснения» и «Копию получил», чтобы ваши возражения остались в деле;<br>
+        2) <strong>Прочеркните пустые строки</strong> (Z-линией), чтобы никто не дописал текст после вас;<br>
+        3) <strong>Пишите четко: «НЕ СОГЛАСЕН / ПРОТЕСТ / ТРЕБУЮ ЗАЩИТНИКА»</strong> (не пишите «нарушил случайно») и укажите <strong>номер нагрудного знака инспектора</strong>;<br>
+        4) <strong>Сфотографируйте заполненный бланк</strong> до передачи инспектору и обязательно заберите свою копию (ч. 6 ст. 28.2 КоАП РФ).
+      </div>
+
+      <div class="formula-pills">
+        <button type="button" class="f-pill active" onclick="pickFormula('short_protest', this)">⚡ Короткий 1: НЕ СОГЛАСЕН (на бумагу)</button>
+        <button type="button" class="f-pill" onclick="pickFormula('short_objection', this)">⚡ Короткий 2: Требую защитника + ст. 25.1</button>
+        <button type="button" class="f-pill" onclick="pickFormula('short_no_proof', this)">⚡ Короткий 3: Нет доказательств ст. 26.2</button>
+        <button type="button" class="f-pill" onclick="pickFormula('full_protest', this)">📜 Полный: Не согласен + по месту жительства</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="fg">
+          <label for="badgeNumInput">Номер нагрудного знака (жетона) инспектора:</label>
+          <input type="text" id="badgeNumInput" placeholder="Напр.: 77-1458 (или «жетон не предъявлен»)" oninput="renderSignFormula(); saveRoadState();">
+        </div>
+        <div class="fg">
+          <label for="copNameInput">ФИО и звание инспектора ДПС:</label>
+          <input type="text" id="copNameInput" placeholder="Напр.: лейтенант полиции Смирнов А.В." oninput="renderSignFormula(); saveRoadState();">
+        </div>
+      </div>
+
+      <div class="script-box" style="border-left-color:#0f766e; background:#f0fdfa;">
+        <span class="script-tag" style="color:#0f766e;">✍️ Короткий текст для записи ручкой в графе «Объяснения» перед подписью:</span>
+        <strong id="finalSignText"></strong>
+        <br>
+        <div class="btn-row">
+          <button type="button" class="btn btn-accent" style="min-height:38px; font-size:0.82rem;" onclick="copyEl('finalSignText')">📋 Скопировать на бумагу</button>
+          <button type="button" class="btn btn-primary" style="min-height:38px; font-size:0.82rem;" onclick="sendToCourtShield('pozov_kas')">📄 Перейти в Конструктор (Жалоба №13) →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" id="sosCallBlock">
+      <div class="step-head"><span class="badge">4</span><span>Автомобиль удерживают / критическая ситуация: звонок в ДЧ ГИБДД, 102 и МВД</span></div>
+      <div class="script-box" style="border-left-color:#b91c1c; background:#fef2f2;">
+        <span class="script-tag" style="color:#b91c1c;">📞 Текст для дежурной части ГИБДД / 102 / Телефона доверия МВД:</span>
+        <span id="sosDispatcherScript"></span>
+        <br><button type="button" class="btn btn-danger" style="min-height:38px; margin-top:8px; font-size:0.82rem;" onclick="copyEl('sosDispatcherScript')">📋 Скопировать текст звонка</button>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-danger" href="tel:102">🚔 Позвонить 102</a>
+        <a class="btn btn-outline" href="tel:112">🆘 112 (Единый)</a>
+        <a id="gibddMainBtn" class="btn btn-warn" href="tel:+74956243117">☎️ ДЧ ГИБДД</a>
+        <a class="btn btn-primary" href="tel:+78002227447">📞 8-800-222-74-47 (МВД РФ)</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- РЕЖИМ 2 -->
+  <div id="m-post" class="panel">
+    <div class="card">
+      <h2>📩 Действия после получения постановления / штрафа (в 2 экземплярах)</h2>
+      <div class="alert warn">
+        <strong>⏱️ Срок обжалования постановления — 10 календарных дней</strong> со дня вручения или получения копии постановления (ч. 1 ст. 30.3 КоАП РФ). <strong>Госпошлина — 0 рублей</strong> (ч. 5 ст. 30.2 КоАП РФ)!<br>
+        <span style="font-size:0.83rem;">ℹ️ Справочно: если штраф не оспаривается, в РФ действует скидка <strong>25% при оплате в течение 30 дней</strong> со дня вынесения постановления (ч. 1.3 ст. 32.2 КоАП РФ, кроме грубых нарушений). При обжаловании срок уплаты не течет до вступления постановления в силу.</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="fg">
+          <label for="postDocDate">Дата вручения / получения копии постановления:</label>
+          <input type="date" id="postDocDate" onchange="calcRoadDeadline(); saveRoadState();">
+        </div>
+        <div class="fg">
+          <label for="postDocNum">№ постановления (УИН — 20 или 25 цифр):</label>
+          <input type="text" id="postDocNum" placeholder="Напр.: 1881017726..." oninput="saveRoadState()">
+        </div>
+        <div class="fg">
+          <label for="postSum">Сумма штрафа (руб.):</label>
+          <input type="text" id="postSum" placeholder="Напр.: 1 500,00 руб." oninput="saveRoadState()">
+        </div>
+      </div>
+      <div id="roadDeadlineOut" class="alert success" style="display:none;"></div>
+
+      <h3>🔄 Письменная жалоба в суд или вышестоящему должностному лицу (в 2 экземплярах)</h3>
+      <p style="font-size:0.87rem; color:var(--muted); margin:4px 0;">
+        Подайте жалобу по ст. 30.1–30.3 КоАП РФ в районный суд по месту рассмотрения дела (или вышестоящему начальнику ГИБДД) в <strong>2 экземплярах</strong> под входящий штамп, заказным письмом с описью Ф.107 или через Госуслуги (для штрафов с камер ЦАФАП):
+      </p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="sendToCourtShield('pozov_kas')">⚖️ Жалоба на постановление КоАП (Форма №13, 0 руб.) →</button>
+        <button type="button" class="btn btn-warn" onclick="sendToCourtShield('skarga_zap')">🏛️ Жалоба руководителю ГИБДД / в Прокуратуру (Форма №14) →</button>
+        <button type="button" class="btn btn-accent" onclick="openQuickComplaintA4()">📄 Открыть черновик жалобы в Редакторе А4</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- РЕЖИМ 3 -->
+  <div id="m-calm" class="panel">
+    <div class="card">
+      <h2>📘 Расширенный правовой справочник водителя (законодательство РФ)</h2>
+      <div class="table-wrap">
+        <table id="refTable">
+          <thead>
+            <tr><th>Вопрос на дороге</th><th>Норма закона РФ</th><th>Практический вывод для водителя</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Основания остановки и полномочия</strong></td>
+              <td>ч. 4 ст. 5, ст. 13 ФЗ № 3-ФЗ «О полиции»; Приказ МВД РФ от 02.05.2023 № 264.</td>
+              <td>Инспектор обязан назвать должность, звание, фамилию, причину остановки и по требованию предъявить удостоверение в развернутом виде. Открытая видеозапись разрешена.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Какие документы предъявлять</strong></td>
+              <td>п. 2.1.1 ПДД РФ; ФЗ № 40-ФЗ «Об ОСАГО».</td>
+              <td>Водительское удостоверение, СТС и полис ОСАГО (бумажный или электронный на экране смартфона).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Осмотр vs Досмотр авто</strong></td>
+              <td>ст. 27.9 КоАП РФ; Приказ МВД № 264.</td>
+              <td>Осмотр — только визуальный. Открытие багажника, салона, сумок — это <strong>досмотр</strong>: обязателен протокол + <strong>2 понятых либо непрерывная видеозапись</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Проверка на алкоголь (алкотестер)</strong></td>
+              <td>ст. 27.12, 12.26 КоАП РФ; ПП РФ от 21.10.2022 № 1882.</td>
+              <td>Протокол отстранения + 2 понятых или видеозапись + одноразовый мундштук + поверка прибора. <strong>Не отказывайтесь от медосвидетельствования у врача</strong> — отказ наказывается лишением прав!</td>
+            </tr>
+            <tr>
+              <td><strong>5. Несогласие на месте: протокол vs постановление</strong></td>
+              <td>ч. 2 ст. 28.6, ст. 28.2, 25.1, ч. 1 ст. 29.5 КоАП РФ.</td>
+              <td>Если водитель оспаривает нарушение, выносить постановление на месте запрещено — составляется протокол с вашими объяснениями и ходатайством о защитнике / рассмотрении по месту жительства.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Камеры автофиксации (ЦАФАП)</strong></td>
+              <td>ст. 2.6.1, ч. 3 ст. 28.6, ст. 30.3 КоАП РФ.</td>
+              <td>Постановление приходит собственнику почтой или на Госуслуги. Обжалуется за <strong>10 дней</strong> (в т.ч. онлайн через Госуслуги). Если за рулем был другой водитель — приложите договор аренды/полис ОСАГО/доказательства.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Задержание ТС и эвакуация</strong></td>
+              <td>ч. 1.1 ст. 27.13 КоАП РФ.</td>
+              <td>Если водитель вернулся к автомобилю <strong>до начала движения эвакуатора</strong> и может устранить причину задержания на месте — эвакуация обязана быть прекращена немедленно!</td>
+            </tr>
+            <tr>
+              <td><strong>8. Обжалование, пошлина и сроки давности</strong></td>
+              <td>ст. 1.5, 4.5, ч. 5 ст. 30.2, ст. 30.3 КоАП РФ.</td>
+              <td>Срок жалобы — <strong>10 дней</strong>, госпошлина — <strong>0 руб.</strong> Презумпция невиновности: сомнения толкуются в пользу водителя. Давность привлечения — 60 дней (через суд — 90 дней).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="sendToCourtShield('pozov_kas')">📄 Перейти в Конструктор жалоб (Форма №13, 0 руб.) →</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="sticky-sos">
+  <a class="s-102" href="tel:102">🚔 102</a>
+  <a id="stickyGibdd" class="s-gibdd" href="tel:+74956243117">☎️ ГИБДД</a>
+  <button type="button" class="s-sign" onclick="switchRoadMode('m-emerg', document.getElementById('btn-m-emerg')); document.getElementById('signFormulaBlock').scrollIntoView({behavior:'smooth'});">✍️ Протест + Жетон</button>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const ROAD_STATE_KEY = 'sz_road_shield_ru_state_v1';
+const GIBDD_DIRECTORY = {
+  moscow: { name: 'УГИБДД ГУ МВД России по г. Москве', tel: '+74956243117', label: 'ДЧ ГИБДД Москвы: (495) 624-31-17' },
+  mo: { name: 'УГИБДД ГУ МВД России по Московской области', tel: '+74956888171', label: 'ДЧ ГИБДД МО: (495) 688-81-71' },
+  spb: { name: 'УГИБДД по г. Санкт-Петербургу и ЛО', tel: '+78125732676', label: 'ДЧ ГИБДД СПб: (812) 573-26-76' },
+  tula: { name: 'УГИБДД УМВД России по Тульской области', tel: '+74872329540', label: 'ДЧ ГИБДД Тулы: (4872) 32-95-40' },
+  chelyabinsk: { name: 'УГИБДД ГУ МВД по Челябинской области', tel: '+73512563002', label: 'ДЧ ГИБДД Челябинска: (351) 256-30-02' },
+  smolensk: { name: 'УГИБДД УМВД России по Смоленской области', tel: '+74812418871', label: 'ДЧ ГИБДД Смоленска: (4812) 41-88-71' },
+  ekb: { name: 'УГИБДД ГУ МВД по Свердловской области', tel: '+73432697700', label: 'ДЧ ГИБДД Екб: (343) 269-77-00' },
+  novosibirsk: { name: 'УГИБДД ГУ МВД по Новосибирской области', tel: '+73832322351', label: 'ДЧ ГИБДД Нск: (383) 232-23-51' },
+  kazan: { name: 'УГИБДД МВД по Республике Татарстан', tel: '+78435333888', label: 'ДЧ ГИБДД Казани: (843) 533-38-88' },
+  other: { name: 'МВД России (Телефон доверия)', tel: '+78002227447', label: 'МВД РФ: 8-800-222-74-47' }
+};
+
+let currentFormulaType = 'short_protest';
+
+(function rememberOrigin() {
+  try {
+    const p = new URLSearchParams(window.location.search || '');
+    const from = p.get('from');
+    if (from === 'beta' || from === 'beta-ru') {
+      sessionStorage.setItem('sz_court_target_ru', 'beta-ru.html');
+    } else if (from === 'ru') {
+      sessionStorage.setItem('sz_court_target_ru', 'ru.html');
+    } else if ((document.referrer || '').toLowerCase().includes('beta-ru.html')) {
+      sessionStorage.setItem('sz_court_target_ru', 'beta-ru.html');
+    } else if (!sessionStorage.getItem('sz_court_target_ru')) {
+      sessionStorage.setItem('sz_court_target_ru', 'ru.html');
+    }
+    const base = sessionStorage.getItem('sz_court_target_ru') || 'ru.html';
+    const navCourt = document.getElementById('navCourtShield');
+    if (navCourt) navCourt.href = base;
+    const navDoor = document.getElementById('navDoorShield');
+    if (navDoor) navDoor.href = (base === 'beta-ru.html') ? 'door-ru.html?from=beta' : 'door-ru.html';
+    const navPrec = document.getElementById('navPrecShield');
+    if (navPrec) navPrec.href = (base === 'beta-ru.html') ? 'precedents-ru.html?from=beta' : 'precedents-ru.html';
+  } catch (e) {}
+})();
+
+function saveRoadState() {
+  try {
+    const st = {
+      roadCity: document.getElementById('roadCity')?.value || 'moscow',
+      badgeNumInput: document.getElementById('badgeNumInput')?.value || '',
+      copNameInput: document.getElementById('copNameInput')?.value || '',
+      postDocDate: document.getElementById('postDocDate')?.value || '',
+      postDocNum: document.getElementById('postDocNum')?.value || '',
+      postSum: document.getElementById('postSum')?.value || '',
+      formula: currentFormulaType
+    };
+    localStorage.setItem(ROAD_STATE_KEY, JSON.stringify(st));
+  } catch (e) {}
+}
+
+function loadRoadState() {
+  try {
+    const raw = localStorage.getItem(ROAD_STATE_KEY);
+    if (!raw) return;
+    const st = JSON.parse(raw);
+    ['roadCity', 'badgeNumInput', 'copNameInput', 'postDocDate', 'postDocNum', 'postSum'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && st[id] !== undefined) el.value = st[id];
+    });
+    if (st.formula) currentFormulaType = st.formula;
+    if (st.postDocDate) calcRoadDeadline();
+  } catch (e) {}
+}
+
+function getCourtPage() {
+  try { return sessionStorage.getItem('sz_court_target_ru') || 'ru.html'; } catch (e) { return 'ru.html'; }
+}
+
+function goCourtShield(e, extraQuery) {
+  if (e) e.preventDefault();
+  saveRoadState();
+  const base = getCourtPage();
+  window.location.href = base + (extraQuery ? (base.includes('?') ? '&' : '?') + extraQuery : '');
+}
+
+function goPrecPage(e) {
+  if (e) e.preventDefault();
+  saveRoadState();
+  const base = getCourtPage();
+  window.location.href = (base === 'beta-ru.html') ? 'precedents-ru.html?from=beta' : 'precedents-ru.html';
+}
+
+function goDoorPage(e) {
+  if (e) e.preventDefault();
+  saveRoadState();
+  const base = getCourtPage();
+  window.location.href = (base === 'beta-ru.html') ? 'door-ru.html?from=beta' : 'door-ru.html';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(window._rt); window._rt = setTimeout(() => t.style.display = 'none', 2600);
+}
+
+function copyEl(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const txt = el.textContent.trim();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Скопировано в буфер обмена!'));
+  } else {
+    const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('📋 Скопировано!');
+  }
+}
+
+function switchRoadMode(panelId, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  const p = document.getElementById(panelId); if (p) p.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function pickFormula(type, btn) {
+  currentFormulaType = type;
+  document.querySelectorAll('.f-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderSignFormula();
+  saveRoadState();
+}
+
+function renderSignFormula() {
+  const badge = (document.getElementById('badgeNumInput')?.value || '').trim() || '[№ ЖЕТОНА]';
+  const cop = (document.getElementById('copNameInput')?.value || '').trim();
+  const copPart = cop ? `, ${cop}` : '';
+  const dt = new Date().toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+
+  const templates = {
+    short_protest: `«НЕ СОГЛАСЕН. Событие оспариваю, подлежит обжалованию. Права ст. 25.1 КоАП не разъяснены. Жетон № ${badge}${copPart}. ${dt}, [Подпись]»`,
+    short_objection: `«НЕ СОГЛАСЕН. Событие отрицаю, нуждаюсь в помощи защитника (ст. 25.1 КоАП РФ). Жетон № ${badge}${copPart}. ${dt}, [Подпись]»`,
+    short_no_proof: `«НЕ СОГЛАСЕН. Доказательств по ст. 26.2 КоАП РФ не представлено, требую составления протокола (ч. 2 ст. 28.6 КоАП). Жетон № ${badge}${copPart}. ${dt}, [Подпись]»`,
+    full_protest: `«НЕ СОГЛАСЕН / ПРОТЕСТ. Нарушение оспариваю, ходатайствую о защитнике (ст. 25.1 КоАП) и направлении дела по месту жительства (ч. 1 ст. 29.5 КоАП РФ). Подпись с оговоркой. Жетон № ${badge}${copPart}. ${dt}, [Подпись]»`
+  };
+  document.getElementById('finalSignText').textContent = templates[currentFormulaType] || templates.short_protest;
+}
+
+function updateRoadRegion() {
+  const key = document.getElementById('roadCity')?.value || 'moscow';
+  const info = GIBDD_DIRECTORY[key] || GIBDD_DIRECTORY.moscow;
+  const qLink = document.getElementById('gibddQuickLink');
+  const mBtn = document.getElementById('gibddMainBtn');
+  const sBtn = document.getElementById('stickyGibdd');
+  if (qLink) { qLink.href = 'tel:' + info.tel; qLink.textContent = '☎️ ' + info.label; }
+  if (mBtn) { mBtn.href = 'tel:' + info.tel; mBtn.textContent = '☎️ ' + info.label; }
+  if (sBtn) { sBtn.href = 'tel:' + info.tel; sBtn.textContent = '☎️ ГИБДД'; }
+
+  document.getElementById('sosDispatcherScript').textContent =
+    `«Дежурная часть ${info.name}, прошу зарегистрировать экстренное сообщение. Я водитель [ФИО, тел.], нахожусь по адресу/трассе: [Город, улица / км трассы]. Автомобиль [Марка, госномер] необоснованно удерживается, создаются препятствия свободному передвижению и угроза безопасности дорожного движения. Сотрудник [ФИО / № жетона / бортовой № патрульного авто] нарушает порядок оформления по КоАП РФ и Приказу МВД № 264. Прошу зафиксировать обращение, сообщить номер регистрации (КУСП) и направить ответственного руководителя».`;
+}
+
+function calcRoadDeadline() {
+  const val = document.getElementById('postDocDate')?.value;
+  const out = document.getElementById('roadDeadlineOut');
+  if (!val || !out) return;
+  const d = new Date(val + 'T00:00:00');
+  d.setDate(d.getDate() + 10);
+  if (d.getDay() === 6) d.setDate(d.getDate() + 2);
+  else if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+  out.style.display = 'block';
+  out.innerHTML = `⏱️ <strong>Предельный день обжалования постановления (10 дней, ч. 1 ст. 30.3 КоАП РФ, госпошлина 0 руб.): ${d.toLocaleDateString('ru-RU')}</strong>. Способы подачи: Почтой России (ценным письмом с описью Ф.107), лично в канцелярию суда/ГИБДД (2 экземпляра под штамп) или через Госуслуги (для штрафов с камер ЦАФАП).`;
+}
+
+function buildRoadFactsSummary() {
+  const badge = (document.getElementById('badgeNumInput')?.value || '').trim();
+  const cop = (document.getElementById('copNameInput')?.value || '').trim();
+  const docNum = (document.getElementById('postDocNum')?.value || '').trim();
+  const dt = (document.getElementById('postDocDate')?.value || '').trim();
+  return [
+    docNum ? `Постановление/протокол № ${docNum}` : '',
+    dt ? `Дата получения: ${dt.split('-').reverse().join('.')}` : '',
+    (badge || cop) ? `Инспектор ДПС: ${cop || 'не указано'}, нагрудный знак (жетон) № ${badge || 'не предъявлен'}` : '',
+    'С событием правонарушения не согласен; подпись на месте проставлена с оговоркой («НЕ СОГЛАСЕН / ПРОТЕСТ»); заявлялось ходатайство о защитнике и составлении протокола (ст. 1.5, 25.1, 26.2, ч. 2 ст. 28.6 КоАП РФ); доказательств вины и надлежащей поверки прибора не представлено.'
+  ].filter(Boolean).join('. ');
+}
+
+function sendToCourtShield(tplKey) {
+  saveRoadState();
+  const docNum = (document.getElementById('postDocNum')?.value || '').trim();
+  const sum = (document.getElementById('postSum')?.value || '').trim();
+  const dt = (document.getElementById('postDocDate')?.value || '').trim();
+  const note = buildRoadFactsSummary();
+
+  try {
+    localStorage.setItem('sz_road_transfer_ru', JSON.stringify({
+      tpl: tplKey,
+      caseNo: docNum,
+      amount: sum,
+      actDate: dt ? dt.split('-').reverse().join('.') : '',
+      facts: note
+    }));
+  } catch (e) {}
+
+  goCourtShield(null, 'from_road=1&tpl=' + encodeURIComponent(tplKey));
+}
+
+function openQuickComplaintA4() {
+  saveRoadState();
+  const docNum = (document.getElementById('postDocNum')?.value || '').trim() || '[№ постановления / УИН]';
+  const sum = (document.getElementById('postSum')?.value || '').trim() || '[Сумма] руб.';
+  const dtRaw = (document.getElementById('postDocDate')?.value || '').trim();
+  const dtFmt = dtRaw ? dtRaw.split('-').reverse().join('.') : '[Дата получения]';
+  const facts = buildRoadFactsSummary();
+  const today = new Date().toLocaleDateString('ru-RU');
+
+  const html = `
+    <table class="doc-canon-tbl" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; border-collapse:collapse; table-layout:fixed; margin-bottom:14pt;">
+      <colgroup><col style="width:48%;"><col style="width:4%;"><col style="width:48%;"></colgroup>
+      <tr>
+        <td width="48%" valign="top" style="width:48%; vertical-align:top; text-align:left; padding:0 6pt 0 0; border:none;">
+          <strong>Заявитель (Водитель):</strong><br>
+          <strong>[ФАМИЛИЯ ИМЯ ОТЧЕСТВО]</strong><br>
+          Адрес: [Индекс, город, улица, дом, кв.]<br>
+          Контакты: [+7 (999) 000-00-00 | email]
+        </td>
+        <td width="4%" valign="top" style="width:4%; border:none;">&nbsp;</td>
+        <td width="48%" valign="top" style="width:48%; vertical-align:top; text-align:left; padding:0 0 0 8pt; border:none; border-left:1px solid #cbd5e1;">
+          <strong>В [Наименование районного суда / УГИБДД]</strong><br>
+          [Адрес суда / органа]<br><br>
+          <strong>Постановление № ${docNum}</strong><br>
+          Госпошлина: 0 руб. (ч. 5 ст. 30.2 КоАП РФ)
+        </td>
+      </tr>
+    </table>
+    <div class="doc-title">ЖАЛОБА</div>
+    <div class="doc-subtitle">на постановление по делу об административном правонарушении № ${docNum} (ст. 30.1–30.3 КоАП РФ)</div>
+    <p class="doc-p">Постановлением № ${docNum} (копия получена ${dtFmt}) заявитель привлечен к административной ответственности с назначением штрафа в размере ${sum}. 10-дневный срок обжалования (ч. 1 ст. 30.3 КоАП РФ) соблюден.</p>
+    <div class="doc-sec">1. Основания для отмены постановления</div>
+    <p class="doc-p">${facts}</p>
+    <p class="doc-p">В силу ст. 1.5 КоАП РФ лицо подлежит ответственности только за те нарушения, в отношении которых установлена его вина; неустранимые сомнения толкуются в пользу лица, привлекаемого к ответственности. Обязательные требования ст. 25.1, 26.2, 26.8, ч. 2 ст. 28.6 КоАП РФ и Приказа МВД РФ № 264 должностным лицом не соблюдены.</p>
+    <p class="doc-p">На основании изложенного, руководствуясь ст. 1.5, 24.5, 25.1, 30.1–30.3, 30.7 КоАП РФ,</p>
+    <div class="doc-ask-title">ЗАЯВИТЕЛЬ ТРЕБУЕТ:</div>
+    <ol class="doc-list">
+      <li>Принять жалобу без уплаты государственной пошлины (ч. 5 ст. 30.2 КоАП РФ).</li>
+      <li>Истребовать материалы административного дела, полную видеозапись и сведения о поверке примененных технических средств.</li>
+      <li>Постановление № ${docNum} отменить, производство по делу прекратить за отсутствием состава (события) административного правонарушения.</li>
+    </ol>
+    <p class="doc-p no-indent"><strong>Приложения:</strong> 1. Копия обжалуемого постановления. 2. Копия почтового конверта / подтверждение даты получения. 3. Фото-/видеоматериалы (при наличии).</p>
+    <table class="doc-sign-table">
+      <tr><td>${today}</td><td>________________ / [И.О. Фамилия] /</td></tr>
+    </table>
+  `;
+
+  try {
+    localStorage.setItem('sz_doc_preview_payload_ru', JSON.stringify({
+      html: html,
+      filename: 'Zhaloba_GIBDD_KoAP_RF.doc',
+      docKey: 'road_ru_koap',
+      backUrl: 'road-shield-ru.html'
+    }));
+  } catch (e) {}
+  window.location.href = 'doc-preview-ru.html';
+}
+
+function initResponsiveTables() {
+  document.querySelectorAll('table').forEach(tbl => {
+    const headers = Array.from(tbl.querySelectorAll('thead th')).map(th => th.textContent.trim());
+    if (!headers.length) return;
+    tbl.querySelectorAll('tbody tr').forEach(tr => {
+      Array.from(tr.children).forEach((td, i) => {
+        if (headers[i]) td.setAttribute('data-label', headers[i]);
+      });
+    });
+  });
+}
+
+function setDriverViewMode(mode) {
+  const isStop = mode === 'stop';
+  document.body.classList.toggle('stop-now-mode', isStop);
+  document.getElementById('tmsStopBtn')?.classList.toggle('active', isStop);
+  document.getElementById('tmsFullBtn')?.classList.toggle('active', !isStop);
+  if (isStop) {
+    switchRoadMode('m-emerg', document.getElementById('btn-m-emerg'));
+  }
+}
+
+loadRoadState();
+updateRoadRegion();
+renderSignFormula();
+initResponsiveTables();
+setDriverViewMode('stop');
+</script>
+</body>
+</html>

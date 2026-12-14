@@ -850,11 +850,48 @@
 
   .doc-canon-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 10.5pt; line-height: 1.32; }
   .doc-canon-tbl td { vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; }
+
+  /* === КОМПАКТНАЯ ПАНЕЛЬ БЫСТРОГО ДОСТУПА В ШАПКЕ === */
+  .hdr-quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .hdr-q-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.2);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .hdr-q-pill:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.45);
+    color: #ffffff;
+  }
 </style>
 </head>
 <body>
 
 <header>
+  <div style="display:flex; justify-content:flex-end; gap:6px; margin-bottom:4px;">
+    <a href="index.html" style="background:rgba(255,255,255,0.1); color:#cbd5e1; padding:3px 9px; border-radius:999px; font-size:0.76rem; font-weight:700; text-decoration:none; border:1px solid rgba(255,255,255,0.25);">🇺🇦 UA (Україна)</a>
+    <span style="background:rgba(255,255,255,0.22); color:#fff; padding:3px 9px; border-radius:999px; font-size:0.76rem; font-weight:800;">🇷🇺 RU (РФ)</span>
+  </div>
   <h1>⚖️ СУДЕБНЫЙ ЩИТ (РФ) — Ежедневная и экстренная самозащита
     <span class="font-switcher" title="Размер шрифта (для удобного чтения)">
       <button type="button" id="fs-md" class="active" onclick="setFontScale('md')">А</button>
@@ -868,6 +905,12 @@
   <div id="legalStatusBadge" style="display:inline-block; padding:5px 12px; border-radius:8px; font-size:0.8rem; font-weight:700; margin-top:8px; background:#dcfce7; color:#166534; border:1px solid #86efac;">
     ✅ Нормативная база РФ (<b>2026</b>) · Сбор ФССП: 12% (мин. 2 000 руб.) · Потребитель до 1 млн руб.: 0 руб. госпошлины · ПМ (ст. 69 ФЗ-229)
   </div>
+  <nav class="hdr-quick-nav" aria-label="Быстрый доступ к модулям">
+    <a class="hdr-q-pill" href="door-ru.html" onclick="goDoorModule(event, this)">🚪 Спокойная Защита</a>
+    <a class="hdr-q-pill" href="road-shield-ru.html" onclick="goRoadModule(event, this)">🚗 Дорожный Щит</a>
+    <a class="hdr-q-pill" href="precedents-ru.html" onclick="goPrecedentsModule(event, this)">📚 Прецеденты ВС РФ</a>
+    <button type="button" class="hdr-q-pill" onclick="openAnchorCalm()">⚓ Якорь Спокойствия</button>
+  </nav>
 </header>
 
 <div class="container">
@@ -882,6 +925,52 @@
         <li><strong>Переводите устное «нет» на бумагу:</strong> не спорьте голосом — подавайте письменное заявление в 2 экземплярах под штамп входящего номера или почтой с описью.</li>
         <li><strong>Дублируйте жалобы «сверху»:</strong> при отписках одновременно направляйте жалобу в контролирующий орган (<b>ГЖИ, Роспотребнадзор, Прокуратура, ЦБ РФ, ФССП</b>) со ссылкой на запрет пересылки нарушителю (ч. 6 ст. 8 ФЗ-59).</li>
       </ol>
+    </div>
+  </details>
+
+
+  <!-- БАЗА ОТВЕТСТВЕННОГО ЧЕЛОВЕКА: ОТКУДА БЕРУТСЯ ОБЯЗАТЕЛЬСТВА (ГК РФ) -->
+  <details class="fold-card" id="obligationsBaseCard" style="border-color:#1e3a8a; margin-bottom:12px;">
+    <summary style="background:#eff6ff; color:#1e3a8a;">🎓 Когда пожар потушен: откуда берутся обязательства и как избегать проблем в будущем</summary>
+    <div class="fold-body" style="font-size:0.86rem; line-height:1.52;">
+      <div class="alert" style="margin-top:0;">
+        <strong>🧭 От «огнетушителя» к уверенности на всю жизнь:</strong> когда текущая проблема решена, самый важный шаг — понять, <b>откуда она возникла</b>. Этот инструмент не «волшебная кнопка, чтобы не платить» — он дает базовые знания, помогающие ответственно относиться к подписям, анкетам, оплатам и договорам. Конституция РФ, ГК РФ и ГПК РФ позволяют защитить свои права <b>на любой стадии</b>.
+      </div>
+      <p style="margin:8px 0 6px;"><strong>Откуда возникают обязательства (ст. 8, 307 ГК РФ):</strong></p>
+      <ul style="margin:0 0 10px 18px; padding:0;">
+        <li><strong>Договоры и сделки</strong> — когда человек подписал бланк, анкету, согласие на списание или одностороннее изменение тарифов.</li>
+        <li><strong>Внедоговорные основания</strong> — причинение вреда (деликт) или получение средств без правового основания.</li>
+        <li><strong>Акты госорганов и ОМС</strong> — решения, лицензии, ордера, приватизация.</li>
+        <li><strong>Судебные решения и иные юридические факты</strong> — вступившие в силу решения суда, принятие наследства, обычаи оборота.</li>
+      </ul>
+      <p style="margin:8px 0 6px;"><strong>13 базовых гражданских обязательств (Часть 2 ГК РФ):</strong></p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; margin-bottom:10px;">
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:9px 11px;">
+          <strong style="color:#1e3a8a;">📦 Договорные: имущество (1–6)</strong><br>
+          1. Купля-продажа (ст. 454 ГК)<br>
+          2. Дарение (ст. 572 ГК)<br>
+          3. Мена (ст. 567 ГК)<br>
+          4. Аренда (ст. 606 ГК)<br>
+          5. Наем жилого помещения (ст. 671 ГК)<br>
+          6. Заем и кредит (ст. 807, 819 ГК)
+        </div>
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:9px 11px;">
+          <strong style="color:#0f766e;">🛠️ Договорные: услуги и работы (7–9)</strong><br>
+          7. Подряд / ремонт (ст. 702 ГК)<br>
+          8. Перевозка (ст. 784 ГК)<br>
+          9. Хранение (ст. 886 ГК)
+        </div>
+        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:9px; padding:9px 11px;">
+          <strong style="color:#6d28d9;">⚖️ Внедоговорные (10–13)</strong><br>
+          10. Публичное обещание награды (ст. 1055 ГК)<br>
+          11. Публичный конкурс (ст. 1057 ГК)<br>
+          12. Неосновательное обогащение (ст. 1102 ГК)<br>
+          13. Причинение вреда / деликт (ст. 1064 ГК)
+        </div>
+      </div>
+      <div style="background:#f0fdfa; border:1px solid #5eead4; border-radius:9px; padding:9px 11px; font-size:0.84rem; color:#115e59;">
+        <strong>🛡️ Главное правило на будущее:</strong> прерывайте навязывание невыгодного договора еще на этапе анкет и устных вопросов (<em>«В дополнительных услугах не нуждаюсь»</em> — ст. 421 ГК РФ), не передавайте персональные данные без проверки полномочий и всегда оставляйте себе второй экземпляр каждого документа.
+      </div>
     </div>
   </details>
 
@@ -907,7 +996,7 @@
         <strong>⚖️ 3. Пришел судебный приказ / иск</strong>
         <span>Как отменить приказ за 10 дней (Форма №1), заочное за 7 дней (Форма №6) или подать возражения дистанционно.</span>
       </button>
-      <a class="simple-card sc-purple" href="door-ru.html?from=beta">
+      <a class="simple-card sc-purple" href="door-ru.html" onclick="goDoorModule(event, this)">
         <strong>💡 4. Свет, газ, вода — грозят отключить</strong>
         <span>Спокойный протокол у двери, проверка бригады, «Стоп-кран» в день подачи (ст. 141 ГПК РФ).</span>
       </a>
@@ -929,7 +1018,7 @@
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-sm btn-warn" onclick="openPrompter('oral_refusal')">✋ Отказывают устно? (План Б)</button>
         <button type="button" class="btn btn-sm btn-outline" onclick="openPrompter('antipattern')">🚫 Чего НЕ делать</button>
-        <a class="btn btn-sm btn-warn" href="door-ru.html?from=beta">🚪 У двери / Отключили</a>
+        <a class="btn btn-sm btn-warn" href="door-ru.html" onclick="goDoorModule(event, this)">🚪 У двери / Отключили</a>
         <button type="button" class="btn btn-sm btn-danger" onclick="openAnalyzerTab()">🔎 Анализатор PDF / Фото</button>
         <button type="button" class="btn btn-sm btn-purple" onclick="openBranch('br-tools', document.getElementById('btn-br-tools')); openToolTab('tab-sectors', document.getElementById('btn-tab-sectors'))">🎯 Отрасли + Рентген</button>
         <button type="button" class="btn btn-sm btn-outline" id="regToggleBtn" onclick="toggleRegStrip()">🌐 Реестры РФ</button>
@@ -969,7 +1058,7 @@
       </button>
       <button type="button" class="hub-card c-door" onclick="quickScenario('cutoff')">
         <strong>💡 4. ЖКХ, Свет, Газ, Дверь</strong>
-        <span>ПП № 354, долевая отв., «Стоп-кран» в 1 день, <a href="door-ru.html?from=beta" onclick="event.stopPropagation();" style="color:#991b1b;font-weight:700;">у двери →</a></span>
+        <span>ПП № 354, долевая отв., «Стоп-кран» в 1 день, <a href="door-ru.html" onclick="event.stopPropagation(); goDoorModule(event, this);" style="color:#991b1b;font-weight:700;">у двери →</a></span>
       </button>
       <button type="button" class="hub-card c-pdr" onclick="quickScenario('fine')">
         <strong>🚗 5. Штрафы ГИБДД / КоАП</strong>
@@ -1156,6 +1245,45 @@
         <div class="btn-row">
           <button type="button" class="btn btn-sm btn-primary" onclick="openTemplate('skanuvannia_spravy')">📂 №32 Ознакомление с делом (ст. 35 ГПК)</button>
           <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('rozglyad_bez_uchasti')">🛡️ №21 Рассмотрение без явки в зал</button>
+        </div>
+      </div>
+    </details>
+
+    <!-- ПОДУШКА БЕЗОПАСНОСТИ ДЛЯ СУДА: ВИДЕОФИКСАЦИЯ, ЗАПРОСЫ ДА/НЕТ, ИСКЛЮЧЕНИЕ ДОКАЗАТЕЛЬСТВ, ОТВОД СУДЬИ -->
+    <details class="fold-card" id="courtSafetyCushion" style="border-color:#6d28d9; margin-bottom:12px;">
+      <summary style="background:#f5f3ff; color:#5b21b6;">🛡️ Подушка безопасности для суда: фото-/видеофиксация дела, запросы «Да/Нет», исключение доказательств и отвод судьи</summary>
+      <div class="fold-body" style="font-size:0.87rem; line-height:1.52;">
+        <h4 style="margin:0 0 6px; color:#5b21b6;">1. Ознакомление с материалами дела с фиксацией описи и нумерации (ст. 35 ГПК РФ)</h4>
+        <ul style="margin:4px 0 10px 18px; padding:0;">
+          <li><strong>Полная фиксация всех листов дела:</strong> снимайте подряд каждый лист, внутреннюю опись, почтовые конверты с ШПИ и <b>нумерацию листов</b> (проверяйте отсутствие исправлений и неподшитых документов — требования Инструкции по судебному делопроизводству, Приказ Судебного департамента при ВС РФ № 36).</li>
+          <li><strong>Безопасная фраза в журнале ознакомления вместо общей росписи:</strong>
+            <div class="copy-quote-box" style="margin:6px 0;">
+              <span id="safeVideoQuoteRu">«[Дата, время]. Произведено фотографирование материалов дела № [номер], предоставленных работником аппарата суда [ФИО / должность], с фиксацией состояния подшивки и нумерации листов (с л.д. 1 по л.д. [последний]). Содержание документов требует дальнейшего анализа.»</span>
+              <div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-accent" onclick="fallbackCopy(document.getElementById('safeVideoQuoteRu').textContent,'Безопасная фраза скопирована!')">📋 Скопировать фразу</button></div>
+            </div>
+          </li>
+        </ul>
+
+        <h4 style="margin:10px 0 6px; color:#5b21b6;">2. Четкие процессуальные вопросы («Да / Нет») в 2 экземплярах + жалоба в ККС</h4>
+        <p style="margin:0 0 6px;">Фиксируйте ключевые процессуальные факты через канцелярию (2 экз. под штамп) или Почтой России с описью Ф.107:</p>
+        <ol style="margin:4px 0 8px 18px; padding:0;">
+          <li><em>«Приобщены ли к материалам дела № [номер] подлинники первичных бухгалтерских документов и выписок по ссудному счету в подтверждение заявленной суммы?»</em></li>
+          <li><em>«Соответствует ли прошивка, внутренняя опись и нумерация листов дела № [номер] требованиям Инструкции по судебному делопроизводству (Приказ Судебного департамента № 36)?»</em></li>
+          <li><em>«Имеются ли в материалах дела надлежащие доказательства направления судебных извещений по актуальному адресу регистрации стороны (ст. 113 ГПК РФ)?»</em></li>
+        </ol>
+        <div class="alert warn" style="margin:0 0 10px; font-size:0.84rem;">
+          <strong>⚖️ Куда жаловаться на грубые нарушения судьи:</strong> жалобы на волокиту и нарушения судейской этики подаются председателю суда (ст. 6.1 ГПК РФ — ускорение рассмотрения дела) и в <b>Квалификационную коллегию судей (ККС) субъекта РФ</b> (ФЗ «Об органах судейского сообщества»).
+        </div>
+
+        <h4 style="margin:10px 0 6px; color:#5b21b6;">3. Исключение доказательств, Подложность и Отвод судьи</h4>
+        <ul style="margin:4px 0 10px 18px; padding:0;">
+          <li><strong>Недопустимость vs Подложность:</strong> в заявлении указывайте конкретный документ и норму. <b>Недопустимость</b> (ст. 60, ч. 2, 7 ст. 71 ГПК РФ) — незаверенная копия без подлинника или нарушение порядка получения. <b>Подложность</b> (ст. 186 ГПК РФ) — признаки фальсификации, подделки подписи или дат.</li>
+          <li><strong>Конфликт интересов / отвод судьи:</strong> при наличии обстоятельств, вызывающих сомнение в объективности и беспристрастности судьи, заявляйте мотивированный <b>отвод судьи</b> (ст. 16, 19 ГПК РФ).</li>
+        </ul>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm btn-danger" onclick="openTemplate('vykliuchennia_dokaziv')">📄 №31 Исключить доказательства / Подложность</button>
+          <button type="button" class="btn btn-sm btn-purple" onclick="openTemplate('vidvid_suddi')">⚖️ №27 Заявление об отводе судьи</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="openTemplate('vytrebuvannia')">📂 №5 Истребовать оригиналы</button>
         </div>
       </div>
     </details>
@@ -1841,6 +1969,19 @@
             <button type="button" class="btn btn-primary" style="flex:2; min-width:210px;" onclick="openDocPreviewPage('ru')">👁️ Открыть Предпросмотр, Редактор и Печать (А4)</button>
             <button type="button" class="btn btn-accent" style="flex:1; min-width:170px;" onclick="shareDocAsFile('ru')">📤 Отправить файл (.DOC) в чат</button>
           </div>
+        </div>
+
+        <!-- ВЫБОР УДОБНОГО СПОСОБА ПОДАЧИ (СВОБОДНЫЙ ВЫБОР БЕЗ НАВЯЗЫВАНИЯ) -->
+        <div class="card" id="deliveryMethodBox" style="border:1.5px solid #93c5fd; background:#f8fafc; padding:12px 14px; margin-top:12px; margin-bottom:10px;">
+          <div style="font-weight:800; font-size:0.93rem; color:var(--primary); margin-bottom:8px;">
+            🧭 Выберите удобный для вас способ подачи (система подскажет пошаговый алгоритм):
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:7px;">
+            <button type="button" id="dm-post" class="btn btn-sm btn-primary" onclick="setDeliveryMethod('post')">📮 Почта России (Ф.107)</button>
+            <button type="button" id="dm-hand" class="btn btn-sm btn-outline" onclick="setDeliveryMethod('hand')">🏛️ Лично (Канцелярия)</button>
+            <button type="button" id="dm-ecab" class="btn btn-sm btn-outline" onclick="setDeliveryMethod('ecab')">💻 ГАС «Правосудие» / Госуслуги</button>
+          </div>
+          <div id="deliveryAlgoOut" style="margin-top:10px; font-size:0.85rem; line-height:1.5; background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:11px 13px;"></div>
         </div>
 
         <!-- ОБЯЗАТЕЛЬНЫЙ ЧЕК-ЛИСТ ПЕРЕД ОТПРАВКОЙ В СУД -->
@@ -4722,7 +4863,7 @@ window.runStartGuideSearchRU = function() {
       actions: [
         { label: '🛑 №12 Иск + Обеспечение (1 дн.)', fn: "openTemplate('pozov_tsvk')" },
         { label: '⚡ №23 Запрос информации', fn: "openTemplate('zapyt_pub_info')" },
-        { label: '🚪 У двери / Отключили', fn: "window.location.href='door-ru.html?from=beta'" }
+        { label: '🚪 У двери / Отключили', fn: "goDoorModule()" }
       ]
     };
   } else if (/отправил|направил|жду|letter_sent|без движения/.test(combined)) {
@@ -4977,7 +5118,7 @@ function openSpheresModal() {
     <button type="button" class="triage-opt-btn" onclick="closePrompter(); quickScenario('lawsuit')">⚖️ 1. Суд, Приказ (10 дн.), Заочное (7 дн.), Апелляция</button>
     <button type="button" class="triage-opt-btn warn" onclick="closePrompter(); quickScenario('arrest')">💳 2. Арест карты / ФССП / Сохранить ПМ (ст. 69)</button>
     <button type="button" class="triage-opt-btn" onclick="closePrompter(); simpleGoSector('sec-bank')">🏦 3. Банки, МФО, Коллекторы (ФЗ-230, лимит 130%)</button>
-    <button type="button" class="triage-opt-btn red" onclick="closePrompter(); window.location.href='door-ru.html?from=beta'">🚪 4. ЖКХ у двери / Отключили свет, газ, воду</button>
+    <button type="button" class="triage-opt-btn red" onclick="closePrompter(); goDoorModule()">🚪 4. ЖКХ у двери / Отключили свет, газ, воду</button>
     <button type="button" class="triage-opt-btn" onclick="closePrompter(); quickScenario('fine')">🚗 5. Штраф ГИБДД / КоАП РФ (10 дней, 0 руб.)</button>
     <button type="button" class="triage-opt-btn" onclick="closePrompter(); simpleGoSector('sec-mortgage')">🏠 6. Ипотека, Залог авто, ст. 1102 ГК РФ</button>
     <button type="button" class="triage-opt-btn" onclick="closePrompter(); simpleGoSector('sec-life')">🏥 7. Медицина (ОМС), Работа (ТК РФ), Школа</button>
@@ -4994,7 +5135,7 @@ function openEmergencyTriage() {
   document.getElementById('modalTitle').textContent = '🚨 Экстренный режим (выберите за 10 секунд)';
   document.getElementById('modalBody').innerHTML = `
     <p style="margin-top:0; font-size:0.9rem; color:#475569;">Что происходит прямо сейчас? Нажмите — сразу откроется нужный алгоритм и готовое заявление:</p>
-    <button type="button" class="triage-opt-btn red" onclick="closePrompter(); window.location.href='door-ru.html?from=beta'">🚪 Стоят у двери / отключают свет, газ, воду</button>
+    <button type="button" class="triage-opt-btn red" onclick="closePrompter(); goDoorModule()">🚪 Стоят у двери / отключают свет, газ, воду</button>
     <button type="button" class="triage-opt-btn red" onclick="closePrompter(); openTemplate('rahunok_2mzp')">💳 Заблокировали карту / списали деньги (ФССП → Форма №16)</button>
     <button type="button" class="triage-opt-btn warn" onclick="closePrompter(); openTemplate('cancel_order')">📩 Пришел судебный приказ (10 дней → Форма №1)</button>
     <button type="button" class="triage-opt-btn" onclick="closePrompter(); openTemplate('vidzyv')">⚖️ Подали иск в суд (Возражения → Форма №2)</button>
@@ -5223,20 +5364,152 @@ if (jBox) jBox.innerHTML = '💡 <strong>Подсудность РФ:</strong> �
 
 <script>
 
+function isBetaRuPage() {
+  return (window.location.pathname || '').toLowerCase().includes('beta-ru.html');
+}
+function goDoorModule(ev, el) {
+  if (ev) ev.preventDefault();
+  window.location.href = isBetaRuPage() ? 'door-ru.html?from=beta' : 'door-ru.html?from=ru';
+}
+function goRoadModule(ev, el) {
+  if (ev) ev.preventDefault();
+  window.location.href = isBetaRuPage() ? 'road-shield-ru.html?from=beta' : 'road-shield-ru.html?from=ru';
+}
+function goPrecedentsModule(ev, el) {
+  if (ev) ev.preventDefault();
+  window.location.href = isBetaRuPage() ? 'precedents-ru.html?from=beta' : 'precedents-ru.html?from=ru';
+}
+function openAnchorCalm() {
+  openBranch('br-tools', document.getElementById('btn-br-tools'), true);
+  openToolTab('tab-sectors', document.getElementById('btn-tab-sectors'));
+  const btn = document.getElementById('btn-sec-recovery');
+  openSub('sectorBox', 'sec-recovery', btn);
+  setTimeout(() => {
+    const el = document.getElementById('sec-recovery');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+}
+
+const DELIVERY_ALGOS_RU = {
+  post: {
+    title: '📮 Алгоритм подачи через Почту России (Ценное / заказное письмо + Ф.107)',
+    warning: '',
+    steps: [
+      'Распечатайте заявление и копии приложений (на копиях напишите: «Верно», дату, подпись, И.О. Фамилия — ГОСТ Р 7.0.97-2016) и подпишите заявление.',
+      'Не заклеивайте конверт заранее: попросите у оператора наклейку с трек-номером (РПО/ШПИ), впишите номер РПО внутрь документа и <strong>обязательно сфотографируйте подписанный лист</strong>.',
+      'Отправьте <strong>ценным (заказным) письмом с описью вложения (Ф.107)</strong> и уведомлением о вручении.',
+      'Сохраните почтовый чек, опись Ф.107 и фото — срок считается соблюденным при сдаче на почту до 24:00 последнего дня (ч. 3 ст. 108 ГПК РФ).'
+    ],
+    checks: [
+      'Сделано фото подписанного документа (с подписью и номером РПО)',
+      'Копия с приложениями отправлена другой стороне с описью (п. 6 ст. 132 ГПК РФ)',
+      'Квитанция об отправке оппоненту вложена в пакет для суда'
+    ],
+    hint: '👇 Используйте ниже кнопки «🖨️ Печать / PDF» и «✉️ Опись Ф.107 (Почта)».'
+  },
+  hand: {
+    title: '🏛️ Алгоритм подачи лично в канцелярию (0 руб. за почту)',
+    warning: '',
+    steps: [
+      'Распечатайте <strong>2 одинаковых экземпляра</strong> (№1 с приложениями — для суда/органа; №2 — ваш).',
+      'Передайте в окошко канцелярии (экспедиции) с паспортом — это не судебное заседание, здесь нет судьи и прений.',
+      'На экземпляре №2 сотрудник обязан поставить <strong>штамп о приеме, дату, входящий номер и подпись</strong>.',
+      'Если на месте устно отказываются принимать — включите План Б (потребуйте письменный отказ или отправьте Почтой России с описью Ф.107).'
+    ],
+    checks: [
+      'Подготовлены 2 экземпляра заявления (оригинал + копия для отметки)',
+      'Копия отправлена другой стороне (квитанция приложена к экземпляру №1)',
+      'На вашем экземпляре проставлен штамп с датой и входящим номером'
+    ],
+    hint: '👇 Нажмите «👁️ Открыть Предпросмотр, Редактор и Печать (А4)» и распечатайте 2 копии.'
+  },
+  ecab: {
+    title: '💻 Алгоритм подачи онлайн через ГАС «Правосудие» / Госуслуги',
+    warning: '<div class="alert warn" style="margin:4px 0 8px; font-size:0.81rem;">⚠️ <strong>Важно:</strong> подключив Госпочту на Госуслугах, проверяйте уведомления каждые 2–3 дня. Для обеспечения иска (ст. 139 ГПК), исков по КАС РФ и кассации нужна <b>УКЭП (бесплатно в приложении «Госключ»)</b>!</div>',
+    steps: [
+      'Сохраните заявление и каждое приложение отдельными <strong>PDF-файлами</strong> (200–300 dpi).',
+      'Отправьте копию заявления другой стороне Почтой России с описью (п. 6 ст. 132 ГПК РФ) и отсканируйте квитанцию в PDF.',
+      'Зайдите на <strong>ej.sudrf.ru</strong> (или через Госуслуги) через подтвержденную ЕСИА, прикрепите PDF (и файлы <code>.sig</code> из Госключа, если нужна УКЭП).',
+      'Сохраните квитанцию о направлении документа в суд из личного кабинета.'
+    ],
+    checks: [
+      'Все документы и приложения сохранены отдельными PDF-файлами',
+      'Приложена квитанция об отправке копии другой стороне (п. 6 ст. 132 ГПК РФ)',
+      'Для КАС / обеспечения иска / кассации прикреплены файлы подписи .sig (Госключ)'
+    ],
+    hint: '👇 Нажмите «✂️ Только текст» или «🖨️ Печать / PDF» для загрузки на ej.sudrf.ru.'
+  }
+};
+
+function setDeliveryMethod(mode) {
+  try { localStorage.setItem('sud_shchit_rf_delivery_mode', mode); } catch(e) {}
+  ['post','hand','ecab'].forEach(m => {
+    const b = document.getElementById('dm-' + m);
+    if (!b) return;
+    b.className = 'btn btn-sm ' + (m === mode ? 'btn-primary' : 'btn-outline');
+  });
+  const d = DELIVERY_ALGOS_RU[mode] || DELIVERY_ALGOS_RU.post;
+  const out = document.getElementById('deliveryAlgoOut');
+  if (!out) return;
+  out.innerHTML =
+    `<strong style="color:var(--primary); display:block; margin-bottom:6px;">${d.title}</strong>` +
+    (d.warning || '') +
+    `<ol style="margin:4px 0 8px 18px; padding:0;">${d.steps.map(s => `<li style="margin-bottom:4px;">${s}</li>`).join('')}</ol>` +
+    `<div style="background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:8px 10px; margin-bottom:6px;">` +
+    `<strong style="font-size:0.82rem; color:#92400e;">✅ Чек-лист перед отправкой:</strong>` +
+    d.checks.map(c => `<label class="preflight-chk"><input type="checkbox"><span>${c}</span></label>`).join('') +
+    `</div>` +
+    `<div style="font-size:0.81rem; font-weight:700; color:#0f766e;">${d.hint}</div>`;
+}
+
+// Auto-import from road-shield-ru.html (?from_road=1&tpl=...) & ?open_builder=1 + init delivery method
+(function initRuEcosystemBridge() {
+  try {
+    const savedMode = localStorage.getItem('sud_shchit_rf_delivery_mode') || 'post';
+    setDeliveryMethod(savedMode);
+  } catch (e) {}
+
+  try {
+    const p = new URLSearchParams(window.location.search || '');
+    if (p.get('open_builder') === '1') {
+      jumpStickyTab('tab-builder', 'btn-tab-builder', document.getElementById('sb-builder'));
+    }
+    if (p.get('from_road') === '1') {
+      const raw = localStorage.getItem('sz_road_transfer_ru');
+      const tpl = (raw ? (JSON.parse(raw).tpl || '') : '') || p.get('tpl') || 'pozov_kas';
+      openTemplate(tpl);
+      if (raw) {
+        const rd = JSON.parse(raw);
+        if (rd.caseNo && !document.getElementById('f_case_no').value) document.getElementById('f_case_no').value = rd.caseNo;
+        if (rd.amount && !document.getElementById('f_amount').value) document.getElementById('f_amount').value = rd.amount;
+        if (rd.actDate && !document.getElementById('f_act_date').value) document.getElementById('f_act_date').value = rd.actDate;
+        if (rd.facts) {
+          const el = document.getElementById('f_facts');
+          if (el && !el.value.includes('НЕ СОГЛАСЕН')) {
+            el.value = el.value.trim() ? (el.value.trim() + '\n\n' + rd.facts) : rd.facts;
+          }
+        }
+        generateDoc();
+        showToast('Данные из «Дорожного Щита» перенесены в Конструктор!');
+      }
+    }
+  } catch (e) {}
+})();
+
 function openDocPreviewPage(lang) {
   const area = document.getElementById('printArea');
   if (!area || !area.innerHTML.trim()) {
-    if (typeof showToast === 'function') showToast('Спочатку сформуйте документ.');
+    if (typeof showToast === 'function') showToast('Сначала сформируйте документ.');
     return;
   }
   const docKey = (document.getElementById('docType')?.value || 'doc');
-  const fname = 'Sudovyi_Shchyt_' + docKey + '.doc';
+  const fname = 'Sudebnyi_Shchit_RF_' + docKey + '.doc';
   try {
-    localStorage.setItem('sz_doc_preview_payload_' + lang, JSON.stringify({
+    localStorage.setItem('sz_doc_preview_payload_ru', JSON.stringify({
       html: area.innerHTML,
       filename: fname,
       docKey: docKey,
-      backUrl: window.location.pathname.split('/').pop() || 'beta.html'
+      backUrl: isBetaRuPage() ? 'beta-ru.html' : 'ru.html'
     }));
   } catch (e) {}
   window.location.href = 'doc-preview-ru.html';
@@ -5246,7 +5519,7 @@ async function shareDocAsFile(lang) {
   const area = document.getElementById('printArea');
   if (!area || !area.innerHTML.trim()) return;
   const docKey = (document.getElementById('docType')?.value || 'doc');
-  const fname = (lang === 'ru' ? 'Sudebnyi_Shchit_' : 'Sudovyi_Shchyt_') + docKey + '.doc';
+  const fname = 'Sudebnyi_Shchit_RF_' + docKey + '.doc';
   const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>@page Section1{size:210mm 297mm;margin:20mm 10mm 20mm 30mm;}div.Section1{page:Section1;font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4;color:#000;}.doc-canon-tbl{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:14pt;font-size:10.5pt;line-height:1.32;}.doc-canon-tbl td{vertical-align:top;word-wrap:break-word;}.doc-title{text-align:center;font-weight:bold;font-size:13.5pt;text-transform:uppercase;margin:12pt 0 4pt;}.doc-subtitle{text-align:center;font-weight:bold;font-size:11.5pt;margin:0 0 12pt;}.doc-sec{font-weight:bold;font-size:12pt;margin:10pt 0 5pt;text-indent:12.5mm;}.doc-p{text-align:justify;margin:0 0 6pt;text-indent:12.5mm;}.doc-p.no-indent{text-indent:0;}.doc-ask-title{font-weight:bold;text-align:center;margin:12pt 0 6pt;text-transform:uppercase;}.doc-list{margin:4pt 0 8pt;padding-left:18pt;}.doc-list li{text-align:justify;margin-bottom:4pt;}.doc-sign-table{width:100%;border-collapse:collapse;margin-top:18pt;font-size:12pt;}.doc-sign-table td{border:none;vertical-align:bottom;padding:4pt 0;}.doc-sign-table td:last-child{text-align:right;}</style></head><body><div class="Section1">${area.innerHTML}</div></body></html>`;
   const blob = new Blob(['\uFEFF', wordHtml], { type: 'application/msword' });
   const file = new File([blob], fname, { type: 'application/msword' });
@@ -5262,7 +5535,7 @@ async function shareDocAsFile(lang) {
   a.href = URL.createObjectURL(blob);
   a.download = fname;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  if (typeof showToast === 'function') showToast(lang === 'ru' ? 'Файл .DOC скачан — прикрепите его в чат!' : 'Файл .DOC завантажено — прикріпіть його у чат!');
+  if (typeof showToast === 'function') showToast('Файл .DOC скачан — прикрепите его в чат!');
 }
 
 </script>

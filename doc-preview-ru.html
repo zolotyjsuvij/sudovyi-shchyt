@@ -91,7 +91,7 @@
 <script>
 const STORE_KEY = 'sz_doc_preview_payload_ru';
 const EDIT_KEY = 'sz_doc_preview_edited_ru';
-let payload = { html: '', filename: 'Zayavlenie_A4.doc', backUrl: 'beta-ru.html', docKey: '' };
+let payload = { html: '', filename: 'Zayavlenie_A4.doc', backUrl: 'ru.html', docKey: '' };
 
 function showToast(msg) {
   const t = document.getElementById('toast');
@@ -181,7 +181,7 @@ function downloadGuideDoc() {
 
 function goBack() {
   if (document.referrer && document.referrer.indexOf(location.host) !== -1) history.back();
-  else window.location.href = payload.backUrl || 'beta-ru.html';
+  else window.location.href = payload.backUrl || 'ru.html';
 }
 
 document.getElementById('a4Sheet').addEventListener('input', () => setTimeout(scaleSheet, 60));

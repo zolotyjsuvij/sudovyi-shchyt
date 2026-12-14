@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прецеденты ВС РФ и Судебная Практика — Судебный Щит (РФ)</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --warn: #b45309;
+    --warn-light: #fffbeb;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 14px 14px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 4px; font-size: 1.24rem; }
+  header p { margin: 0 auto; max-width: 780px; color: #cbd5e1; font-size: 0.84rem; }
+  .hdr-nav {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
+    margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.14);
+  }
+  .hdr-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    color: #e2e8f0; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+    text-decoration: none;
+  }
+  .hdr-pill:hover { background: rgba(255,255,255,0.22); color: #fff; }
+  .container { max-width: 960px; margin: 0 auto; padding: 14px 12px 48px; }
+
+  details.fold-card {
+    background: var(--card); border: 1.5px solid #93c5fd;
+    border-radius: var(--radius); margin-bottom: 14px; overflow: hidden;
+  }
+  details.fold-card > summary {
+    padding: 12px 15px; font-weight: 800; font-size: 0.94rem; color: var(--primary);
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    background: var(--primary-light);
+  }
+  details.fold-card > summary::-webkit-details-marker { display: none; }
+  details.fold-card > summary::after { content: '▾ Развернуть'; font-size: 0.78rem; color: var(--muted); }
+  details.fold-card[open] > summary::after { content: '▴ Свернуть'; }
+  details.fold-card .fold-body { padding: 13px 15px; font-size: 0.87rem; }
+
+  .filter-bar {
+    background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 12px; margin-bottom: 14px;
+  }
+  .search-input {
+    width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 9px;
+    font-size: 0.92rem; font-family: inherit; margin-bottom: 9px;
+  }
+  .search-input:focus { outline: none; border-color: var(--primary); }
+  .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cat-btn {
+    padding: 7px 11px; border-radius: 999px; border: 1.5px solid var(--border);
+    background: #f8fafc; color: var(--text); font-weight: 700; font-size: 0.8rem;
+    cursor: pointer; font-family: inherit; min-height: 36px;
+  }
+  .cat-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .prec-card {
+    background: #fff; border: 1.5px solid #e2e8f0; border-left: 5px solid var(--primary);
+    border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .prec-card.c-zkp { border-left-color: var(--accent); }
+  .prec-card.c-bank { border-left-color: var(--danger); }
+  .prec-card.c-turn { border-left-color: var(--warn); }
+  .prec-card.c-proc { border-left-color: var(--purple); }
+
+  .prec-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 6px; }
+  .prec-title { font-weight: 800; font-size: 0.98rem; color: #0f172a; }
+  .prec-tag {
+    font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: #eff6ff; color: #1e3a8a; border: 1px solid #93c5fd; white-space: nowrap;
+  }
+  .prec-norm { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .prec-desc { font-size: 0.88rem; margin-bottom: 8px; }
+  .quote-box {
+    background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 9px;
+    padding: 9px 11px; font-size: 0.84rem; color: #0f172a; margin-bottom: 8px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .btn {
+    min-height: 38px; padding: 6px 12px; border-radius: 8px; border: none;
+    font-weight: 700; font-size: 0.82rem; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
+    font-size: 0.84rem; font-weight: 700; display: none; z-index: 9999;
+  }
+  footer {
+    text-align: center; padding: 16px 12px; font-size: 0.79rem; color: var(--muted);
+    border-top: 1px solid var(--border); margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 Прецеденты ВС РФ и Правовые Позиции</h1>
+  <p>Справочник судебной практики Верховного Суда РФ (Постановления Пленума и Обзоры ВС РФ) + готовые формулировки для возражений и жалоб</p>
+  <nav class="hdr-nav">
+    <a id="navBackCourt" class="hdr-pill" href="ru.html">⚖️ Назад в Судебный Щит</a>
+    <a id="navDoor" class="hdr-pill" href="door-ru.html">🚪 Спокойная Защита</a>
+    <a id="navRoad" class="hdr-pill" href="road-shield-ru.html">🚗 Дорожный Щит</a>
+    <a class="hdr-pill" href="https://bsr.sudrf.ru/" target="_blank" rel="noopener">🔎 Открыть БСР РФ ↗</a>
+    <a class="hdr-pill" href="https://kad.arbitr.ru/" target="_blank" rel="noopener">📑 Картотека КАД ↗</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- ШПАРГАЛКА ПОИСКА В БСР / ГАС ПРАВОСУДИЕ -->
+  <details class="fold-card">
+    <summary>🔎 Как самостоятельно искать судебную практику в РФ (bsr.sudrf.ru и vsrf.ru)</summary>
+    <div class="fold-body">
+      <ol style="margin:0 0 8px 18px; padding:0;">
+        <li style="margin-bottom:5px;"><strong>Опирайтесь на Постановления Пленума и Обзоры ВС РФ:</strong> именно разъяснения Пленума Верховного Суда РФ и Обзоры судебной практики Президиума ВС РФ суды обязаны учитывать при толковании норм права (ст. 126 Конституции РФ, ч. 4.1 ст. 198 ГПК РФ).</li>
+        <li style="margin-bottom:5px;"><strong>Выбирайте кассационную инстанцию (КСОЮ / ВС РФ):</strong> в ГАС «Правосудие» (<code>bsr.sudrf.ru</code>) фильтруйте по категории спора и инстанции «Кассационная» — определения КСОЮ показывают актуальную практику именно по вашему судебному округу.</li>
+        <li style="margin-bottom:5px;"><strong>Проверяйте сходство обстоятельств:</strong> используйте точную фразу и номер статьи (например: <code>"поворот исполнения" "443 ГПК"</code> или <code>"долевая ответственность" "ПП ВС № 22"</code>).</li>
+        <li><strong>Сверяйте актуальность норм:</strong> проверяйте, не изменялась ли статья ГК, ГПК, ЖК или НК РФ после даты вынесения найденного определения.</li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://bsr.sudrf.ru/" target="_blank" rel="noopener">🌐 Поиск в БСР (ГАС «Правосудие») ↗</a>
+        <a class="btn btn-outline" href="https://www.vsrf.ru/documents/own/" target="_blank" rel="noopener">📜 Пленумы на сайте ВС РФ ↗</a>
+      </div>
+    </div>
+  </details>
+
+  <!-- ФИЛЬТР И ПОИСК -->
+  <div class="filter-bar">
+    <input type="text" id="precSearch" class="search-input" placeholder="🔎 Поиск по теме, статье или номеру Пленума (напр.: 443, ПП № 22, цессия, 130%, 100 ГПК, отвод, 385)..." oninput="filterPrecedents()">
+    <div class="cat-pills">
+      <button type="button" class="cat-btn active" onclick="setCat('all', this)">📋 Все позиции</button>
+      <button type="button" class="cat-btn" onclick="setCat('turn', this)">💸 Поворот и ФССП</button>
+      <button type="button" class="cat-btn" onclick="setCat('zkp', this)">🏠 ЖКХ и Первичка</button>
+      <button type="button" class="cat-btn" onclick="setCat('bank', this)">🏦 Банки, МФО, Цессия</button>
+      <button type="button" class="cat-btn" onclick="setCat('proc', this)">⚖️ Сроки, Доказательства, Отвод</button>
+    </div>
+  </div>
+
+  <!-- СПИСОК ПРЕЦЕДЕНТОВ ВС РФ -->
+  <div id="precList">
+
+    <!-- 1. ПОВОРОТ ИСПОЛНЕНИЯ -->
+    <div class="prec-card c-turn" data-cat="turn">
+      <div class="prec-top">
+        <div class="prec-title">1. Поворот исполнения отмененного решения / приказа и возврат сбора ФССП</div>
+        <span class="prec-tag">💸 ст. 443–445 ГПК РФ</span>
+      </div>
+      <div class="prec-norm">ст. 443–445 ГПК РФ · ст. 1102 ГК РФ · ч. 10 ст. 112 ФЗ № 229-ФЗ · ПП ВС РФ от 27.12.2016 № 62 (п. 35)</div>
+      <div class="prec-desc">
+        Если решение суда или судебный приказ были <b>фактически исполнены</b> (приставы или банк списали деньги), а затем отменены — ответчику возвращается все взысканное. Списание в рамках исполнительного производства <b>не является добровольным исполнением</b>. Одновременно исполнительский сбор 12% подлежит возврату (ч. 10 ст. 112 ФЗ-229).
+      </div>
+      <div class="quote-box" id="q-turn">
+        «Согласно ст. 443–445 ГПК РФ и п. 35 Постановления Пленума ВС РФ от 27.12.2016 № 62, в случае отмены приведенного в исполнение судебного приказа или решения суда ответчику должно быть возвращено все то, что было с него взыскано в пользу истца. Принудительное списание средств через ФССП или банк не является добровольной оплатой. Прошу произвести поворот исполнения и выдать исполнительный лист на возврат взысканных денежных средств.»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-turn')">📋 Скопировать для заявления</button>
+      </div>
+    </div>
+
+    <!-- 2. НЕПОДПИСАННЫЕ ПРАВИЛА И УСЛОВИЯ ПРИСОЕДИНЕНИЯ БАНКА -->
+    <div class="prec-card c-bank" data-cat="bank">
+      <div class="prec-top">
+        <div class="prec-title">2. Недопустимые условия договора и неподписанные «Условия и правила» банка</div>
+        <span class="prec-tag">🏦 ст. 16 ЗоЗПП · ст. 428 ГК</span>
+      </div>
+      <div class="prec-norm">ст. 10, 16 Закона РФ № 2300-1 «О защите прав потребителей» · ст. 428 ГК РФ · ПП ВС РФ от 28.06.2012 № 17</div>
+      <div class="prec-desc">
+        Условия, ущемляющие права потребителя (одностороннее изменение тарифов, навязанные страховки, комиссии, договорная подсудность, безакцептное списание), ничтожны в силу ст. 16 ЗоЗПП. Распечатка с сайта банка без подписи потребителя и доказательств вручения не доказывает согласование невыгодных условий.
+      </div>
+      <div class="quote-box" id="q-bank500">
+        «В силу ст. 10, 16 Закона РФ от 07.02.1992 № 2300-1 «О защите прав потребителей» и ст. 428 ГК РФ условия договора, ущемляющие права потребителя, являются ничтожными. Неподписанные потребителем общие «Условия и правила», размещенные на сайте кредитора и не врученные на бумажном носителе до заключения договора, не могут служить доказательством согласования скрытых комиссий, неустоек и одностороннего изменения тарифов.»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-bank500')">📋 Скопировать для возражений</button>
+      </div>
+    </div>
+
+    <!-- 3. ЦЕССИЯ И КОЛЛЕКТОРЫ (ПП ВС РФ № 54) -->
+    <div class="prec-card c-bank" data-cat="bank">
+      <div class="prec-top">
+        <div class="prec-title">3. Доказывание цессии и право не платить без доказательств перехода прав</div>
+        <span class="prec-tag">🏦 ПП ВС РФ № 54</span>
+      </div>
+      <div class="prec-norm">Постановление Пленума ВС РФ от 21.12.2017 № 54 · ст. 382–385 ГК РФ · ч. 24 ст. 5 ФЗ № 353-ФЗ</div>
+      <div class="prec-desc">
+        До представления доказательств перехода права требования к новому кредитору (полный договор цессии, акт приема-передачи, доказательства оплаты и первичная выписка по ссудному счету) должник вправе не исполнять обязательство новому кредитору (п. 1 ст. 385 ГК РФ). По займам до 1 года общая переплата (проценты, пени, штрафы) ограничена пределом <b>130%</b> (ч. 24 ст. 5 ФЗ-353).
+      </div>
+      <div class="quote-box" id="q-cession">
+        «Согласно ст. 385 ГК РФ и разъяснениям Постановления Пленума ВС РФ от 21.12.2017 № 54, должник вправе не исполнять обязательство новому кредитору до предоставления ему надлежащих доказательств перехода права требования. Односторонняя выписка из реестра должников без полного договора цессии, акта приема-передачи и первичной выписки по ссудному счету не подтверждает объем и законность требований. По займам до 1 года начисления свыше 130% тела займа незаконны (ч. 24 ст. 5 ФЗ-353).»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-cession')">📋 Скопировать для возражений</button>
+      </div>
+    </div>
+
+    <!-- 4. СНИЖЕНИЕ РАСХОДОВ НА ПРЕДСТАВИТЕЛЯ (ПП ВС РФ № 1) -->
+    <div class="prec-card c-proc" data-cat="proc">
+      <div class="prec-top">
+        <div class="prec-title">4. Снижение завышенных расходов на представителя и «конвейерные» иски</div>
+        <span class="prec-tag">⚖️ ПП ВС РФ № 1</span>
+      </div>
+      <div class="prec-norm">Постановление Пленума ВС РФ от 21.01.2016 № 1 (п. 10–13) · ст. 100 ГПК РФ</div>
+      <div class="prec-desc">
+        Лицо, требующее возмещения расходов на представителя, обязано доказать факт их реального несения (договор, акт, платежное поручение) и связь с делом. Суд снижает чрезмерные расходы, если иск типовой/шаблонный и не требует сложной правовой работы.
+      </div>
+      <div class="quote-box" id="q-fees">
+        «В соответствии со ст. 100 ГПК РФ и п. 10–13 Постановления Пленума ВС РФ от 21.01.2016 № 1, расходы на оплату услуг представителя взыскиваются исключительно в разумных пределах при документальном подтверждении факта оплаты. Поскольку поданное исковое заявление носит типовой (шаблонный) характер, заявленная сумма расходов является явно чрезмерной и подлежит отказу либо существенному снижению.»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-fees')">📋 Скопировать для возражений</button>
+      </div>
+    </div>
+
+    <!-- 5. ДОЛЕВАЯ ОТВЕТСТВЕННОСТЬ ЖКХ И ПЕРВИЧКА (ПП ВС РФ № 22) -->
+    <div class="prec-card c-zkp" data-cat="zkp">
+      <div class="prec-top">
+        <div class="prec-title">5. Долевая (не солидарная) ответственность по ЖКХ и запрет списания на старый долг</div>
+        <span class="prec-tag">🏠 ПП ВС РФ № 22</span>
+      </div>
+      <div class="prec-norm">Постановление Пленума ВС РФ от 27.06.2017 № 22 (п. 27, 32) · ст. 249, 319.1, 406 ГК РФ · ст. 9 ФЗ-402</div>
+      <div class="prec-desc">
+        Сособственники жилого помещения отвечают по расходам на ЖКХ <b>соразмерно своим долям</b>, а не солидарно (п. 27 ПП ВС № 22). Если потребитель указал расчетный месяц в платежке, УК/РСО не вправе зачесть оплату в счет старого просроченного долга (п. 32 ПП ВС № 22). Односторонняя справка бухгалтерии без первичных документов и актов поверки ИПУ не подтверждает объем потребления.
+      </div>
+      <div class="quote-box" id="q-zkp">
+        «Согласно ст. 249 ГК РФ и п. 27 Постановления Пленума ВС РФ от 27.06.2017 № 22, участники общей долевой собственности отвечают по оплате жилого помещения и коммунальных услуг соразмерно своей доле в праве собственности, а не солидарно. В силу п. 32 ПП ВС РФ № 22 текущие платежи, внесенные с указанием расчетного периода, не могут быть произвольно зачтены в счет задолженности с истекшим сроком исковой давности (ст. 196 ГК РФ). Представленная истцом односторонняя таблица без первичных документов (ст. 9 ФЗ-402, ч. 2, 7 ст. 71 ГПК РФ) не доказывает размер долга.»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-zkp')">📋 Скопировать для возражений</button>
+      </div>
+    </div>
+
+    <!-- 6. НЕНАДЛЕЖАЩЕЕ ИЗВЕЩЕНИЕ И ВОССТАНОВЛЕНИЕ СРОКА АПЕЛЛЯЦИИ (ПП ВС РФ № 16) -->
+    <div class="prec-card c-proc" data-cat="proc">
+      <div class="prec-top">
+        <div class="prec-title">6. Рассмотрение без извещения — безусловная отмена решения и восстановление срока</div>
+        <span class="prec-tag">⚖️ ПП ВС РФ № 16</span>
+      </div>
+      <div class="prec-norm">Постановление Пленума ВС РФ от 22.06.2021 № 16 (п. 20) · ст. 112, 113, п. 2 ч. 4 ст. 330 ГПК РФ</div>
+      <div class="prec-desc">
+        Если суд направлял повестки или мотивированное решение по неверному адресу либо с нарушением сроков, и сторона не участвовала в процессе — это уважительная причина для восстановления срока апелляции (ст. 112 ГПК РФ) и <b>безусловное основание для отмены решения</b> (п. 2 ч. 4 ст. 330 ГПК РФ).
+      </div>
+      <div class="quote-box" id="q-notice">
+        «В материалах дела отсутствуют доказательства надлежащего извещения ответчика о времени и месте судебного заседания, а также вручения копии мотивированного решения (ст. 113, 214 ГПК РФ). Согласно п. 20 Постановления Пленума ВС РФ от 22.06.2021 № 16 неполучение копии судебного акта является уважительной причиной для восстановления срока (ст. 112 ГПК РФ), а рассмотрение дела в отсутствие не извещенной стороны влечет безусловную отмену решения в силу п. 2 ч. 4 ст. 330 ГПК РФ.»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-notice')">📋 Скопировать для апелляции</button>
+      </div>
+    </div>
+
+    <!-- 7. ИСКЛЮЧЕНИЕ ДОКАЗАТЕЛЬСТВ, ПОДЛОЖНОСТЬ И ОТВОД СУДЬИ -->
+    <div class="prec-card c-proc" data-cat="proc">
+      <div class="prec-top">
+        <div class="prec-title">7. Недопустимость / подложность доказательств (ст. 60, 71, 186 ГПК) и Отвод судьи</div>
+        <span class="prec-tag">⚖️ Процесс · Отвод</span>
+      </div>
+      <div class="prec-norm">ст. 16, 19, 60, ч. 2, 7 ст. 71, ст. 186 ГПК РФ · ГОСТ Р 7.0.97-2016 · ККС субъекта РФ</div>
+      <div class="prec-desc">
+        Незаверенные ксерокопии документов при отсутствии подлинников не могут считаться доказанными (ч. 7 ст. 71 ГПК РФ). При признаках подделки подается письменное <b>заявление о подложности (ст. 186 ГПК РФ)</b>. При наличии личной заинтересованности или иных обстоятельств, вызывающих сомнение в беспристрастности судьи, заявляется мотивированный <b>отвод (ст. 16, 19 ГПК РФ)</b>, а жалобы на нарушения судейской этики подаются в <b>Квалификационную коллегию судей (ККС)</b>.
+      </div>
+      <div class="quote-box" id="q-excl">
+        «На основании ст. 60, ч. 2, 7 ст. 71, ст. 186 ГПК РФ прошу исключить [точное наименование документа] из числа доказательств как недопустимое и не подтвержденное подлинником (копия не заверена в порядке ГОСТ Р 7.0.97-2016). При наличии обстоятельств, вызывающих сомнения в объективности и беспристрастности рассмотрения дела, сторона оставляет за собой право заявить мотивированный отвод в порядке ст. 16, 19 ГПК РФ.»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-excl')">📋 Скопировать для ходатайства</button>
+      </div>
+    </div>
+
+    <!-- 8. ОСВОБОЖДЕНИЕ ПОТРЕБИТЕЛЯ ОТ ГОСПОШЛИНЫ И ШТРАФ 50% -->
+    <div class="prec-card c-bank" data-cat="bank">
+      <div class="prec-top">
+        <div class="prec-title">8. Освобождение потребителя от госпошлины до 1 млн руб. и штраф 50% (ЗоЗПП)</div>
+        <span class="prec-tag">🏦 ПП ВС РФ № 17</span>
+      </div>
+      <div class="prec-norm">пп. 4 п. 2, п. 3 ст. 333.36 НК РФ · п. 6 ст. 13, ст. 17 Закона РФ № 2300-1 · ПП ВС РФ от 28.06.2012 № 17 (п. 46)</div>
+      <div class="prec-desc">
+        Потребители освобождаются от уплаты госпошлины при цене иска до <b>1 000 000 руб.</b> во всех инстанциях. При удовлетворении судом требований потребителя, не исполненных добровольно, суд взыскивает с ответчика штраф в размере <b>50% от присужденной суммы в пользу потребителя</b> (п. 46 ПП ВС № 17).
+      </div>
+      <div class="quote-box" id="q-fee">
+        «В соответствии с пп. 4 п. 2, п. 3 ст. 333.36 НК РФ и ст. 17 Закона РФ № 2300-1 потребитель освобожден от уплаты государственной пошлины по искам и жалобам, связанным с нарушением прав потребителей (при цене иска до 1 000 000 руб.). На основании п. 6 ст. 13 Закона РФ № 2300-1 и п. 46 Постановления Пленума ВС РФ № 17 прошу взыскать с ответчика штраф в размере 50% от присужденной суммы в пользу потребителя.»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-fee')">📋 Скопировать для иска / жалобы</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <strong>Судебный Щит (РФ) · Прецеденты ВС РФ</strong> — информационно-справочный модуль. Проверяйте актуальность каждого разъяснения в БСР / на сайте ВС РФ под обстоятельства вашего дела.
+  </footer>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function syncNavigationTarget() {
+  try {
+    const p = new URLSearchParams(window.location.search || '');
+    const from = p.get('from');
+    if (from === 'beta' || from === 'beta-ru') {
+      sessionStorage.setItem('sz_court_target_ru', 'beta-ru.html');
+    } else if (from === 'ru') {
+      sessionStorage.setItem('sz_court_target_ru', 'ru.html');
+    } else if ((document.referrer || '').toLowerCase().includes('beta-ru.html')) {
+      sessionStorage.setItem('sz_court_target_ru', 'beta-ru.html');
+    } else if (!sessionStorage.getItem('sz_court_target_ru')) {
+      sessionStorage.setItem('sz_court_target_ru', 'ru.html');
+    }
+    const base = sessionStorage.getItem('sz_court_target_ru') || 'ru.html';
+    const isBeta = (base === 'beta-ru.html');
+    const back = document.getElementById('navBackCourt');
+    if (back) back.href = base;
+    const door = document.getElementById('navDoor');
+    if (door) door.href = isBeta ? 'door-ru.html?from=beta' : 'door-ru.html';
+    const road = document.getElementById('navRoad');
+    if (road) road.href = isBeta ? 'road-shield-ru.html?from=beta' : 'road-shield-ru.html';
+  } catch (e) {}
+})();
+
+let currentCat = 'all';
+
+function setCat(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  filterPrecedents();
+}
+
+function filterPrecedents() {
+  const q = (document.getElementById('precSearch').value || '').trim().toLowerCase();
+  document.querySelectorAll('.prec-card').forEach(card => {
+    const catOk = (currentCat === 'all' || card.dataset.cat === currentCat);
+    const txtOk = (!q || card.innerText.toLowerCase().includes(q));
+    card.style.display = (catOk && txtOk) ? 'block' : 'none';
+  });
+}
+
+function copyQuote(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const text = el.innerText.trim();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('Формулировка скопирована!'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('Формулировка скопирована!');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(window._t);
+  window._t = setTimeout(() => { t.style.display = 'none'; }, 2500);
+}
+</script>
+</body>
+</html>

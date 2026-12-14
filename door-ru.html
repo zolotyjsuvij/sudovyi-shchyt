@@ -477,7 +477,7 @@
 <header>
   <h1>🛡️ СПОКОЙНАЯ ЗАЩИТА (РФ): Юридический Щит</h1>
   <p>Выберите вашу текущую ситуацию — навигатор покажет только нужные действия и документы (ПП РФ № 354, ФЗ-59, ГОСТ Р 7.0.97-2016).</p>
-  <p style="margin:6px auto 0;"><a id="courtShieldLink" href="ru.html" style="color:#bfdbfe; font-weight:700; text-decoration:underline;">⚖️ Полный навигатор «Судебный Щит (РФ)» (75 форм, Экстренный режим, Анализатор, Сроки)</a></p>
+  <p style="margin:6px auto 0;"><a id="courtShieldLink" href="ru.html" style="color:#bfdbfe; font-weight:700; text-decoration:underline;">⚖️ Судебный Щит (РФ) (75 форм)</a> &nbsp;·&nbsp; <a id="roadShieldLink" href="road-shield-ru.html" style="color:#fde68a; font-weight:700; text-decoration:underline;">🚗 Дорожный Щит</a> &nbsp;·&nbsp; <a id="precLink" href="precedents-ru.html" style="color:#a7f3d0; font-weight:700; text-decoration:underline;">📚 Прецеденты ВС РФ</a></p>
 </header>
 
 <div class="container">
@@ -1971,9 +1971,13 @@ function syncSharedCallLog() {
 function getCourtShieldBaseUrl() {
   try {
     const params = new URLSearchParams(window.location.search || '');
-    if (params.get('from') === 'beta') {
+    if (params.get('from') === 'beta' || params.get('from') === 'beta-ru') {
       sessionStorage.setItem('sz_court_target_ru', 'beta-ru.html');
       return 'beta-ru.html';
+    }
+    if (params.get('from') === 'ru') {
+      sessionStorage.setItem('sz_court_target_ru', 'ru.html');
+      return 'ru.html';
     }
     if ((document.referrer || '').toLowerCase().includes('beta-ru.html')) {
       sessionStorage.setItem('sz_court_target_ru', 'beta-ru.html');
@@ -1986,8 +1990,14 @@ function getCourtShieldBaseUrl() {
 }
 
 function syncCourtShieldLink() {
+  const base = getCourtShieldBaseUrl();
+  const isBeta = (base === 'beta-ru.html');
   const link = document.getElementById('courtShieldLink');
-  if (link) link.href = getCourtShieldBaseUrl();
+  if (link) link.href = base;
+  const rLink = document.getElementById('roadShieldLink');
+  if (rLink) rLink.href = isBeta ? 'road-shield-ru.html?from=beta' : 'road-shield-ru.html';
+  const pLink = document.getElementById('precLink');
+  if (pLink) pLink.href = isBeta ? 'precedents-ru.html?from=beta' : 'precedents-ru.html';
 }
 
 function transferCallsToCourt(tplKey) {
@@ -2049,7 +2059,7 @@ function openDoorPreview(lang) {
       html: area.innerHTML,
       filename: 'Spokojnaya_Zashchita_' + docKey + '.doc',
       docKey: docKey,
-      backUrl: window.location.pathname.split('/').pop() || 'door-ru.html'
+      backUrl: 'door-ru.html'
     }));
   } catch (e) {}
   window.location.href = 'doc-preview-ru.html';
