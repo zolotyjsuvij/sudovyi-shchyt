@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прецеденти ВС та Судова Практика — Судовий Щит</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --danger: #b91c1c;
+    --danger-light: #fef2f2;
+    --warn: #b45309;
+    --warn-light: #fffbeb;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 14px 14px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 4px; font-size: 1.24rem; }
+  header p { margin: 0 auto; max-width: 780px; color: #cbd5e1; font-size: 0.84rem; }
+  .hdr-nav {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
+    margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.14);
+  }
+  .hdr-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    color: #e2e8f0; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+    text-decoration: none;
+  }
+  .hdr-pill:hover { background: rgba(255,255,255,0.22); color: #fff; }
+  .container { max-width: 960px; margin: 0 auto; padding: 14px 12px 48px; }
+
+  details.fold-card {
+    background: var(--card); border: 1.5px solid #93c5fd;
+    border-radius: var(--radius); margin-bottom: 14px; overflow: hidden;
+  }
+  details.fold-card > summary {
+    padding: 12px 15px; font-weight: 800; font-size: 0.94rem; color: var(--primary);
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    background: var(--primary-light);
+  }
+  details.fold-card > summary::-webkit-details-marker { display: none; }
+  details.fold-card > summary::after { content: '▾ Розгорнути'; font-size: 0.78rem; color: var(--muted); }
+  details.fold-card[open] > summary::after { content: '▴ Згорнути'; }
+  details.fold-card .fold-body { padding: 13px 15px; font-size: 0.87rem; }
+
+  .filter-bar {
+    background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 12px; margin-bottom: 14px;
+  }
+  .search-input {
+    width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 9px;
+    font-size: 0.92rem; font-family: inherit; margin-bottom: 9px;
+  }
+  .search-input:focus { outline: none; border-color: var(--primary); }
+  .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cat-btn {
+    padding: 7px 11px; border-radius: 999px; border: 1.5px solid var(--border);
+    background: #f8fafc; color: var(--text); font-weight: 700; font-size: 0.8rem;
+    cursor: pointer; font-family: inherit; min-height: 36px;
+  }
+  .cat-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .prec-card {
+    background: #fff; border: 1.5px solid #e2e8f0; border-left: 5px solid var(--primary);
+    border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .prec-card.c-zkp { border-left-color: var(--accent); }
+  .prec-card.c-bank { border-left-color: var(--danger); }
+  .prec-card.c-turn { border-left-color: var(--warn); }
+  .prec-card.c-proc { border-left-color: var(--purple); }
+
+  .prec-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 6px; }
+  .prec-title { font-weight: 800; font-size: 0.98rem; color: #0f172a; }
+  .prec-tag {
+    font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: #eff6ff; color: #1e3a8a; border: 1px solid #93c5fd; white-space: nowrap;
+  }
+  .prec-norm { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .prec-desc { font-size: 0.88rem; margin-bottom: 8px; }
+  .quote-box {
+    background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 9px;
+    padding: 9px 11px; font-size: 0.84rem; color: #0f172a; margin-bottom: 8px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .btn {
+    min-height: 38px; padding: 6px 12px; border-radius: 8px; border: none;
+    font-weight: 700; font-size: 0.82rem; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
+    font-size: 0.84rem; font-weight: 700; display: none; z-index: 9999;
+  }
+  footer {
+    text-align: center; padding: 16px 12px; font-size: 0.79rem; color: var(--muted);
+    border-top: 1px solid var(--border); margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 Прецеденти Верховного Суду та Правові Позиції</h1>
+  <p>Окремий довідник судової практики (ч. 4 ст. 263 ЦПК України) + готові формулювання для заяв і відзивів</p>
+  <nav class="hdr-nav">
+    <a class="hdr-pill" href="beta.html">⚖️ Назад у Судовий Щит</a>
+    <a class="hdr-pill" href="door.html">🚪 Спокійний Захист</a>
+    <a class="hdr-pill" href="road-shield.html">🚗 Дорожній Щит</a>
+    <a class="hdr-pill" href="https://reyestr.court.gov.ua/" target="_blank" rel="noopener">🔎 Відкрити ЄДРСР ↗</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- ШПАРГАЛКА ПОШУКУ В ЄДРСР -->
+  <details class="fold-card">
+    <summary>🔎 Як самостійно шукати прецеденти в ЄДРСР (reyestr.court.gov.ua)</summary>
+    <div class="fold-body">
+      <ol style="margin:0 0 8px 18px; padding:0;">
+        <li style="margin-bottom:5px;"><strong>Оберіть правильний фільтр:</strong> Інстанція → <b>Касаційна</b>; Форма рішення → <b>Постанова</b> (саме постанови Верховного Суду та Великої Палати ВС є обов’язковими до врахування за ч. 4 ст. 263 ЦПК).</li>
+        <li style="margin-bottom:5px;"><strong>Використовуйте оператори пошуку:</strong> <code>"фраза в лапках"</code> — точний збіг; <code>+слово</code> — обов’язкова наявність; <code>-слово</code> — виключити зайве (напр.: <code>"поворот виконання" +444 -аліменти</code>).</li>
+        <li style="margin-bottom:5px;"><strong>Перевіряйте подібність обставин:</strong> правовий висновок працює, коли збігається суть правовідносин (не виривайте цитату з іншої категорії спорів).</li>
+        <li><strong>Перевіряйте актуальність:</strong> введіть номер знайденої постанови ще раз у пошук ЄДРСР, щоб переконатися, що Велика Палата ВС пізніше не відступила від цього висновку.</li>
+      </ol>
+      <a class="btn btn-primary" href="https://reyestr.court.gov.ua/" target="_blank" rel="noopener">🌐 Перейти до пошуку в ЄДРСР ↗</a>
+    </div>
+  </details>
+
+  <!-- ФІЛЬТР І ПОШУК -->
+  <div class="filter-bar">
+    <input type="text" id="precSearch" class="search-input" placeholder="🔎 Пошук за темою, статтею або номером справи (напр.: 444, 500, первинні, відвід, 613)..." oninput="filterPrecedents()">
+    <div class="cat-pills">
+      <button type="button" class="cat-btn active" onclick="setCat('all', this)">📋 Усі позиції</button>
+      <button type="button" class="cat-btn" onclick="setCat('turn', this)">💸 Поворот виконання</button>
+      <button type="button" class="cat-btn" onclick="setCat('zkp', this)">🏠 ЖКГ та Первинка</button>
+      <button type="button" class="cat-btn" onclick="setCat('bank', this)">🏦 Банки та Споживач</button>
+      <button type="button" class="cat-btn" onclick="setCat('proc', this)">⚖️ Докази, Адреса, Відвід</button>
+    </div>
+  </div>
+
+  <!-- СПИСОК ПРЕЦЕДЕНТІВ -->
+  <div id="precList">
+
+    <!-- 1. ПОВОРОТ ВИКОНАННЯ -->
+    <div class="prec-card c-turn" data-cat="turn">
+      <div class="prec-top">
+        <div class="prec-title">1. Поворот виконання рішення — імперативний обов’язок суду (0 грн збору)</div>
+        <span class="prec-tag">💸 Поворот</span>
+      </div>
+      <div class="prec-norm">ст. 444, 445 ЦПК України · ст. 1212, 625 ЦК України · ч. 2 ст. 3 ЗУ «Про судовий збір»</div>
+      <div class="prec-desc">
+        Якщо рішення суду або судовий наказ були <b>фактично виконані</b> (списані кошти, передане майно), а згодом скасовані з ухваленням нового акта про відмову в позові / закриття провадження — суд зобов’язаний повернути стягнуте. Списання в межах виконавчого провадження <b>не є «добровільною сплатою боргу»</b>. Заява подається до суду 1-ї інстанції протягом <b>1 року</b> (судовий збір — <b>0 грн</b>) із вимогою видати <b>виконавчий лист</b>.
+      </div>
+      <div class="quote-box" id="q-turn">
+        «Відповідно до ст. 444 ЦПК України поворот виконання судового рішення є гарантією захисту від наслідків судової помилки та запобігає безпідставному збагаченню позивача (ст. 1212 ЦК України). Перерахування (списання) коштів у межах виконавчого провадження на підставі скасованого судового акта не є добровільним виконанням зобов’язання. За подання заяви про поворот виконання судовий збір не справляється (ч. 2 ст. 3 ЗУ «Про судовий збір»). Прошу постановити ухвалу про поворот виконання та видати виконавчий лист на примусове повернення стягнутих коштів.»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-turn')">📋 Скопіювати для заяви</button>
+      </div>
+    </div>
+
+    <!-- 2. НЕПІДПИСАНІ 500-СТОР. УМОВИ БАНКУ -->
+    <div class="prec-card c-bank" data-cat="bank">
+      <div class="prec-top">
+        <div class="prec-title">2. Непідписані «Умови та правила» банку (500 стор.) не є частиною договору</div>
+        <span class="prec-tag">🏦 ВП ВС № 342/180/17</span>
+      </div>
+      <div class="prec-norm">Постанова ВП ВС від 03.07.2019 у справі № 342/180/17 · ст. 638, 634 ЦК України</div>
+      <div class="prec-desc">
+        Роздруківка із сайту банку («Умови та правила надання банківських послуг», тарифи), яка не містить особистого підпису споживача, не доводить погодження підвищених відсотків, штрафів чи пені. Анкета-заява без підписаних додатків не підтверджує згоду на односторонні умови.
+      </div>
+      <div class="quote-box" id="q-bank500">
+        «Згідно з правовим висновком Великої Палати Верховного Суду від 03.07.2019 у справі № 342/180/17, роздруківки з сайту банку («Умови та правила надання банківських послуг»), які не підписані споживачем, не можуть розцінюватися як стандартна (типова) форма та не є складовою кредитного договору, оскільки не містять доказів ознайомлення та погодження цих умов стороною.»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-bank500')">📋 Скопіювати для відзиву</button>
+      </div>
+    </div>
+
+    <!-- 3. ВІДСОТКИ ПІСЛЯ ЗАКІНЧЕННЯ СТРОКУ КРЕДИТУ -->
+    <div class="prec-card c-bank" data-cat="bank">
+      <div class="prec-top">
+        <div class="prec-title">3. Заборона нараховувати договірні відсотки після спливу строку кредиту</div>
+        <span class="prec-tag">🏦 ВП ВС № 444/9519/12</span>
+      </div>
+      <div class="prec-norm">Постанова ВП ВС від 28.03.2018 у справі № 444/9519/12 · ст. 1048, 625 ЦК України</div>
+      <div class="prec-desc">
+        Після закінчення строку дії кредитного договору або пред’явлення вимоги про дострокове повернення кредиту право банку/колектора нараховувати передбачені договором проценти та неустойку припиняється.
+      </div>
+      <div class="quote-box" id="q-bank444">
+        «За правовим висновком Великої Палати Верховного Суду від 28.03.2018 у справі № 444/9519/12, після спливу визначеного договором строку кредитування чи у разі пред’явлення вимоги про дострокове повернення кредиту право кредитодавця нараховувати передбачені договором проценти за кредитом припиняється.»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-bank444')">📋 Скопіювати для відзиву</button>
+      </div>
+    </div>
+
+    <!-- 4. ЗВІЛЬНЕННЯ СПОЖИВАЧА ВІД СУДОВОГО ЗБОРУ В УСІХ ІНСТАНЦІЯХ -->
+    <div class="prec-card c-bank" data-cat="bank">
+      <div class="prec-top">
+        <div class="prec-title">4. Звільнення споживача від судового збору (0 грн) в апеляції та касації</div>
+        <span class="prec-tag">🏦 ВП ВС № 761/24881/16-ц</span>
+      </div>
+      <div class="prec-norm">Постанова ВП ВС від 21.03.2018 у справі № 761/24881/16-ц · ч. 3 ст. 22 ЗУ № 1023-XII</div>
+      <div class="prec-desc">
+        Споживачі у спорах, пов’язаних із порушенням їхніх прав (банки, ЖКГ, товари, послуги), звільняються від сплати судового збору не лише при поданні позову в 1-й інстанції, а й на стадіях апеляційного та касаційного оскарження.
+      </div>
+      <div class="quote-box" id="q-fee">
+        «Відповідно до ч. 3 ст. 22 Закону України «Про захист прав споживачів» та правового висновку Великої Палати Верховного Суду від 21.03.2018 у справі № 761/24881/16-ц, споживач звільнений від сплати судового збору в усіх судових інстанціях у справах, пов’язаних із порушенням прав споживачів.»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-fee')">📋 Скопіювати для апеляції</button>
+      </div>
+    </div>
+
+    <!-- 5. ПЕРВИННІ ДОКУМЕНТИ ЖКГ ТА ВІДСУТНІСТЬ БОРГУ -->
+    <div class="prec-card c-zkp" data-cat="zkp">
+      <div class="prec-top">
+        <div class="prec-title">5. Непідписані таблиці ЖКГ не є первинними документами; відсутність оригіналів</div>
+        <span class="prec-tag">🏠 ЖКГ · Первинка</span>
+      </div>
+      <div class="prec-norm">ст. 12, 77–81, ч. 6 ст. 95 ЦПК України · ст. 9 ЗУ «Про бухгалтерський облік» · ст. 613 ЦК</div>
+      <div class="prec-desc">
+        Роздруківка таблиці нарахувань без підпису уповноваженої особи, посади, ПІБ та первинної бази (акти, покази лічильників, баланс мереж) не є первинним документом. Якщо сторона заявила сумнів у достовірності копій, а оригінал не надано — суд не бере такий доказ до уваги (ч. 6 ст. 95 ЦПК). Якщо постачальник ігнорував письмові запити про звірку — настає прострочення кредитора (ст. 613 ЦК).
+      </div>
+      <div class="quote-box" id="q-zkp">
+        «Додані позивачем таблиці розрахунків не містять обов’язкових реквізитів первинного документа у розумінні ст. 9 Закону України «Про бухгалтерський облік та фінансову звітність в Україні», а тому є лише позицією сторони, а не належним доказом (ст. 77, 81 ЦПК України). На підставі ч. 6 ст. 95 ЦПК України заявляю сумнів у достовірності поданих копій та прошу витребувати оригінали первинних документів; у разі їх ненадання — не брати копії до уваги.»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-zkp')">📋 Скопіювати для відзиву</button>
+      </div>
+    </div>
+
+    <!-- 6. НЕНАЛЕЖНЕ ПОВІДОМЛЕННЯ / АПЕЛЯЦІЯ ЧЕРЕЗ РОКИ -->
+    <div class="prec-card c-proc" data-cat="proc">
+      <div class="prec-top">
+        <div class="prec-title">6. Розгляд справи без належного повідомлення — безумовне скасування рішення</div>
+        <span class="prec-tag">⚖️ ВП ВС № 9901/128/20</span>
+      </div>
+      <div class="prec-norm">ст. 128, 130, 272, п. 3 ч. 3 ст. 376 ЦПК України · ст. 6 ЄКПЛ</div>
+      <div class="prec-desc">
+        Якщо суд надсилав повістки чи рішення не на актуальну адресу (або в матеріалах справи немає доказів вручення саме повного тексту рішення), строк на апеляційне оскарження не почав спливати, а розгляд справи без належного повідомлення учасника є безумовною підставою для скасування рішення.
+      </div>
+      <div class="quote-box" id="q-notice">
+        «У матеріалах справи відсутні належні докази вручення повісток та повного тексту рішення за актуальною адресою учасника справи (ст. 128, 272 ЦПК України). Відповідно до п. 3 ч. 3 ст. 376 ЦПК України розгляд справи за відсутності будь-кого з учасників справи, належним чином не повідомлених про дату, час і місце судового засідання, є обов’язковою підставою для скасування судового рішення.»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-notice')">📋 Скопіювати для апеляції</button>
+      </div>
+    </div>
+
+    <!-- 7. ВИКЛЮЧЕННЯ ДОКАЗІВ ТА КОНФЛІКТ ІНТЕРЕСІВ СУДДІ -->
+    <div class="prec-card c-proc" data-cat="proc">
+      <div class="prec-top">
+        <div class="prec-title">7. Недопустимість vs Недостовірність доказів та Відвід судді при конфлікті інтересів</div>
+        <span class="prec-tag">⚖️ Процес · Відвід</span>
+      </div>
+      <div class="prec-norm">ст. 36, 40, 78, 79, ч. 8 ст. 83 ЦПК України · ст. 106–108 ЗУ «Про судоустрій і статус суддів»</div>
+      <div class="prec-desc">
+        У клопотанні про виключення доказу необхідно чітко розмежовувати: <b>недопустимість</b> (порушення порядку отримання, форми або невчасне надіслання іншій стороні — ст. 78, ч. 8 ст. 83 ЦПК) та <b>недостовірність</b> (неправдиві відомості, підробка — ст. 79 ЦПК). Якщо суддя приймає явно неналежні докази за наявності реального чи потенційного конфлікту інтересів — заявляється мотивований відвід (ст. 36, 40 ЦПК), а дисциплінарна скарга подається до <b>Вищої ради правосуддя (ВРП)</b>.
+      </div>
+      <div class="quote-box" id="q-excl">
+        «Прошу виключити з числа доказів [точна назва документа] як недопустимий та недостовірний доказ на підставі ст. 78, 79, ч. 8 ст. 83, ч. 6 ст. 95 ЦПК України через порушення порядку подання та відсутність оригіналів первинних документів. Зауважую, що прийняття судом доказів, отриманих із порушенням закону, ставить під сумнів неупередженість та об’єктивність розгляду справи (ст. 36 ЦПК України).»
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-accent" onclick="copyQuote('q-excl')">📋 Скопіювати для клопотання</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <strong>Судовий Щит · Прецеденти ВС</strong> — інформаційно-довідковий модуль. Перевіряйте актуальність кожної постанови в ЄДРСР під обставини вашої справи.
+  </footer>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let currentCat = 'all';
+
+function setCat(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  filterPrecedents();
+}
+
+function filterPrecedents() {
+  const q = (document.getElementById('precSearch').value || '').trim().toLowerCase();
+  document.querySelectorAll('.prec-card').forEach(card => {
+    const catOk = (currentCat === 'all' || card.dataset.cat === currentCat);
+    const txtOk = (!q || card.innerText.toLowerCase().includes(q));
+    card.style.display = (catOk && txtOk) ? 'block' : 'none';
+  });
+}
+
+function copyQuote(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const text = el.innerText.trim();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('Формулювання скопійовано!'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('Формулювання скопійовано!');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(window._t);
+  window._t = setTimeout(() => { t.style.display = 'none'; }, 2500);
+}
+</script>
+</body>
+</html>
