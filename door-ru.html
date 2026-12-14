@@ -441,6 +441,19 @@
     border-radius: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.07);
     overflow-x: auto; white-space: normal;
   }
+    .doc-canon-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 10.5pt; line-height: 1.32; border: none !important; min-width: 0 !important; }
+  .doc-canon-tbl td { vertical-align: top; word-wrap: break-word; overflow-wrap: break-word; border: none !important; }
+  .doc-canon-tbl tr { background: transparent !important; border: none !important; margin: 0 !important; padding: 0 !important; }
+  .doc-title { text-align: center; font-weight: bold; font-size: 13.5pt; text-transform: uppercase; margin: 12pt 0 4pt; letter-spacing: 0.02em; }
+  .doc-subtitle { text-align: center; font-weight: bold; font-size: 11.5pt; margin: 0 0 12pt; }
+  .doc-sec { font-weight: bold; font-size: 12pt; margin: 10pt 0 5pt; text-indent: 12.5mm; }
+  .doc-ask-title { font-weight: bold; text-align: center; margin: 12pt 0 6pt; text-transform: uppercase; }
+  .doc-list { margin: 4pt 0 8pt; padding-left: 18pt; }
+  .doc-list li { text-align: justify; margin-bottom: 4pt; }
+  .doc-sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; font-size: 12pt; border: none !important; min-width: 0 !important; }
+  .doc-sign-table td { border: none !important; vertical-align: bottom; padding: 4pt 0 !important; }
+  .doc-sign-table td:last-child { text-align: right; }
+  .doc-sign-table tr { background: transparent !important; border: none !important; margin: 0 !important; padding: 0 !important; }
   .doc-hdr-tbl { width: 100%; border-collapse: collapse; margin-bottom: 14pt; border: none !important; min-width: 0 !important; }
   .doc-hdr-tbl td { border: none !important; padding: 0 !important; vertical-align: top; font-size: 11.5pt; line-height: 1.35; }
   .doc-hdr-tbl tr { background: transparent !important; border: none !important; margin: 0 !important; padding: 0 !important; }
@@ -466,9 +479,9 @@
       border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important;
       font-size: 12pt !important; page-break-after: avoid !important;
     }
-    .doc-hdr-tbl, .doc-sign-tbl { display: table !important; width: 100% !important; }
-    .doc-hdr-tbl tr, .doc-sign-tbl tr { display: table-row !important; }
-    .doc-hdr-tbl td, .doc-sign-tbl td { display: table-cell !important; }
+    .doc-canon-tbl, .doc-hdr-tbl, .doc-sign-tbl, .doc-sign-table { display: table !important; width: 100% !important; }
+    .doc-canon-tbl tr, .doc-hdr-tbl tr, .doc-sign-tbl tr, .doc-sign-table tr { display: table-row !important; }
+    .doc-canon-tbl td, .doc-hdr-tbl td, .doc-sign-tbl td, .doc-sign-table td { display: table-cell !important; }
   }
 </style>
 </head>
@@ -813,8 +826,8 @@
           <div class="form-group">
             <label for="senderStatus">2. Статус заявителя:</label>
             <select id="senderStatus" onchange="generateDoc()">
-              <option value="Потребителя">Потребитель (УК, РСО, ГЖИ, Роспотребнадзор)</option>
-              <option value="Гражданина РФ">Гражданин РФ (Администрация, Полиция, Прокуратура)</option>
+              <option value="Потребитель">Потребитель (УК, РСО, ГЖИ, Роспотребнадзор)</option>
+              <option value="Гражданин РФ">Гражданин РФ (Администрация, Полиция, Прокуратура)</option>
             </select>
           </div>
 
@@ -1404,8 +1417,8 @@ function getTodayDate() { return new Date().toLocaleDateString('ru-RU'); }
 function onDocTypeChange() {
   const type = document.getElementById('docType').value;
   const statusEl = document.getElementById('senderStatus');
-  if (type === 'city_council' || type === 'police_crime') statusEl.value = 'Гражданина РФ';
-  else statusEl.value = 'Потребителя';
+  if (type === 'city_council' || type === 'police_crime') statusEl.value = 'Гражданин РФ';
+  else statusEl.value = 'Потребитель';
   generateDoc();
   const target = (type === 'coowner_meter') ? document.getElementById('coownerFields')
     : ((type === 'cancel_order' || type === 'injunction') ? document.getElementById('courtFields') : null);
@@ -1561,11 +1574,23 @@ function formatDoorDocHtml(header, body, type) {
   return out + signHtml;
 }
 
+function buildDoorCanonHeader(leftHtml, rightHtml) {
+  return `<table class="doc-canon-tbl" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; border-collapse:collapse; table-layout:fixed; margin-bottom:14pt;">
+    <colgroup><col style="width:48%;"><col style="width:4%;"><col style="width:48%;"></colgroup>
+    <tr>
+      <td width="48%" valign="top" style="width:48%; vertical-align:top; text-align:left; padding:0 6pt 0 0; border:none; word-wrap:break-word;">${leftHtml}</td>
+      <td width="4%" valign="top" style="width:4%; border:none; padding:0;">&nbsp;</td>
+      <td width="48%" valign="top" style="width:48%; vertical-align:top; text-align:left; padding:0 0 0 8pt; border:none; border-left:1px solid #cbd5e1; word-wrap:break-word;">${rightHtml}</td>
+    </tr>
+  </table>`;
+}
+
 function generateDoc() {
   saveToLocal();
   const { data: cityData } = getCurrentCityData();
   const type = document.getElementById('docType').value;
-  const statusGen = document.getElementById('senderStatus').value;
+  const rawStatus = document.getElementById('senderStatus').value || 'Потребитель';
+  const statusNom = (rawStatus === 'Гражданина РФ' || rawStatus === 'Гражданин РФ') ? 'Гражданин РФ' : 'Потребитель';
   const rec = document.getElementById('recipient').value.trim() || '[Наименование юридического лица / органа, ИНН]';
   const recAddr = document.getElementById('recAddress').value.trim() || '[Адрес получателя]';
   const senderRaw = document.getElementById('senderName').value;
@@ -1581,212 +1606,17 @@ function generateDoc() {
   const courtBox = document.getElementById('courtFields');
   if (courtBox) courtBox.style.display = (type === 'cancel_order' || type === 'injunction') ? 'block' : 'none';
 
-  let header = `                                        Руководителю ${rec}
-                                        ${recAddr}
-
-                                        От ${statusGen}:
-                                        ${senderHeader}
-                                        ${senderInfo}
-
-`;
-  let body = '';
-
-  if (type === 'coowner_meter') {
-    const propDoc = (document.getElementById('propDoc').value || '').trim() || '[Реквизиты выписки из ЕГРН]';
-    const deceasedInfo = (document.getElementById('deceasedInfo').value || '').trim();
-    const prevOwnerChecked = document.getElementById('prevOwnerAccount') && document.getElementById('prevOwnerAccount').checked;
-    const meterInfo = (document.getElementById('meterInfo').value || '').trim() || '[Тип, заводской № ИПУ]';
-    const meterOwner = document.getElementById('meterOwner').value;
-    const period = (document.getElementById('period').value || '').trim() || 'за последние 3 года';
-    const deceasedBlock = deceasedInfo ? `Лицевой счет до настоящего времени числится на умершем лице (${deceasedInfo}). Копия свидетельства о смерти прилагается.\n` : '';
-    const prevOwnerBlock = prevOwnerChecked
-      ? `\nОтдельно отмечается: отказ предоставить собственнику (правообладателю) расчеты по принадлежащему ему жилому помещению со ссылкой на персональные данные прежнего собственника является незаконным. В силу ст. 210 ГК РФ и п. 11 ч. 2 ст. 153 ЖК РФ обязанность по оплате коммунальных услуг возникает у собственника с момента возникновения права собственности; долги прежних собственников на нового собственника не переходят.`
-      : '';
-    const meterClause = (meterOwner === 'company')
-      ? `В отношении прибора учета электроэнергии (${meterInfo}) обязанность по его установке, замене и поверке возложена на гарантирующего поставщика / сетевую организацию за их счет (ч. 5 ст. 37 ФЗ-35 «Об электроэнергетике», п. 80(1) ПП РФ № 354).`
-      : `Прибор учета (${meterInfo}) находится в собственности потребителя; проверка и опломбирование оформляются Актом в 2 экземплярах (п. 81–85 ПП РФ № 354).`;
-
-    body = `ДОСУДЕБНАЯ ПРЕТЕНЗИЯ (ТРЕБОВАНИЕ)
-об актуализации данных лицевого счета правообладателя, проведении сверки и предоставлении детального расчета (ПП РФ № 354)
-
-Потребитель ${senderHeader} является законным правообладателем жилого помещения (${propDoc}).
-
-1. ПРАВА ПРАВООБЛАДАТЕЛЯ И ДОЛЕВАЯ ОТВЕТСТВЕННОСТЬ
-${deceasedBlock}В соответствии со ст. 210, 249, 322 ГК РФ, ст. 153 ЖК РФ и п. 27 Постановления Пленума ВС РФ № 22 участники долевой собственности отвечают по расходам на ЖКХ соразмерно своим долям, а не солидарно.${prevOwnerBlock}
-
-2. ПРОВЕРКА НАЧИСЛЕНИЙ И ИСКОВАЯ ДАВНОСТЬ
-На основании п. 31 Правил предоставления коммунальных услуг (утв. Постановлением Правительства РФ от 06.05.2011 № 354) исполнитель обязан производить непосредственно при обращении потребителя проверку правильности исчисления предъявленного к уплате размера платы и не позднее 3 рабочих дней выдавать документы, содержащие правильно начисленные платежи. Требования за пределами 3 лет не подлежат взысканию (ст. 196 ГК РФ).
-
-3. ПРИБОР УЧЕТА
-${meterClause}
-
-ПОТРЕБИТЕЛЬ ТРЕБУЕТ:
-1. Актуализировать сведения по лицевому счету на имя правообладателя ${senderHeader} без возложения задолженности прежних / умерших лиц.
-2. В течение 3 рабочих дней (п. 31 ПП РФ № 354) предоставить заверенный детальный расчет начислений и оплат за период ${period} с помесячной разбивкой.
-3. Не допускать незаконного ограничения или приостановления коммунальных услуг при наличии спора и без письменного предупреждения за 20 дней (п. 119, 122 ПП РФ № 354).
-
-Приложения: 1. Копия выписки из ЕГРН (${propDoc}). 2. Копия свидетельства о смерти (при наличии). ${att ? '\n' + att : ''}
-
-${today}                                        ________________ / ${senderSign} /`;
-  } else if (type === 'cancel_order') {
-    const courtName = (document.getElementById('courtName').value || '').trim() || '[Мировому судье судебного участка № ...]';
-    const caseNumber = (document.getElementById('caseNumber').value || '').trim() || '[№ дела]';
-    const orderDate = (document.getElementById('orderDate').value || '').trim() || '[Дата приказа]';
-    const receiveDate = (document.getElementById('receiveDate').value || '').trim() || '[Дата получения]';
-    const debtAmount = (document.getElementById('debtAmount').value || '').trim() || '[Сумма]';
-    header = '';
-    body = `                                        ${courtName}
-                                        Заявитель (Потребитель): ${senderHeader}, ${senderInfo}
-                                        Взыскатель: ${rec}, ${recAddr}
-                                        Дело № ${caseNumber}
-
-ВОЗРАЖЕНИЯ
-относительно исполнения судебного приказа (ст. 128, 129 ГПК РФ)
-
-    ${orderDate} вынесен судебный приказ по делу № ${caseNumber} о взыскании задолженности за ЖКХ в сумме ${debtAmount} руб. Копия судебного приказа получена ${receiveDate} (10-дневный срок соблюден).
-    Заявитель не согласен с судебным приказом в полном объеме, оспаривает сумму и основания начисления (${details}), заявляет о пропуске 3-летнего срока исковой давности (ст. 196 ГК РФ).
-
-    На основании ст. 128, 129, 443 ГПК РФ ЗАЯВИТЕЛЬ (ПОТРЕБИТЕЛЬ) ТРЕБУЕТ:
-    1. Отменить судебный приказ от ${orderDate} по делу № ${caseNumber}.
-    2. В случае списания средств — произвести поворот исполнения судебного приказа.
-
-Приложения: 1. Доказательства даты получения копии приказа. 2. Копия возражений.
-
-${today}                                        ________________ / ${senderSign} /`;
-  } else if (type === 'injunction') {
-    const courtName = (document.getElementById('courtName').value || '').trim() || '[Наименование районного суда]';
-    const caseNumber = (document.getElementById('caseNumber').value || '').trim() || '[одновременно с иском]';
-    const orderDate = (document.getElementById('orderDate').value || '').trim() || '[Дата предупреждения]';
-    const debtAmount = (document.getElementById('debtAmount').value || '').trim() || '[Сумма]';
-    header = '';
-    body = `                                        В ${courtName}
-                                        Истец (Потребитель): ${senderHeader}, ${senderInfo}
-                                        Ответчик: ${rec}, ${recAddr}
-                                        Дело № ${caseNumber}
-
-ЗАЯВЛЕНИЕ
-о принятии обеспечительных мер (ст. 139–141 ГПК РФ)
-
-    Истцом (Потребителем) подан иск к ${rec} о защите прав потребителя и оспаривании начислений на сумму ${debtAmount} руб. (0 руб. госпошлины по пп. 4 п. 2 ст. 333.36 НК РФ). Ответчик направил предупреждение от ${orderDate} об отключении коммунального ресурса (${details}).
-    Отключение жилого помещения до разрешения спора по существу сделает невозможным исполнение решения суда и причинит значительный ущерб потребителю.
-
-    Руководствуясь ст. 139–141 ГПК РФ, ИСТЕЦ (ПОТРЕБИТЕЛЬ) ТРЕБУЕТ:
-    1. Рассмотреть настоящее заявление в день его поступления в суд без извещения сторон (ст. 141 ГПК РФ).
-    2. Запретить ${rec} совершать действия по ограничению или приостановлению подачи коммунального ресурса по адресу: ${senderInfo} до вступления решения суда в законную силу.
-
-Приложения: 1. Копия искового заявления. 2. Копия предупреждения об отключении от ${orderDate}.
-
-${today}                                        ________________ / ${senderSign} /`;
-  } else if (type === 'claim_act') {
-    header = '';
-    body = `АКТ
-о предоставлении коммунальных услуг ненадлежащего качества (п. 110(1) ПП РФ № 354)
-
-${cityData.label}                                        ${today}
-
-    Потребитель: ${senderHeader} (${senderInfo}) составил настоящий акт о том, что исполнитель ${rec} (${recAddr}) нарушает требования к качеству коммунальных услуг: ${details}.
-    Сообщение передано в аварийно-диспетчерскую службу [Дата, время, № заявки]. Представитель исполнителя в установленный срок не явился (либо отказался от подписания акта).
-    На основании п. 110(1) Правил, утв. ПП РФ № 354, настоящий Акт подписан потребителем и двумя незаинтересованными лицами (соседями) и является основанием для перерасчета.
-
-Потребитель: ________________________ / ${senderSign} /
-Свидетель 1 (кв. ___): ________________________ / [И.О. Фамилия] /
-Свидетель 2 (кв. ___): ________________________ / [И.О. Фамилия] /`;
-  } else if (type === 'mirror_req') {
-    body = `ТРЕБОВАНИЕ ПОТРЕБИТЕЛЯ
-о проведении проверки правильности начислений и выдаче заверенного детального расчета (п. 31 ПП РФ № 354)
-
-    Потребителем получен платежный документ / требование от ${rec} (${details}).
-    На основании п. 31 Правил предоставления коммунальных услуг (утв. Постановлением Правительства РФ от 06.05.2011 № 354), ст. 8, 10 Закона РФ № 2300-1 «О защите прав потребителей» и ГОСТ Р 7.0.97-2016 потребитель требует в течение 3 рабочих дней:
-
-    1. Провести проверку правильности исчисления предъявленного к уплате размера платы и выдать заверенный документ с помесячной разбивкой начислений, оплат и пеней.
-    2. Предоставить копии актов контрольного снятия показаний ИПУ и сведений о поверке приборов учета.
-
-Приложения:
-${att}
-
-${today}                                        ________________ / ${senderSign} /`;
-  } else if (type === 'ban_cutoff') {
-    body = `ЗАЯВЛЕНИЕ-ПРОТЕСТ И ЗАПРЕТ
-о недопустимости ограничения / приостановления коммунальной услуги (п. 119, 122 ПП РФ № 354)
-
-    Потребитель заявляет официальный ПРОТЕСТ против необоснованных начислений и угроз отключения со стороны ${rec} (${details}). Сумма является спорной и не подтверждена первичными документами.
-    Согласно п. 119, 122 ПП РФ № 354 отключение без письменного предупреждения за 20 дней и при отсутствии задолженности свыше 2 месячных нормативов запрещено.
-
-    ПОТРЕБИТЕЛЬ ТРЕБУЕТ:
-    1. Не допускать действий по ограничению или приостановлению подачи коммунального ресурса до разрешения спора.
-    2. Предупредить сотрудников об ответственности по ст. 7.23, 19.1 КоАП РФ и ст. 330 УК РФ.
-
-Приложения:
-${att}
-
-${today}                                        ________________ / ${senderSign} /`;
-  } else if (type === 'nkrekp_corner') {
-    body = `ЖАЛОБА ПОТРЕБИТЕЛЯ
-на незаконное отключение коммунального ресурса и нарушение Правил № 354 (ФЗ-59, ст. 7.23 КоАП РФ)
-
-    Потребитель сообщает о грубом нарушении прав потребителя со стороны ${rec} (${details}): отключение ресурса произведено без письменного предупреждения за 20 дней (п. 119 ПП РФ № 354) и при наличии спора о начислениях.
-    На основании ч. 6 ст. 8 Федерального закона № 59-ФЗ пересылка настоящей жалобы на рассмотрение организации/должностному лицу, действия которого обжалуются, запрещена.
-
-    ПОТРЕБИТЕЛЬ ТРЕБУЕТ:
-    1. Провести проверку, выдать предписание о немедленном восстановлении подачи ресурса и привлечь виновных лиц к ответственности по ст. 7.23, 14.8 КоАП РФ.
-    2. Направить письменный ответ по существу на указанный адрес и email.
-
-Приложения:
-${att}
-
-${today}                                        ________________ / ${senderSign} /`;
-  } else if (type === 'city_council') {
-    body = `ОБРАЩЕНИЕ ГРАЖДАНИНА
-о незаконном отключении жизненно важного коммунального ресурса (ФЗ-59, ФЗ-131)
-
-    Гражданин РФ (${senderHeader}, ${senderInfo}) сообщает о критической ситуации (${details}).
-    Руководствуясь Федеральными законами № 59-ФЗ и № 131-ФЗ, заявитель требует принять безотлагательные меры для восстановления подачи ресурса и направить письменный ответ по существу без пересылки жалобы нарушителю (ч. 6 ст. 8 ФЗ-59).
-
-Приложения:
-${att}
-
-${today}                                        ________________ / ${senderSign} /`;
-  } else if (type === 'police_crime') {
-    body = `ЗАЯВЛЕНИЕ
-о совершении самоуправства (ст. 19.1 КоАП РФ, ст. 330 УК РФ)
-
-    Заявитель сообщает о совершении самоуправных действий в отношении жилого помещения и инженерных сетей (${details}). Лица без подтвержденных полномочий и без соблюдения порядка п. 119 ПП РФ № 354 прекратили подачу коммунального ресурса.
-    На основании ст. 144–145 УПК РФ и ФЗ «О полиции» заявитель требует зарегистрировать сообщение в КУСП, провести проверку, установить виновных лиц и выдать талон-уведомление.
-
-Приложения:
-${att}
-
-${today}                                        ________________ / ${senderSign} /`;
-  } else if (type === 'old_tariff') {
-    body = `ПРЕТЕНЗИЯ ПОТРЕБИТЕЛЯ
-против необоснованного применения тарифа и завышения начислений (ПП РФ № 354)
-
-    Потребителем получен платежный документ от ${rec} (${details}) с завышенными начислениями. Потребитель требует произвести перерасчет в соответствии с утвержденными тарифами, предоставить заверенный расчет за 3 рабочих дня (п. 31 ПП РФ № 354) и выплатить штраф в пользу потребителя при нарушении порядка расчета (п. 6 ст. 157 ЖК РФ).
-
-Приложения:
-${att}
-
-${today}                                        ________________ / ${senderSign} /`;
-  } else if (type === 'gate_complaint') {
-    body = `ЖАЛОБА
-на незаконный отказ в приеме и регистрации письменного заявления потребителя
-
-    ${today} по адресу ${rec} (${recAddr}) сотрудники отказали потребителю в приеме и регистрации письменного обращения с отметкой о вручении на втором экземпляре (${details}), что нарушает ст. 33 Конституции РФ, ФЗ-59 и Закон РФ № 2300-1. Потребитель требует зарегистрировать обращение и дать ответ по существу.
-
-Приложения: 1. Обращение по существу — на 1 л.
-
-${today}                                        ________________ / ${senderSign} /`;
-  } else if (type === 'f107') {
-    header = '';
-    body = `                                                        Ф. 107
+  // F107 special postal inventory form
+  if (type === 'f107') {
+    const f107Txt = `                                                        Ф. 107
                         ОПИСЬ ВЛОЖЕНИЯ
             в ценное (заказное) почтовое отправление
 
 [СОВЕТ ДО ЗАКЛЕИВАНИЯ КОНВЕРТА: попросите у оператора наклейку с трек-номером РПО/ШПИ, впишите этот номер от руки внутрь документа, сфотографируйте лист с РПО и только потом вложите в конверт и заклейте!]
 
-Куда: ${recAddr}
+Отправитель (${statusNom}): ${senderHeader}, ${senderInfo}
 Кому: ${rec}
-От кого: ${senderHeader}, ${senderInfo}
+Куда: ${recAddr}
 
 -------------------------------------------------------------------------
 № п/п | Наименование предметов                    | Кол-во | Ценность
@@ -1796,11 +1626,190 @@ ${today}                                        ________________ / ${senderSign}
 -------------------------------------------------------------------------
 ИТОГО                                             |   3   | 2,00 руб.
 -------------------------------------------------------------------------
-Отправитель: ________________ / ${senderSign} /    Дата: ${today}`;
+Отправитель (${statusNom}): ________________ / ${senderSign} /    Дата: ${today}`;
+    window._lastPlainDoc = f107Txt.trim();
+    document.getElementById('printArea').innerHTML = '<div class="doc-pre">' + escHtmlDoor(f107Txt.trim()) + '</div>';
+    return;
   }
 
-  window._lastPlainDoc = (header + body).replace(/^[ \t]{20,}/gm, '').trim();
-  document.getElementById('printArea').innerHTML = formatDoorDocHtml(header, body, type);
+  let leftRole = statusNom;
+  let rightHeadHtml = `<strong>Руководителю ${escHtmlDoor(rec)}</strong><br>${escHtmlDoor(recAddr)}`;
+  let rightPlain = `КОМУ: Руководителю ${rec}\n${recAddr}`;
+  let title = '', subtitle = '', intro = '', sections = [], legalLine = '', askHeading = `${statusNom.toUpperCase()} ТРЕБУЕТ:`, asks = [];
+  let attList = att ? att.split('\n').map(x => x.trim()).filter(Boolean) : [];
+  let customSignHtml = '';
+  let customSignPlain = '';
+
+  if (type === 'coowner_meter') {
+    const propDoc = (document.getElementById('propDoc').value || '').trim() || '[Реквизиты выписки из ЕГРН]';
+    const deceasedInfo = (document.getElementById('deceasedInfo').value || '').trim();
+    const prevOwnerChecked = document.getElementById('prevOwnerAccount') && document.getElementById('prevOwnerAccount').checked;
+    const meterInfo = (document.getElementById('meterInfo').value || '').trim() || '[Тип, заводской № ИПУ]';
+    const meterOwner = document.getElementById('meterOwner').value;
+    const period = (document.getElementById('period').value || '').trim() || 'за последние 3 года';
+    const deceasedBlock = deceasedInfo ? `Лицевой счет до настоящего времени числится на умершем лице (${deceasedInfo}). Копия свидетельства о смерти прилагается. ` : '';
+    const prevOwnerBlock = prevOwnerChecked
+      ? `Отказ предоставить собственнику (правообладателю) расчеты по принадлежащему ему жилому помещению со ссылкой на персональные данные прежнего собственника является незаконным. В силу ст. 210 ГК РФ и п. 11 ч. 2 ст. 153 ЖК РФ обязанность по оплате коммунальных услуг возникает у собственника с момента возникновения права собственности; долги прежних собственников на нового собственника не переходят.`
+      : '';
+    const meterClause = (meterOwner === 'company')
+      ? `В отношении прибора учета электроэнергии (${meterInfo}) обязанность по его установке, замене и поверке возложена на гарантирующего поставщика / сетевую организацию за их счет (ч. 5 ст. 37 ФЗ-35 «Об электроэнергетике», п. 80(1) ПП РФ № 354).`
+      : `Прибор учета (${meterInfo}) находится в собственности потребителя; проверка и опломбирование оформляются Актом в 2 экземплярах (п. 81–85 ПП РФ № 354).`;
+
+    title = 'ДОСУДЕБНАЯ ПРЕТЕНЗИЯ (ТРЕБОВАНИЕ)';
+    subtitle = 'об актуализации данных лицевого счета правообладателя, проведении сверки и предоставлении детального расчета (ПП РФ № 354)';
+    intro = `${statusNom}, ${senderHeader}, является законным правообладателем жилого помещения (${propDoc}) и направляет настоящую претензию в адрес ${rec}.`;
+    sections = [
+      { h: '1. Права правообладателя и долевая ответственность', p: [`${deceasedBlock}В соответствии со ст. 210, 249, 322 ГК РФ, ст. 153 ЖК РФ и п. 27 Постановления Пленума ВС РФ № 22 участники долевой собственности отвечают по расходам на ЖКХ соразмерно своим долям, а не солидарно.`].concat(prevOwnerBlock ? [prevOwnerBlock] : []) },
+      { h: '2. Проверка начислений и исковая давность (3 года)', p: [`На основании п. 31 Правил предоставления коммунальных услуг (утв. Постановлением Правительства РФ от 06.05.2011 № 354) исполнитель обязан производить непосредственно при обращении потребителя проверку правильности исчисления предъявленного к уплате размера платы и не позднее 3 рабочих дней выдавать документы, содержащие правильно начисленные платежи. Требования за пределами 3 лет не подлежат взысканию (ст. 196 ГК РФ).`] },
+      { h: '3. Прибор учета', p: [meterClause] }
+    ];
+    asks = [
+      `Актуализировать сведения по лицевому счету на имя правообладателя ${senderHeader} без возложения задолженности прежних / умерших лиц.`,
+      `В течение 3 рабочих дней (п. 31 ПП РФ № 354) предоставить заверенный детальный расчет начислений и оплат за период ${period} с помесячной разбивкой.`,
+      `Не допускать незаконного ограничения или приостановления коммунальных услуг при наличии спора и без письменного предупреждения за 20 дней (п. 119, 122 ПП РФ № 354).`
+    ];
+    attList = [`Копия выписки из ЕГРН (${propDoc}).`, `Копия свидетельства о смерти (при наличии).`].concat(attList);
+  } else if (type === 'cancel_order') {
+    const courtName = (document.getElementById('courtName').value || '').trim() || '[Мировому судье судебного участка № ...]';
+    const caseNumber = (document.getElementById('caseNumber').value || '').trim() || '[№ дела]';
+    const orderDate = (document.getElementById('orderDate').value || '').trim() || '[Дата приказа]';
+    const receiveDate = (document.getElementById('receiveDate').value || '').trim() || '[Дата получения]';
+    const debtAmount = (document.getElementById('debtAmount').value || '').trim() || '[Сумма]';
+    leftRole = 'Потребитель (Заявитель)';
+    rightHeadHtml = `<strong>${escHtmlDoor(courtName)}</strong><br><br><strong>Взыскатель:</strong><br>${escHtmlDoor(rec)}<br>${escHtmlDoor(recAddr)}<br><strong>Дело № ${escHtmlDoor(caseNumber)}</strong><br>Госпошлина: не уплачивается`;
+    rightPlain = `В: ${courtName}\nВзыскатель: ${rec}, ${recAddr}\nДело № ${caseNumber}\nГоспошлина: не уплачивается`;
+    title = 'ВОЗРАЖЕНИЯ';
+    subtitle = `относительно исполнения судебного приказа по делу № ${caseNumber} (ст. 128, 129, 443 ГПК РФ)`;
+    intro = `Потребитель (Заявитель), ${senderHeader}, заявляет официальные возражения относительно исполнения судебного приказа от ${orderDate} по делу № ${caseNumber} о взыскании суммы ${debtAmount} руб. Копия судебного приказа фактически получена ${receiveDate} (10-дневный срок соблюден).`;
+    sections = [{ h: '1. Возражения по существу и исковая давность', p: [`Потребитель (Заявитель) заявляет протест и возражение против судебного приказа в полном объеме, оспаривает сумму и основания начисления (${details}) и заявляет о пропуске 3-летнего срока исковой давности (ст. 196 ГК РФ).`] }];
+    legalLine = 'На основании ст. 128, 129, 443–445 ГПК РФ,';
+    askHeading = 'ПОТРЕБИТЕЛЬ (ЗАЯВИТЕЛЬ) ТРЕБУЕТ:';
+    asks = [`Отменить судебный приказ от ${orderDate} по делу № ${caseNumber}.`, `В случае списания денежных средств — произвести поворот исполнения судебного приказа.`];
+    attList = ['Доказательства даты получения копии судебного приказа.', 'Копия возражений.'];
+  } else if (type === 'injunction') {
+    const courtName = (document.getElementById('courtName').value || '').trim() || '[Наименование районного суда]';
+    const caseNumber = (document.getElementById('caseNumber').value || '').trim() || '[одновременно с иском]';
+    const orderDate = (document.getElementById('orderDate').value || '').trim() || '[Дата предупреждения]';
+    const debtAmount = (document.getElementById('debtAmount').value || '').trim() || '[Сумма]';
+    leftRole = 'Потребитель (Истец)';
+    rightHeadHtml = `<strong>В ${escHtmlDoor(courtName)}</strong><br><br><strong>Ответчик:</strong><br>${escHtmlDoor(rec)}<br>${escHtmlDoor(recAddr)}<br><strong>Дело № ${escHtmlDoor(caseNumber)}</strong><br>Госпошлина: 0 руб. (пп. 4 п. 2 ст. 333.36 НК РФ)`;
+    rightPlain = `В: ${courtName}\nОтветчик: ${rec}, ${recAddr}\nДело № ${caseNumber}\nГоспошлина: 0 руб.`;
+    title = 'ЗАЯВЛЕНИЕ';
+    subtitle = 'о принятии обеспечительных мер в день поступления (ст. 139–141 ГПК РФ)';
+    intro = `Потребитель (Истец), ${senderHeader}, подал исковое заявление к ${rec} о защите прав потребителя и оспаривании начислений на сумму ${debtAmount} руб. (0 руб. госпошлины по пп. 4 п. 2 ст. 333.36 НК РФ). Ответчик направил предупреждение от ${orderDate} об отключении коммунального ресурса (${details}).`;
+    sections = [{ h: '1. Неотложность обеспечительных мер (ст. 139–141 ГПК РФ)', p: [`Отключение жилого помещения до разрешения спора по существу сделает невозможным исполнение решения суда и причинит значительный ущерб потребителю.`] }];
+    legalLine = 'Руководствуясь ст. 139–141 ГПК РФ,';
+    askHeading = 'ПОТРЕБИТЕЛЬ (ИСТЕЦ) ТРЕБУЕТ:';
+    asks = [
+      `Рассмотреть настоящее заявление в день его поступления в суд без извещения сторон (ст. 141 ГПК РФ).`,
+      `Запретить ${rec} совершать действия по ограничению или приостановлению подачи коммунального ресурса по адресу: ${senderInfo} до вступления решения суда в законную силу.`
+    ];
+    attList = ['Копия искового заявления.', `Копия предупреждения об отключении от ${orderDate}.`];
+  } else if (type === 'claim_act') {
+    leftRole = 'Потребитель';
+    rightHeadHtml = `<strong>Исполнитель (УК / РСО):</strong><br>${escHtmlDoor(rec)}<br>${escHtmlDoor(recAddr)}<br><strong>Место составления:</strong> ${escHtmlDoor(cityData.label)}<br><strong>Дата:</strong> ${escHtmlDoor(today)}`;
+    rightPlain = `Исполнитель: ${rec}, ${recAddr}\nМесто: ${cityData.label}, Дата: ${today}`;
+    title = 'АКТ';
+    subtitle = 'о предоставлении коммунальных услуг ненадлежащего качества (п. 110(1) ПП РФ № 354)';
+    intro = `Потребитель, ${senderHeader} (${senderInfo}), составил настоящий акт о том, что исполнитель ${rec} (${recAddr}) нарушает требования к качеству коммунальных услуг: ${details}.`;
+    sections = [{ h: '1. Фиксация обращения и составление акта с двумя соседями', p: [`Сообщение передано в аварийно-диспетчерскую службу [Дата, время, № заявки]. Представитель исполнителя в установленный срок не явился (либо отказался от подписания акта). На основании п. 110(1) Правил, утв. ПП РФ № 354, настоящий Акт подписан потребителем и двумя незаинтересованными лицами (соседями) и является основанием для перерасчета.`] }];
+    askHeading = '';
+    asks = [];
+    attList = [];
+    customSignHtml = `<p class="doc-p no-indent" style="margin-top:14pt;">Потребитель: ________________________ / ${escHtmlDoor(senderSign)} /</p>
+      <p class="doc-p no-indent">Свидетель 1 (кв. ___): ________________________ / [И.О. Фамилия] /</p>
+      <p class="doc-p no-indent">Свидетель 2 (кв. ___): ________________________ / [И.О. Фамилия] /</p>`;
+    customSignPlain = `Потребитель: ________________ / ${senderSign} /\nСвидетель 1 (кв. ___): ________________ / [И.О. Фамилия] /\nСвидетель 2 (кв. ___): ________________ / [И.О. Фамилия] /`;
+  } else if (type === 'mirror_req') {
+    title = 'ТРЕБОВАНИЕ ПОТРЕБИТЕЛЯ';
+    subtitle = 'о проведении проверки правильности начислений и выдаче заверенного детального расчета (п. 31 ПП РФ № 354)';
+    intro = `${statusNom}, ${senderHeader}, получил платежный документ / требование от ${rec} (${details}).`;
+    sections = [{ h: '1. Право на проверку начислений за 3 рабочих дня', p: [`На основании п. 31 Правил предоставления коммунальных услуг (утв. Постановлением Правительства РФ от 06.05.2011 № 354), ст. 8, 10 Закона РФ № 2300-1 «О защите прав потребителей» и ГОСТ Р 7.0.97-2016 исполнитель обязан в течение 3 рабочих дней провести проверку правильности исчисления платы и выдать заверенный расчет.`] }];
+    asks = [
+      'Провести проверку правильности исчисления предъявленного к уплате размера платы и выдать заверенный документ с помесячной разбивкой начислений, оплат и пеней.',
+      'Предоставить копии актов контрольного снятия показаний ИПУ и сведений о поверке приборов учета.'
+    ];
+  } else if (type === 'ban_cutoff') {
+    title = 'ЗАЯВЛЕНИЕ-ПРОТЕСТ И ЗАПРЕТ';
+    subtitle = 'о недопустимости ограничения / приостановления коммунальной услуги (п. 119, 122 ПП РФ № 354)';
+    intro = `${statusNom}, ${senderHeader}, заявляет официальный ПРОТЕСТ и ВОЗРАЖЕНИЕ против необоснованных начислений и угроз отключения со стороны ${rec} (${details}).`;
+    sections = [{ h: '1. Незаконность отключения при споре и без предупреждения за 20 дней', p: [`Спорная сумма не подтверждена первичными документами. Согласно п. 119, 122 ПП РФ № 354 отключение без письменного предупреждения за 20 дней и при отсутствии задолженности свыше 2 месячных нормативов запрещено.`] }];
+    asks = [
+      'Не допускать действий по ограничению или приостановлению подачи коммунального ресурса до разрешения спора.',
+      'Предупредить сотрудников об ответственности по ст. 7.23, 19.1 КоАП РФ и ст. 330 УК РФ.'
+    ];
+  } else if (type === 'nkrekp_corner') {
+    title = 'ЖАЛОБА ПОТРЕБИТЕЛЯ';
+    subtitle = 'на незаконное отключение коммунального ресурса и нарушение Правил № 354 (ФЗ-59, ст. 7.23 КоАП РФ)';
+    intro = `${statusNom}, ${senderHeader}, сообщает о грубом нарушении прав потребителя со стороны ${rec} (${details}): отключение ресурса произведено без письменного предупреждения за 20 дней (п. 119 ПП РФ № 354) и при наличии спора о начислениях.`;
+    sections = [{ h: '1. Запрет пересылки жалобы нарушителю (ч. 6 ст. 8 ФЗ-59)', p: [`На основании ч. 6 ст. 8 Федерального закона № 59-ФЗ пересылка настоящей жалобы на рассмотрение организации/должностному лицу, действия которого обжалуются, запрещена.`] }];
+    asks = [
+      'Провести проверку, выдать предписание о немедленном восстановлении подачи ресурса и привлечь виновных лиц к ответственности по ст. 7.23, 14.8 КоАП РФ.',
+      'Направить письменный ответ по существу на указанный адрес и email.'
+    ];
+  } else if (type === 'city_council') {
+    title = 'ОБРАЩЕНИЕ ГРАЖДАНИНА';
+    subtitle = 'о незаконном отключении жизненно важного коммунального ресурса (ФЗ-59, ФЗ-131)';
+    intro = `Гражданин РФ, ${senderHeader} (${senderInfo}), сообщает о критической ситуации и незаконном отключении коммунального ресурса (${details}).`;
+    sections = [{ h: '1. Требование оперативного реагирования', p: [`Руководствуясь Федеральными законами № 59-ФЗ и № 131-ФЗ, заявитель требует принять безотлагательные меры для восстановления подачи ресурса и направить письменный ответ по существу без пересылки жалобы нарушителю (ч. 6 ст. 8 ФЗ-59).`] }];
+    askHeading = 'ГРАЖДАНИН РФ ТРЕБУЕТ:';
+    asks = ['Принять безотлагательные меры по восстановлению подачи коммунального ресурса и направить письменный ответ по существу.'];
+  } else if (type === 'police_crime') {
+    title = 'ЗАЯВЛЕНИЕ';
+    subtitle = 'о совершении самоуправства (ст. 19.1 КоАП РФ, ст. 330 УК РФ)';
+    intro = `Гражданин РФ, ${senderHeader} (${senderInfo}), сообщает о совершении самоуправных действий в отношении жилого помещения и инженерных сетей (${details}).`;
+    sections = [{ h: '1. Факты самоуправства и требование регистрации в КУСП', p: [`Лица без подтвержденных полномочий и без соблюдения порядка п. 119 ПП РФ № 354 прекратили подачу коммунального ресурса. На основании ст. 144–145 УПК РФ и ФЗ «О полиции» сообщение подлежит регистрации в КУСП с выдачей талона-уведомления.`] }];
+    askHeading = 'ГРАЖДАНИН РФ ТРЕБУЕТ:';
+    asks = ['Зарегистрировать заявление в КУСП, выдать талон-уведомление, провести проверку, установить виновных лиц и привлечь их к ответственности.'];
+  } else if (type === 'old_tariff') {
+    title = 'ПРЕТЕНЗИЯ ПОТРЕБИТЕЛЯ';
+    subtitle = 'против необоснованного применения тарифа и завышения начислений (ПП РФ № 354)';
+    intro = `${statusNom}, ${senderHeader}, получил платежный документ от ${rec} (${details}) с завышенными начислениями и заявляет официальный протест и требование перерасчета.`;
+    sections = [{ h: '1. Проверка тарифа и штраф в пользу потребителя (п. 6 ст. 157 ЖК РФ)', p: [`Исполнитель обязан произвести перерасчет в соответствии с утвержденными тарифами, предоставить заверенный расчет за 3 рабочих дня (п. 31 ПП РФ № 354) и выплатить штраф в пользу потребителя при нарушении порядка расчета (п. 6 ст. 157 ЖК РФ).`] }];
+    asks = ['Произвести перерасчет по утвержденным тарифам и в течение 3 рабочих дней направить заверенный расчет.'];
+  } else if (type === 'gate_complaint') {
+    title = 'ЖАЛОБА';
+    subtitle = 'на незаконный отказ в приеме и регистрации письменного заявления потребителя';
+    intro = `${statusNom}, ${senderHeader}, сообщает, что ${today} по адресу ${rec} (${recAddr}) сотрудники отказали в приеме и регистрации письменного обращения с отметкой о вручении на втором экземпляре (${details}).`;
+    sections = [{ h: '1. Нарушение права на письменное обращение', p: [`Отказ в приеме и регистрации обращения нарушает ст. 33 Конституции РФ, ФЗ-59 и Закон РФ № 2300-1.`] }];
+    asks = ['Зарегистрировать обращение и направить мотивированный письменный ответ по существу.'];
+    attList = ['Обращение по существу — на 1 л.'].concat(attList);
+  }
+
+  const leftHeadHtml = `<strong>${escHtmlDoor(leftRole)}:</strong><br><strong>${escHtmlDoor(senderHeader)}</strong><br>${escHtmlDoor(senderInfo)}`;
+  let secHtml = '';
+  sections.forEach(s => {
+    secHtml += `<div class="doc-sec">${escHtmlDoor(s.h)}</div>`;
+    s.p.forEach(p => { secHtml += `<p class="doc-p">${escHtmlDoor(p)}</p>`; });
+  });
+  const legalHtml = legalLine ? `<p class="doc-p">${escHtmlDoor(legalLine)}</p>` : '';
+  const asksHtml = asks.length ? `${askHeading ? `<div class="doc-ask-title">${escHtmlDoor(askHeading)}</div>` : ''}<ol class="doc-list">${asks.map(a => `<li>${escHtmlDoor(a)}</li>`).join('')}</ol>` : '';
+  const attHtml = attList.length ? `<p class="doc-p no-indent" style="margin-top:10pt;"><strong>Приложения:</strong></p><ol class="doc-list">${attList.map(a => `<li>${escHtmlDoor(a)}</li>`).join('')}</ol>` : '';
+  const signHtml = customSignHtml || `<table class="doc-sign-table"><tr><td>${escHtmlDoor(today)}<br>${escHtmlDoor(leftRole)}</td><td>________________ (подпись) &nbsp;&nbsp; <strong>${escHtmlDoor(senderSign)}</strong></td></tr></table>`;
+
+  document.getElementById('printArea').innerHTML =
+    buildDoorCanonHeader(leftHeadHtml, rightHeadHtml) +
+    `<div class="doc-title">${escHtmlDoor(title)}</div>` +
+    `<div class="doc-subtitle">${escHtmlDoor(subtitle)}</div>` +
+    `<p class="doc-p">${escHtmlDoor(intro)}</p>` +
+    secHtml + legalHtml + asksHtml + attHtml + signHtml;
+
+  // Build plain text version
+  let plain = `ОТ (${leftRole}): ${senderHeader}\n${senderInfo}\n\n${rightPlain}\n\n========================================\n${title}\n${subtitle}\n\n${intro}\n\n`;
+  sections.forEach(s => { plain += `${s.h}\n${s.p.join('\n')}\n\n`; });
+  if (legalLine) plain += `${legalLine}\n`;
+  if (asks.length) {
+    if (askHeading) plain += `${askHeading}\n`;
+    asks.forEach((a, i) => { plain += `${i+1}. ${a}\n`; });
+    plain += '\n';
+  }
+  if (attList.length) {
+    plain += `Приложения:\n`;
+    attList.forEach((a, i) => { plain += `${i+1}. ${a}\n`; });
+    plain += '\n';
+  }
+  plain += customSignPlain || `${today}     ${leftRole}     ________________ / ${senderSign} /`;
+  window._lastPlainDoc = plain.trim();
 }
 
 function sendEmail() {
@@ -1833,15 +1842,20 @@ function downloadDocWord() {
   const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>
 @page Section1 { size: 210mm 297mm; margin: 20mm 10mm 20mm 30mm; }
 div.Section1 { page: Section1; font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.4; color: #000; }
-.doc-hdr-tbl { width: 100%; border-collapse: collapse; margin-bottom: 14pt; }
-.doc-hdr-tbl td { border: none; padding: 0; vertical-align: top; font-size: 11.5pt; line-height: 1.35; }
-.doc-t { text-align: center; font-weight: bold; font-size: 13pt; text-transform: uppercase; margin: 12pt 0 3pt; }
-.doc-st { text-align: center; font-weight: bold; font-size: 11.5pt; margin: 0 0 12pt; }
+.doc-canon-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14pt; font-size: 10.5pt; line-height: 1.32; }
+.doc-canon-tbl td { vertical-align: top; word-wrap: break-word; }
+.doc-title { text-align: center; font-weight: bold; font-size: 13.5pt; text-transform: uppercase; margin: 12pt 0 4pt; }
+.doc-subtitle { text-align: center; font-weight: bold; font-size: 11.5pt; margin: 0 0 12pt; }
+.doc-sec { font-weight: bold; font-size: 12pt; margin: 10pt 0 5pt; text-indent: 12.5mm; }
 .doc-p { text-align: justify; margin: 0 0 6pt; text-indent: 12.5mm; }
-.doc-p.no-ind { text-indent: 0; }
+.doc-p.no-indent, .doc-p.no-ind { text-indent: 0; }
+.doc-ask-title { font-weight: bold; text-align: center; margin: 12pt 0 6pt; text-transform: uppercase; }
+.doc-list { margin: 4pt 0 8pt; padding-left: 18pt; }
+.doc-list li { text-align: justify; margin-bottom: 4pt; }
 .doc-pre { font-family: "Courier New", monospace; font-size: 10pt; white-space: pre-wrap; }
-.doc-sign-tbl { width: 100%; border-collapse: collapse; margin-top: 18pt; }
-.doc-sign-tbl td { border: none; padding: 4pt 0; vertical-align: bottom; font-size: 12pt; }
+.doc-sign-table { width: 100%; border-collapse: collapse; margin-top: 18pt; font-size: 12pt; }
+.doc-sign-table td { border: none; padding: 4pt 0; vertical-align: bottom; }
+.doc-sign-table td:last-child { text-align: right; }
 </style></head><body><div class="Section1">${inner}</div></body></html>`;
   const blob = new Blob(['\uFEFF', wordHtml], { type: 'application/msword' });
   const a = document.createElement('a');
@@ -2068,7 +2082,7 @@ async function shareDoorAsFile(lang) {
   const area = document.getElementById('printArea');
   if (!area || !area.innerHTML.trim()) return;
   const fname = 'Spokojnaya_Zashchita_' + (document.getElementById('docType')?.value || 'doc') + '.doc';
-  const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>@page Section1{size:210mm 297mm;margin:20mm 10mm 20mm 30mm;}div.Section1{page:Section1;font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4;color:#000;}</style></head><body><div class="Section1">${area.innerHTML}</div></body></html>`;
+  const wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>@page Section1{size:210mm 297mm;margin:20mm 10mm 20mm 30mm;}div.Section1{page:Section1;font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4;color:#000;}.doc-canon-tbl{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:14pt;font-size:10.5pt;line-height:1.32;}.doc-canon-tbl td{vertical-align:top;word-wrap:break-word;}.doc-title{text-align:center;font-weight:bold;font-size:13.5pt;text-transform:uppercase;margin:12pt 0 4pt;}.doc-subtitle{text-align:center;font-weight:bold;font-size:11.5pt;margin:0 0 12pt;}.doc-sec{font-weight:bold;font-size:12pt;margin:10pt 0 5pt;text-indent:12.5mm;}.doc-p{text-align:justify;margin:0 0 6pt;text-indent:12.5mm;}.doc-p.no-indent{text-indent:0;}.doc-ask-title{font-weight:bold;text-align:center;margin:12pt 0 6pt;text-transform:uppercase;}.doc-list{margin:4pt 0 8pt;padding-left:18pt;}.doc-list li{text-align:justify;margin-bottom:4pt;}.doc-sign-table{width:100%;border-collapse:collapse;margin-top:18pt;font-size:12pt;}.doc-sign-table td{border:none;vertical-align:bottom;padding:4pt 0;}.doc-sign-table td:last-child{text-align:right;}</style></head><body><div class="Section1">${area.innerHTML}</div></body></html>`;
   const blob = new Blob(['\uFEFF', wordHtml], { type: 'application/msword' });
   const file = new File([blob], fname, { type: 'application/msword' });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
